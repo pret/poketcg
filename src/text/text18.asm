@@ -316,3 +316,343 @@ DiscardFor20MoreText:
 	text "Discard an Energy for 20 more"
 	line "damage?"
 	done
+
+MagikarpCallForFamilyDescription:
+	text "Search your deck for Magikarp and"
+	line "put as many of them as you like"
+	line "onto your Bench. Shuffle your deck"
+	line "afterward."
+	done
+
+MagikarpDescription:
+	text "It's famous for being weak and"
+	line "useless. But it's tough, and it can"
+	line "live in any water."
+	done
+
+MagikarpName:
+	text "Magikarp"
+	done
+
+DragonCrushDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does 10 damage to the Defending"
+	line "Pokémon. Discard an Energy card"
+	line "from the Defending Pokémon."
+	done
+
+DragonCrushName:
+	text "Dragon Crush"
+	done
+
+AtrociousName:
+	text "Atrocious"
+	done
+
+GyaradosDescription:
+	text "When it gets angry, it can't calm"
+	line "down until everything around it is"
+	line "in ruins."
+	done
+
+GyaradosName:
+	text "Gyarados"
+	done
+
+HorseaRetaliateDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does 10 damage times the number of"
+	line "damage counters on Horsea."
+	done
+
+HorseaDescription:
+	text "It holds on to seaweed with its"
+	line "tail so it isn't swept away. It"
+	line "spits ink when it's scared."
+	done
+
+HorseaName:
+	text "Horsea"
+	done
+
+EnergyCannonDescription:
+	text "Does 20 damage plus 10 more damage"
+	line "for each Energy attached to Seadra"
+	line "but not used to pay for this"
+	line "attack's Energy cost. You can't add"
+	line "more than 20 damage in this way."
+	done
+
+EnergyCannonName:
+	text "Energy Cannon"
+	done
+
+ChooseTarget30Description:
+	text "Choose 1 of your opponent's"
+	line "Pokémon. This attack does 30 damage"
+	line "to that Pokémon. (Don't apply"
+	line "Weakness and Resistance for Benched"
+	line "Pokémon.)"
+	done
+
+SeadraDescription:
+	text "The male looks after the young. Its"
+	line "back has sharp spines that can make"
+	line "you faint."
+	done
+
+SeadraName:
+	text "Seadra"
+	done
+
+SeadraAgilityDescription:
+	text "Flip a coin. If heads, prevent all"
+	line "effects of an attack, including"
+	line "damage, done to Seadra during your"
+	line "opponent's next turn."
+	done
+
+ChooseBenched10Description:
+	text "Choose 1 of your opponent's Benched"
+	line "Pokémon. This attack does 10 damage"
+	line "to that Pokémon. (Don't apply"
+	line "Weakness and Resistance for Benched"
+	line "Pokémon.)"
+	done
+
+PebbleThrowName:
+	text "Pebble Throw"
+	done
+
+RockName:
+	text "Rock"
+	done
+
+GeodudeDescription:
+	text "It looks like a stone when it's"
+	line "still. Step on one by mistake and"
+	line "it gets angry and swings its fists."
+	done
+
+GeodudeName:
+	text "Geodude"
+	done
+
+GrindDescription:
+	text "Does 10 damage times the amount of"
+	line "Energy attached to Graveler."
+	done
+
+GrindName:
+	text "Grind"
+	done
+
+BigExplosionDescription:
+	text "Does 80 damage to each Active"
+	line "Pokémon (both yours and your"
+	line "opponent's)."
+	done
+
+BigExplosionName:
+	text "Big Explosion"
+	done
+
+GravelerDescription:
+	text "It rolls down mountain paths to get"
+	line "around, and it doesn't stop for"
+	line "anything in its way."
+	done
+
+GravelerName:
+	text "Graveler"
+	done
+
+RockVengeanceDescription:
+	text "Does 20 damage plus 10 more damage"
+	line "for each damage counter on your"
+	line "Active Pokémon."
+	done
+
+RockVengeanceName:
+	text "Rock Vengeance"
+	done
+
+RockSlideDescription:
+	text "Does 20 damage to 2 of your"
+	line "opponent's Benched Pokémon (1 if"
+	line "there is only 1). (Don't apply"
+	line "Weakness and Resistance for Benched"
+	line "Pokémon.)"
+	done
+
+RockSlideName:
+	text "Rock Slide"
+	done
+
+MegatonName:
+	text "Megaton"
+	done
+
+GolemDescription:
+	text "It sheds its shell once a year."
+	line "Even dynamite can't hurt its hard,"
+	line "rocky body."
+	done
+
+GolemName:
+	text "Golem"
+	done
+
+JoltName:
+	text "Jolt"
+	done
+
+WoolName:
+	text "Wool"
+	done
+
+MareepDescription:
+	text "Its fluffy wool stores electricity."
+	line "The more it rubs together, the"
+	line "brighter its tail glows."
+	done
+
+MareepName:
+	text "Mareep"
+	done
+
+EnergyRecallDescription:
+	text "Attach up to 2 basic Energy cards"
+	line "from your discard pile to Flaaffy."
+	done
+
+EnergyRecallName:
+	text "Energy Recall"
+	done
+
+FlaaffyDescription:
+	text "Its smooth skin doesn't let"
+	line "electricity through, so it never"
+	line "shocks itself."
+	done
+
+FlaaffyName:
+	text "Flaaffy"
+	done
+
+LuringFlameDescription:
+	text "Switch 1 of your opponent's Benched"
+	line "Pokémon with the Defending Pokémon."
+	line "The new Defending Pokémon is now"
+	line "Burned."
+	done
+
+LuringFlameName:
+	text "Luring Flame"
+	done
+
+LavaName:
+	text "Lava"
+	done
+
+SlugmaDescription:
+	text "Its body is hot lava. If it stops"
+	line "moving, it cools down and hardens."
+	done
+
+SlugmaName:
+	text "Slugma"
+	done
+
+DoubleslapName:
+	text "Doubleslap"
+	done
+
+JigglypuffRestDescription:
+	text "Remove all Special Conditions and 3"
+	line "damage counters from Jigglypuff"
+	line "(all if there are less than 3)."
+	line "Jigglypuff is now Asleep."
+	done
+
+BalloonName:
+	text "Balloon"
+	done
+
+JigglypuffDescription:
+	text "It looks at you with big, round"
+	line "eyes, and then sings a soft song"
+	line "that puts you to sleep."
+	done
+
+JigglypuffName:
+	text "Jigglypuff"
+	done
+
+SleepySongName:
+	text "Sleepy Song"
+	done
+
+VulpixAscensionDescription:
+	text "Search your deck for a card that"
+	line "evolves from Vulpix and put it on"
+	line "Vulpix. (This counts as evolving"
+	line "Vulpix.) Shuffle your deck"
+	line "afterward."
+	done
+
+FoxName:
+	text "Fox"
+	done
+
+VulpixDescription:
+	text "It's born with 1 white tail. As it"
+	line "grows, the tail turns red and"
+	line "splits into 6."
+	done
+
+VulpixName:
+	text "Vulpix"
+	done
+
+NinetalesSafeguardDescription:
+	text "Prevent all effects of attacks,"
+	line "including damage, done to Ninetales"
+	line "by your opponent's Pokémon-ex."
+	done
+
+Coin20Plus20Description:
+	text "Flip a coin. If heads, this attack"
+	line "does 20 damage plus 20 more damage."
+	done
+
+WillothewispName:
+	text "Will-o'-the-wisp"
+	done
+
+NinetalesDescription:
+	text "It's said that 9 noble spirits"
+	line "became this Pokémon. Grab one of"
+	line "its tails and you'll be cursed."
+	done
+
+NinetalesName:
+	text "Ninetales"
+	done
+
+MudShotName:
+	text "Mud Shot"
+	done
+
+GroudonName:
+	text "Groudon"
+	done
+
+DragonCrushCoinText:
+	text "If heads, 10 damage."
+	done
+
+ChooseMagikarpText:
+	text "Choose Magikarp for"
+	line "the Bench."
+	done

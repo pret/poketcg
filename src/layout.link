@@ -209,6 +209,8 @@ ROMX $4c
 	"Card Gfx 20"
 ROMX $4d
 	"Card Gfx 21"
+ROMX $4e
+	"Card Gfx 22"
 ROMX $51
 	"Text 16"
 ROMX $52

@@ -331,6 +331,25 @@ CardPointers::
 	card_pointer SalamenceLv54Card
 	card_pointer DratiniLv15Card
 	card_pointer DragonairCard
+	card_pointer MagikarpCard
+	card_pointer GyaradosCard
+	card_pointer HorseaLv14Card
+	card_pointer HorseaLv17Card
+	card_pointer SeadraLv35Card
+	card_pointer SeadraLv32Card
+	card_pointer GeodudeLv15Card
+	card_pointer GeodudeLv12Card
+	card_pointer GravelerLv33Card
+	card_pointer GravelerLv29Card
+	card_pointer GolemCard
+	card_pointer MareepCard
+	card_pointer FlaaffyCard
+	card_pointer SlugmaCard
+	card_pointer JigglypuffLv13Card
+	card_pointer JigglypuffLv16Card
+	card_pointer VulpixCard
+	card_pointer NinetalesCard
+	card_pointer GroudonCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

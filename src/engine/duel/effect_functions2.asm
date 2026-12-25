@@ -5480,3 +5480,63 @@ DragonWindEffect:
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	ldh [hTempList], a
 	ret
+
+; ---- wave 2, part 2: EX Dragon and others
+
+MagikarpCallForFamily_SetUp:
+	call CreateDeckCardList
+	card_choice .Filter, ChooseMagikarpText, DuelistDeckText, TRUE
+	jp GetBenchSpace
+.Filter
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld hl, .IDs
+	jp LoadedCard2IDFilter
+.IDs
+	dw MAGIKARP
+	dw 0 ; end
+
+MagikarpCallForFamily_PlayerSelection:
+	call MagikarpCallForFamily_SetUp
+	jp ChooseCards
+
+; the computer keeps one space free
+MagikarpCallForFamily_AISelection:
+	call MagikarpCallForFamily_SetUp
+	dec c
+	jp nz, AIChooseCards
+	inc c
+	jp AIChooseCards
+
+EnergyRecall_PlayerSelection:
+	call EnergyRetrieval_SetUp
+	jp ChooseCards
+
+EnergyRecall_AISelection:
+	call EnergyRetrieval_SetUp
+	jp AIChooseCards
+
+EnergyRecall_AttachEffect:
+	jp SpiralGrowthEffect.attach
+
+LuringFlame_PlayerSelection:
+	jp DragonWindEffect.Player
+
+WaterArrow30_ArenaDamageEffect:
+	ld a, 30
+	farcall DamageIfArenaPokemonChosen
+	ret
+
+WaterArrow30_BenchDamageEffect:
+	ld de, 30
+	farcall DamageIfBenchedPokemonChosen
+	ret
+
+WaterArrow30_AIEffect:
+	ld a, 30
+	farcall SetDefiniteDamage
+	farcall SetDefiniteAIDamage
+	ret
+
+WaterArrow30_AISelection:
+	ld c, 30
+	jp AIChooseTarget

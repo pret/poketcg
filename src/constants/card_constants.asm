@@ -320,6 +320,25 @@
 	const SALAMENCE_LV54                ; $13f
 	const DRATINI_LV15                  ; $140
 	const DRAGONAIR                     ; $141
+	const MAGIKARP                      ; $142
+	const GYARADOS                      ; $143
+	const HORSEA_LV14                   ; $144
+	const HORSEA_LV17                   ; $145
+	const SEADRA_LV35                   ; $146
+	const SEADRA_LV32                   ; $147
+	const GEODUDE_LV15                  ; $148
+	const GEODUDE_LV12                  ; $149
+	const GRAVELER_LV33                 ; $14a
+	const GRAVELER_LV29                 ; $14b
+	const GOLEM                         ; $14c
+	const MAREEP                        ; $14d
+	const FLAAFFY                       ; $14e
+	const SLUGMA                        ; $14f
+	const JIGGLYPUFF_LV13               ; $150
+	const JIGGLYPUFF_LV16               ; $151
+	const VULPIX                        ; $152
+	const NINETALES                     ; $153
+	const GROUDON                       ; $154
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery

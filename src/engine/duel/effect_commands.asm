@@ -1933,3 +1933,73 @@ DratiniDragonDewEffectCommands:
 DragonairHealingWaveEffectCommands:
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Blot_HealEffect
 	db  $00
+
+MagikarpCallForFamilyEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckDeckAndBenchSpace
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, MagikarpCallForFamily_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, MagikarpCallForFamily_AISelection
+	db  $00
+
+GyaradosDragonCrushEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, DragonCrush_DamageEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, GolduckHyperBeam_DiscardEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, GolduckHyperBeam_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, GolduckHyperBeam_AISelectEffect
+	far_effect3 EFFECTCMDTYPE_AI, DragonCrush_AIEffect
+	db  $00
+
+SeadraWaterArrowEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, WaterArrow30_ArenaDamageEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, WaterArrow30_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, WaterArrow30_AISelection
+	far_effect EFFECTCMDTYPE_AI, WaterArrow30_AIEffect
+	db  $00
+
+GeodudePebbleThrowEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, GustOfWind_BenchCheck
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, GengarDarkMind_DamageBenchEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, GengarDarkMind_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, GengarDarkMind_AISelectEffect
+	db  $00
+
+GravelerGrindEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, Grind_DamageEffect
+	far_effect3 EFFECTCMDTYPE_AI, Grind_AIEffect
+	db  $00
+
+GravelerBigExplosionEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, BigExplosion_DamageEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, BigExplosion_RecoilEffect
+	far_effect3 EFFECTCMDTYPE_AI, BigExplosion_AIEffect
+	db  $00
+
+GolemRockSlideEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, RockSlide_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Gigashock2_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, Gigashock2_AISelectEffect
+	db  $00
+
+FlaaffyEnergyRecallEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRestore_DiscardPileCheck
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, EnergyRecall_AttachEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyRecall_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, EnergyRecall_AISelection
+	db  $00
+
+SlugmaLuringFlameEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, GustOfWind_BenchCheck
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, LuringFlameEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, LuringFlame_PlayerSelection
+	dbw EFFECTCMDTYPE_AI_SELECTION, GengarDarkMind_AISelectEffect
+	db  $00
+
+JigglypuffRestEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, JigglypuffRestEffect
+	db  $00
+
+NinetalesQuickAttackEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ElectabuzzQuickAttack_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, NinetalesQuickAttack_AIEffect
+	db  $00

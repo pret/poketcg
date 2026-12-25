@@ -1782,6 +1782,8 @@ HandleNoDamageOrEffectSubstatus_::
 	ld_de_var wTempNonTurnDuelistCardID
 	cp16 WOBBUFFET
 	jr z, .safeguard
+	cp16 NINETALES
+	jr z, .safeguard
 	or a
 	ret
 .no_damage_or_effect
@@ -3550,4 +3552,106 @@ HandleSandGuard::
 .done
 	pop bc
 	pop hl
+	ret
+
+; ---- wave 2, part 2: EX Dragon and others
+
+DragonCrush_DamageEffect:
+	ldtx de, DragonCrushCoinText
+	call TossCoin
+	ret nc
+	ld a, 10
+	farcall SetDefiniteDamage
+	ret
+
+DragonCrush_AIEffect:
+	ld a, 5
+	lb de, 0, 10
+	farcall SetExpectedAIDamage
+	ret
+
+Grind_AIEffect:
+	call Grind_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+Grind_DamageEffect:
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	call ATimes10
+	farcall SetDefiniteDamage
+	ret
+
+BigExplosion_AIEffect:
+	call BigExplosion_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+BigExplosion_DamageEffect:
+	ld a, 80
+	farcall SetDefiniteDamage
+	ret
+
+BigExplosion_RecoilEffect:
+	ld a, 80
+	jp DealRecoilDamageToSelf
+
+RockSlide_BenchDamageEffect:
+	call SwapTurn
+	ld hl, hTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	jp z, SwapTurn
+	push hl
+	ld b, a
+	ld de, 20
+	call DealDamageToPlayAreaPokemon_RegularAnim
+	pop hl
+	jr .loop
+
+; put the opponent's Benched Pokemon at [hTemp_ffa0] in the Arena.
+; return carry if that's prevented
+SwitchInChosenPokemon:
+	ldh a, [hTemp_ffa0]
+	ld e, a
+	push de
+	farcall HandleNoDamageOrEffect
+	pop de
+	ret c
+	call SwapTurn
+	call SwapArenaWithBenchPokemon
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld_var_de wTempNonTurnDuelistCardID
+	call HandleNoDamageOrEffectSubstatus_ ; for the new Pokemon
+	call SwapTurn
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	or a
+	ret
+
+LuringFlameEffect:
+	call SwitchInChosenPokemon
+	ret c
+	farcall BurnEffect
+	ret
+
+; heal 30 damage and fall asleep, replacing any other condition
+JigglypuffRestEffect:
+	ld de, 30
+	farcall ApplyAndAnimateHPRecovery
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	ld [hl], ASLEEP
+	bank1call DrawDuelHUDs
+	ret
+
+NinetalesQuickAttack_AIEffect:
+	ld a, (20 + 40) / 2
+	lb de, 20, 40
+	farcall SetExpectedAIDamage
 	ret

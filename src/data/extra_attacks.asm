@@ -29,6 +29,7 @@ ENDM
 	const EXTRA_ATTACKS_MILOTIC
 	const EXTRA_ATTACKS_TEAM_AQUAS_KYOGRE
 	const EXTRA_ATTACKS_SALAMENCE_LV60
+	const EXTRA_ATTACKS_NINETALES
 
 ExtraAttackPointers::
 	dw NULL
@@ -53,6 +54,7 @@ ExtraAttackPointers::
 	dw MiloticExtraAttacks
 	dw TeamAquasKyogreExtraAttacks
 	dw SalamenceLv60ExtraAttacks
+	dw NinetalesExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -439,6 +441,24 @@ SalamenceLv60ExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_SLASH ; animation
+
+	; attack 4
+	no_attack
+
+NinetalesExtraAttacks:
+	; attack 3
+	energy FIRE, 1, COLORLESS, 2 ; energies
+	tx WillothewispName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_FLAME ; animation
 
 	; attack 4
 	no_attack

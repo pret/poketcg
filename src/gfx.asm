@@ -2777,3 +2777,81 @@ DratiniLv15CardGfx::
 DragonairCardGfx::
 	INCBIN "gfx/cards/dragonair.2bpp"
 	INCBIN "gfx/cards/dragonair.pal"
+
+MagikarpCardGfx::
+	INCBIN "gfx/cards/magikarp.2bpp"
+	INCBIN "gfx/cards/magikarp.pal"
+
+GyaradosCardGfx::
+	INCBIN "gfx/cards/gyarados.2bpp"
+	INCBIN "gfx/cards/gyarados.pal"
+
+HorseaLv14CardGfx::
+	INCBIN "gfx/cards/horsealv14.2bpp"
+	INCBIN "gfx/cards/horsealv14.pal"
+
+HorseaLv17CardGfx::
+	INCBIN "gfx/cards/horsealv17.2bpp"
+	INCBIN "gfx/cards/horsealv17.pal"
+
+SeadraLv35CardGfx::
+	INCBIN "gfx/cards/seadralv35.2bpp"
+	INCBIN "gfx/cards/seadralv35.pal"
+
+SeadraLv32CardGfx::
+	INCBIN "gfx/cards/seadralv32.2bpp"
+	INCBIN "gfx/cards/seadralv32.pal"
+
+GeodudeLv15CardGfx::
+	INCBIN "gfx/cards/geodudelv15.2bpp"
+	INCBIN "gfx/cards/geodudelv15.pal"
+
+GeodudeLv12CardGfx::
+	INCBIN "gfx/cards/geodudelv12.2bpp"
+	INCBIN "gfx/cards/geodudelv12.pal"
+
+GravelerLv33CardGfx::
+	INCBIN "gfx/cards/gravelerlv33.2bpp"
+	INCBIN "gfx/cards/gravelerlv33.pal"
+
+GravelerLv29CardGfx::
+	INCBIN "gfx/cards/gravelerlv29.2bpp"
+	INCBIN "gfx/cards/gravelerlv29.pal"
+
+GolemCardGfx::
+	INCBIN "gfx/cards/golem.2bpp"
+	INCBIN "gfx/cards/golem.pal"
+
+SECTION "Card Gfx 22", ROMX
+
+MareepCardGfx::
+	INCBIN "gfx/cards/mareep.2bpp"
+	INCBIN "gfx/cards/mareep.pal"
+
+FlaaffyCardGfx::
+	INCBIN "gfx/cards/flaaffy.2bpp"
+	INCBIN "gfx/cards/flaaffy.pal"
+
+SlugmaCardGfx::
+	INCBIN "gfx/cards/slugma.2bpp"
+	INCBIN "gfx/cards/slugma.pal"
+
+JigglypuffLv13CardGfx::
+	INCBIN "gfx/cards/jigglypufflv13.2bpp"
+	INCBIN "gfx/cards/jigglypufflv13.pal"
+
+JigglypuffLv16CardGfx::
+	INCBIN "gfx/cards/jigglypufflv16.2bpp"
+	INCBIN "gfx/cards/jigglypufflv16.pal"
+
+VulpixCardGfx::
+	INCBIN "gfx/cards/vulpix.2bpp"
+	INCBIN "gfx/cards/vulpix.pal"
+
+NinetalesCardGfx::
+	INCBIN "gfx/cards/ninetales.2bpp"
+	INCBIN "gfx/cards/ninetales.pal"
+
+GroudonCardGfx::
+	INCBIN "gfx/cards/groudon.2bpp"
+	INCBIN "gfx/cards/groudon.pal"
