@@ -1289,12 +1289,12 @@ CardPopContinueDiaryNewGameContinueDuelText:
 WhenYouCardPopWithFriendText:
 	text ""
 IF DEF(_VC)
-.StartSkip:
+.StartSkip::
 ENDC
 	db   "When you CARD POP! with a friend,"
 	line "you will each receive a new card!"
 IF DEF(_VC)
-.EndSkip:
+.EndSkip::
 ENDC
 	done
 
@@ -1994,7 +1994,7 @@ Mail1Part1Text:
 	line "easier for you to build your Deck."
 	line ""
 IF DEF(_VC)
-.StartSkip:
+.StartSkip::
 ENDC
 	db   "Another method for collecting "
 	line "cards is to use CARD POP!"
@@ -2009,7 +2009,7 @@ ENDC
 	line "get new cards!"
 	line ""
 IF DEF(_VC)
-.EndSkip:
+.EndSkip::
 ENDC
 	db   "Oh, here's something for you..."
 	done
