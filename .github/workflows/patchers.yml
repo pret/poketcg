@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 env:
-  ORIGINAL: 97a35db93c4c30db3956ece29611d544da6dd23b
+  ORIGINAL: 3054a4465938cfd744bab6f976c090884561d433
   # Last commit with placeholder art. The printed cards' art isn't ours to publish,
   # so the public patcher uses these files for every card in tools/card_art/card_art.csv.
   PLACEHOLDERS: 5fee663f
