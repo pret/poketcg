@@ -1,15 +1,22 @@
 # Rebuilds the browser patchers and publishes the site to the gh-pages branch.
 #
-# No game file is stored anywhere: the untouched master branch is the pret
+# No game file is stored anywhere: ORIGINAL is the last commit of the untouched pret
 # disassembly, which builds the original US game byte for byte (checked below).
-# Each hack branch is built, compared against it, and only the differences go
+# The hack is built from master, and the older versions from their own branches.
+# Each one is built, compared against it, and only the differences go
 # into the pages. The built games stay on the runner and are never uploaded.
 name: Patchers
 
 on:
   push:
-    branches: [hoenn, speedup, bigcards, era-rules]
+    branches: [master]
   workflow_dispatch:
+
+env:
+  ORIGINAL: 3054a4465938cfd744bab6f976c090884561d433
+  # Last commit with placeholder art. The printed cards' art isn't ours to publish,
+  # so the public patcher uses these files for every card in tools/card_art/card_art.csv.
+  PLACEHOLDERS: 5fee663f
 
 permissions:
   contents: write
@@ -41,31 +48,36 @@ jobs:
           sudo apt-get install -yq libpng-dev
           sudo make -j$(nproc) install
 
-      - name: Build the original game from master
+      - name: Build the original game
         run: |
           rm -rf rgbds
-          git worktree add -q ../b/master origin/master
-          make -C ../b/master -j$(nproc) poketcg.gbc
-          echo "0f8670a583255cff3e5b7ca71b5d7454d928fc48  ../b/master/poketcg.gbc" | sha1sum -c
+          git worktree add -q --detach ../b/original $ORIGINAL
+          make -C ../b/original -j$(nproc) poketcg.gbc
+          echo "0f8670a583255cff3e5b7ca71b5d7454d928fc48  ../b/original/poketcg.gbc" | sha1sum -c
 
       - name: Build each version
         run: |
-          for b in hoenn speedup bigcards era-rules; do
-            git worktree add -q ../b/$b origin/$b
+          for b in master hoenn speedup bigcards; do
+            git worktree add -q --detach ../b/$b origin/$b
+            if [ $b = master ]; then
+              tail -n +2 ../b/$b/tools/card_art/card_art.csv | cut -d, -f1 | sed 's|.*|src/gfx/cards/&.png|' |
+                git -C ../b/$b checkout -q $PLACEHOLDERS --pathspec-from-file=-
+            fi
             make -C ../b/$b -j$(nproc)
           done
 
       - name: Make the patchers
         run: |
           mkdir site
-          cp ../b/era-rules/docs/index.html site/ # it lists every version
+          cp ../b/master/docs/index.html site/ # it lists every version
           touch site/.nojekyll
-          base=../b/master/poketcg.gbc
+          base=../b/original/poketcg.gbc
           mk() { python3 tools/make_patcher.py $base ../b/$1/poketcg_quickstart.gbc "site/$2" "$3" "$4" "$(git rev-parse origin/$1)"; }
           mk hoenn    TCG_Hoenn_Patcher.html            "TCG Hoenn patcher"                     poketcg_hoenn.gbc
           mk speedup  TCG_Hoenn_Fast_Patcher.html       "TCG Hoenn Fast patcher"                poketcg_hoenn_fast.gbc
           mk bigcards TCG_BigCards_Test_Patcher.html    "TCG Hoenn bigger cards (test) patcher" poketcg_bigcards_test.gbc
-          mk era-rules TCG_EraRules_Test_Patcher.html   "TCG Hoenn era rules (test) patcher"    poketcg_era_rules_test.gbc
+          mk master   TCG_Main_Patcher.html             "TCG Hoenn patcher (latest)"            poketcg_hoenn_latest.gbc
+          cp site/TCG_Main_Patcher.html site/TCG_EraRules_Test_Patcher.html # keeps the old link working
           ls -la site
 
       - name: Publish to gh-pages
@@ -74,5 +86,5 @@ jobs:
           git init -q -b gh-pages
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "Patchers built from hoenn $(git -C .. rev-parse --short origin/hoenn), speedup $(git -C .. rev-parse --short origin/speedup), bigcards $(git -C .. rev-parse --short origin/bigcards), era-rules $(git -C .. rev-parse --short origin/era-rules)"
+            commit -qm "Patchers built from master $(git -C .. rev-parse --short origin/master), hoenn $(git -C .. rev-parse --short origin/hoenn), speedup $(git -C .. rev-parse --short origin/speedup), bigcards $(git -C .. rev-parse --short origin/bigcards)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

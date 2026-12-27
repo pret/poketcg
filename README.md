@@ -386,8 +386,8 @@ python tools/card_art/swap_card_art.py
 ```
 
 It downloads each card listed in `tools/card_art/card_art.csv`, clips the art and converts it. The art isn't
-ours to share, so keep it on your computer: **don't commit or push it**, because pushes to the hack branches
-publish the patchers. `git checkout -- src/gfx/cards` puts the placeholders back.
+ours to share, so keep it on your computer: **don't commit or push it**, because this repo is
+public. `git checkout -- src/gfx/cards` puts the placeholders back.
 
 Differences from the printed cards:
 
@@ -413,18 +413,17 @@ Differences from the printed cards:
 ## Play
 
 **Easiest way:** [open the patcher](https://angrygorrilla.github.io/poketcg/) in your browser and choose your own
-original US ROM. The patching happens on your device, with nothing to install or upload. There are two versions
-with the same cards:
+original US ROM. The patching happens on your device, with nothing to install or upload.
 
-- [Normal speed](https://angrygorrilla.github.io/poketcg/TCG_Hoenn_Patcher.html) (the `hoenn` branch)
-- [Fast](https://angrygorrilla.github.io/poketcg/TCG_Hoenn_Fast_Patcher.html) (the `speedup` branch)
-- [Test build: bigger cards](https://angrygorrilla.github.io/poketcg/TCG_BigCards_Test_Patcher.html) (the `bigcards` branch, work in progress)
+- [Latest version](https://angrygorrilla.github.io/poketcg/TCG_Main_Patcher.html) (the `master` branch, work in progress)
+- Older: [normal speed](https://angrygorrilla.github.io/poketcg/TCG_Hoenn_Patcher.html) (`hoenn`), [fast](https://angrygorrilla.github.io/poketcg/TCG_Hoenn_Fast_Patcher.html) (`speedup`)
+  and [bigger cards](https://angrygorrilla.github.io/poketcg/TCG_BigCards_Test_Patcher.html) (`bigcards`)
 
-The site rebuilds itself: each push to `hoenn`, `speedup` or `bigcards` runs the
-[Patchers workflow](.github/workflows/patchers.yml). It builds the original game from the untouched `master`
-branch (checked against the SHA-1 below), builds all three versions, makes each patcher with
-`tools/make_patcher.py`, checks every patch rebuilds its version exactly, and publishes the pages to the
-`gh-pages` branch. No game file is stored or uploaded at any point.
+The site rebuilds itself: each push to `master` runs the [Patchers workflow](.github/workflows/patchers.yml).
+It builds the original game from the last untouched pret commit (checked against the SHA-1 below), builds every
+version, makes each patcher with `tools/make_patcher.py`, checks every patch rebuilds its version exactly, and
+publishes the pages to the `gh-pages` branch. No game file is stored or uploaded at any point. The public
+patcher always uses placeholder art for the cards in `tools/card_art/card_art.csv`.
 
 Or use a separate patching tool:
 
