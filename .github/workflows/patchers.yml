@@ -58,11 +58,6 @@ jobs:
       - name: Build each version
         run: |
           for b in master hoenn speedup bigcards; do
-            git worktree add -q --detach ../b/$b origin/$b
-            if [ $b = master ]; then
-              tail -n +2 ../b/$b/tools/card_art/card_art.csv | cut -d, -f1 | sed 's|.*|src/gfx/cards/&.png|' |
-                git -C ../b/$b checkout -q $PLACEHOLDERS --pathspec-from-file=-
-            fi
             make -C ../b/$b -j$(nproc)
           done
 
