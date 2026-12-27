@@ -93,120 +93,6 @@ Text05e2:
 	line "scientific genius!"
 	done
 
-Text05e3:
-	text "Oh! Why the rush, <RAMNAME>?"
-	line "What? "
-	line "You want to learn how to play"
-	line "the Pokémon Trading Card Game?"
-	line "So you, too, finally want to "
-	line "start playing the card game. "
-	line "Well, dueling is more fun than "
-	line "just collecting cards!"
-	line "First, you should try playing "
-	line "with a Practice Deck. "
-	line "Here, I'll give you this Deck. "
-	line "And now you need an opponent..."
-	line "Hey, Sam!"
-	line "Play with him for a while!"
-	done
-
-Text05e4:
-	text "Yes, Dr. Mason."
-	line "Hello, <RAMNAME>."
-	done
-
-Text05e5:
-	text "OK!"
-	line "Let's give it a try!"
-	done
-
-Text05e6:
-	text "Hey! <RAMNAME>!"
-	line "Hurry and come here!"
-	done
-
-Text05e7:
-	text "First, ask Sam the basics"
-	line "of the game."
-	done
-
-Text05e8:
-	text "OK, <RAMNAME>."
-	line "What do you want to ask about?"
-	done
-
-Text05e9:
-	text "Is that all?"
-	done
-
-Text05ea:
-	text "They say that actions speak louder"
-	line "than words, so let's play a game."
-	line "Since this is your first time, "
-	line "just try to learn the basic steps."
-	line "I'll be coaching you,"
-	line "so follow my advice."
-	line "If you don't do as I say, "
-	line "we won't be able to proceed."
-	line "It might be easier if you read the"
-	line "Pokémon Trading Card Game"
-	line "Instruction Booklet while we play. "
-	line "OK then, let's start your "
-	line "practice game!"
-	done
-
-Text05eb:
-	text "Basically, this is how the Pokémon "
-	line "Trading Card Game is played:"
-	line "It's a game in which you try to "
-	line "knock out as many of your "
-	line "opponent's Pokémon as there are "
-	line "prizes. That's the gist of it..."
-	done
-
-Text05ec:
-	text "Would you like to practice again?"
-	done
-
-Text05ed:
-	text "OK. Then let's begin another"
-	line "practice game!"
-	done
-
-Text05ee:
-	text "OK, but if there's anything "
-	line "you don't understand, it's"
-	line "a good idea to practice again."
-	done
-
-Text05ef:
-	text "If you don't understand something,"
-	line "talk to Sam. It might be helpful "
-	line "to Practice again, too. This time "
-	line "was just practice, so I had you "
-	line "follow everything I said, but "
-	line "there are other styles of play, "
-	line "so try them out by choosing "
-	line "Normal Duel."
-	done
-
-Text05f0:
-	text "Now then, let's build your deck."
-	line "Did you bring your cards?"
-	done
-
-Text05f1:
-	text "<RAMNAME> handed his cards to "
-	line "Dr. Mason."
-	done
-
-Text05f2:
-	text "Hmm...let me add some of my own "
-	line "cards to yours!"
-	line "Now, <RAMNAME>, what kind"
-	line "of Deck do you want?"
-	done
-
 Text05f3:
 	text "A <RAMTEXT>?"
 	done
@@ -381,22 +267,16 @@ Text060e:
 	done
 
 Text060f:
-	text "Hey! Kid!"
-	line "I've got a <Lv>20 Electabuzz,"
-	line "but what I really want is"
-	line "a <Lv>35 Electabuzz!"
-	line "Hey! Kid! Do you have a"
-	line ""
-	text "<Lv>35 Electabuzz?"
+	text "Hey! Kid! I've got an Electabuzz"
+	line "ex, but what I really want is a"
+	line "<Lv>35 Electabuzz! Hey! Kid! Do"
+	line "you have a <Lv>35 Electabuzz?"
 	done
 
 Text0610:
-	text "Hey! Kid!"
-	line "We meet again!"
-	line "Do you have a <Lv>35 Electabuzz?"
-	line "Come on! Trade it for my"
-	line ""
-	text "<Lv>20 Electabuzz!"
+	text "Hey! Kid! We meet again! Do you"
+	line "have a <Lv>35 Electabuzz? Come on!"
+	line "Trade it for my Electabuzz ex!"
 	done
 
 Text0611:
@@ -430,12 +310,10 @@ Text0614:
 	done
 
 Text0615:
-	text "You're gonna trade me your"
-	line ""
-	text "<Lv>35 Electabuzz? Way cool, kid!"
-	line "OK, I'll trade you my"
-	line ""
-	text "<Lv>20 Electabuzz for it!"
+	text "You're gonna trade me your <Lv>35"
+	line "Electabuzz? Way cool, kid! OK,"
+	line "I'll trade you my Electabuzz ex"
+	line "for it!"
 	done
 
 Text0616:
@@ -444,10 +322,10 @@ Text0616:
 	done
 
 Text0617:
-	text "Whoa! Cool, kid! Thanks for "
-	line "that <Lv>35 Electabuzz! "
-	line "My <Lv>20 Electabuzz is a cool card!"
-	line "Charge it up with Electabuzz!"
+	text "Whoa! Cool, kid! Thanks for that"
+	line "<Lv>35 Electabuzz! My Electabuzz"
+	line "ex is a cool card! Charge it up"
+	line "with Electabuzz!"
 	done
 
 Text0618:
@@ -910,21 +788,19 @@ Text065f:
 Text0660:
 	text "I'm not very fond of people who"
 	line "think too highly of themselves."
-	line "That's why I don't like the "
+	line "That's why I don't like the"
 	line "members of the Psychic Club."
 	line "Hey!?! Is that the Psychic Medal?"
-	line "Did you defeat Murray!?!"
-	line "I feel so much better!"
-	line "Here, let me give you this"
-	line "Mewtwo card!"
+	line "Did you defeat Murray!?! I feel so"
+	line "much better! Here, let me give you"
+	line "this Mewtwo ex card!"
 	done
 
 Text0661:
 	text "What? Is that the Psychic Medal?"
-	line "Did you defeat Murray!?!"
-	line "I feel so much better!"
-	line "Here, let me give you this"
-	line "Mewtwo card."
+	line "Did you defeat Murray!?! I feel so"
+	line "much better! Here, let me give you"
+	line "this Mewtwo ex card."
 	done
 
 Text0662:

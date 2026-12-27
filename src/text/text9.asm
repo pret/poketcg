@@ -1226,50 +1226,18 @@ PsychicEnergyDescription:
 	text "Provides 1 <PSYCHIC> Energy."
 	done
 
-DoubleColorlessEnergyName:
-	text "Double Colorless Energy"
+TreeckoName:
+	text "Treecko"
 	done
 
-DoubleColorlessEnergyDescription:
-	text "Provides <COLORLESS><COLORLESS> Energy. (Doesn't"
-	line "count as a basic Energy card.) "
-	line "Colorless Energy can't be used to"
-	line "pay colored Energy costs. (Any type"
-	line "of Energy can be used to pay"
-	line "Colorless Energy costs.)"
+TreeckoDescription:
+	text "Tiny hooks on its feet let it climb"
+	line "straight up a wall. It stays calm"
+	line "even when facing a bigger foe."
 	done
 
-BulbasaurName:
-	text "Bulbasaur"
-	done
-
-LeechSeedName:
-	text "Leech Seed"
-	done
-
-BulbasaursLeechSeedDescription:
-	text "Unless all damage from this attack"
-	line "is prevented, you may remove 1"
-	line "damage counter from Bulbasaur."
-	done
-
-SeedName:
-	text "Seed"
-	done
-
-BulbasaurDescription:
-	text "A strange seed was planted on its"
-	line "back at birth. Thus, a plant"
-	line "sprouted and now grows with this"
-	line "Pokémon."
-	done
-
-IvysaurName:
-	text "Ivysaur"
-	done
-
-VineWhipName:
-	text "Vine Whip"
+GrovyleName:
+	text "Grovyle"
 	done
 
 PoisonPowderName:
@@ -1281,58 +1249,20 @@ InflictPoisonDescription:
 	line "Poisoned."
 	done
 
-IvysaurDescription:
-	text "When the bulb on its back grows"
-	line "large, the Pokémon seems to lose the"
-	line "ability to stand on its hind legs."
+GrovyleDescription:
+	text "It darts between branches with ease."
+	line "The leaves on its body help it hide"
+	line "among the trees of a forest."
 	done
 
-VenusaurName:
-	text "Venusaur"
+SceptileName:
+	text "Sceptile"
 	done
 
-SolarPowerName:
-	text "Solar Power"
-	done
-
-SolarPowerDescription:
-	text "Once during your turn (before your"
-	line "attack), you may use this power."
-	line "Your Active Pokémon and the"
-	line "Defending Pokémon are no longer"
-	line "Asleep, Confused, Paralyzed, or"
-	line "Poisoned."
-	done
-
-SolarPowerDescriptionCont:
-	text "This power can't be used if"
-	line "Venusaur is Asleep, Confused,"
-	line "or Paralyzed."
-	done
-
-MegaDrainName:
-	text "Mega Drain"
-	done
-
-VenusaursMegaDrainDescription:
-	text "Remove a number of damage counters"
-	line "from Venusaur equal to half the"
-	line "damage done to the Defending Pokémon"
-	line "(after applying Weakness and"
-	line "Resistance) (rounded up to the"
-	line "nearest 10)."
-	done
-
-VenusaursMegaDrainDescriptionCont:
-	text "If Venusaur has fewer damage"
-	line "counters than that, remove all of"
-	line "them."
-	done
-
-VenusaurLv64Description:
-	text "The flower on its back catches"
-	line "the sun's rays. The sunlight is then"
-	line "absorbed and used for energy."
+SceptileLv64Description:
+	text "The seeds on its back are packed with"
+	line "nutrients. It tends the trees of its"
+	line "forest with great care."
 	done
 
 EnergyTransName:
@@ -1345,26 +1275,22 @@ EnergyTransDescription:
 	line "take 1 <GRASS> Energy card attached to 1"
 	line "of your Pokémon and attach it to a"
 	line "different one. This power can't be"
-	line "used if Venusaur is Asleep,"
-	line "Confused, or Paralyzed."
+	line "used if Sceptile is affected by a"
+	line "Special Condition."
 	done
 
 SolarBeamName:
 	text "Solarbeam"
 	done
 
-VenusaurLv67Description:
-	text "This plant blooms when it is"
-	line "absorbing solar energy. It stays on"
-	line "the move to seek sunlight."
+SceptileLv67Description:
+	text "The leaves on its arms are as sharp"
+	line "as swords. Few can keep up with it"
+	line "in the jungle."
 	done
 
-CaterpieName:
-	text "Caterpie"
-	done
-
-StringShotName:
-	text "String Shot"
+WurmpleName:
+	text "Wurmple"
 	done
 
 MayInflictParalysisDescription:
@@ -1376,25 +1302,14 @@ WormName:
 	text "Worm"
 	done
 
-CaterpieDescription:
-	text "Its short feet are tipped with"
-	line "suction pads that enable it to"
-	line "tirelessly climb slopes and walls."
+WurmpleDescription:
+	text "It sticks to branches with sucker"
+	line "feet and strips tree bark to drink"
+	line "the sap inside."
 	done
 
-MetapodName:
-	text "Metapod"
-	done
-
-StiffenName:
-	text "Stiffen"
-	done
-
-MetapodsStiffenDescription:
-	text "Flip a coin. If heads, prevent all"
-	line "damage done to Metapod during your"
-	line "opponent's next turn. (Any other"
-	line "effects of attacks still happen.)"
+SilcoonName:
+	text "Silcoon"
 	done
 
 StunSporeName:
@@ -1405,59 +1320,28 @@ CocoonName:
 	text "Cocoon"
 	done
 
-MetapodDescription:
-	text "It is vulnerable to attack because"
-	line "its shell is soft, exposing its weak"
-	line "and tender body."
+SilcoonDescription:
+	text "Strong silk ties it to a branch. It"
+	line "hangs still and waits quietly for"
+	line "the day it will evolve."
 	done
 
-ButterfreeName:
-	text "Butterfree"
-	done
-
-WhirlwindName:
-	text "Whirlwind"
-	done
-
-WhirlwindDescription:
-	text "If your opponent has any Benched"
-	line "Pokémon, he or she chooses 1 of them"
-	line "and switches it with the Defending"
-	line "Pokémon. (Do the damage before"
-	line "switching the Pokémon.)"
-	done
-
-ButterfreesMegaDrainDescription:
-	text "Remove a number of damage counters"
-	line "from Butterfree equal to half the"
-	line "damage done to the Defending Pokémon"
-	line "(after applying Weakness and"
-	line "Resistance) (rounded up to the"
-	line "nearest 10)."
-	done
-
-ButterfreesMegaDrainDescriptionCont:
-	text "If Butterfree has fewer damage"
-	line "counters than that, remove all of"
-	line "them."
+BeautiflyName:
+	text "Beautifly"
 	done
 
 ButterflyName:
 	text "Butterfly"
 	done
 
-ButterfreeDescription:
-	text "In battle, it flaps its wings at"
-	line "high speed to release highly toxic"
-	line "dust into the air."
+BeautiflyDescription:
+	text "It loves flower pollen and visits"
+	line "fields in bloom. It can be fierce"
+	line "when another bug comes too close."
 	done
 
-WeedleName:
-	text "Weedle"
-	done
-
-PoisonStingName:
-	text "Poison Sting"
+SeedotName:
+	text "Seedot"
 	done
 
 MayInflictPoisonDescription:
@@ -1465,25 +1349,14 @@ MayInflictPoisonDescription:
 	line "Pokémon is now Poisoned."
 	done
 
-HairyBugName:
-	text "Hairy Bug"
+SeedotDescription:
+	text "It hangs from a branch by the tip of"
+	line "its head. A strong wind can knock it"
+	line "down among the acorns."
 	done
 
-WeedleDescription:
-	text "Often found in forests, eating"
-	line "leaves. It has a sharp, venomous"
-	line "stinger on its head."
-	done
-
-KakunaName:
-	text "Kakuna"
-	done
-
-KakunasStiffenDescription:
-	text "Flip a coin. If heads, prevent all"
-	line "damage done to Kakuna during your"
-	line "opponent's next turn. (Any other"
-	line "effects of attacks still happen.)"
+NuzleafName:
+	text "Nuzleaf"
 	done
 
 	ds $20

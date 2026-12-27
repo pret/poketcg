@@ -33,14 +33,9 @@ AIDoTurn_GeneralNoRetreat:
 	call InitAITurnVars
 	ld a, AI_TRAINER_CARD_PHASE_01
 	call AIProcessHandTrainerCards
-	farcall HandleAIAntiMewtwoDeckStrategy
-	jp nc, .try_attack
 ; handle Pkmn Powers
-	farcall HandleAIGoGoRainDanceEnergy
-	farcall HandleAIDamageSwap
 	farcall HandleAIPkmnPowers
 	ret c ; return if turn ended
-	farcall HandleAICowardice
 ; process Trainer cards
 ; phase 2 through 4.
 	ld a, AI_TRAINER_CARD_PHASE_02
@@ -77,10 +72,8 @@ AIDoTurn_GeneralNoRetreat:
 ; play Pokemon from hand again
 	call AIDecidePlayPokemonCard
 ; handle Pkmn Powers again
-	farcall HandleAIDamageSwap
 	farcall HandleAIPkmnPowers
 	ret c ; return if turn ended
-	farcall HandleAIGoGoRainDanceEnergy
 	ld a, AI_ENERGY_TRANS_ATTACK
 	farcall HandleAIEnergyTrans
 ; process Trainer cards phases 13 and 15
@@ -123,10 +116,8 @@ AIDoTurn_GeneralNoRetreat:
 	call AIProcessAndTryToPlayEnergy
 .skip_energy_attach_2
 	call AIDecidePlayPokemonCard
-	farcall HandleAIDamageSwap
 	farcall HandleAIPkmnPowers
 	ret c ; return if turn ended
-	farcall HandleAIGoGoRainDanceEnergy
 	ld a, AI_TRAINER_CARD_PHASE_13
 	call AIProcessHandTrainerCards
 	; skip AI_TRAINER_CARD_PHASE_15

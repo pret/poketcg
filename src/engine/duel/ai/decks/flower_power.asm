@@ -15,7 +15,7 @@ AIActionTable_FlowerPower:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,44 +32,39 @@ AIActionTable_FlowerPower:
 	ret
 
 .list_arena
-	db ODDISH
-	db EXEGGCUTE
-	db BULBASAUR
-	db $00
+	dw CACNEA_LV14
+	dw SEEDOT
+	dw TREECKO_LV11
+	dw NULL
 
 .list_bench
-	db BULBASAUR
-	db EXEGGCUTE
-	db ODDISH
-	db $00
+	dw TREECKO_LV11
+	dw SEEDOT
+	dw CACNEA_LV14
+	dw NULL
 
-.list_retreat
-	ai_retreat GLOOM,     -2
-	ai_retreat VILEPLUME, -2
-	ai_retreat BULBASAUR, -2
-	ai_retreat IVYSAUR,   -2
-	db $00
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy BULBASAUR,      3, +0
-	ai_energy IVYSAUR,        4, +0
-	ai_energy VENUSAUR_LV67,  4, +0
-	ai_energy ODDISH,         2, +0
-	ai_energy GLOOM,          3, -1
-	ai_energy VILEPLUME,      3, -1
-	ai_energy EXEGGCUTE,      3, +0
-	ai_energy EXEGGUTOR,     22, +0
-	db $00
+	ai_energy TREECKO_LV11,  5, +0
+	ai_energy GROVYLE_LV27,  5, +0
+	ai_energy SCEPTILE_LV67, 3, +0
+	ai_energy SCEPTILE_EX,   5, +0
+	ai_energy SEEDOT,        4, +0
+	ai_energy NUZLEAF,       4, +0
+	ai_energy SHIFTRY,       4, +0
+	ai_energy CACNEA_LV14,   3, +0
+	ai_energy CACTURNE,      3, +0
+	dw NULL
 
 .list_prize
-	db VENUSAUR_LV67
-	db $00
+	dw SCEPTILE_EX
+	dw SHIFTRY
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
 	ret

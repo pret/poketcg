@@ -11,11 +11,11 @@ FireClubLobbyAfterDuel:
 	db $00
 
 FireClubPressedA:
-	ld hl, SlowpokePaintingObjectTable
+	ld hl, DuskullPaintingObjectTable
 	call FindExtraInteractableObjects
 	ret
 
-SlowpokePaintingObjectTable:
+DuskullPaintingObjectTable:
 	db 16, 2, NORTH
 	dw Script_ee76
 	db $00
@@ -149,7 +149,7 @@ Script_Chap3:
 
 Preload_Lad2:
 	get_event_value EVENT_LAD2_STATE
-	cp LAD2_SLOWPOKE_AVAILABLE
+	cp LAD2_DUSKULL_AVAILABLE
 	ret
 
 Script_Lad2:
@@ -162,7 +162,7 @@ Script_Lad2:
 	print_npc_text Text069c
 	ask_question_jump Text069d, .ows_ee4a
 	print_npc_text Text069e
-	set_event EVENT_LAD2_STATE, LAD2_SLOWPOKE_GONE
+	set_event EVENT_LAD2_STATE, LAD2_DUSKULL_GONE
 	close_text_box
 	move_active_npc_by_direction NPCMovementTable_ee61
 	unload_active_npc
@@ -177,7 +177,7 @@ Script_Lad2:
 	remove_all_energy_cards_from_collection
 	print_text Text06a0
 	print_npc_text Text06a1
-	set_event EVENT_LAD2_STATE, LAD2_SLOWPOKE_AVAILABLE
+	set_event EVENT_LAD2_STATE, LAD2_DUSKULL_AVAILABLE
 	close_text_box
 	move_active_npc_by_direction NPCMovementTable_ee61
 	unload_active_npc
@@ -207,14 +207,14 @@ NPCMovement_ee72:
 
 Script_ee76:
 	start_script
-	jump_if_event_equal EVENT_LAD2_STATE, LAD2_SLOWPOKE_AVAILABLE, .ows_ee7d
+	jump_if_event_equal EVENT_LAD2_STATE, LAD2_DUSKULL_AVAILABLE, .ows_ee7d
 	quit_script_fully
 
 .ows_ee7d
-	set_event EVENT_LAD2_STATE, LAD2_SLOWPOKE_GONE
-	print_text FoundLv9SlowpokeText
-	give_card SLOWPOKE_LV9
-	show_card_received_screen SLOWPOKE_LV9
+	set_event EVENT_LAD2_STATE, LAD2_DUSKULL_GONE
+	print_text FoundLv9DuskullText
+	give_card DUSKULL_LV9
+	show_card_received_screen DUSKULL_LV9
 	quit_script_fully
 
 Script_Mania:

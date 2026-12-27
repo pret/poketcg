@@ -5,31 +5,33 @@ GetArenaCardColor::
 
 ; input: a = play area location offset (PLAY_AREA_*) of the desired card
 ; return the turn holder's card's color in a, accounting for Venomoth's Shift Pokemon Power if active
+; Kecleon can have several types: a is the first one, and [wMultiTypeWR] has all of them.
+; use TranslateColorToWR right after this to compare with all the types
 GetPlayAreaCardColor::
 	push hl
 	push de
 	ld e, a
+	xor a
+	ld [wMultiTypeWR], a
+	ld a, e
+	bank1call HasCrystalShard
+	ld a, COLORLESS
+	jr c, .got_type
+	ld a, e
 	add DUELVARS_ARENA_CARD_CHANGED_TYPE
 	call GetTurnDuelistVariable
 	bit HAS_CHANGED_COLOR_F, a
 	jr nz, .has_changed_color
 .regular_color
 	ld a, e
-	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	call GetCardType
-	cp TYPE_TRAINER
-	jr nz, .got_type
-	ld a, COLORLESS
+	farcall GetRegularCardColor
 .got_type
 	pop de
 	pop hl
 	ret
 .has_changed_color
-	ld a, e
-	call CheckIsIncapableOfUsingPkmnPower
-	jr c, .regular_color ; jump if can't use Shift
+	call IsToxicGasActive
+	jr c, .regular_color ; jump if Shift is ignored
 	ld a, e
 	add DUELVARS_ARENA_CARD_CHANGED_TYPE
 	call GetTurnDuelistVariable
@@ -75,6 +77,22 @@ GetPlayAreaCardResistance::
 ; return in a the resistance of the arena Pokemon
 ; if [DUELVARS_ARENA_CARD_CHANGED_RESISTANCE] != 0, return it instead
 GetArenaCardResistance::
+	; Beautifly's Withering Dust: no Resistance for Active Pokemon
+	call IsToxicGasActive
+	jr c, .no_withering_dust
+	push de
+	ld de, BEAUTIFLY
+	call CountPokemonWithIDInBothPlayAreas
+	pop de
+	jr nc, .no_withering_dust
+	xor a
+	ret
+.no_withering_dust
+	farcall IsResistanceIgnored
+	jr nc, .not_ignored
+	xor a
+	ret
+.not_ignored
 	ld a, DUELVARS_ARENA_CARD_CHANGED_RESISTANCE
 	call GetTurnDuelistVariable
 	or a
@@ -88,25 +106,22 @@ GetCardResistance::
 	ld a, [wLoadedCard2Resistance]
 	ret
 
-; this function checks if turn holder's CHARIZARD energy burn is active, and if so, turns
-; all energies at wAttachedEnergies except double colorless energies into fire energies
-HandleEnergyBurn::
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	ld a, e
-	cp CHARIZARD
-	ret nz
-	xor a ; PLAY_AREA_ARENA
-	call CheckIsIncapableOfUsingPkmnPower
-	ret c
-	ld hl, wAttachedEnergies
-	ld c, NUM_COLORED_TYPES
-	xor a
-.zero_next_energy
-	ld [hli], a
-	dec c
-	jr nz, .zero_next_energy
-	ld a, [wTotalAttachedEnergies]
-	ld [wAttachedEnergies + FIRE], a
+; return nz if a Pokemon with Weakness a is weak to an attacker with type(s) b (WR_*, 0 if Colorless)
+CheckWeakness::
+	cp WR_COLORLESS
+	jr z, .colorless
+	and b
+	ret
+.colorless
+	ld a, b
+	cp 1
+	sbc a
+	ret
+
+; same as GetArenaCardWeakness, but 0 if it's Colorless. for comparing with a type's WR_*
+GetArenaCardTypeWeakness::
+	call GetArenaCardWeakness
+	inc a ; cp WR_COLORLESS
+	ret z
+	dec a
 	ret

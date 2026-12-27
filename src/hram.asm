@@ -107,6 +107,9 @@ hAIEnergyTransEnergyCard:: ; ffa2
 ; PLAY_AREA_*  of target selected for some Pkmn Powers,
 ; (e.g. Curse, Damage Swap) and for trainer card effect.
 hPlayAreaEffectTarget:: ; ffa2
+
+; Pokemon that replaces the arena Pokemon when Warp Energy is attached to it, or $ff
+hWarpEnergyTarget:: ; ffa2
 	ds $1
 
 hAIEnergyTransPlayAreaLocation:: ; ffa3

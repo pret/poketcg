@@ -130,14 +130,12 @@ PrintScrollableText::
 	call ResetTxRam_WriteToTextHeader
 .print_char_loop
 	ld a, [wTextSpeed]
+	srl a ; twice as fast
 	ld c, a
 	inc c
 	jr .go
 .nonzero_text_speed
-	ld a, [wTextSpeed]
-	cp TEXT_SPEED_3
-	jr nc, .apply_delay
-	; if TEXT_SPEED_4, pressing B ignores the delay
+	; holding B ignores the delay
 	ldh a, [hKeysHeld]
 	and PAD_B
 	jr nz, .skip_delay
@@ -458,10 +456,9 @@ PrintText::
 	ldh a, [hKeysHeld]
 	ld b, a
 	ld a, [wTextSpeed]
+	srl a ; twice as fast
 	inc a
-	cp TEXT_SPEED_3 + 1
-	jr nc, .apply_delay
-	; if TEXT_SPEED_4, pressing B ignores the delay
+	; holding B ignores the delay
 	bit B_PAD_B, b
 	jr nz, .skip_delay
 	jr .apply_delay

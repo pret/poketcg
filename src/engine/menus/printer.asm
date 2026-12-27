@@ -154,11 +154,15 @@ PrinterMenu_PokemonCards:
 	ld c, a
 	ld b, $00
 	add hl, bc
+	add hl, bc
 	ld a, [wCardListVisibleOffset]
 	ld c, a
 	ld b, $00
 	add hl, bc
-	ld a, [hl]
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
 	bank1call RequestToPrintCard
 	call PrintPlayersCardsHeaderInfo
 	jp .asm_ac37

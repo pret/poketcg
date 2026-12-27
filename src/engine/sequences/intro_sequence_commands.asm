@@ -135,7 +135,7 @@ IntroSequenceCmd_SetOrbsCoordinates:
 	scf
 	ret
 
-IntroOrbAnimations_CharizardScene:
+IntroOrbAnimations_BlazikenScene:
 	db SPRITE_ANIM_192 ; GRASS
 	db SPRITE_ANIM_193 ; FIRE
 	db SPRITE_ANIM_193 ; WATER
@@ -144,7 +144,7 @@ IntroOrbAnimations_CharizardScene:
 	db SPRITE_ANIM_192 ; PSYCHIC
 	db SPRITE_ANIM_193 ; FIGHTING
 
-IntroOrbCoordinates_CharizardScene:
+IntroOrbCoordinates_BlazikenScene:
 	; x coord, y coord
 	db 240,  28 ; GRASS
 	db 160, 120 ; FIRE
@@ -271,7 +271,7 @@ IntroSequenceCmd_FadeOut:
 	scf
 	ret
 
-IntroSequenceCmd_LoadCharizardScene:
+IntroSequenceCmd_LoadBlazikenScene:
 	lb bc, 6, 3
 	ld a, SCENE_CHARIZARD_INTRO
 	jr LoadOpeningSceneAndUpdateSGBBorder

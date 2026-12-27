@@ -110,17 +110,25 @@ _SetUpAndStartLinkDuel:
 	push de
 	call CopyPlayerName
 	pop hl
+; names are at most MAX_PLAYER_NAME_LENGTH bytes, so the last byte of the
+; buffer is used to check that the other game has 2-byte card IDs as well
+	ld a, LINK_DUEL_VERSION
+	ld [wDefaultText + NAME_BUFFER_LENGTH - 1], a
 	ld de, wNameBuffer
 	ld c, NAME_BUFFER_LENGTH
 	call SerialExchangeBytes
 	ret c
+	ld a, [wNameBuffer + NAME_BUFFER_LENGTH - 1]
+	cp LINK_DUEL_VERSION
+	scf
+	ret nz ; can't duel with it
 	xor a
 	ld hl, wOpponentName
 	ld [hli], a
 	ld [hl], a
 	ld hl, wPlayerDeck
 	ld de, wOpponentDeck
-	ld c, DECK_SIZE
+	ld c, 2 * DECK_SIZE
 	call SerialExchangeBytes
 	ret
 

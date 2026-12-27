@@ -1,14 +1,14 @@
 DeckAIPointerTable::
 	table_width 2
-	dw AIActionTable_SamPractice         ; SAMS_PRACTICE_DECK
+	dw AIActionTable_GeneralDecks        ; SAMS_PRACTICE_DECK
 	dw AIActionTable_GeneralDecks        ; PRACTICE_PLAYER_DECK
 	dw AIActionTable_GeneralDecks        ; SAMS_NORMAL_DECK
-	dw AIActionTable_GeneralDecks        ; CHARMANDER_AND_FRIENDS_DECK
-	dw AIActionTable_GeneralDecks        ; CHARMANDER_EXTRA_DECK
-	dw AIActionTable_GeneralDecks        ; SQUIRTLE_AND_FRIENDS_DECK
-	dw AIActionTable_GeneralDecks        ; SQUIRTLE_EXTRA_DECK
-	dw AIActionTable_GeneralDecks        ; BULBASAUR_AND_FRIENDS_DECK
-	dw AIActionTable_GeneralDecks        ; BULBASAUR_EXTRA_DECK
+	dw AIActionTable_GeneralDecks        ; TORCHIC_AND_FRIENDS_DECK
+	dw AIActionTable_GeneralDecks        ; TORCHIC_EXTRA_DECK
+	dw AIActionTable_GeneralDecks        ; MUDKIP_AND_FRIENDS_DECK
+	dw AIActionTable_GeneralDecks        ; MUDKIP_EXTRA_DECK
+	dw AIActionTable_GeneralDecks        ; TREECKO_AND_FRIENDS_DECK
+	dw AIActionTable_GeneralDecks        ; TREECKO_EXTRA_DECK
 	dw AIActionTable_GeneralDecks        ; LIGHTNING_AND_FIRE_DECK
 	dw AIActionTable_GeneralDecks        ; WATER_AND_FIGHTING_DECK
 	dw AIActionTable_GeneralDecks        ; GRASS_AND_PSYCHIC_DECK

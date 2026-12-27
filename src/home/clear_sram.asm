@@ -1,5 +1,6 @@
-; validate the saved data in SRAM
-; it must contain with the sequence $04, $21, $05 at s0a000
+; validate the saved data in SRAM. change the last byte of the sequence when card IDs change,
+; so that older save data is erased
+; it must contain with the sequence $04, $21, $06 at s0a000
 ValidateSRAM::
 	xor a
 	call BankswitchSRAM
@@ -30,7 +31,7 @@ ValidateSRAM::
 	cp $21
 	jr nz, .restart_sram
 	ld a, [hl]
-	cp $05
+	cp $06
 	jr nz, .restart_sram
 	ret
 .restart_sram
@@ -40,7 +41,7 @@ ValidateSRAM::
 	call DisableSRAM
 	ret
 
-; zero all SRAM banks and set s0a000 to $04, $21, $05
+; zero all SRAM banks and set s0a000 to $04, $21, $06
 RestartSRAM::
 	ld a, 3
 .clear_loop
@@ -53,7 +54,7 @@ RestartSRAM::
 	inc hl
 	ld [hl], $21
 	inc hl
-	ld [hl], $05
+	ld [hl], $06
 	ret
 
 ; zero the loaded SRAM bank

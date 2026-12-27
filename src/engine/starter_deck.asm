@@ -2,9 +2,9 @@
 ; and also adds to the collection its corresponding extra cards
 ; input:
 ; - a = starter deck chosen
-;   $0 = Charmander
-;   $1 = Squirtle
-;   $2 = Bulbasaur
+;   $0 = Torchic
+;   $1 = Mudkip
+;   $2 = Treecko
 _AddStarterDeck:
 	add a
 	ld e, a
@@ -28,24 +28,18 @@ _AddStarterDeck:
 ; wPlayerDeck = main starter deck
 ; wOpponentDeck = extra cards
 	call EnableSRAM
-	ld h, HIGH(sCardCollection)
 	ld de, wPlayerDeck
 	ld c, DECK_SIZE
 .loop_main_cards
-	ld a, [de]
-	inc de
-	ld l, a
+	call .GetNextCardInCollection
 	res CARD_NOT_OWNED_F, [hl]
 	dec c
 	jr nz, .loop_main_cards
 
-	ld h, HIGH(sCardCollection)
 	ld de, wOpponentDeck
 	ld c, 30 ; number of extra cards
 .loop_extra_cards
-	ld a, [de]
-	inc de
-	ld l, a
+	call .GetNextCardInCollection
 	res CARD_NOT_OWNED_F, [hl]
 	inc [hl]
 	dec c
@@ -53,11 +47,26 @@ _AddStarterDeck:
 	call DisableSRAM
 	ret
 
+; output:
+;	hl = entry in sCardCollection of the card ID at de
+;	de += 2
+.GetNextCardInCollection
+	ld hl, sCardCollection
+	ld a, [de]
+	inc de
+	add l
+	ld l, a
+	ld a, [de]
+	inc de
+	adc h
+	ld h, a
+	ret
+
 .StarterCardIDs
 	; main deck, extra cards
-	db CHARMANDER_AND_FRIENDS_DECK_ID, CHARMANDER_EXTRA_DECK_ID
-	db SQUIRTLE_AND_FRIENDS_DECK_ID,   SQUIRTLE_EXTRA_DECK_ID
-	db BULBASAUR_AND_FRIENDS_DECK_ID,  BULBASAUR_EXTRA_DECK_ID
+	db TORCHIC_AND_FRIENDS_DECK_ID, TORCHIC_EXTRA_DECK_ID
+	db MUDKIP_AND_FRIENDS_DECK_ID,   MUDKIP_EXTRA_DECK_ID
+	db TREECKO_AND_FRIENDS_DECK_ID,  TREECKO_EXTRA_DECK_ID
 
 ; clears saved data (card Collection/saved decks/Card Pop! data/etc)
 ; then adds the starter decks as saved decks
@@ -69,33 +78,29 @@ InitSaveData:
 	ldh [hWhoseTurn], a
 	ld hl, sCardAndDeckSaveData
 	ld bc, sCardAndDeckSaveDataEnd - sCardAndDeckSaveData
-.loop_clear
 	xor a
-	ld [hli], a
-	dec bc
-	ld a, c
-	or b
-	jr nz, .loop_clear
+	call FillMemoryWithA
+	ld hl, sBuiltDecks
+	ld bc, sBuiltDecksEnd - sBuiltDecks
+	call FillMemoryWithA
 
 ; add the starter decks
-	ld a, CHARMANDER_AND_FRIENDS_DECK
+	ld a, TORCHIC_AND_FRIENDS_DECK
 	ld hl, sSavedDeck1
 	call CopyDeckNameAndCards
-	ld a, SQUIRTLE_AND_FRIENDS_DECK
+	ld a, MUDKIP_AND_FRIENDS_DECK
 	ld hl, sSavedDeck2
 	call CopyDeckNameAndCards
-	ld a, BULBASAUR_AND_FRIENDS_DECK
+	ld a, TREECKO_AND_FRIENDS_DECK
 	ld hl, sSavedDeck3
 	call CopyDeckNameAndCards
 
 ; marks all cards in Collection to not owned
 	call EnableSRAM
 	ld hl, sCardCollection
+	ld bc, CARD_COLLECTION_SIZE
 	ld a, CARD_NOT_OWNED
-.loop_collection
-	ld [hl], a
-	inc l
-	jr nz, .loop_collection
+	call FillMemoryWithA
 
 	ld hl, sCurrentDuel
 	xor a
@@ -116,14 +121,16 @@ InitSaveData:
 ; saved configuration options
 	ld a, 2
 	ld [sPrinterContrastLevel], a
-	ld a, TEXT_SPEED_3
+	ld a, TEXT_SPEED_5
 	ld [sTextSpeed], a
 	ld [wTextSpeed], a
 
 ; miscellaneous data
 	xor a
 	ld [sAnimationsDisabled], a
-	ld [sSkipDelayAllowed], a
+	inc a ; TRUE
+	ld [sSkipDelayAllowed], a ; hold B to skip
+	xor a
 	ld [s0a004], a
 	ld [sTotalCardPopsDone], a
 	ld [sReceivedLegendaryCards], a
@@ -156,14 +163,10 @@ CopyDeckNameAndCards:
 	push hl
 	ld de, DECK_NAME_SIZE
 	add hl, de
-	ld de, wPlayerDeck
-	ld c, DECK_SIZE
-.loop_write_cards
-	ld a, [de]
-	inc de
-	ld [hli], a
-	dec c
-	jr nz, .loop_write_cards
+	ld e, l
+	ld d, h
+	ld hl, wPlayerDeck
+	farcall PackDeck
 	call DisableSRAM
 	or a
 .done

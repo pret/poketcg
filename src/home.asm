@@ -9,8 +9,8 @@ SECTION "rst08", ROM0
 	ret
 	ds 7
 SECTION "rst10", ROM0
-	ret
-	ds 7
+	jp CompareDEToInlineWord
+	ds 5
 SECTION "rst18", ROM0
 	jp Bank1Call
 	ds 5
@@ -42,8 +42,41 @@ SECTION "serial", ROM0
 	jp SerialHandler
 	ds 5
 SECTION "joypad", ROM0
+JoypadInterrupt:
 	reti
-	ds $9f
+
+; compares de with the word that follows the call, and returns after it.
+; preserves all registers except a. sets the same flags as cp would.
+; see the cp16_small macro
+CompareDEToInlineWord::
+	push hl
+	ld hl, sp + $2
+	push bc
+	ld c, [hl]
+	inc hl
+	ld b, [hl]
+	inc bc
+	inc bc
+	ld [hl], b ; skip the word when returning
+	dec hl
+	ld [hl], c
+	dec bc
+	ld a, [bc] ; high byte
+	ld h, a
+	dec bc
+	ld a, [bc] ; low byte
+	ld l, a
+	ld a, d
+	cp h
+	jr nz, .done
+	ld a, e
+	cp l
+.done
+	pop bc
+	pop hl
+	ret
+
+	ds $a0 - (@ - JoypadInterrupt), 0
 
 SECTION "romheader", ROM0
 	nop

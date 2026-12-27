@@ -415,13 +415,20 @@ _UpdateQueuedAnimations::
 	ret
 
 .screen_anim
+	; update twice per frame
+	call .update_screen_anim
+	ld a, [wActiveScreenAnim]
+	cp $ff
+	call nz, .update_screen_anim
+	ld a, [wActiveScreenAnim]
+	jr .asm_1cafb
+
+.update_screen_anim
 	ld hl, wScreenAnimUpdatePtr
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	call CallHL2
-	ld a, [wActiveScreenAnim]
-	jr .asm_1cafb
+	jp CallHL2
 
 .asm_1cb11
 	ld a, $ff

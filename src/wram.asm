@@ -3,12 +3,15 @@ INCLUDE "constants.asm"
 
 INCLUDE "vram.asm"
 
+; the addresses in the comments are those of the original game.
+; see the .sym file of the ROM for the current ones.
+
 SECTION "WRAM", WRAM0
 
 UNION
 
 wTempCardCollection:: ; c000
-	ds $100
+	ds CARD_COLLECTION_SIZE
 
 NEXTU
 
@@ -48,8 +51,6 @@ wDeckToBuild:: ; c000
 
 ENDU
 
-	ds $100
-
 SECTION "WRAM Duels 1", WRAM0
 
 ; this union spans from c200 to c3ff
@@ -75,6 +76,23 @@ NEXTU
 wOtherPlayerCardPopNameList:: ; c200
 	ds CARDPOP_NAME_LIST_SIZE
 
+NEXTU
+
+; the card lists of the deck building, Card Album, Gift Center and printer menus.
+; these menus can't be opened during a duel.
+
+; stores the $0000-terminated list of all card IDs that filtered by its card type
+; (Fire, Water, ..., Energy card, Trainer card)
+wFilteredCardList::
+	ds 2 * (MAX_CARDS_IN_CARD_LIST + 1)
+
+; stores the count number of cards owned
+; can be 0 in the case that a card is not available
+; i.e. already inside a built deck
+wOwnedCardsCountList::
+	ds MAX_CARDS_IN_CARD_LIST + 1
+wOwnedCardsCountListEnd::
+
 ENDU
 
 UNION
@@ -82,11 +100,11 @@ UNION
 ; temporary list of the cards drawn from a booster pack
 wBoosterCardsDrawn:: ; c400
 wBoosterTempNonEnergiesDrawn:: ; c400
-	ds $b
-wBoosterTempEnergiesDrawn:: ; c40b
-	ds $b
-wBoosterCardsDrawnEnd:: ; c416
-	ds $6a
+	ds 2 * $b
+wBoosterTempEnergiesDrawn:: ; c416
+	ds 2 * $b
+wBoosterCardsDrawnEnd:: ; c42c
+	ds $80 - 2 * 2 * $b
 
 NEXTU
 
@@ -95,15 +113,26 @@ wPlayerDeck:: ; c400
 
 NEXTU
 
-; lists all the possible candidates of cards
-; that can be received through Card Pop!
-wCardPopCardCandidates:: ; c400
+; used in CheckIfCurrentDeckWasChanged to determine whether
+; wCurDeckCards was changed from the original
+; deck it was based on
+wCurDeckCardChanges:: ; c400
+	ds 2 * (DECK_SIZE + 1)
+
+NEXTU
+
+; $0000-terminated list of all the different cards in a deck configuration
+; (it's also over wOpponentDeck, since the menus don't use it)
+wUniqueDeckCardList::
+	ds 2 * (DECK_CONFIG_BUFFER_SIZE + 1)
+
+NEXTU
+
+	ds $80
+wOpponentDeck:: ; c480
 	ds $80
 
 ENDU
-
-wOpponentDeck:: ; c480
-	ds $80
 
 ; this holds names like player's or opponent's.
 wNameBuffer:: ; c500
@@ -115,8 +144,6 @@ wDuelTempList:: ; c510
 	vc_hook Unknown_disable_menu_3
 	ds $80
 
-UNION
-
 ; this is kept updated with some default text that is used
 ; when the text printing functions are called with text id $0000
 wDefaultText:: ; c590
@@ -124,19 +151,7 @@ wDefaultText:: ; c590
 	vc_hook Disable_Ishiharas_house_Phantom_Card_bookcase
 	vc_hook Disable_Gift_Center_clerk
 	vc_hook Disable_Battle_Center_clerk
-	ds $3c
-
-NEXTU
-
-; used in CheckIfCurrentDeckWasChanged to determine whether
-; wCurDeckCards was changed from the original
-; deck it was based on
-wCurDeckCardChanges:: ; c590
-	ds DECK_SIZE + 1
-
-ENDU
-
-	ds $1d
+	ds $5a
 
 ; signals what error, if any, occurred
 ; during IR communications
@@ -665,8 +680,8 @@ wGotHeadsFromSandAttackOrSmokescreenCheck:: ; cc0a
 wAlreadyPlayedEnergy:: ; cc0b
 	ds $1
 
-; set to TRUE if the confusion check coin toss in AttemptRetreat is tails
-wConfusionRetreatCheckWasUnsuccessful:: ; cc0c
+; set to TRUE once the turn holder retreats. only one retreat is allowed per turn
+wAlreadyRetreated:: ; cc0c
 	ds $1
 
 ; DUELIST_TYPE_* of the turn holder
@@ -678,7 +693,8 @@ wDuelistType:: ; cc0d
 wOpponentDeckID:: ; cc0e
 	ds $1
 
-wUnused_cc0f:: ; cc0f
+; row of the next attack in the Attack menu
+wAttackMenuY:: ; cc0f
 	ds $1
 
 ; index (0-1) of the attack or Pokemon Power being used by the player's arena card
@@ -693,7 +709,7 @@ wPlayerAttackingCardIndex:: ; cc11
 
 ; ID of the player's arena card that is attacking or using a Pokemon Power
 wPlayerAttackingCardID:: ; cc12
-	ds $1
+	ds $2
 
 wIsPracticeDuel:: ; cc13
 	ds $1
@@ -720,7 +736,89 @@ wNPCDuelDeckID:: ; cc19
 wDuelTheme:: ; cc1a
 	ds $1
 
+; the Supporter card the turn holder played this turn (its deck index + 1), or 0 if none
+wPlayedSupporter::
+	ds $1
+
+; the Stadium card in play (its deck index + 1), or 0 if there is none
+wStadium::
+	ds $1
+
+; hWhoseTurn value of the player whose deck wStadium comes from
+wStadiumOwner::
+	ds $1
+
+; set to TRUE once the turn holder plays a Stadium. only one is allowed per turn
+wAlreadyPlayedStadium::
+	ds $1
+
+; TRUE once the turn holder used a Stadium like Mystery Zone this turn
+wUsedStadium::
+	ds $1
+
+; attack data of an attached Technical Machine. see LoadTechnicalMachineAttack
+wTechnicalMachineAttack::
+	ds ATTACK_DATA_LENGTH
+
+; the Strength Charm or Crystal Shard to discard at the end of this turn (its deck index + 1), or 0
+wUsedTool::
+	ds $1
+
 wDuelStatesEnd::
+
+; damage done by Strikes Back or a similar Poke-Body
+wStrikeBackDamage::
+	ds $1
+
+; types (WR_*) of the Pokemon that GetPlayAreaCardColor was last used on,
+; if it can have several. otherwise 0
+wMultiTypeWR::
+	ds $1
+
+; name of the Pokemon that a Baby Pokemon can evolve into
+wBabyEvolutionName::
+	ds $2
+
+; TRUE while Sableye's Supernatural is using a Supporter
+wUsingSupernatural::
+	ds $1
+
+; TRUE while handling the Knock Outs right after an attack, for Lanturn's Energy Grounding
+wAttackKnockOuts::
+	ds $1
+
+; TRUE while a Pokemon evolves with a card from the deck, for Milotic's Healing Shower
+wEvolvedFromDeck::
+	ds $1
+
+; hWhoseTurn value of the player who can't play a Supporter in their next turn
+; (Vileplume's Addictive Pollen), or 0
+wAddictivePollen::
+	ds $1
+
+; deck index of that Supporter in the opponent's deck
+wSupernaturalCard::
+	ds $1
+
+; number of times one player had to redraw their hand during the duel setup
+wNumMulligans::
+	ds $1
+
+; hWhoseTurn value of the player who may draw a card for each of wNumMulligans
+wMulliganDrawer::
+	ds $1
+
+; used by ChooseCards and AIChooseCards
+wCardFilter:: ; function that returns carry if card a can be chosen
+	ds $2
+wCardChoiceText:: ; text shown under the list
+	ds $2
+wCardListTitle:: ; text shown above the list
+	ds $2
+wCardChoiceOptional:: ; TRUE if the player may choose fewer cards with the B button
+	ds $1
+wNumChosenCards::
+	ds $1
 
 ; holds the energies attached to a given pokemon card. 1 byte for each of the
 ; 8 energy types (includes the unused one that shares byte with the colorless energy)
@@ -729,6 +827,24 @@ wAttachedEnergies:: ; cc1b
 
 ; holds the total amount of energies attached to a given pokemon card
 wTotalAttachedEnergies:: ; cc23
+	ds $1
+
+; how much of wTotalAttachedEnergies can be of any type, such as from Rainbow Energy.
+; it's also included in the amount of each colored type in wAttachedEnergies
+wAttachedAnyTypeEnergies::
+	ds $1
+
+; how much of wAttachedAnyTypeEnergies wasn't used yet to pay for an attack's cost
+wAnyTypeEnergiesLeft::
+	ds $1
+
+; how much of wTotalAttachedEnergies comes from Magma Energy, which can pay for Fighting or
+; Darkness. it's also included in both of their amounts in wAttachedEnergies
+wAttachedMagmaEnergies::
+	ds $1
+
+; how much of wAttachedMagmaEnergies wasn't used yet to pay for an attack's cost
+wMagmaEnergiesLeft::
 	ds $1
 
 ; Used as temporary storage for a card's data
@@ -770,13 +886,13 @@ wDamageEffectiveness:: ; ccc1
 
 ; used in damage related functions
 wTempCardID_ccc2:: ; ccc2
-	ds $1
+	ds $2
 
 wTempTurnDuelistCardID:: ; ccc3
-	ds $1
+	ds $2
 
 wTempNonTurnDuelistCardID:: ; ccc4
-	ds $1
+	ds $2
 
 ; the status condition of the defending Pokemon is loaded here after an attack
 ; only written to, never read
@@ -823,8 +939,25 @@ wIsDamageToSelf:: ; cce6
 	ds $1
 
 ; set to 0, never used
-wUnused_cce7:: ; cce7
+; rows between attacks in the Attack menu and the card overview
+wAttackMenuSpacing:: ; cce7
 	ds $1
+
+; attack index with the best AI score so far
+wAIBestAttack::
+	ds $1
+
+; AI score of the attack in wAIBestAttack
+wAIBestAttackScore::
+	ds $1
+
+; attack slot of the next Pokemon Power used through OppAction_UsePokemonPower
+wPkmnPowerSlot::
+	ds $1
+
+; attack slot being checked by HandleAIPkmnPowers
+wAIPowerSlot::
+	db
 
 wDuelFinishParam:: ; cce8
 	ds $1
@@ -986,8 +1119,6 @@ wListItemNameMaxLength:: ; cd1c
 wListFunctionPointer:: ; cd1d
 	ds $2
 
-	ds $78
-
 ; in a card list, the Y position where the <sel_item>/<num_items> indicator is placed
 ; if wCardListIndicatorYPosition == $ff, no indicator is displayed
 wCardListIndicatorYPosition:: ; cd97
@@ -1116,11 +1247,11 @@ wTempLoadedAttackEnergyNeededAmount:: ; cdb7
 wTempCardRetreatCost:: ; cdb8
 	ds $1
 wTempCardID:: ; cdb9
-	ds $1
+	ds $2
 wTempCardType:: ; cdba
 	ds $1
 
-	ds $3
+	ds $2
 
 ; used for AI to score decisions for actions
 wAIScore:: ; cdbe
@@ -1163,7 +1294,7 @@ wAIOpponentPrizeCount:: ; cdd3
 
 ; AI stores the card ID to look for here
 wTempCardIDToLook:: ; cdd4
-	ds $1
+	ds $2
 
 ; when AI decides which Bench Pokemon to switch to
 ; it stores it Play Area location here.
@@ -1205,8 +1336,8 @@ wAIRetreatFlags:: ; cdda
 wAITriedAttack:: ; cddb
 	ds $1
 
-; set to 0, never used
-wUnused_cddc:: ; cddc
+; first tile that SetupText reserved for text
+wFirstTextTile:: ; cddc
 	ds $1
 
 ; used to temporarily backup wPlayAreaAIScore values.
@@ -1254,10 +1385,10 @@ wTempAIPokemonCard:: ; cdf3
 wCurCardCanKO:: ; cdf4
 	ds $1
 
-	ds $4
+	ds $3
 
-wSamePokemonCardID:: ; cdf9
-	ds $1
+wSamePokemonCardID:: ; cdf8
+	ds $2
 
 wSamePokemonEnergyScoreHandled:: ; cdfa
 	ds MAX_PLAY_AREA_POKEMON
@@ -1280,11 +1411,11 @@ wAIAttackIsNonDamaging:: ; ce02
 wAIRetreatedThisTurn:: ; ce03
 	ds $1
 
-; used by AI to store information of VenusaurLv67
+; used by AI to store information of SceptileLv67
 ; while handling Energy Trans logic.
-wAIVenusaurLv67DeckIndex:: ; ce04
+wAISceptileLv67DeckIndex:: ; ce04
 	ds $1
-wAIVenusaurLv67PlayAreaLocation:: ; ce05
+wAISceptileLv67PlayAreaLocation:: ; ce05
 	ds $1
 
 wce06:: ; ce06
@@ -1318,7 +1449,7 @@ wAITrainerCardToPlay:: ; ce16
 ; temporarily stores the card ID from AITrainerCardLogic
 ; to compare with the card in AI's hand
 wAITrainerLogicCard:: ; ce17
-	ds $1
+	ds $2
 
 wAITrainerCardPhase:: ; ce18
 	ds $1
@@ -1561,9 +1692,7 @@ wBackupPlayerAreaHP:: ; ce76
 
 ; used in CountPokemonIDInPlayArea
 wTempPokemonID_ce7c:: ; ce7c
-	ds $1
-
-	ds $1
+	ds $2
 
 wAttackAnimationIsPlaying:: ; ce7e
 	ds $1
@@ -1582,7 +1711,7 @@ wDamageAnimPlayAreaSide:: ; ce83
 	ds $1
 
 wDamageAnimCardID:: ; ce84
-	ds $1
+	ds $2
 
 ; buffer to store data that will be sent/received through IR
 wIRDataBuffer:: ; ce85
@@ -1614,7 +1743,7 @@ wPrinterCurCardTypeCount:: ; ce95
 	ds $2
 
 wPrinterNumCardTypes:: ; ce97
-	ds $1
+	ds $2
 
 ; related to printer functions
 ; only written to but never read
@@ -1627,7 +1756,7 @@ wPrinterContrastLevel:: ; ce99
 UNION
 
 wPrinterStartCardID:: ; ce9a
-	ds $1
+	ds $2
 
 NEXTU
 wPrizeCardSelectionFrameCounter:: ; ce9a
@@ -1752,7 +1881,7 @@ UNION
 ; buffer used to show which card IDs
 ; are visible in a given list
 wVisibleListCardIDs:: ; cec4
-	ds NUM_DECK_CONFIRMATION_VISIBLE_CARDS
+	ds 2 * NUM_DECK_CONFIRMATION_VISIBLE_CARDS
 
 NEXTU
 
@@ -1816,33 +1945,27 @@ wCardListVisibleOffsetBackup:: ; ced8
 wNumUniqueCards:: ; ced9
 	ds $1
 
-; stores the list of all card IDs that filtered by its card type
-; (Fire, Water, ..., Energy card, Trainer card)
-wFilteredCardList:: ; ceda
-
 ; stores AI temporary hand card list
 wHandTempList:: ; ceda
 	ds DECK_SIZE + 1
 
 ; holds cards for the current deck
+; ($0000-terminated list of card IDs)
 wCurDeckCards:: ; cf17
-	ds DECK_CONFIG_BUFFER_SIZE + 1
-
+	ds 2 * (DECK_CONFIG_BUFFER_SIZE + 1)
 wCurDeckCardsEnd::
-
-; list of all the different cards in a deck configuration
-wUniqueDeckCardList:: ; cf68
-
-; stores the count number of cards owned
-; can be 0 in the case that a card is not available
-; i.e. already inside a built deck
-wOwnedCardsCountList:: ; cf68
 
 ; used by _AIProcessHandTrainerCards, AI related
 wTempHandCardList:: ; cf68
-	ds DECK_SIZE
+	ds DECK_SIZE + 1
 
-	ds $15
+; variables of the routines in engine/card_ids.asm
+; table of counts by card ID that is being modified
+wPackedDeckCounts::
+	ds $2
+; amount to add to the count of each card in the deck (1 or -1)
+wPackedDeckAmount::
+	ds $1
 
 ; name of the selected deck
 wCurDeckName:: ; cfb9
@@ -2478,16 +2601,16 @@ wMedalCount:: ; d3cc
 
 ; total number of cards the player has collected
 wTotalNumCardsCollected:: ; d3cd
-	ds $1
+	ds $2
 
 ; total number of cards to be collected
-; doesn't count the Phantom cards (VenusaurLv64 and MewLv15)
+; doesn't count the Phantom cards (SceptileLv64 and MewLv15)
 ; unless they have already been collected
 wTotalNumCardsToCollect:: ; d3ce
-	ds $1
+	ds $2
 
 wCardToAddToCollection:: ; d3cf
-	ds $1
+	ds $2
 
 wd3d0:: ; d3d0
 	ds $1
@@ -2920,7 +3043,7 @@ wBoosterPackID:: ; d669
 
 ; card being currently processed by the booster pack engine functions
 wBoosterCurrentCard:: ; d66a
-	ds $1
+	ds $2
 
 ; BOOSTER_CARD_TYPE_* of the card that has just been drawn from the pack
 wBoosterJustDrawnCardType:: ; d66b
@@ -2987,7 +3110,7 @@ wChallengeHallNPC:: ; d696
 	ds $1
 
 wCardReceived:: ; d697
-	ds $1
+	ds $2
 
 wd698:: ; d698
 	ds $4

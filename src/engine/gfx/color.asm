@@ -120,8 +120,9 @@ FadeScreenToTempPals:
 	call FadeBGPalIntoTemp3
 	call FadeOBPalIntoTemp
 	call FlushAllPalettes
-	call DoFrameIfLCDEnabled
 	pop bc
+	bit 1, c
+	call nz, DoFrameIfLCDEnabled ; only every other step
 	dec c
 	dec c
 	jr nz, .loop

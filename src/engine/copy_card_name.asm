@@ -139,12 +139,24 @@ _CopyCardNameAndLevel_HalfwidthText:
 	ld [hli], a ; last (or only) digit
 	dec b
 .level_done
+	; b = number of spaces left to add, negative if the text is too long
+	bit 7, b
+	jr z, .fits
+.trim_loop
+	dec hl
+	inc b
+	jr nz, .trim_loop
+.fits
 	push hl
+	ld a, b
+	or a
+	jr z, .filled ; without this, the loop would write 256 spaces
 	ld a, ' '
 .fill_spaces_loop
 	ld [hli], a
 	dec b
 	jr nz, .fill_spaces_loop
+.filled
 	ld [hl], TX_END
 	pop hl
 	pop de

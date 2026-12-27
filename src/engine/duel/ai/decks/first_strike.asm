@@ -15,7 +15,7 @@ AIActionTable_FirstStrike:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,45 +32,44 @@ AIActionTable_FirstStrike:
 	ret
 
 .list_arena
-	db HITMONCHAN
-	db MACHOP
-	db HITMONLEE
-	db MANKEY
-	db $00
+	dw HITMONCHAN_EX
+	dw MAKUHITA_LV16
+	dw SHROOMISH
+	dw SOLROCK
+	dw LUNATONE
+	dw TRAPINCH
+	dw NULL
 
 .list_bench
-	db MACHOP
-	db HITMONLEE
-	db HITMONCHAN
-	db MANKEY
-	db $00
+	dw MAKUHITA_LV16
+	dw SHROOMISH
+	dw HITMONCHAN_EX
+	dw SOLROCK
+	dw LUNATONE
+	dw TRAPINCH
+	dw NULL
 
-.list_retreat
-	ai_retreat MACHOP,  -1
-	ai_retreat MACHOKE, -1
-	ai_retreat MANKEY,  -2
-	db $00
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy MACHOP,     3, +0
-	ai_energy MACHOKE,    4, +0
-	ai_energy MACHAMP,    4, -1
-	ai_energy HITMONCHAN, 3, +0
-	ai_energy HITMONLEE,  3, +0
-	ai_energy MANKEY,     2, -1
-	ai_energy PRIMEAPE,   3, -1
-	db $00
+	ai_energy MAKUHITA_LV16, 3, +0
+	ai_energy HARIYAMA_LV36, 3, +0
+	ai_energy HITMONCHAN_EX, 3, +0
+	ai_energy SHROOMISH,     3, +0
+	ai_energy BRELOOM_LV30,  3, +0
+	ai_energy SOLROCK,       3, +0
+	ai_energy LUNATONE,      2, +0
+	ai_energy TRAPINCH,      2, +0
+	dw NULL
 
 .list_prize
-	db HITMONLEE
-	db HITMONCHAN
-	db $00
+	dw HARIYAMA_LV36
+	dw HITMONCHAN_EX
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
 	ret

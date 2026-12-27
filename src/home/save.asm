@@ -10,7 +10,7 @@ ValidateGeneralSaveData::
 	farcall _ValidateGeneralSaveData
 	ret
 
-; adds card with card ID in register a to collection
+; adds card with card ID in register de to collection
 ; and updates album progress in RAM
 AddCardToCollectionAndUpdateAlbumProgress::
 	farcall _AddCardToCollectionAndUpdateAlbumProgress

@@ -53,20 +53,20 @@ MACRO? textpointer
 ENDM
 
 MACRO? energy
-	DEF en = 0
+	; one nybble per type: even types in the high nybble, odd in the low one
+	FOR byte_index, ENERGY_COST_LENGTH
+		DEF energy_byte{d:byte_index} = 0
+	ENDR
 	IF _NARG > 1
 		REPT? _NARG / 2
-			DEF x = 4 - 8 * ((\1) % 2)
-			DEF en += \2 << (((\1) * 4) + x)
+			DEF energy_idx = (\1) / 2
+			DEF energy_byte{d:energy_idx} += (\2) << (4 - 4 * ((\1) % 2))
 			SHIFT 2
 		ENDR
-		REPT? NUM_TYPES / 2
-			db LOW(en)
-			DEF en >>= 8
-		ENDR
-	ELSE
-		db 0, 0, 0, 0
 	ENDC
+	FOR byte_index, ENERGY_COST_LENGTH
+		db energy_byte{d:byte_index}
+	ENDR
 ENDM
 
 MACRO? gfx

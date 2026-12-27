@@ -40,6 +40,9 @@ OverworldMap_Update:
 .player_walking
 	cp 2
 	jr z, .player_finished_walking
+	; walk 3 times as fast
+	call OverworldMap_UpdatePlayerWalkingAnimation
+	call OverworldMap_UpdatePlayerWalkingAnimation
 	call OverworldMap_UpdatePlayerWalkingAnimation
 	ret
 .player_finished_walking

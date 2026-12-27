@@ -65,7 +65,6 @@ ROMX $06
 	"Booster Pack Menu"
 	"Unused Save Validation"
 	"Input Name"
-	"Auto Deck Machines"
 ROMX $07
 	"Bank 7"
 	"Duel Animations"
@@ -76,10 +75,13 @@ ROMX $07
 	"Booster Packs"
 ROMX $08
 	"AI Logic 2"
+ROMX $09
+	"Decks"
+ROMX $0a
+	"Cards 2"
 ROMX $0b
 	"Effect Functions"
 ROMX $0c
-	"Decks"
 	"Cards"
 ROMX $0d
 	"Text 1"
@@ -107,6 +109,8 @@ ROMX $18
 	"Text 12"
 ROMX $19
 	"Text 13"
+ROMX $1a
+	"Text 14"
 ROMX $1c
 	"SGB"
 ROMX $1d
@@ -168,12 +172,51 @@ ROMX $3a
 	"Card Gfx 10"
 ROMX $3b
 	"Card Gfx 11"
+ROMX $3c
+	"Card Gfx 12"
 ROMX $3d
 	"Audio 1"
 ROMX $3e
 	"Audio 2"
 ROMX $3f
 	"Audio 3"
+ROMX $40
+	"Extra Attacks"
+ROMX $41
+	"Card IDs"
+ROMX $42
+	"Effect Functions 2"
+	"Auto Deck Machines"
+ROMX $43
+	"Text 1 Continued"
+ROMX $44
+	"Text 15"
+ROMX $45
+	"Card Gfx 13"
+ROMX $46
+	"Card Gfx 14"
+ROMX $47
+	"Card Gfx 15"
+ROMX $48
+	"Card Gfx 16"
+ROMX $49
+	"Card Gfx 17"
+ROMX $4a
+	"Card Gfx 18"
+ROMX $4b
+	"Card Gfx 19"
+ROMX $4c
+	"Card Gfx 20"
+ROMX $4d
+	"Card Gfx 21"
+ROMX $51
+	"Text 16"
+ROMX $52
+	"Text 17"
+ROMX $53
+	"Text 18"
+ROMX $60
+	"Effect Functions 3"
 WRAM0
 	"WRAM"
 	"WRAM Duels 1"

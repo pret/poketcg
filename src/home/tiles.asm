@@ -249,7 +249,7 @@ LoadCardOrDuelMenuBorderTiles::
 	ld hl, DuelOtherGraphics + $15 tiles
 	ld de, v0Tiles1 + $50 tiles
 	ld b, $08
-	jr CopyFontsOrDuelGraphicsTiles
+	jp CopyFontsOrDuelGraphicsTiles
 
 ; loads the graphics of a card type header, used to display a picture of a card after drawing it
 ; or placing it in the arena. register e determines which header (TRAINER, ENERGY, PoKéMoN)
@@ -264,6 +264,7 @@ LoadCardTypeHeaderTiles::
 
 ; loads the symbols that are displayed near the names of a list of cards in the hand or discard pile
 LoadDuelCardSymbolTiles::
+	bank1call LoadDarknessIconTiles
 	ld hl, DuelDmgSgbSymbolGraphics - $4000
 	ld a, [wConsole]
 	cp CONSOLE_CGB

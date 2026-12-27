@@ -15,7 +15,7 @@ AIActionTable_PowerfulRonald:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,61 +32,40 @@ AIActionTable_PowerfulRonald:
 	ret
 
 .list_arena
-	db KANGASKHAN
-	db ELECTABUZZ_LV35
-	db HITMONCHAN
-	db MR_MIME
-	db LICKITUNG
-	db HITMONLEE
-	db TAUROS
-	db JYNX
-	db MEWTWO_LV53
-	db DODUO
-	db $00
+	dw ZANGOOSE
+	dw TAILLOW
+	dw SKITTY_LV15
+	dw SLAKOTH_LV12
+	dw NULL
 
 .list_bench
-	db KANGASKHAN
-	db HITMONLEE
-	db HITMONCHAN
-	db TAUROS
-	db DODUO
-	db JYNX
-	db MEWTWO_LV53
-	db ELECTABUZZ_LV35
-	db MR_MIME
-	db LICKITUNG
-	db $00
+	dw SLAKOTH_LV12
+	dw SKITTY_LV15
+	dw TAILLOW
+	dw ZANGOOSE
+	dw NULL
 
-.list_retreat
-	ai_retreat KANGASKHAN, -1
-	ai_retreat DODUO,      -1
-	ai_retreat DODRIO,     -1
-	db $00
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy ELECTABUZZ_LV35, 2, +1
-	ai_energy HITMONLEE,       3, +1
-	ai_energy HITMONCHAN,      3, +1
-	ai_energy MR_MIME,         2, +0
-	ai_energy JYNX,            3, +0
-	ai_energy MEWTWO_LV53,     2, +0
-	ai_energy DODUO,           3, -1
-	ai_energy DODRIO,          3, -1
-	ai_energy LICKITUNG,       2, +0
-	ai_energy KANGASKHAN,      4, -1
-	ai_energy TAUROS,          3, +0
-	db $00
+	ai_energy SLAKOTH_LV12,  4, +0
+	ai_energy VIGOROTH_LV30, 4, +0
+	ai_energy SLAKING,       4, +0
+	ai_energy SKITTY_LV15,   3, +0
+	ai_energy DELCATTY_LV34, 3, +0
+	ai_energy TAILLOW,       2, +0
+	ai_energy SWELLOW,       2, +0
+	ai_energy ZANGOOSE,      3, +0
+	dw NULL
 
 .list_prize
-	db GAMBLER
-	db ENERGY_REMOVAL
-	db $00
+	dw SLAKING
+	dw DELCATTY_LV34
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
 	ret

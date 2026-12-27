@@ -4,7 +4,7 @@
 ; a card ID matches, applies a retreat score bonus to this card.
 ; positive (negative) means more (less) likely to switch to this card.
 MACRO ai_retreat
-	db \1       ; card ID
+	dw \1       ; card ID
 	db $80 + \2 ; retreat score (ranges between -128 and 127)
 ENDM
 
@@ -15,7 +15,7 @@ ENDM
 ; cards attached has been reached. If it hasn't been reached, additionally
 ; applies a positive (or negative) AI score to attach energy to this card.
 MACRO ai_energy
-	db \1       ; card ID
+	dw \1       ; card ID
 	db \2       ; maximum number of attached cards
 	db $80 + \3 ; energy score (ranges between -128 and 127)
 ENDM
@@ -62,7 +62,6 @@ ENDM
 ; wAICardListEnergyBonus   : max number of energy cards and card scores.
 
 INCLUDE "engine/duel/ai/decks/general.asm"
-INCLUDE "engine/duel/ai/decks/sams_practice.asm"
 INCLUDE "engine/duel/ai/decks/general_no_retreat.asm"
 INCLUDE "engine/duel/ai/decks/legendary_moltres.asm"
 INCLUDE "engine/duel/ai/decks/legendary_zapdos.asm"

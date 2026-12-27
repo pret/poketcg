@@ -15,7 +15,7 @@ AIActionTable_WondersOfScience:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,46 +32,40 @@ AIActionTable_WondersOfScience:
 	ret
 
 .list_arena
-	db MEWTWO_LV53
-	db MEWTWO_ALT_LV60
-	db MEWTWO_LV60
-	db GRIMER
-	db KOFFING
-	db PORYGON
-	db $00
+	dw SEVIPER
+	dw KOFFING
+	dw EKANS
+	dw WURMPLE
+	dw NULL
 
 .list_bench
-	db GRIMER
-	db KOFFING
-	db MEWTWO_ALT_LV60
-	db MEWTWO_LV60
-	db MEWTWO_LV53
-	db PORYGON
-	db $00
+	dw WURMPLE
+	dw KOFFING
+	dw EKANS
+	dw SEVIPER
+	dw NULL
 
-.list_retreat
-	db $00
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy GRIMER,          3, +0
-	ai_energy MUK,             4, +0
-	ai_energy KOFFING,         2, +0
-	ai_energy WEEZING,         3, +0
-	ai_energy MEWTWO_LV53,     2, -1
-	ai_energy MEWTWO_ALT_LV60, 2, -1
-	ai_energy MEWTWO_LV60,     2, -1
-	ai_energy PORYGON,         2, -1
-	db $00
+	ai_energy WURMPLE, 3, +0
+	ai_energy CASCOON, 3, +0
+	ai_energy DUSTOX,  3, +0
+	ai_energy KOFFING, 2, +0
+	ai_energy WEEZING, 2, +0
+	ai_energy EKANS,   3, +0
+	ai_energy ARBOK,   3, +0
+	ai_energy SEVIPER, 2, +0
+	dw NULL
 
 .list_prize
-	db MUK
-	db $00
+	dw DUSTOX
+	dw SEVIPER
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
 	ret

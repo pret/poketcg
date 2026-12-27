@@ -698,7 +698,8 @@ UpdateNPCMovementStep:
 	jr z, .exit
 	ld bc, LOADED_NPC_MOVEMENT_STEP - LOADED_NPC_FLAGS
 	add hl, bc
-	inc [hl] ; increment movement step
+	inc [hl] ; increment movement step, twice as fast
+	inc [hl]
 	bit 4, [hl]
 	jr z, .exit ; still hasn't reached the next tile
 	call UpdateNPCsTilePermission

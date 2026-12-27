@@ -24,8 +24,13 @@ DEF ICON_TILE_LIGHTNING       EQU $e8
 DEF ICON_TILE_WATER           EQU $ec
 DEF ICON_TILE_FIGHTING        EQU $f0
 DEF ICON_TILE_PSYCHIC         EQU $f4
-DEF ICON_TILE_COLORLESS       EQU $f8
-DEF ICON_TILE_ENERGY          EQU $fc
+DEF ICON_TILE_METAL           EQU $f8
+DEF ICON_TILE_COLORLESS       EQU $fc
+; on CGB, the Darkness symbol is tile $fc of VRAM bank 1 (no room in bank 0);
+; on DMG/SGB, the Colorless symbol stands in for it
+DEF ICON_TILE_DARKNESS        EQU $fc
+DEF ICON_DARKNESS_ATTR        EQU %1000 | 3 ; VRAM bank 1, palette 3
+DEF ICON_TILE_ENERGY          EQU $14 ; only loaded by DrawCardTypeIcons
 
 ; graphics table constants
 ; (see src/engine/gfx/gfx_table_pointers.asm)

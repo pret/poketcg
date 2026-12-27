@@ -15,7 +15,7 @@ AIActionTable_RockCrusher:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,43 +32,40 @@ AIActionTable_RockCrusher:
 	ret
 
 .list_arena
-	db RHYHORN
-	db ONIX
-	db GEODUDE
-	db DIGLETT
-	db $00
+	dw BALTOY
+	dw ONIX
+	dw CLAW_FOSSIL
+	dw ROOT_FOSSIL
+	dw MYSTERIOUS_FOSSIL
+	dw NULL
 
 .list_bench
-	db DIGLETT
-	db GEODUDE
-	db RHYHORN
-	db ONIX
-	db $00
+	dw ONIX
+	dw BALTOY
+	dw NULL
 
-.list_retreat
-	ai_retreat DIGLETT, -1
-	db $00
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy DIGLETT,  3, +1
-	ai_energy DUGTRIO,  4, +0
-	ai_energy GEODUDE,  2, +1
-	ai_energy GRAVELER, 3, +0
-	ai_energy GOLEM,    4, +0
-	ai_energy ONIX,     2, -1
-	ai_energy RHYHORN,  3, +0
-	db $00
+	ai_energy ANORITH_LV26,  3, +0
+	ai_energy ARMALDO,       3, +0
+	ai_energy LILEEP_LV24,   3, +0
+	ai_energy CRADILY,       3, +0
+	ai_energy KABUTO,        4, +0
+	ai_energy KABUTOPS_EX,   4, +0
+	ai_energy AERODACTYL_EX, 3, +0
+	ai_energy ONIX,          3, +0
+	ai_energy BALTOY,        1, +0
+	dw NULL
 
 .list_prize
-	db ENERGY_REMOVAL
-	db RHYHORN
-	db $00
+	dw KABUTOPS_EX
+	dw ARMALDO
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
 	ret

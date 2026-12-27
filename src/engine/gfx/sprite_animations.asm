@@ -216,11 +216,19 @@ TryHandleSpriteAnimationFrame:
 	push de
 	push hl
 	ld d, 1
+	ld a, [wDoFrameFunction]
+	cp LOW(UpdateQueuedAnimations)
+	jr nz, .not_duel_anim
+	ld a, [wDoFrameFunction + 1]
+	cp HIGH(UpdateQueuedAnimations)
+	jr nz, .not_duel_anim
+	inc d ; duel animations are twice as fast
+.not_duel_anim
 	ld bc, SPRITE_ANIM_FLAGS
 	add hl, bc
 	bit SPRITE_ANIM_FLAG_CENTERED_F, [hl]
 	jr z, .got_decrement
-	inc d
+	ld d, 4
 .got_decrement
 	pop hl
 	ld bc, SPRITE_ANIM_COUNTER
@@ -440,9 +448,12 @@ Func_12ba7:
 	push hl
 	push bc
 	push de
-	call EnableSRAM
+	ldh a, [hBankSRAM]
+	push af
+	ld a, BANK(sSpriteAnimBufferBackup)
+	call BankswitchSRAM
 	ld hl, wSpriteAnimBuffer
-	ld de, sGeneralSaveDataEnd
+	ld de, sSpriteAnimBufferBackup
 	ld bc, $100
 	call CopyDataHLtoDE
 	ld hl, wSpriteVRAMBuffer
@@ -450,6 +461,8 @@ Func_12ba7:
 	call CopyDataHLtoDE
 	ld a, [wSpriteVRAMBufferSize]
 	ld [de], a
+	pop af
+	call BankswitchSRAM
 	call DisableSRAM
 	pop de
 	pop bc
@@ -460,8 +473,11 @@ Func_12bcd:
 	push hl
 	push bc
 	push de
-	call EnableSRAM
-	ld hl, sGeneralSaveDataEnd
+	ldh a, [hBankSRAM]
+	push af
+	ld a, BANK(sSpriteAnimBufferBackup)
+	call BankswitchSRAM
+	ld hl, sSpriteAnimBufferBackup
 	ld de, wSpriteAnimBuffer
 	ld bc, $100
 	call CopyDataHLtoDE
@@ -470,6 +486,8 @@ Func_12bcd:
 	call CopyDataHLtoDE
 	ld a, [hl]
 	ld [wSpriteVRAMBufferSize], a
+	pop af
+	call BankswitchSRAM
 	call DisableSRAM
 	pop de
 	pop bc

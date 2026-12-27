@@ -631,14 +631,14 @@ CardTypeToSymbolID::
 	cp TYPE_ENERGY
 	jr c, .pokemon_card
 	; energy card
-	and 7 ; convert energy constant to type constant
+	and TYPE_PKMN ; convert energy constant to type constant
 	ret
 .trainer_card
-	ld a, 11
+	ld a, NUM_TYPES + 3
 	ret
 .pokemon_card
 	ld a, [wLoadedCard1Stage] ; different symbol for each evolution stage
-	add 8
+	add NUM_TYPES
 	ret
 
 ; return the entry in CardSymbolTable of the TYPE_* constant in wLoadedCard1Type
@@ -691,10 +691,11 @@ CardSymbolTable::
 	db $e4, $02 ; TYPE_ENERGY_GRASS
 	db $e8, $01 ; TYPE_ENERGY_LIGHTNING
 	db $ec, $02 ; TYPE_ENERGY_WATER
-	db $f0, $03 ; TYPE_ENERGY_PSYCHIC
-	db $f4, $03 ; TYPE_ENERGY_FIGHTING
-	db $f8, $00 ; TYPE_ENERGY_DOUBLE_COLORLESS
-	db $fc, $02 ; TYPE_ENERGY_UNUSED
+	db $f0, $03 ; TYPE_ENERGY_FIGHTING
+	db $f4, $03 ; TYPE_ENERGY_PSYCHIC
+	db $f8, $00 ; TYPE_ENERGY_METAL
+	db ICON_TILE_DARKNESS, ICON_DARKNESS_ATTR ; TYPE_ENERGY_DARKNESS
+	db $fc, $00 ; TYPE_ENERGY_DOUBLE_COLORLESS
 	db $d0, $02 ; TYPE_PKMN_*, Basic
 	db $d4, $02 ; TYPE_PKMN_*, Stage 1
 	db $d8, $01 ; TYPE_PKMN_*, Stage 2

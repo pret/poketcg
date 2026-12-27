@@ -1,40 +1,13 @@
 ; loads opponent deck at wOpponentDeckID to wOpponentDeck, and initializes wPlayerDuelistType.
-; on a duel against Sam, also loads PRACTICE_PLAYER_DECK to wPlayerDeck.
-; also, sets wRNG1, wRNG2, and wRNGCounter to $57.
 LoadOpponentDeck::
-	xor a
-	ld [wIsPracticeDuel], a
 	ld a, [wOpponentDeckID]
-	cp SAMS_NORMAL_DECK_ID
-	jr z, .normal_sam_duel
-	or a ; cp SAMS_PRACTICE_DECK_ID
-	jr nz, .not_practice_duel
-; only practice duels will display help messages, but
-; any duel with Sam will force the PRACTICE_PLAYER_DECK
-;.practice_sam_duel
-	inc a
-	ld [wIsPracticeDuel], a
-.normal_sam_duel
-	xor a
-	ld [wOpponentDeckID], a
-	call SwapTurn
-	ld a, PRACTICE_PLAYER_DECK
-	call LoadDeck
-	call SwapTurn
-	ld hl, wRNG1
-	ld a, $57
-	ld [hli], a
-	ld [hli], a
-	ld [hl], a
-	xor a
-.not_practice_duel
 	inc a
 	inc a ; convert from *_DECK_ID constant read from wOpponentDeckID to *_DECK constant
 	call LoadDeck
 	ld a, [wOpponentDeckID]
 	cp NUM_DECK_IDS + 1
 	jr c, .valid_deck
-	ld a, PRACTICE_PLAYER_DECK_ID
+	ld a, SAMS_NORMAL_DECK_ID
 	ld [wOpponentDeckID], a
 .valid_deck
 ; set opponent as controlled by AI

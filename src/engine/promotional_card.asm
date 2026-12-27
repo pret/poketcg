@@ -1,43 +1,38 @@
 ; shows screen with the promotional card and received text
-; depending on input a
+; depending on input de
 ; if $0 = Legendary Molters, Articuno, Zapdos and Dragonite cards
 ; otherwise, a card ID
 _ShowPromotionalCardScreen:
-	push af
+	push de
 	lb de, $38, $9f
 	call SetupText
-	pop af
-	or a
+	pop de
+	ld a, e
+	or d
 	jr nz, .else
-	ld a, MOLTRES_LV37
+	ld de, RAYQUAZA_EX
 	call .legendary_card_text
-	ld a, ARTICUNO_LV37
+	ld de, SUICUNE_EX
 	call .legendary_card_text
-	ld a, ZAPDOS_LV68
+	ld de, GARDEVOIR_EX
 	call .legendary_card_text
-	ld a, DRAGONITE_LV41
+	ld de, TEAM_MAGMAS_GROUDON
 .legendary_card_text
 	ldtx hl, ReceivedLegendaryCardText
 	jr .print_text
 .else
 	ldtx hl, ReceivedCardText
-	cp VILEPLUME
+	cp16 BELLOSSOM
 	jr z, .print_text
-	cp BLASTOISE
+	cp16 SWAMPERT
 	jr z, .print_text
-	ldtx hl, ReceivedPromotionalFlyingPikachuText
-	cp FLYING_PIKACHU
+	cp16 PIKACHU_LV12
 	jr z, .print_text
-	ldtx hl, ReceivedPromotionalSurfingPikachuText
-	cp SURFING_PIKACHU_LV13
-	jr z, .print_text
-	cp SURFING_PIKACHU_ALT_LV13
+	cp16 ARCANINE_LV45
 	jr z, .print_text
 	ldtx hl, ReceivedPromotionalCardText
 .print_text
 	push hl
-	ld e, a
-	ld d, $0
 	call LoadCardDataToBuffer1_FromCardID
 	call PauseSong
 	ld a, MUSIC_MEDAL

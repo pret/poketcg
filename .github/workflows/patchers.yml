@@ -1,0 +1,78 @@
+# Rebuilds the browser patchers and publishes the site to the gh-pages branch.
+#
+# No game file is stored anywhere: the untouched master branch is the pret
+# disassembly, which builds the original US game byte for byte (checked below).
+# Each hack branch is built, compared against it, and only the differences go
+# into the pages. The built games stay on the runner and are never uploaded.
+name: Patchers
+
+on:
+  push:
+    branches: [hoenn, speedup, bigcards, era-rules]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: patchers
+  cancel-in-progress: true
+
+jobs:
+  patchers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Checkout rgbds
+        uses: actions/checkout@v7
+        with:
+          path: rgbds
+          ref: v1.0.4
+          repository: gbdev/rgbds
+
+      - name: Install rgbds
+        working-directory: rgbds
+        run: |
+          sudo apt-get update
+          sudo apt-get install -yq libpng-dev
+          sudo make -j$(nproc) install
+
+      - name: Build the original game from master
+        run: |
+          rm -rf rgbds
+          git worktree add -q ../b/master origin/master
+          make -C ../b/master -j$(nproc) poketcg.gbc
+          echo "0f8670a583255cff3e5b7ca71b5d7454d928fc48  ../b/master/poketcg.gbc" | sha1sum -c
+
+      - name: Build each version
+        run: |
+          for b in hoenn speedup bigcards era-rules; do
+            git worktree add -q ../b/$b origin/$b
+            make -C ../b/$b -j$(nproc)
+          done
+
+      - name: Make the patchers
+        run: |
+          mkdir site
+          cp ../b/era-rules/docs/index.html site/ # it lists every version
+          touch site/.nojekyll
+          base=../b/master/poketcg.gbc
+          mk() { python3 tools/make_patcher.py $base ../b/$1/poketcg_quickstart.gbc "site/$2" "$3" "$4" "$(git rev-parse origin/$1)"; }
+          mk hoenn    TCG_Hoenn_Patcher.html            "TCG Hoenn patcher"                     poketcg_hoenn.gbc
+          mk speedup  TCG_Hoenn_Fast_Patcher.html       "TCG Hoenn Fast patcher"                poketcg_hoenn_fast.gbc
+          mk bigcards TCG_BigCards_Test_Patcher.html    "TCG Hoenn bigger cards (test) patcher" poketcg_bigcards_test.gbc
+          mk era-rules TCG_EraRules_Test_Patcher.html   "TCG Hoenn era rules (test) patcher"    poketcg_era_rules_test.gbc
+          ls -la site
+
+      - name: Publish to gh-pages
+        working-directory: site
+        run: |
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Patchers built from hoenn $(git -C .. rev-parse --short origin/hoenn), speedup $(git -C .. rev-parse --short origin/speedup), bigcards $(git -C .. rev-parse --short origin/bigcards), era-rules $(git -C .. rev-parse --short origin/era-rules)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

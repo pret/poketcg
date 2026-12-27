@@ -4,7 +4,7 @@ MACRO card_data_struct
 \1Name::          ds 2
 \1Rarity::        ds 1
 \1Set::           ds 1
-\1ID::            ds 1
+\1ID::            ds 2
 \1EffectCommands:: ; ds 2
 \1HP::            ds 1
 \1Stage::         ds 1
@@ -12,6 +12,8 @@ MACRO card_data_struct
 \1PreEvoName::    ds 2
 \1Atk1::         atk_data_struct \1Atk1
 \1Atk2::         atk_data_struct \1Atk2
+\1Atk3::         atk_data_struct \1Atk3
+\1Atk4::         atk_data_struct \1Atk4
 \1RetreatCost::   ds 1
 \1Weakness::      ds 1
 \1Resistance::    ds 1
@@ -26,7 +28,7 @@ ds 1
 ENDM
 
 MACRO atk_data_struct
-\1EnergyCost::     ds NUM_TYPES / 2
+\1EnergyCost::     ds ENERGY_COST_LENGTH
 \1Name::           ds 2
 \1Description::    ds 4
 \1Damage::         ds 1
@@ -96,7 +98,7 @@ ENDM
 
 MACRO deck_struct
 \1Name::  ds DECK_NAME_SIZE
-\1Cards:: ds DECK_SIZE
+\1Cards:: ds PACKED_DECK_SIZE
 ENDM
 
 MACRO duel_vars

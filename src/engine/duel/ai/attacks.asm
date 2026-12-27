@@ -61,37 +61,45 @@ AIProcessAttacks:
 	jr .attack_chosen
 
 .no_pluspower
-; if Player is running MewtwoLv53 mill deck,
-; skip attack if Barrier counter is 0.
-	ld a, [wAIBarrierFlagCounter]
-	cp AI_MEWTWO_MILL + 0
-	jp z, .dont_attack
-
-; determine AI score of both attacks.
-	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+	farcall AIChooseTechnicalMachineAttack
+	jp c, .attack_chosen
+; determine the AI score of every attack slot and keep the best one.
+; slots are scored from last to first, and a later attack wins ties.
+	ld a, NUM_ATTACK_SLOTS - 1
+	ld [wAIBestAttack], a
 	call GetAIScoreOfAttack
 	ld a, [wAIScore]
-	ld [wFirstAttackAIScore], a
-	ld a, SECOND_ATTACK
+	ld [wAIBestAttackScore], a
+	ld a, NUM_ATTACK_SLOTS - 2
+.score_loop
+	push af
 	call GetAIScoreOfAttack
-
-; compare both attack scores
-	ld c, SECOND_ATTACK
-	ld a, [wFirstAttackAIScore]
-	ld b, a
+	pop bc
 	ld a, [wAIScore]
-	cp b
-	jr nc, .check_score
-	; first attack has higher score
-	dec c
+	ld [wFirstAttackAIScore], a ; ends up with the first attack's score
+	ld a, [wAIBestAttackScore]
+	ld c, a
+	ld a, [wAIScore]
+	cp c
+	jr c, .next_attack
+	jr z, .next_attack
+	ld [wAIBestAttackScore], a
 	ld a, b
+	ld [wAIBestAttack], a
+.next_attack
+	ld a, b
+	dec a
+	cp $ff
+	jr nz, .score_loop
+	ld a, [wAIBestAttack]
+	ld c, a
+	ld a, [wAIBestAttackScore]
 
 ; c holds the attack index chosen by AI,
 ; and a holds its AI score.
 ; first check if chosen attack has at least minimum score.
 ; then check if first attack is better than second attack
 ; in case the second one was chosen.
-.check_score
 	cp $50 ; minimum score to use attack
 	jr c, .dont_attack
 	; enough score, proceed
@@ -194,14 +202,12 @@ GetAIScoreOfAttack:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempTurnDuelistCardID], a
+	ld_var_de wTempTurnDuelistCardID
 	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempNonTurnDuelistCardID], a
+	ld_var_de wTempNonTurnDuelistCardID
 
 ; handle the case where the player has No Damage substatus.
 ; in the case the player does, check if this attack
@@ -356,18 +362,7 @@ GetAIScoreOfAttack:
 	sla a
 	cp c
 	jr c, .high_recoil_generic_checks
-	ld b, 0
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	ld a, e
-	cp MAGNEMITE_LV13
-	jr z, .magnemite1
-	ld b, 10 ; bench damage
-.magnemite1
-	ld a, 10
-	add b
-	ld b, a ; 20 bench damage if not MagnemiteLv13
+	ld b, 20 ; bench damage
 
 ; if this attack causes player to win the duel by
 ; knocking out own Pokémon, dismiss attack.
@@ -399,20 +394,8 @@ GetAIScoreOfAttack:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp CHANSEY
-	jr z, .chansey
-	cp MAGNEMITE_LV13
-	jr z, .magnemite1_or_weezing
-	cp WEEZING
-	jr z, .magnemite1_or_weezing
 	ld b, 20 ; bench damage
 	jr .check_bench_kos
-.magnemite1_or_weezing
-	ld b, 10 ; bench damage
-	jr .check_bench_kos
-.chansey
-	ld b, 0 ; no bench damage
 
 .check_bench_kos
 	push bc
@@ -604,10 +587,7 @@ GetAIScoreOfAttack:
 	call SwapTurn
 	call GetCardIDFromDeckIndex
 	call SwapTurn
-	ld a, e
 	; skip if player has Snorlax
-	cp SNORLAX
-	jp z, .handle_special_atks
 
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetNonTurnDuelistVariable

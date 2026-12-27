@@ -320,10 +320,14 @@ PrintStartMenuDescriptionText:
 	ldtx hl, ContinueFromDiarySummaryText
 	call PrintTextNoDelay
 
-	ld a, [wTotalNumCardsCollected]
-	ld d, a
-	ld a, [wTotalNumCardsToCollect]
+	ld hl, wTotalNumCardsCollected
+	ld a, [hli]
 	ld e, a
+	ld d, [hl]
+	ld hl, wTotalNumCardsToCollect
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
 	lb bc, 9, 14
 	farcall PrintAlbumProgress_SkipGetProgress
 	lb bc, 10, 16

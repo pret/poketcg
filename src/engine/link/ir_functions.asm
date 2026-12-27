@@ -43,7 +43,7 @@ InitIRCommunications:
 	inc hl
 	ld [hl], $50
 	inc hl
-	ld [hl], $4b
+	ld [hl], IR_PARAMS_VERSION
 	inc hl
 	ld [hl], $31
 	ld a, $ff
@@ -124,7 +124,7 @@ ExchangeIRCommunicationParameters:
 	cp $50
 	jr nz, .error
 	ld a, [hli]
-	cp $4b
+	cp IR_PARAMS_VERSION
 	jr nz, .error
 	ld a, [wOwnIRCommunicationParams]
 	ld hl, wOtherIRCommunicationParams
@@ -182,7 +182,8 @@ TryReceiveCardOrDeckConfigurationThroughIR:
 	call InitIRCommunications
 .loop_receive_request
 	xor a
-	ld [wDuelTempList], a
+	ld [wDuelTempList + 0], a
+	ld [wDuelTempList + 1], a
 	call TryReceiveIRRequest
 	jr nc, .receive_data
 	bit 1, a
@@ -213,11 +214,12 @@ _SendCard:
 
 	; send cards
 	xor a
-	ld [wDuelTempList + DECK_SIZE], a
+	ld [wDuelTempList + 2 * DECK_SIZE + 0], a
+	ld [wDuelTempList + 2 * DECK_SIZE + 1], a
 	ld hl, wDuelTempList
 	ld e, l
 	ld d, h
-	ld c, DECK_SIZE + 1
+	ld c, 2 * (DECK_SIZE + 1)
 	call RequestDataReceivalThroughIR
 	jr c, .fail
 	call SetIRCommunicationErrorCode_NoError

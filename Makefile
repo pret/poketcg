@@ -1,4 +1,4 @@
-rom := poketcg.gbc
+rom := poketcg_quickstart.gbc
 patch := poketcg.patch
 patch_rom := poketcg_vc.gbc
 
@@ -40,9 +40,9 @@ RGBGFXFLAGS  ?= -Weverything
 .SECONDEXPANSION:
 .PRECIOUS:
 .SECONDARY:
-.PHONY: all tcg patch clean tidy compare tools
+.PHONY: all tcg patch clean tidy bps tools
 
-all: compare
+all: tcg
 tcg: $(rom)
 patch: $(patch)
 
@@ -72,8 +72,9 @@ tidy:
 	      src/rgbdscheck.o
 	$(MAKE) clean -C tools/
 
-compare: $(rom) $(patch)
-	@$(SHA1) -c rom.sha1
+# make a distributable patch: make bps BASEROM=path/to/original.gbc
+bps: $(rom)
+	python3 tools/make_bps.py $(BASEROM) $(rom) $(rom:.gbc=.bps)
 
 tools:
 	$(MAKE) -C tools/

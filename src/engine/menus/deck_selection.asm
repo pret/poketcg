@@ -1,34 +1,26 @@
 INCLUDE "data/glossary_menu_transitions.asm"
 
-; copies DECK_SIZE number of cards from de to hl in SRAM
+; copies the cards of the packed deck in de (in SRAM)
+; to a $0000-terminated list of card IDs in hl
 CopyDeckFromSRAM:
-	push bc
+	push hl
+	ld l, e
+	ld h, d
+	pop de
 	call EnableSRAM
-	ld b, DECK_SIZE
-.loop
-	ld a, [de]
-	inc de
-	ld [hli], a
-	dec b
-	jr nz, .loop
-	xor a
-	ld [hl], a
-	call DisableSRAM
-	pop bc
-	ret
+	farcall UnpackDeck
+	jp DisableSRAM
 
 ; clears some WRAM addresses to act as
 ; terminator bytes to wFilteredCardList and wCurDeckCards
 WriteCardListsTerminatorBytes:
 	xor a
-	ld hl, wFilteredCardList
-	ld bc, DECK_SIZE
-	add hl, bc
-	ld [hl], a ; terminator byte
-	ld hl, wCurDeckCards
-	ld bc, DECK_CONFIG_BUFFER_SIZE
-	add hl, bc
-	ld [hl], a ; terminator byte
+	ld hl, wFilteredCardList + 2 * MAX_CARDS_IN_CARD_LIST
+	ld [hli], a ; terminator bytes
+	ld [hl], a
+	ld hl, wCurDeckCards + 2 * DECK_CONFIG_BUFFER_SIZE
+	ld [hli], a ; terminator bytes
+	ld [hl], a
 	ret
 
 ; inits some SRAM addresses
@@ -259,13 +251,7 @@ DeckSelectionSubMenu:
 	ld e, l
 	ld d, h
 	ld hl, wCurDeckCards
-	ld b, DECK_SIZE
-.asm_8ea9
-	ld a, [hli]
-	ld [de], a
-	inc de
-	dec b
-	jr nz, .asm_8ea9
+	farcall PackDeck
 	call GetPointerToDeckName
 	ld d, h
 	ld e, l

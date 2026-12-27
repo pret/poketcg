@@ -138,6 +138,7 @@ ProcessSpecialTextCharacter::
 ; based on the values given in d and e respectively.
 SetupText::
 	ld a, d
+	ld [wFirstTextTile], a
 	dec a
 	ld [wcd04], a
 	ld a, e

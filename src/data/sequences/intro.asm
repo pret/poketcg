@@ -3,8 +3,8 @@ INCLUDE "macros/intro_sequence.asm"
 IntroSequence:
 	intro_seq_load_charizard_scene
 	intro_seq_play_sfx SFX_INTRO_ORB
-	intro_seq_set_orbs_coordinates IntroOrbCoordinates_CharizardScene
-	intro_seq_set_orbs_animations IntroOrbAnimations_CharizardScene
+	intro_seq_set_orbs_coordinates IntroOrbCoordinates_BlazikenScene
+	intro_seq_set_orbs_animations IntroOrbAnimations_BlazikenScene
 	intro_seq_wait 44
 	intro_seq_fade_in
 	intro_seq_wait 44

@@ -15,14 +15,30 @@ PauseMenuParams:
 
 PCMenuParams:
 	db 10,  0 ; start menu coords
-	db 10, 12 ; start menu text box dimensions
+	db 10, 10 ; start menu text box dimensions
 
 	db 12, 2 ; text alignment for InitTextPrinting
 	tx PCMenuOptionsText
 	db $ff
 
 	db 11, 2 ; cursor x, cursor y
-	db 2 ; y displacement between items
+	db 1 ; y displacement between items (single spaced, to fit "Get Packs")
+	db 6 ; number of items
+	db SYM_CURSOR_R ; cursor tile number
+	db SYM_SPACE ; tile behind cursor
+	dw NULL ; function pointer if non-0
+
+; test helper: pick a set and receive one of its booster packs
+PCPackMenuParams:
+	db 10,  0 ; start menu coords
+	db 10, 10 ; start menu text box dimensions
+
+	db 12, 2 ; text alignment for InitTextPrinting
+	tx PCPackMenuOptionsText
+	db $ff
+
+	db 11, 2 ; cursor x, cursor y
+	db 1 ; y displacement between items
 	db 5 ; number of items
 	db SYM_CURSOR_R ; cursor tile number
 	db SYM_SPACE ; tile behind cursor

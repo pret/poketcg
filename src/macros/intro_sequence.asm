@@ -43,7 +43,7 @@ MACRO intro_seq_fade_out
 ENDM
 
 MACRO intro_seq_load_charizard_scene
-	dw IntroSequenceCmd_LoadCharizardScene
+	dw IntroSequenceCmd_LoadBlazikenScene
 ENDM
 
 MACRO intro_seq_load_scyther_scene
