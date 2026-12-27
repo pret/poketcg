@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**340 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**351 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -283,6 +283,11 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Luring Flame (Slugma): bring out a Benched Pokémon that you choose and Burn it.
   - Safeguard (Ninetales): nothing that a Pokémon-ex's attack does affects it.
   - Dragon Crush (Gyarados): the coin only decides the damage. The Energy is discarded either way, as the card is worded.
+- **Wave 2 (part 3, not finished):** Golem ex, Latias ex, Latios ex, Magcargo ex, Cradily ex, Entei ex, Raikou ex, Metagross ex,
+  Ninetales ex, Registeel ex and Wigglytuff ex.
+  - Primal Vibes (Cradily ex): your opponent can't evolve their Active Pokémon from the hand. Evolving with a Trainer card or
+    an attack still works.
+  - Mist Ball (Latias ex) discards basic Energy first if there's a choice.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.

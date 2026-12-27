@@ -659,7 +659,7 @@ PlayPokemonCard:
 	push bc
 .next_play_area_pkmn
 	push de
-	call CheckIfCanEvolveInto
+	farcall CheckIfCanEvolveFromHand
 	pop de
 	jr nc, .can_evolve
 	inc e
@@ -669,7 +669,7 @@ PlayPokemonCard:
 	pop de
 .find_cant_evolve_reason_loop
 	push de
-	call CheckIfCanEvolveInto
+	farcall CheckIfCanEvolveFromHand
 	pop de
 	ldtx hl, CantEvolvePokemonInSameTurnItsPlacedText
 	jr nz, .cant_same_turn
@@ -678,6 +678,10 @@ PlayPokemonCard:
 	jr nz, .find_cant_evolve_reason_loop
 	ldtx hl, NoPokemonCapableOfEvolvingText
 .cant_same_turn
+	cp 2
+	jr nz, .got_reason
+	ldtx hl, CantEvolveDueToPrimalVibesText
+.got_reason
 	; don't bother opening the selection screen if there are no pokemon capable of evolving
 	call DrawWideTextBox_WaitForInput
 	scf

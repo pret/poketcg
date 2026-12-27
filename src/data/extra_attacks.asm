@@ -30,6 +30,7 @@ ENDM
 	const EXTRA_ATTACKS_TEAM_AQUAS_KYOGRE
 	const EXTRA_ATTACKS_SALAMENCE_LV60
 	const EXTRA_ATTACKS_NINETALES
+	const EXTRA_ATTACKS_CRADILY_EX
 
 ExtraAttackPointers::
 	dw NULL
@@ -55,6 +56,7 @@ ExtraAttackPointers::
 	dw TeamAquasKyogreExtraAttacks
 	dw SalamenceLv60ExtraAttacks
 	dw NinetalesExtraAttacks
+	dw CradilyExExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -459,6 +461,24 @@ NinetalesExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_BIG_FLAME ; animation
+
+	; attack 4
+	no_attack
+
+CradilyExExtraAttacks:
+	; attack 3
+	energy GRASS, 2, COLORLESS, 2 ; energies
+	tx AcidicPoisonName ; name
+	tx AcidicPoisonDescription ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw CradilyExAcidicPoisonEffectCommands ; effect commands
+	db INFLICT_POISON ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_POISON_POWDER ; animation
 
 	; attack 4
 	no_attack

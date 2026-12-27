@@ -339,6 +339,17 @@
 	const VULPIX                        ; $152
 	const NINETALES                     ; $153
 	const GROUDON                       ; $154
+	const GOLEM_EX                      ; $155
+	const LATIAS_EX                     ; $156
+	const LATIOS_EX                     ; $157
+	const MAGCARGO_EX                   ; $158
+	const CRADILY_EX                    ; $159
+	const ENTEI_EX                      ; $15a
+	const RAIKOU_EX                     ; $15b
+	const METAGROSS_EX                  ; $15c
+	const NINETALES_EX                  ; $15d
+	const REGISTEEL_EX                  ; $15e
+	const WIGGLYTUFF_EX                 ; $15f
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery

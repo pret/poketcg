@@ -3655,3 +3655,232 @@ NinetalesQuickAttack_AIEffect:
 	lb de, 20, 40
 	farcall SetExpectedAIDamage
 	ret
+
+; ---- wave 2, part 3: Pokemon-ex
+
+DiscardChosenEnergyEffect:
+	ld hl, hTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	ret z
+	push hl
+	call PutCardInDiscardPile
+	pop hl
+	jr .loop
+
+Hypnoblast_SleepEffect:
+	ldtx de, SleepIfHeadsText
+	call TossCoin
+	ret nc
+	farcall SleepEffect
+	ret
+
+GolemExDoubleEdgeEffect:
+	ld a, 50
+	jp DealRecoilDamageToSelf
+
+MistBall_DiscardEffect:
+	ld b, TYPE_ENERGY_FIRE
+	call DiscardAttachedEnergyOfType
+	ld b, TYPE_ENERGY_WATER
+;	fallthrough
+
+; discard an Energy card that provides type b (TYPE_ENERGY_*) from the turn holder's
+; Active Pokemon: a basic one if there is any
+DiscardAttachedEnergyOfType:
+	ld c, TRUE ; only basic Energy
+	call .Find
+	jr c, .discard
+	ld c, FALSE
+	call .Find
+	ret nc
+.discard
+	jp PutCardInDiscardPile
+
+.Find
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	ld a, [hl]
+	cp CARD_LOCATION_ARENA
+	jr nz, .next
+	ld a, l
+	bank1call IsCardEnergyOfType
+	jr nc, .next
+	ld a, c
+	or a
+	jr z, .found
+	ld a, l
+	push hl
+	push bc
+	farcall BasicEnergyFilter
+	pop bc
+	pop hl
+	jr c, .found
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	or a
+	ret
+.found
+	ld a, l
+	scf
+	ret
+
+; discard the top card of the deck, or attach it if it's a basic Energy card
+MeltingMountainEffect:
+	call DrawCardFromDeck
+	ret c ; no cards left
+	push af
+	farcall BasicEnergyFilter
+	jr nc, .discard
+	pop af
+	push af
+	call AddCardToHand
+	ld e, PLAY_AREA_ARENA
+	call PutHandCardInPlayArea
+	pop af
+	ldtx hl, WasAttachedText
+	bank1call DisplayCardDetailScreen
+	farcall UpdateHPBonuses
+	ret
+.discard
+	pop af
+	push af
+	call PutCardInDiscardPile
+	pop af
+	ldtx hl, WasDiscardedText
+	bank1call DisplayCardDetailScreen
+	ret
+
+AcidicPoisonEffect:
+	farcall PoisonEffect
+	farcall BurnEffect
+	ret
+
+LightningTackle_Recoil50PercentEffect:
+	ld hl, 20
+	call LoadTxRam3
+	ldtx de, IfTailsDamageToYourselfTooText
+	call TossCoin
+	ldh [hTemp_ffa0], a
+	ret
+
+LightningTackle_RecoilEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret nz ; heads
+	ld a, 20
+	jp DealRecoilDamageToSelf
+
+ExtraCometPunch_AIEffect:
+	call ExtraCometPunch_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; 50 more damage if it was also used in the last turn (see SUBSTATUS3_STOCKPILE_F)
+ExtraCometPunch_DamageBoostEffect:
+	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
+	call GetTurnDuelistVariable
+	bit SUBSTATUS3_STOCKPILE_F, [hl]
+	ret z
+	ld a, 50
+	farcall AddToDamage
+	ret
+
+IntenseGlareEffect:
+	call SwitchInChosenPokemon
+	ret c
+	farcall BurnEffect
+	farcall ConfusionEffect
+	ret
+
+; 20 damage to each Benched Pokemon that shares a type with the Defending Pokemon
+SteelWave_BenchDamageEffect:
+	call SwapTurn
+	xor a ; PLAY_AREA_ARENA
+	call .GetTypes
+	ld c, b
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	ld e, PLAY_AREA_BENCH_1
+.loop
+	dec d
+	jp z, SwapTurn
+	ld a, e
+	call .GetTypes
+	ld a, b
+	or c
+	jr z, .same_type ; both are Colorless
+	ld a, b
+	and c
+	jr z, .next
+.same_type
+	push de
+	push bc
+	ld b, e
+	ld de, 20
+	call DealDamageToPlayAreaPokemon_RegularAnim
+	pop bc
+	pop de
+.next
+	inc e
+	jr .loop
+
+; output: b = WR_* of each type of the turn holder's Pokemon at a (PLAY_AREA_*), 0 if Colorless
+.GetTypes
+	push de
+	push bc
+	call GetPlayAreaCardColor
+	call TranslateColorToWR
+	pop bc
+	pop de
+	ld b, a
+	ret
+
+DoTheWave_AIEffect:
+	call DoTheWave_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+DoTheWave_DamageBoostEffect:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	dec a
+	ret z
+	call ATimes10
+	farcall AddToDamage
+	ret
+
+; the same as CheckIfCanEvolveInto, for an Evolution card played from the hand.
+; a = 2 if it's prevented by the Primal Vibes of the opponent's Cradily ex
+CheckIfCanEvolveFromHand::
+	push de
+	call CheckIfCanEvolveInto
+	pop de
+	ret c
+	ld a, e
+	or a ; cp PLAY_AREA_ARENA
+	ret nz
+	push de
+	ld a, DUELVARS_ARENA_CARD
+	call GetNonTurnDuelistVariable
+	call SwapTurn
+	call GetCardIDFromDeckIndex
+	call SwapTurn
+	cp16 CRADILY_EX
+	pop de
+	jr nz, .can_evolve
+	call IsToxicGasActive
+	jr c, .can_evolve
+	ld a, 2
+	or a
+	scf
+	ret
+.can_evolve
+	or a
+	ret

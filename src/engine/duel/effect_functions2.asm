@@ -1172,6 +1172,17 @@ PokemonExCardIDs:
 	dw SCEPTILE_EX
 	dw SUICUNE_EX
 	dw RAYQUAZA_EX
+	dw GOLEM_EX
+	dw LATIAS_EX
+	dw LATIOS_EX
+	dw MAGCARGO_EX
+	dw CRADILY_EX
+	dw ENTEI_EX
+	dw RAIKOU_EX
+	dw METAGROSS_EX
+	dw NINETALES_EX
+	dw REGISTEEL_EX
+	dw WIGGLYTUFF_EX
 	dw 0 ; end
 
 ; ---- Team Assembly and Influence: put Pokemon from the deck onto the Bench
@@ -5540,3 +5551,106 @@ WaterArrow30_AIEffect:
 WaterArrow30_AISelection:
 	ld c, 30
 	jp AIChooseTarget
+
+; ---- wave 2, part 3: Pokemon-ex
+
+Discard2Energy_PlayerSelection:
+	call DiscardAnyEnergy_SetUp
+	ld c, 2
+	jp ChooseCards
+
+Discard2Energy_AISelection:
+	call DiscardAnyEnergy_SetUp
+	ld c, 2
+	jp AIChooseCards
+
+Discard3Energy_PlayerSelection:
+	call DiscardAnyEnergy_SetUp
+	ld c, 3
+	jp ChooseCards
+
+Discard3Energy_AISelection:
+	call DiscardAnyEnergy_SetUp
+	ld c, 3
+	jp AIChooseCards
+
+LavaFlow_SetUp:
+	xor a ; PLAY_AREA_ARENA
+	call CreateArenaOrBenchEnergyCardList
+	card_choice BasicEnergyFilter, ChooseEnergyToDiscardText, EnergyCardsText, TRUE
+	ld c, 7
+	ret
+
+LavaFlow_PlayerSelection:
+	call LavaFlow_SetUp
+	jp ChooseCards
+
+; discard only as many as it takes to Knock Out the Defending Pokemon
+LavaFlow_AISelection:
+	call LavaFlow_SetUp
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	sub 40
+	jr c, .none
+	jr z, .none
+	ld c, 0
+.loop
+	inc c
+	sub 20
+	jr c, .got_number
+	jr nz, .loop
+.got_number
+	push bc
+	call CountBasicEnergyOnArenaCard
+	ld a, c
+	pop bc
+	cp c
+	jr c, .none ; not enough
+	jp AIChooseCards
+.none
+	ld a, $ff
+	ldh [hTempList], a
+	ret
+
+LavaFlow_DamageBoostEffect:
+	ld hl, hTempList
+	ld c, 0
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	inc c
+	inc c
+	jr .loop
+.done
+	ld a, c
+	or a
+	ret z
+	call ATimes10
+	jp AddToDamage
+
+; on heads, attach a basic Energy card from the discard pile
+EnergyStream_AttachEffect:
+	call EnergyRestore_DiscardPileCheck
+	ret c
+	ldtx de, EnergyStreamCoinText
+	call TossCoin
+	ret nc
+	ld de, .Player
+	ld hl, .Computer
+	call ChooseForPower
+	jp SpiralGrowthEffect.attach
+
+.SetUp
+	farcall CreateEnergyCardListFromDiscardPile_OnlyBasic
+	card_choice AnyCardFilter, ChooseBasicEnergyText, DuelistDiscardPileText, FALSE
+	ld c, 1
+	ret
+
+.Player
+	call .SetUp
+	jp ChooseCards
+
+.Computer
+	call .SetUp
+	jp AIChooseCards

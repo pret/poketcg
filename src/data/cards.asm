@@ -350,6 +350,17 @@ CardPointers::
 	card_pointer VulpixCard
 	card_pointer NinetalesCard
 	card_pointer GroudonCard
+	card_pointer GolemExCard
+	card_pointer LatiasExCard
+	card_pointer LatiosExCard
+	card_pointer MagcargoExCard
+	card_pointer CradilyExCard
+	card_pointer EnteiExCard
+	card_pointer RaikouExCard
+	card_pointer MetagrossExCard
+	card_pointer NinetalesExCard
+	card_pointer RegisteelExCard
+	card_pointer WigglytuffExCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

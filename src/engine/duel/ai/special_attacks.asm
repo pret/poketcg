@@ -78,6 +78,8 @@ HandleSpecialAIAttacks:
 	jp z, .EnergyRetrieval
 	cp16 SLUGMA
 	jr z, .LuringFlame
+	cp16 NINETALES_EX
+	jr z, .LuringFlame
 
 ; return zero score.
 .zero_score

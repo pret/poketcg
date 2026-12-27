@@ -97,6 +97,9 @@ HandleDamageReductionExceptSubstatus2::
 	ld hl, .energy_guard
 	cp16 SHELGON_LV34
 	jr z, .got_power
+	ld hl, .minus_10
+	cp16 REGISTEEL_EX ; Exoskeleton
+	jr z, .got_power
 	pop de
 	ret
 .got_power

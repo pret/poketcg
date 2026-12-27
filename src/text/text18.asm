@@ -656,3 +656,294 @@ ChooseMagikarpText:
 	text "Choose Magikarp for"
 	line "the Bench."
 	done
+
+MayInflictSleepDescription:
+	text "Flip a coin. If heads, the"
+	line "Defending Pokémon is now Asleep."
+	done
+
+GolemExDoubleEdgeDescription:
+	text "Golem ex does 50 damage to itself."
+	done
+
+GolemexName:
+	text "Golem ex"
+	done
+
+MistBallDescription:
+	text "Discard a Fire Energy and a Water"
+	line "Energy attached to Latias ex."
+	done
+
+MistBallName:
+	text "Mist Ball"
+	done
+
+EonName:
+	text "Eon"
+	done
+
+LatiasexDescription:
+	text "It can sense what people feel. It"
+	line "bends light with its glassy"
+	line "feathers to change how it looks."
+	done
+
+LatiasexName:
+	text "Latias ex"
+	done
+
+EnergyStreamDescription:
+	text "Flip a coin. If heads, search your"
+	line "discard pile for a basic Energy"
+	line "card and attach it to Latios ex."
+	done
+
+EnergyStreamName:
+	text "Energy Stream"
+	done
+
+LatiosexDiscard3Description:
+	text "Discard 3 Energy attached to Latios"
+	line "ex."
+	done
+
+LusterPurgeName:
+	text "Luster Purge"
+	done
+
+LatiosexDescription:
+	text "It flies faster than a jet plane."
+	line "It only opens its heart to people"
+	line "who are kind."
+	done
+
+LatiosexName:
+	text "Latios ex"
+	done
+
+MeltingMountainDescription:
+	text "Discard the top card from your"
+	line "deck. If that card is a basic"
+	line "Energy card, attach it to Magcargo"
+	line "ex."
+	done
+
+MeltingMountainName:
+	text "Melting Mountain"
+	done
+
+LavaFlowDescription:
+	text "You may discard any number of basic"
+	line "Energy cards attached to Magcargo"
+	line "ex when you use this attack. If you"
+	line "do, this attack does 40 damage plus"
+	line "20 more damage for each basic"
+	line "Energy card you discarded."
+	done
+
+LavaFlowName:
+	text "Lava Flow"
+	done
+
+MagcargoexDescription:
+	text "Its body is as hot as the sun's"
+	line "surface. Its shell is skin that"
+	line "cooled down and hardened."
+	done
+
+MagcargoexName:
+	text "Magcargo ex"
+	done
+
+PrimalVibesDescription:
+	text "As long as Cradily ex is your"
+	line "Active Pokémon, your opponent can't"
+	line "play a Pokémon from his or her hand"
+	line "to evolve his or her Active"
+	line "Pokémon."
+	done
+
+PrimalVibesName:
+	text "Primal Vibes"
+	done
+
+EerieLightName:
+	text "Eerie Light"
+	done
+
+AcidicPoisonDescription:
+	text "The Defending Pokémon is now"
+	line "Poisoned and Burned."
+	done
+
+AcidicPoisonName:
+	text "Acidic Poison"
+	done
+
+CradilyexName:
+	text "Cradily ex"
+	done
+
+SearingFlameName:
+	text "Searing Flame"
+	done
+
+EnteiexDiscard2Description:
+	text "Discard 2 Energy attached to Entei"
+	line "ex."
+	done
+
+BrightFlameName:
+	text "Bright Flame"
+	done
+
+EnteiexDescription:
+	text "It's said that when it barks, a"
+	line "volcano erupts somewhere in the"
+	line "world."
+	done
+
+EnteiexName:
+	text "Entei ex"
+	done
+
+LightningTackleDescription:
+	text "Flip a coin. If tails, Raikou ex"
+	line "does 20 damage to itself."
+	done
+
+LightningTackleName:
+	text "Lightning Tackle"
+	done
+
+ThunderName:
+	text "Thunder"
+	done
+
+RaikouexDescription:
+	text "It races across the land with a"
+	line "bark that sounds like thunder. Rain"
+	line "clouds ride on its back."
+	done
+
+RaikouexName:
+	text "Raikou ex"
+	done
+
+MetalReversalDescription:
+	text "Before doing damage, you may choose"
+	line "1 of your opponent's Benched"
+	line "Pokémon and switch it with the"
+	line "Defending Pokémon. If you do, this"
+	line "attack does 40 damage to the new"
+	line "Defending Pokémon."
+	done
+
+MetalReversalName:
+	text "Metal Reversal"
+	done
+
+ExtraCometPunchDescription:
+	text "During your next turn, Extra Comet"
+	line "Punch does 50 damage plus 50 more"
+	line "damage."
+	done
+
+ExtraCometPunchName:
+	text "Extra Comet Punch"
+	done
+
+MetagrossexName:
+	text "Metagross ex"
+	done
+
+IntenseGlareDescription:
+	text "Switch 1 of your opponent's Benched"
+	line "Pokémon with the Defending Pokémon."
+	line "The new Defending Pokémon is now"
+	line "Burned and Confused."
+	done
+
+IntenseGlareName:
+	text "Intense Glare"
+	done
+
+NinetalesExFireBlastDescription:
+	text "Discard a Fire Energy attached to"
+	line "Ninetales ex."
+	done
+
+FireBlastName:
+	text "Fire Blast"
+	done
+
+NinetalesexName:
+	text "Ninetales ex"
+	done
+
+RegisteelExExoskeletonDescription:
+	text "Any damage done to Registeel ex by"
+	line "attacks is reduced by 10 (after"
+	line "applying Weakness and Resistance)."
+	done
+
+SteelWaveDescription:
+	text "Does 20 damage to each of your"
+	line "opponent's Benched Pokémon of the"
+	line "same type as the Defending Pokémon."
+	line "(Don't apply Weakness and"
+	line "Resistance for Benched Pokémon.)"
+	done
+
+SteelWaveName:
+	text "Steel Wave"
+	done
+
+IronName:
+	text "Iron"
+	done
+
+RegisteelexDescription:
+	text "Its body is a metal that's harder"
+	line "than any other. Nobody knows where"
+	line "it came from."
+	done
+
+RegisteelexName:
+	text "Registeel ex"
+	done
+
+DoTheWaveDescription:
+	text "Does 30 damage plus 10 more damage"
+	line "for each of your Benched Pokémon."
+	done
+
+DotheWaveName:
+	text "Do the Wave"
+	done
+
+WigglytuffexDescription:
+	text "Its fur is so soft that nobody"
+	line "wants to stop touching it. It fills"
+	line "up with air when it's angry."
+	done
+
+WigglytuffexName:
+	text "Wigglytuff ex"
+	done
+
+SleepIfHeadsText:
+	text "If heads, the Defending Pokémon"
+	line "is now Asleep."
+	done
+
+EnergyStreamCoinText:
+	text "If heads, attach a basic Energy"
+	line "from your discard pile."
+	done
+
+CantEvolveDueToPrimalVibesText:
+	text "Can't evolve the Active Pokémon due"
+	line "to Cradily ex's Primal Vibes."
+	done

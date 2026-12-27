@@ -2855,3 +2855,47 @@ NinetalesCardGfx::
 GroudonCardGfx::
 	INCBIN "gfx/cards/groudon.2bpp"
 	INCBIN "gfx/cards/groudon.pal"
+
+GolemExCardGfx::
+	INCBIN "gfx/cards/golemex.2bpp"
+	INCBIN "gfx/cards/golemex.pal"
+
+LatiasExCardGfx::
+	INCBIN "gfx/cards/latiasex.2bpp"
+	INCBIN "gfx/cards/latiasex.pal"
+
+LatiosExCardGfx::
+	INCBIN "gfx/cards/latiosex.2bpp"
+	INCBIN "gfx/cards/latiosex.pal"
+
+MagcargoExCardGfx::
+	INCBIN "gfx/cards/magcargoex.2bpp"
+	INCBIN "gfx/cards/magcargoex.pal"
+
+CradilyExCardGfx::
+	INCBIN "gfx/cards/cradilyex.2bpp"
+	INCBIN "gfx/cards/cradilyex.pal"
+
+EnteiExCardGfx::
+	INCBIN "gfx/cards/enteiex.2bpp"
+	INCBIN "gfx/cards/enteiex.pal"
+
+RaikouExCardGfx::
+	INCBIN "gfx/cards/raikouex.2bpp"
+	INCBIN "gfx/cards/raikouex.pal"
+
+MetagrossExCardGfx::
+	INCBIN "gfx/cards/metagrossex.2bpp"
+	INCBIN "gfx/cards/metagrossex.pal"
+
+NinetalesExCardGfx::
+	INCBIN "gfx/cards/ninetalesex.2bpp"
+	INCBIN "gfx/cards/ninetalesex.pal"
+
+RegisteelExCardGfx::
+	INCBIN "gfx/cards/registeelex.2bpp"
+	INCBIN "gfx/cards/registeelex.pal"
+
+WigglytuffExCardGfx::
+	INCBIN "gfx/cards/wigglytuffex.2bpp"
+	INCBIN "gfx/cards/wigglytuffex.pal"
