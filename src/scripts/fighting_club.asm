@@ -118,7 +118,7 @@ Script_de4b:
 Script_BeatChrisInFightingClub:
 	start_script
 	print_npc_text ChrisFightingClubPlayerWon1Text
-	give_booster_packs BOOSTER_EVOLUTION_FIGHTING, BOOSTER_EVOLUTION_FIGHTING, NO_BOOSTER
+	give_booster_packs BOOSTER_EVOLUTION_FIGHTING, BOOSTER_DESERT_RUINS_NEUTRAL, NO_BOOSTER
 	print_npc_text ChrisFightingClubPlayerWon2Text
 	quit_script_fully
 

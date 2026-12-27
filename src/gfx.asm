@@ -1417,6 +1417,48 @@ SECTION "Palettes1", ROMX
 SECTION "Palettes2", ROMX
 	INCLUDE "data/palettes2.asm"
 
+SECTION "Gfx 13", ROMX
+
+SkyPillarTilemap::
+	INCBIN "data/maps/tiles/dimensions/sky_pillar.dimensions"
+	dw NULL
+	db FALSE ; cgb mode
+	INCBIN "data/maps/tiles/gb/sky_pillar.bin.lz"
+
+SkyPillarCGBTilemap::
+	INCBIN "data/maps/tiles/dimensions/sky_pillar.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/sky_pillar.bgmap.lz"
+
+SkyPillar1Gfx::
+	dw 96
+	INCBIN "gfx/booster_packs/sky_pillar1.2bpp"
+
+SkyPillar2Gfx::
+	dw 80
+	INCBIN "gfx/booster_packs/sky_pillar2.2bpp", 0, 80 * TILE_SIZE
+
+DesertRuinsTilemap::
+	INCBIN "data/maps/tiles/dimensions/desert_ruins.dimensions"
+	dw NULL
+	db FALSE ; cgb mode
+	INCBIN "data/maps/tiles/gb/desert_ruins.bin.lz"
+
+DesertRuinsCGBTilemap::
+	INCBIN "data/maps/tiles/dimensions/desert_ruins.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/desert_ruins.bgmap.lz"
+
+DesertRuins1Gfx::
+	dw 96
+	INCBIN "gfx/booster_packs/desert_ruins1.2bpp"
+
+DesertRuins2Gfx::
+	dw 86
+	INCBIN "gfx/booster_packs/desert_ruins2.2bpp", 0, 86 * TILE_SIZE
+
 SECTION "Card Gfx 1", ROMX
 
 CardGraphics::

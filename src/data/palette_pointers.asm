@@ -169,4 +169,6 @@ Palettes:
 	palette_pointer JessicaPicPal,             1, 0 ; PALETTE_JESSICA_PIC
 	palette_pointer StephaniePicPal,           1, 0 ; PALETTE_STEPHANIE_PIC
 	palette_pointer AaronPicPal,               1, 0 ; PALETTE_AARON_PIC
+	palette_pointer SkyPillarBoosterPal,       7, 0 ; PALETTE_SKY_PILLAR_BOOSTER_CGB
+	palette_pointer DesertRuinsBoosterPal,     7, 0 ; PALETTE_DESERT_RUINS_BOOSTER_CGB
 	assert_table_length NUM_PALETTES

@@ -36,7 +36,7 @@ Script_BeatKristin:
 	start_script
 	try_give_pc_pack $06
 	print_npc_text Text0709
-	give_booster_packs BOOSTER_EVOLUTION_GRASS, BOOSTER_EVOLUTION_GRASS, NO_BOOSTER
+	give_booster_packs BOOSTER_EVOLUTION_GRASS, BOOSTER_SKY_PILLAR_NEUTRAL, NO_BOOSTER
 	print_npc_text Text070a
 	max_out_event_value EVENT_BEAT_KRISTIN
 	jump_if_event_greater_or_equal EVENT_NIKKI_STATE, NIKKI_IN_GRASS_CLUB, .ows_e740

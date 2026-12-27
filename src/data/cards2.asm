@@ -5,7 +5,7 @@ DustoxCard:
 	gfx DustoxCardGfx ; gfx
 	tx DustoxName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw DUSTOX
 	db 90 ; hp
 	db STAGE2 ; stage
@@ -209,7 +209,7 @@ PelipperLv30Card:
 	gfx PelipperLv30CardGfx ; gfx
 	tx PelipperName ; name
 	db STAR ; rarity
-	db COLOSSEUM | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw PELIPPER_LV30
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -260,7 +260,7 @@ SharpedoCard:
 	gfx SharpedoCardGfx ; gfx
 	tx SharpedoName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw SHARPEDO
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -362,7 +362,7 @@ CascoonCard:
 	gfx CascoonCardGfx ; gfx
 	tx CascoonName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw CASCOON
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -566,7 +566,7 @@ KirliaLv26Card:
 	gfx KirliaLv26CardGfx ; gfx
 	tx KirliaName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw KIRLIA_LV26
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -821,7 +821,7 @@ CarvanhaCard:
 	gfx CarvanhaCardGfx ; gfx
 	tx CarvanhaName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw CARVANHA
 	db 40 ; hp
 	db BASIC ; stage
@@ -974,7 +974,7 @@ MakuhitaLv16Card:
 	gfx MakuhitaLv16CardGfx ; gfx
 	tx MakuhitaName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw MAKUHITA_LV16
 	db 50 ; hp
 	db BASIC ; stage
@@ -1178,7 +1178,7 @@ RaltsLv11Card:
 	gfx RaltsLv11CardGfx ; gfx
 	tx RaltsName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw RALTS_LV11
 	db 50 ; hp
 	db BASIC ; stage
@@ -1433,7 +1433,7 @@ CacneaLv12Card:
 	gfx CacneaLv12CardGfx ; gfx
 	tx CacneaName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw CACNEA_LV12
 	db 50 ; hp
 	db BASIC ; stage
@@ -1484,7 +1484,7 @@ CacneaLv14Card:
 	gfx CacneaLv14CardGfx ; gfx
 	tx CacneaName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw CACNEA_LV14
 	db 50 ; hp
 	db BASIC ; stage
@@ -1535,7 +1535,7 @@ CacturneCard:
 	gfx CacturneCardGfx ; gfx
 	tx CacturneName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw CACTURNE
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -1586,7 +1586,7 @@ CyndaquilCard:
 	gfx CyndaquilCardGfx ; gfx
 	tx CyndaquilName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw CYNDAQUIL
 	db 50 ; hp
 	db BASIC ; stage
@@ -1637,7 +1637,7 @@ QuilavaCard:
 	gfx QuilavaCardGfx ; gfx
 	tx QuilavaName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw QUILAVA
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -1688,7 +1688,7 @@ TyphlosionExCard:
 	gfx TyphlosionExCardGfx ; gfx
 	tx TyphlosionexName ; name
 	db STAR ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw TYPHLOSION_EX
 	db 160 ; hp
 	db STAGE2 ; stage
@@ -1739,7 +1739,7 @@ BaltoyCard:
 	gfx BaltoyCardGfx ; gfx
 	tx BaltoyName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw BALTOY
 	db 50 ; hp
 	db BASIC ; stage
@@ -2147,7 +2147,7 @@ NatuCard:
 	gfx NatuCardGfx ; gfx
 	tx NatuName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw NATU
 	db 50 ; hp
 	db BASIC ; stage
@@ -2198,7 +2198,7 @@ XatuCard:
 	gfx XatuCardGfx ; gfx
 	tx XatuName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw XATU
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -2249,7 +2249,7 @@ SandshrewCard:
 	gfx SandshrewCardGfx ; gfx
 	tx SandshrewName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw SANDSHREW
 	db 50 ; hp
 	db BASIC ; stage
@@ -2300,7 +2300,7 @@ SandslashCard:
 	gfx SandslashCardGfx ; gfx
 	tx SandslashName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw SANDSLASH
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -2351,7 +2351,7 @@ SpearowCard:
 	gfx SpearowCardGfx ; gfx
 	tx SpearowName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SPEAROW
 	db 40 ; hp
 	db BASIC ; stage
@@ -2402,7 +2402,7 @@ FearowCard:
 	gfx FearowCardGfx ; gfx
 	tx FearowName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw FEAROW
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -2453,7 +2453,7 @@ TrapinchCard:
 	gfx TrapinchCardGfx ; gfx
 	tx TrapinchName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw TRAPINCH
 	db 40 ; hp
 	db BASIC ; stage
@@ -2504,7 +2504,7 @@ WingullLv10Card:
 	gfx WingullLv10CardGfx ; gfx
 	tx WingullName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw WINGULL_LV10
 	db 40 ; hp
 	db BASIC ; stage
@@ -2657,7 +2657,7 @@ SteelixCard:
 	gfx SteelixCardGfx ; gfx
 	tx SteelixName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw STEELIX
 	db 100 ; hp
 	db STAGE1 ; stage
@@ -2912,7 +2912,7 @@ MurkrowCard:
 	gfx MurkrowCardGfx ; gfx
 	tx MurkrowName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw MURKROW
 	db 60 ; hp
 	db BASIC ; stage
@@ -3065,7 +3065,7 @@ DunsparceCard:
 	gfx DunsparceCardGfx ; gfx
 	tx DunsparceName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db MYSTERY | NONE ; sets
 	dw DUNSPARCE
 	db 50 ; hp
 	db BASIC ; stage
@@ -3116,7 +3116,7 @@ MarillCard:
 	gfx MarillCardGfx ; gfx
 	tx MarillName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw MARILL
 	db 50 ; hp
 	db BASIC ; stage
@@ -3167,7 +3167,7 @@ AzumarillCard:
 	gfx AzumarillCardGfx ; gfx
 	tx AzumarillName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw AZUMARILL
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -3524,7 +3524,7 @@ LunatoneCard:
 	gfx LunatoneCardGfx ; gfx
 	tx LunatoneName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw LUNATONE
 	db 60 ; hp
 	db BASIC ; stage
@@ -3575,7 +3575,7 @@ SolrockCard:
 	gfx SolrockCardGfx ; gfx
 	tx SolrockName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SOLROCK
 	db 70 ; hp
 	db BASIC ; stage
@@ -3881,7 +3881,7 @@ AzurillCard:
 	gfx AzurillCardGfx ; gfx
 	tx AzurillName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw AZURILL
 	db 40 ; hp
 	db BASIC ; stage
@@ -5254,7 +5254,7 @@ ZubatCard:
 	gfx ZubatCardGfx ; gfx
 	tx ZubatName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw ZUBAT
 	db 50 ; hp
 	db BASIC ; stage
@@ -5305,7 +5305,7 @@ GolbatCard:
 	gfx GolbatCardGfx ; gfx
 	tx GolbatName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw GOLBAT
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -5356,7 +5356,7 @@ CrobatCard:
 	gfx CrobatCardGfx ; gfx
 	tx CrobatName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw CROBAT
 	db 90 ; hp
 	db STAGE2 ; stage
@@ -5611,7 +5611,7 @@ MedititeLv13Card:
 	gfx MedititeLv13CardGfx ; gfx
 	tx MedititeName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw MEDITITE_LV13
 	db 50 ; hp
 	db BASIC ; stage
@@ -5662,7 +5662,7 @@ MedichamLv32Card:
 	gfx MedichamLv32CardGfx ; gfx
 	tx MedichamName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw MEDICHAM_LV32
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -6784,7 +6784,7 @@ SentretCard:
 	gfx SentretCardGfx ; gfx
 	tx SentretName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db MYSTERY | NONE ; sets
 	dw SENTRET
 	db 50 ; hp
 	db BASIC ; stage
@@ -6835,7 +6835,7 @@ FurretCard:
 	gfx FurretCardGfx ; gfx
 	tx FurretName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db MYSTERY | NONE ; sets
 	dw FURRET
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -6960,7 +6960,7 @@ IslandCaveCard:
 	gfx IslandCaveCardGfx ; gfx
 	tx IslandCaveName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw ISLAND_CAVE
 	dw IslandCaveEffectCommands ; effect commands
 	tx IslandCaveDescription ; description
@@ -6996,7 +6996,7 @@ FastBallCard:
 	gfx FastBallCardGfx ; gfx
 	tx FastBallName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw FAST_BALL
 	dw FastBallEffectCommands ; effect commands
 	tx FastBallDescription ; description
@@ -7008,7 +7008,7 @@ RelicHunterCard:
 	gfx RelicHunterCardGfx ; gfx
 	tx RelicHunterName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw RELIC_HUNTER
 	dw RelicHunterEffectCommands ; effect commands
 	tx RelicHunterDescription ; description
@@ -7044,7 +7044,7 @@ MysteryZoneCard:
 	gfx MysteryZoneCardGfx ; gfx
 	tx MysteryZoneName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw MYSTERY_ZONE
 	dw MysteryZoneEffectCommands ; effect commands
 	tx MysteryZoneDescription ; description
@@ -7056,7 +7056,7 @@ AncientRuinsCard:
 	gfx AncientRuinsCardGfx ; gfx
 	tx AncientRuinsName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw ANCIENT_RUINS
 	dw AncientRuinsEffectCommands ; effect commands
 	tx AncientRuinsDescription ; description
@@ -7068,7 +7068,7 @@ AncientTechnicalMachineRockCard:
 	gfx AncientTechnicalMachineRockCardGfx ; gfx
 	tx AncientTechnicalMachineRockName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw ANCIENT_TECHNICAL_MACHINE_ROCK
 	dw AncientTechnicalMachineRockEffectCommands ; effect commands
 	tx AncientTechnicalMachineRockDescription ; description
@@ -7080,7 +7080,7 @@ SwabluCard:
 	gfx SwabluCardGfx ; gfx
 	tx SwabluName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SWABLU
 	db 40 ; hp
 	db BASIC ; stage
@@ -7131,7 +7131,7 @@ AltariaCard:
 	gfx AltariaCardGfx ; gfx
 	tx AltariaName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw ALTARIA
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -7182,7 +7182,7 @@ TrapinchLv14Card:
 	gfx TrapinchLv14CardGfx ; gfx
 	tx TrapinchName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw TRAPINCH_LV14
 	db 50 ; hp
 	db BASIC ; stage
@@ -7233,7 +7233,7 @@ VibravaLv38Card:
 	gfx VibravaLv38CardGfx ; gfx
 	tx VibravaName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw VIBRAVA_LV38
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -7284,7 +7284,7 @@ VibravaLv35Card:
 	gfx VibravaLv35CardGfx ; gfx
 	tx VibravaName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw VIBRAVA_LV35
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -7335,7 +7335,7 @@ FlygonLv57Card:
 	gfx FlygonLv57CardGfx ; gfx
 	tx FlygonName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw FLYGON_LV57
 	db 120 ; hp
 	db STAGE2 ; stage
@@ -7386,7 +7386,7 @@ FlygonLv52Card:
 	gfx FlygonLv52CardGfx ; gfx
 	tx FlygonName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw FLYGON_LV52
 	db 100 ; hp
 	db STAGE2 ; stage
@@ -7437,7 +7437,7 @@ BagonLv17Card:
 	gfx BagonLv17CardGfx ; gfx
 	tx BagonName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw BAGON_LV17
 	db 50 ; hp
 	db BASIC ; stage
@@ -7488,7 +7488,7 @@ BagonLv12Card:
 	gfx BagonLv12CardGfx ; gfx
 	tx BagonName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw BAGON_LV12
 	db 40 ; hp
 	db BASIC ; stage
@@ -7539,7 +7539,7 @@ ShelgonLv38Card:
 	gfx ShelgonLv38CardGfx ; gfx
 	tx ShelgonName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SHELGON_LV38
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -7590,7 +7590,7 @@ ShelgonLv34Card:
 	gfx ShelgonLv34CardGfx ; gfx
 	tx ShelgonName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SHELGON_LV34
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -7641,7 +7641,7 @@ SalamenceLv60Card:
 	gfx SalamenceLv60CardGfx ; gfx
 	tx SalamenceName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SALAMENCE_LV60
 	db 120 ; hp
 	db STAGE2 ; stage
@@ -7692,7 +7692,7 @@ SalamenceLv54Card:
 	gfx SalamenceLv54CardGfx ; gfx
 	tx SalamenceName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SALAMENCE_LV54
 	db 100 ; hp
 	db STAGE2 ; stage
@@ -7743,7 +7743,7 @@ DratiniLv15Card:
 	gfx DratiniLv15CardGfx ; gfx
 	tx DratiniName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw DRATINI_LV15
 	db 50 ; hp
 	db BASIC ; stage
@@ -7794,7 +7794,7 @@ DragonairCard:
 	gfx DragonairCardGfx ; gfx
 	tx DragonairName ; name
 	db STAR ; rarity
-	db COLOSSEUM | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw DRAGONAIR
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -7845,7 +7845,7 @@ MagikarpCard:
 	gfx MagikarpCardGfx ; gfx
 	tx MagikarpName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw MAGIKARP
 	db 30 ; hp
 	db BASIC ; stage
@@ -7896,7 +7896,7 @@ GyaradosCard:
 	gfx GyaradosCardGfx ; gfx
 	tx GyaradosName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw GYARADOS
 	db 100 ; hp
 	db STAGE1 ; stage
@@ -7947,7 +7947,7 @@ HorseaLv14Card:
 	gfx HorseaLv14CardGfx ; gfx
 	tx HorseaName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw HORSEA_LV14
 	db 40 ; hp
 	db BASIC ; stage
@@ -7998,7 +7998,7 @@ HorseaLv17Card:
 	gfx HorseaLv17CardGfx ; gfx
 	tx HorseaName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw HORSEA_LV17
 	db 50 ; hp
 	db BASIC ; stage
@@ -8049,7 +8049,7 @@ SeadraLv35Card:
 	gfx SeadraLv35CardGfx ; gfx
 	tx SeadraName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SEADRA_LV35
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -8100,7 +8100,7 @@ SeadraLv32Card:
 	gfx SeadraLv32CardGfx ; gfx
 	tx SeadraName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SEADRA_LV32
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -8202,7 +8202,7 @@ GeodudeLv12Card:
 	gfx GeodudeLv12CardGfx ; gfx
 	tx GeodudeName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw GEODUDE_LV12
 	db 40 ; hp
 	db BASIC ; stage
@@ -8304,7 +8304,7 @@ GravelerLv29Card:
 	gfx GravelerLv29CardGfx ; gfx
 	tx GravelerName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw GRAVELER_LV29
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -8814,7 +8814,7 @@ GolemExCard:
 	gfx GolemExCardGfx ; gfx
 	tx GolemexName ; name
 	db STAR ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw GOLEM_EX
 	db 160 ; hp
 	db STAGE2 ; stage
@@ -8865,7 +8865,7 @@ LatiasExCard:
 	gfx LatiasExCardGfx ; gfx
 	tx LatiasexName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw LATIAS_EX
 	db 90 ; hp
 	db BASIC ; stage
@@ -8916,7 +8916,7 @@ LatiosExCard:
 	gfx LatiosExCardGfx ; gfx
 	tx LatiosexName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw LATIOS_EX
 	db 100 ; hp
 	db BASIC ; stage
@@ -9018,7 +9018,7 @@ CradilyExCard:
 	gfx CradilyExCardGfx ; gfx
 	tx CradilyexName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw CRADILY_EX
 	db 150 ; hp
 	db STAGE2 ; stage
@@ -9273,7 +9273,7 @@ RegisteelExCard:
 	gfx RegisteelExCardGfx ; gfx
 	tx RegisteelexName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw REGISTEEL_EX
 	db 90 ; hp
 	db BASIC ; stage
@@ -9426,7 +9426,7 @@ DragoniteExCard:
 	gfx DragoniteExCardGfx ; gfx
 	tx DragoniteexName ; name
 	db STAR ; rarity
-	db COLOSSEUM | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw DRAGONITE_EX
 	db 150 ; hp
 	db STAGE2 ; stage
@@ -9477,7 +9477,7 @@ KingdraExCard:
 	gfx KingdraExCardGfx ; gfx
 	tx KingdraexName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw KINGDRA_EX
 	db 150 ; hp
 	db STAGE2 ; stage
@@ -9630,7 +9630,7 @@ RegiceExCard:
 	gfx RegiceExCardGfx ; gfx
 	tx RegiceexName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw REGICE_EX
 	db 90 ; hp
 	db BASIC ; stage
@@ -9681,7 +9681,7 @@ RegirockExCard:
 	gfx RegirockExCardGfx ; gfx
 	tx RegirockexName ; name
 	db STAR ; rarity
-	db COLOSSEUM | NONE ; sets
+	db RUINS | NONE ; sets
 	dw REGIROCK_EX
 	db 100 ; hp
 	db BASIC ; stage

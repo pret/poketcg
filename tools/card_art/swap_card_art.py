@@ -99,9 +99,8 @@ def fetch(row, web, cache, opts):
     if not card:
         raise cardart.CardArtError(f"found no card on {links[0]}")
     img = cardart.load_image(web.get(card.image).content)
+    opts = argparse.Namespace(**{**vars(opts), "layout": row.get("layout") or "auto"})
     layout, box = cardart.choose_box(img, card, opts)
-    if layout == cardart.FULL and row["set"] in ("EX Ruby & Sapphire", "EX Sandstorm"):
-        box = cardart.LAYOUTS["ex"][1]      # every card in these sets has an art window
     art = cardart.render(img, box, opts)
     cache.mkdir(exist_ok=True)
     art.save(saved)

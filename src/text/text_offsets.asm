@@ -416,7 +416,7 @@ TextOffsets::
 	textpointer Item2EvolutionText                                 ; 0x019c
 	textpointer Item3MysteryText                                   ; 0x019d
 	textpointer Item4LaboratoryText                                ; 0x019e
-	textpointer Item5PromotionalCardText                           ; 0x019f
+	textpointer Item7PromotionalCardText                           ; 0x019f
 	textpointer ViewWhichCardFileText                              ; 0x01a0
 	textpointer EmptyPromotionalCardText                           ; 0x01a1
 	textpointer SCardsText                                         ; 0x01a2
@@ -3565,3 +3565,9 @@ TextOffsets::
 	textpointer ChooseCardWithAttackText                           ; 0x0de7
 	textpointer PokemonUnderItText                                 ; 0x0de8
 	textpointer CantUseThatAttackText                              ; 0x0de9
+	textpointer Item5SkyPillarText                               ; 0x0dea
+	textpointer Item6DesertRuinsText                             ; 0x0deb
+	textpointer SkyPillarBoosterText                             ; 0x0dec
+	textpointer DesertRuinsBoosterText                           ; 0x0ded
+	textpointer AddAllCardsText                                  ; 0x0dee
+	textpointer AddedAllCardsText                                ; 0x0def

@@ -1294,3 +1294,28 @@ PokemonUnderItText:
 CantUseThatAttackText:
 	text "That attack can't be used."
 	done
+
+Item5SkyPillarText:
+	text "5. Sky Pillar"
+	done
+
+Item6DesertRuinsText:
+	text "6. Desert Ruins"
+	done
+
+SkyPillarBoosterText:
+	text "SKY PILLAR"
+	done
+
+DesertRuinsBoosterText:
+	text "DESERT RUINS"
+	done
+
+AddAllCardsText:
+	text "Get 4 of every card?"
+	done
+
+AddedAllCardsText:
+	text "You now have 4 of every card, and"
+	line "40 of each basic Energy!"
+	done

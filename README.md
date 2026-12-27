@@ -131,9 +131,9 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 
 | Fossil | HP | Poké-Body | Set |
 |---|---|---|---|
-| Mysterious Fossil | 10 | None | Mystery |
+| Mysterious Fossil | 10 | None | Desert Ruins |
 | Claw Fossil | 40 | Jagged Stone: when an attack damages it while Active, puts 1 damage counter on the attacker | Evolution (replaces Clefairy Doll) |
-| Root Fossil | 40 | Spongy Stone: between turns, removes 1 damage counter from it | Laboratory |
+| Root Fossil | 40 | Spongy Stone: between turns, removes 1 damage counter from it | Desert Ruins |
 
 - **Newer versions of older Pokémon:** 17 cards now match EX Ruby & Sapphire or EX Sandstorm: Ekans, Arbok, Koffing,
   Weezing, Growlithe, Arcanine Lv45, Psyduck, Golduck, Goldeen, Seaking, Eevee, Flareon Lv28, Jolteon Lv29,
@@ -290,6 +290,15 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
     an attack still works.
   - Mist Ball (Latias ex) discards basic Energy first if there's a choice.
 
+- **Two new booster packs:** cards moved out of the four older sets, so each pack now has fewer to chase. Opponents in several
+  clubs give one of them along with their usual pack.
+  - Sky Pillar (49 cards): dragons and other Pokémon that fly, with the weather Stadiums. Try the Water, Lightning, Psychic
+    and Grass Clubs.
+  - Desert Ruins (45 cards): fossils, Regirock, Regice and Registeel ex, and Pokémon of the desert and of caves. Try the
+    Rock, Fighting and Science Clubs.
+- **All Cards, on any PC:** tops up your collection to 4 of every card and 40 of each basic Energy, counting the ones in your
+  decks. Get Packs has the two new packs too. The album now lists both Sceptile Lv64 and Sneasel ex if you own both.
+
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.
 
@@ -323,8 +332,8 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 | Lum Berry | Tool | Between turns, removes all Special Conditions, then is discarded | Defender |
 | Crystal Shard | Tool | Makes the Pokémon Colorless; discarded at the end of a turn it attacked | Revive |
 | Magnetic Storm | Stadium | Resistance doesn't reduce attacks from Psychic and Fighting Pokémon | Imakuni? |
-| High Pressure System | Stadium | Fire and Water Pokémon pay 1 less Energy to retreat | new (Laboratory) |
-| Low Pressure System | Stadium | Grass and Lightning Pokémon get 10 more HP | new (Evolution) |
+| High Pressure System | Stadium | Fire and Water Pokémon pay 1 less Energy to retreat | new (Sky Pillar) |
+| Low Pressure System | Stadium | Grass and Lightning Pokémon get 10 more HP | new (Sky Pillar) |
 
   When Low Pressure System leaves play, a Pokémon that only had the extra 10 HP left is Knocked Out.
 
@@ -397,7 +406,7 @@ pip install requests beautifulsoup4 pillow numpy
 python tools/card_art/swap_card_art.py
 ```
 
-It downloads each card listed in `tools/card_art/card_art.csv`, clips the art and converts it. The art isn't
+It downloads each card listed in `tools/card_art/card_art.csv` (every card except basic Energy), clips the art and converts it. The art isn't
 ours to share, so keep it on your computer: **don't commit or push it**, because this repo is
 public. `git checkout -- src/gfx/cards` puts the placeholders back.
 
