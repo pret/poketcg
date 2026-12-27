@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**321 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**340 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -277,6 +277,12 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Sand Guard (Flygon): when an attack would damage it, a coin flip may take 20 off.
   - Dragon Dance (Altaria): its attack does 40 more damage on your next turn.
   - Intimidating Fang (Salamence), Energy Guard (Shelgon) and Levitate (Vibrava) are always on.
+- **Wave 2 (part 2):** Magikarp and Gyarados, two versions each of Horsea, Seadra, Geodude and Graveler, with Golem, Mareep,
+  Flaaffy, Slugma, two Jigglypuff, Vulpix, Ninetales and Groudon.
+  - Big Explosion (Graveler): 80 damage to both Active Pokémon.
+  - Luring Flame (Slugma): bring out a Benched Pokémon that you choose and Burn it.
+  - Safeguard (Ninetales): nothing that a Pokémon-ex's attack does affects it.
+  - Dragon Crush (Gyarados): the coin only decides the damage. The Energy is discarded either way, as the card is worded.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.
