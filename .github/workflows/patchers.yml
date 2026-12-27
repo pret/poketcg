@@ -58,6 +58,7 @@ jobs:
       - name: Build each version
         run: |
           for b in master hoenn speedup bigcards; do
+            git worktree add -q --detach ../b/$b origin/$b
             make -C ../b/$b -j$(nproc)
           done
 
