@@ -1,0 +1,13 @@
+# Exact versions for Python 3.14. To change one, edit it here and run setup_venv.bat again.
+requests==2.34.2
+beautifulsoup4==4.15.0
+pillow==13.0.0
+numpy==2.5.5
+
+# Needed by the packages above
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+soupsieve==4.1.6
+typing-extensions==4.16.0
+urllib3==2.8.1
