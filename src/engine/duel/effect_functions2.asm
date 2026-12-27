@@ -1183,6 +1183,14 @@ PokemonExCardIDs:
 	dw NINETALES_EX
 	dw REGISTEEL_EX
 	dw WIGGLYTUFF_EX
+	dw AMPHAROS_EX
+	dw DRAGONITE_EX
+	dw KINGDRA_EX
+	dw GROUDON_EX
+	dw KYOGRE_EX
+	dw REGICE_EX
+	dw REGIROCK_EX
+	dw VILEPLUME_EX
 	dw 0 ; end
 
 ; ---- Team Assembly and Influence: put Pokemon from the deck onto the Bench
@@ -5654,3 +5662,346 @@ EnergyStream_AttachEffect:
 .Computer
 	call .SetUp
 	jp AIChooseCards
+
+; ---- wave 2, part 4: Pokemon-ex
+
+; Call for Power: hTempList = the Energy card to move, or $ff
+
+CallForPower_Check:
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTemp_ffa0], a
+	call CheckIsIncapableOfUsingPkmnPower
+	ret c
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	call CallForPower_FindCard
+	ccf
+	ldtx hl, NoEnergyToMoveText
+	ret
+
+; output: carry and a = an Energy card on another Pokemon that can be moved to the turn
+; holder's Pokemon at a (PLAY_AREA_*)
+CallForPower_FindCard:
+	ld [wMetronomeSelectedAttack], a
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	ld a, [hl]
+	and CARD_LOCATION_PLAY_AREA
+	jr z, .next
+	ld a, l
+	push hl
+	call CallForPower_Filter
+	pop hl
+	ld a, l
+	ret c
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	or a
+	ret
+
+; carry if the card in the play area with deck index a is an Energy card that can be moved to
+; the Pokemon at [wMetronomeSelectedAttack]
+CallForPower_Filter:
+	push af
+	call EnergyFilter
+	pop bc
+	ret nc
+	ld a, b
+	call GetTurnDuelistVariable
+	and $f ; PLAY_AREA_*
+	ld c, a
+	ld a, [wMetronomeSelectedAttack]
+	cp c
+	ret z ; it's already there
+	ld c, b
+	ld b, a
+	ld a, c
+	farcall CheckEnergyCantBeAttachedTo
+	ccf
+	ret
+
+CallForPowerEffect:
+	ldh a, [hTemp_ffa0]
+	ld [wMetronomeSelectedAttack], a
+	push af
+	ld de, .Player
+	ld hl, .Computer
+	call ChooseForPower
+	pop bc
+	ldh a, [hTempList]
+	cp $ff
+	jr z, .done
+	push bc
+	call AddCardToHand
+	pop bc
+	ld e, b
+	push af
+	call PutHandCardInPlayArea
+	pop af
+	ldtx hl, WasAttachedText
+	bank1call DisplayCardDetailScreen
+	call UpdateHPBonuses
+.done
+	jp FinishPower
+
+.Computer
+	ld a, [wMetronomeSelectedAttack]
+	call CallForPower_FindCard
+	jr c, .got_card
+	ld a, $ff
+.got_card
+	ldh [hTempList], a
+	ret
+
+.Player
+	ld a, $ff
+	ldh [hTempList], a
+	ldtx hl, ChoosePokemonToTakeEnergyFromText
+	call DrawWideTextBox_WaitForInput
+	bank1call HasAlivePokemonInPlayArea
+.select
+	bank1call OpenPlayAreaScreenForSelection
+	ret c ; cancelled
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	call CreateArenaOrBenchEnergyCardList
+	card_choice CallForPower_Filter, ChooseEnergyToTakeText, EnergyCardsText, TRUE
+	call AnyCardPassesFilter
+	jr nc, .invalid
+	ld c, 1
+	call ChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	jr z, .Player ; choose another Pokemon
+	ret
+.invalid
+	farcall PlaySFX_InvalidChoice
+	jr .select
+
+; the computer moves Energy to its Active Dragonite ex until it can use Giant Tail.
+; input: c = PLAY_AREA_* of Dragonite ex
+CallForPower_AICheck::
+	ld a, c
+	or a ; cp PLAY_AREA_ARENA
+	ret nz
+	ld e, a
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	cp 4
+	ret nc
+	xor a ; PLAY_AREA_ARENA
+	jp CallForPower_FindCard
+
+; list the cards that Kingdra ex evolved from and choose one. $ff if cancelled
+GeneticMemory_ChooseCard::
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	ld c, a
+	ld de, wDuelTempList
+	ld l, DUELVARS_CARD_LOCATIONS
+.loop
+	ld a, [hl]
+	cp CARD_LOCATION_ARENA
+	jr nz, .next
+	ld a, l
+	cp c
+	jr z, .next
+	push hl
+	push de
+	push bc
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	pop bc
+	pop de
+	pop hl
+	cp TYPE_ENERGY
+	jr nc, .next
+	ld a, l
+	ld [de], a
+	inc de
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	ld a, $ff
+	ld [de], a
+	card_choice AnyCardFilter, ChooseCardWithAttackText, PokemonUnderItText, TRUE
+	ld c, 1
+	jp ChooseCards
+
+CrushingMantle_SetUp:
+	call CreateHandCardList
+	card_choice EnergyFilter, ChooseEnergyToDiscardText, DuelistHandText, TRUE
+	ld c, 7
+	ret
+
+CrushingMantle_PlayerSelection:
+	call CrushingMantle_SetUp
+	call AnyCardPassesFilter
+	jp c, ChooseCards
+	ld a, $ff
+	ldh [hTempList], a
+	or a
+	ret
+
+; discard only as many as it takes to Knock Out the Defending Pokemon
+CrushingMantle_AISelection:
+	call CrushingMantle_SetUp
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	sub 50
+	jr c, .none
+	jr z, .none
+	ld c, 0
+.loop
+	inc c
+	sub 10
+	jr c, .got_number
+	jr nz, .loop
+.got_number
+	ld a, c
+	cp 7 + 1
+	jr nc, .none
+	push bc
+	call AIChooseCards
+	pop bc
+	ld a, [wNumChosenCards]
+	cp c
+	ret z
+.none
+	ld a, $ff
+	ldh [hTempList], a
+	ret
+
+CrushingMantle_DamageBoostEffect:
+	ld hl, hTempList
+	ld c, 0
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	push hl
+	call RemoveCardFromHand
+	call PutCardInDiscardPile
+	pop hl
+	inc c
+	jr .loop
+.done
+	ld a, c
+	or a
+	ret z
+	call ATimes10
+	jp AddToDamage
+
+; output: a = number of Energy cards in the turn holder's hand
+SuperTidalWave_CountEnergy:
+	call CreateHandCardList
+	ld hl, wDuelTempList
+	ld c, 0
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	push hl
+	push bc
+	call EnergyFilter
+	pop bc
+	pop hl
+	jr nc, .loop
+	inc c
+	jr .loop
+.done
+	ld a, c
+	cp 20 + 1
+	ret c
+	ld a, 20
+	ret
+
+SuperTidalWave_PlayerSelection:
+	xor a ; FALSE
+	ldh [hTemp_ffa0], a
+	call SuperTidalWave_CountEnergy
+	or a
+	ret z
+	ldtx hl, ShowHandForDamageText
+	call YesOrNoMenuWithText
+	ccf
+	ret nc ; No
+	ld a, TRUE
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+; only to Knock Out the Defending Pokemon
+SuperTidalWave_AISelection:
+	xor a ; FALSE
+	ldh [hTemp_ffa0], a
+	call SuperTidalWave_CountEnergy
+	call ATimes10
+	add 50
+	ld c, a
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 50 + 1
+	ret c
+	dec a
+	cp c
+	ret nc
+	ld a, TRUE
+	ldh [hTemp_ffa0], a
+	ret
+
+SuperTidalWave_DamageBoostEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z
+	farcall ShowHandToPlayer
+	call SuperTidalWave_CountEnergy
+	call ATimes10
+	jp AddToDamage
+
+SuperTidalWave_ShuffleEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z
+	call CreateHandCardList
+	ld hl, wDuelTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	ld c, a
+	push hl
+	push bc
+	call EnergyFilter
+	pop bc
+	pop hl
+	jr nc, .loop
+	ld a, c
+	call RemoveCardFromHand
+	call ReturnCardToDeck
+	jr .loop
+.done
+	jp ShuffleDeckAfterSearch
+WaterArrow20_ArenaDamageEffect:
+	ld a, 20
+	farcall DamageIfArenaPokemonChosen
+	ret
+
+WaterArrow20_BenchDamageEffect:
+	ld de, 20
+	farcall DamageIfBenchedPokemonChosen
+	ret
+
+WaterArrow20_AIEffect:
+	ld a, 20
+	farcall SetDefiniteDamage
+	farcall SetDefiniteAIDamage
+	ret
+
+WaterArrow20_AISelection:
+	ld c, 20
+	jp AIChooseTarget

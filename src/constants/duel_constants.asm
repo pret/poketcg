@@ -184,6 +184,7 @@ DEF SUBSTATUS2_ACID           EQU $09
 DEF SUBSTATUS2_LOAFING        EQU $0a ; will be unable to attack next turn
 DEF SUBSTATUS2_BONE_ATTACK    EQU $0b
 DEF SUBSTATUS2_LOAFING_NOW    EQU $0c ; unable to attack this turn
+DEF SUBSTATUS2_FREEZE_LOCK    EQU $0d ; no Energy can be attached to it from the hand
 DEF SUBSTATUS2_GROWL          EQU $12
 
 DEF SUBSTATUS3_THIS_TURN_DOUBLE_DAMAGE_F EQU 0
@@ -241,6 +242,8 @@ DEF NO_DAMAGE_OR_EFFECT_TRANSPARENCY EQU $04
 DEF NO_DAMAGE_OR_EFFECT_NSHIELD      EQU $05
 DEF NO_EFFECT_PROTECTIVE_DUST        EQU $06 ; damage is still done
 DEF NO_DAMAGE_OR_EFFECT_SAFEGUARD    EQU $07
+DEF NO_EFFECT_CRYSTAL_BODY           EQU $08 ; damage is still done
+DEF METRONOME_OWN_CARD_F EQU 7 ; in the cost sent in link duels: the attack is from one of the attacker's own cards
 
 ; OppAction_* constants (OppActionTable)
 	const_def

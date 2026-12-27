@@ -2899,3 +2899,37 @@ RegisteelExCardGfx::
 WigglytuffExCardGfx::
 	INCBIN "gfx/cards/wigglytuffex.2bpp"
 	INCBIN "gfx/cards/wigglytuffex.pal"
+
+AmpharosExCardGfx::
+	INCBIN "gfx/cards/ampharosex.2bpp"
+	INCBIN "gfx/cards/ampharosex.pal"
+
+DragoniteExCardGfx::
+	INCBIN "gfx/cards/dragoniteex.2bpp"
+	INCBIN "gfx/cards/dragoniteex.pal"
+
+SECTION "Card Gfx 23", ROMX
+
+KingdraExCardGfx::
+	INCBIN "gfx/cards/kingdraex.2bpp"
+	INCBIN "gfx/cards/kingdraex.pal"
+
+GroudonExCardGfx::
+	INCBIN "gfx/cards/groudonex.2bpp"
+	INCBIN "gfx/cards/groudonex.pal"
+
+KyogreExCardGfx::
+	INCBIN "gfx/cards/kyogreex.2bpp"
+	INCBIN "gfx/cards/kyogreex.pal"
+
+RegiceExCardGfx::
+	INCBIN "gfx/cards/regiceex.2bpp"
+	INCBIN "gfx/cards/regiceex.pal"
+
+RegirockExCardGfx::
+	INCBIN "gfx/cards/regirockex.2bpp"
+	INCBIN "gfx/cards/regirockex.pal"
+
+VileplumeExCardGfx::
+	INCBIN "gfx/cards/vileplumeex.2bpp"
+	INCBIN "gfx/cards/vileplumeex.pal"

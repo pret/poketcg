@@ -361,6 +361,14 @@ CardPointers::
 	card_pointer NinetalesExCard
 	card_pointer RegisteelExCard
 	card_pointer WigglytuffExCard
+	card_pointer AmpharosExCard
+	card_pointer DragoniteExCard
+	card_pointer KingdraExCard
+	card_pointer GroudonExCard
+	card_pointer KyogreExCard
+	card_pointer RegiceExCard
+	card_pointer RegirockExCard
+	card_pointer VileplumeExCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

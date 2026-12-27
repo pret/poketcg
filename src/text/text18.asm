@@ -947,3 +947,350 @@ CantEvolveDueToPrimalVibesText:
 	text "Can't evolve the Active Pokémon due"
 	line "to Cradily ex's Primal Vibes."
 	done
+
+ConductivityDescription:
+	text "As long as Ampharos ex is in play,"
+	line "whenever your opponent attaches an"
+	line "Energy card to his or her Pokémon"
+	line "from hand, put 1 damage counter on"
+	line "that Pokémon. This doesn't add up"
+	line "with other Ampharos ex."
+	done
+
+ConductivityName:
+	text "Conductivity"
+	done
+
+GigavoltDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does 40 damage plus 30 more damage."
+	line "If tails, the Defending Pokémon is"
+	line "now Paralyzed."
+	done
+
+GigavoltName:
+	text "Gigavolt"
+	done
+
+AmpharosexDescription:
+	text "The light on its tail can be seen"
+	line "from far away. People used it to"
+	line "send signals long ago."
+	done
+
+AmpharosexName:
+	text "Ampharos ex"
+	done
+
+CallForPowerDescription:
+	text "As often as you like during your"
+	line "turn, you may move an Energy card"
+	line "attached to 1 of your Pokémon to"
+	line "Dragonite ex. This power can't be"
+	line "used if Dragonite ex is affected by"
+	line "a Special Condition."
+	done
+
+CallforPowerName:
+	text "Call for Power"
+	done
+
+DragonWaveDescription:
+	text "Discard a Water Energy card and a"
+	line "Lightning Energy card attached to"
+	line "Dragonite ex."
+	done
+
+DragonWaveName:
+	text "Dragon Wave"
+	done
+
+GiantTailDescription:
+	text "Flip a coin. If tails, this attack"
+	line "does nothing."
+	done
+
+GiantTailName:
+	text "Giant Tail"
+	done
+
+DragoniteexDescription:
+	text "It can fly around the world in 16"
+	line "hours. It helps ships that are lost"
+	line "in storms at sea."
+	done
+
+DragoniteexName:
+	text "Dragonite ex"
+	done
+
+GeneticMemoryDescription:
+	text "Use any attack from Kingdra ex's"
+	line "Basic Pokémon card or Stage 1"
+	line "Evolution card. (Kingdra ex doesn't"
+	line "have to pay for that attack's"
+	line "Energy cost.)"
+	done
+
+GeneticMemoryName:
+	text "Genetic Memory"
+	done
+
+KingdraExHydrocannonDescription:
+	text "Does 50 damage plus 20 more damage"
+	line "for each Water Energy attached to"
+	line "Kingdra ex but not used to pay for"
+	line "this attack's Energy cost. You"
+	line "can't add more than 40 damage in"
+	line "this way."
+	done
+
+KingdraexDescription:
+	text "It sleeps deep in the sea where"
+	line "nothing else lives. Storms start"
+	line "when it wakes up."
+	done
+
+KingdraexName:
+	text "Kingdra ex"
+	done
+
+GroudonExMarkOfAntiquityDescription:
+	text "As long as Groudon ex is your"
+	line "Active Pokémon, each player's"
+	line "Kyogre ex and Rayquaza ex can't"
+	line "attack."
+	done
+
+MarkofAntiquityName:
+	text "Mark of Antiquity"
+	done
+
+RockTumbleName:
+	text "Rock Tumble"
+	done
+
+CrushingMantleDescription:
+	text "You may discard from your hand as"
+	line "many Energy cards as you like. If"
+	line "you do, this attack does 50 damage"
+	line "plus 10 more damage for each Energy"
+	line "card you discarded."
+	done
+
+CrushingMantleName:
+	text "Crushing Mantle"
+	done
+
+GroudonexName:
+	text "Groudon ex"
+	done
+
+KyogreExMarkOfAntiquityDescription:
+	text "As long as Kyogre ex is your Active"
+	line "Pokémon, each player's Groudon ex"
+	line "and Rayquaza ex can't attack."
+	done
+
+ChooseTarget20Description:
+	text "Choose 1 of your opponent's"
+	line "Pokémon. This attack does 20 damage"
+	line "to that Pokémon. (Don't apply"
+	line "Weakness and Resistance for Benched"
+	line "Pokémon.)"
+	done
+
+SuperTidalWaveDescription:
+	text "You may show your hand to your"
+	line "opponent. If you do, this attack"
+	line "does 50 damage plus 10 more damage"
+	line "for each Energy card in your hand."
+	line "After doing damage, shuffle the"
+	line "Energy cards back into your deck."
+	done
+
+SuperTidalWaveName:
+	text "Super Tidal Wave"
+	done
+
+KyogreexName:
+	text "Kyogre ex"
+	done
+
+CrystalBodyDescription:
+	text "Prevent all effects of attacks,"
+	line "except damage, done to Regice ex by"
+	line "the Attacking Pokémon."
+	done
+
+CrystalBodyName:
+	text "Crystal Body"
+	done
+
+FreezeLockDescription:
+	text "Flip a coin. If heads, your"
+	line "opponent can't attach Energy cards"
+	line "from his or her hand to the"
+	line "Defending Pokémon during his or her"
+	line "next turn."
+	done
+
+FreezeLockName:
+	text "Freeze Lock"
+	done
+
+IcebergName:
+	text "Iceberg"
+	done
+
+RegiceexDescription:
+	text "Its body is made of ice from the"
+	line "ice age. Not even lava can melt it."
+	done
+
+RegiceexName:
+	text "Regice ex"
+	done
+
+HealingStoneDescription:
+	text "At any time between turns, remove 1"
+	line "damage counter from Regirock ex."
+	done
+
+HealingStoneName:
+	text "Healing Stone"
+	done
+
+TonnageDescription:
+	text "You may do 60 damage plus 20 more"
+	line "damage. If you do, Regirock ex does"
+	line "30 damage to itself."
+	done
+
+TonnageName:
+	text "Tonnage"
+	done
+
+RockPeakName:
+	text "Rock Peak"
+	done
+
+RegirockexDescription:
+	text "If a part of its body breaks off,"
+	line "it uses other rocks to repair"
+	line "itself."
+	done
+
+RegirockexName:
+	text "Regirock ex"
+	done
+
+BlockDustDescription:
+	text "As long as Vileplume ex is your"
+	line "Active Pokémon, your opponent can't"
+	line "play any Trainer cards (except for"
+	line "Supporter cards) from his or her"
+	line "hand."
+	done
+
+BlockDustName:
+	text "Block Dust"
+	done
+
+SpecialFormulaDescription:
+	text "Flip a coin. If heads, the"
+	line "Defending Pokémon is now Asleep and"
+	line "Poisoned. If tails, the Defending"
+	line "Pokémon is now Confused."
+	done
+
+SpecialFormulaName:
+	text "Special Formula"
+	done
+
+VileplumeexName:
+	text "Vileplume ex"
+	done
+
+GigavoltCoinText:
+	text "If heads, 30 more damage."
+	line "If tails, it's Paralyzed."
+	done
+
+SpecialFormulaCoinText:
+	text "If heads, Asleep and Poisoned."
+	line "If tails, Confused."
+	done
+
+FreezeLockCoinText:
+	text "If heads, no Energy can be attached"
+	line "to it from the hand next turn."
+	done
+
+ConductivityText:
+	text "Conductivity put a damage"
+	line "counter on the Pokémon."
+	done
+
+CantAttachDueToFreezeLockText:
+	text "No Energy can be attached to it"
+	line "this turn due to Freeze Lock."
+	done
+
+UnableToAttackDueToMarkOfAntiquityText:
+	text "Unable to attack due to"
+	line "Mark of Antiquity."
+	done
+
+CantPlayTrainersDueToBlockDustText:
+	text "Can't play this Trainer card due"
+	line "to Vileplume ex's Block Dust."
+	done
+
+NoEffectDueToCrystalBodyText:
+	text "No effect due to"
+	line "Crystal Body."
+	done
+
+HealingStoneHealText:
+	text "Healing Stone removed 1 damage"
+	line "counter from Regirock ex."
+	done
+
+TonnageText:
+	text "Do 20 more damage, and 30 to"
+	line "Regirock?"
+	done
+
+ShowHandForDamageText:
+	text "Show your hand to do more"
+	line "damage?"
+	done
+
+NoEnergyToMoveText:
+	text "There's no Energy card that can"
+	line "be moved to it."
+	done
+
+ChoosePokemonToTakeEnergyFromText:
+	text "Choose a Pokémon to take"
+	line "an Energy card from."
+	done
+
+ChooseEnergyToTakeText:
+	text "Choose an Energy"
+	line "card to move."
+	done
+
+ChooseCardWithAttackText:
+	text "Choose the card"
+	line "with the attack."
+	done
+
+PokemonUnderItText:
+	text "Under Kingdra ex"
+	done
+
+CantUseThatAttackText:
+	text "That attack can't be used."
+	done

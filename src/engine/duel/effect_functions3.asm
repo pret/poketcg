@@ -296,6 +296,7 @@ Copy_AISelection:
 
 ; if the computer is about to use Copy, load the attack that it chose instead
 Copy_AILoadAttack::
+	call GeneticMemory_AILoadAttack
 	ld hl, wLoadedAttackEffectCommands
 	ld a, [hli]
 	cp LOW(DittoCopyEffectCommands)
@@ -843,6 +844,10 @@ IsResistanceIgnored::
 ; return carry if the Energy card that the player chose, [hTempCardIndex_ff98], can't be
 ; attached to the Pokemon at [hTempPlayAreaLocation_ff9d], with the reason in hl
 CheckCantAttachEnergy::
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a ; cp PLAY_AREA_ARENA
+	call z, IsFreezeLocked
+	ret c
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	ld b, a
 	ldh a, [hTempCardIndex_ff98]
@@ -1771,10 +1776,14 @@ HandleNoDamageOrEffectSubstatus_::
 	call IsToxicGasActive
 	ccf
 	ret nc
+	cp16_var wTempNonTurnDuelistCardID, REGICE_EX
+	ld a, NO_EFFECT_CRYSTAL_BODY
+	jr z, .only_effects
 	; Dustox's Protective Dust only prevents effects
 	cp16_var wTempNonTurnDuelistCardID, DUSTOX
 	jr nz, .pkmn_power
 	ld a, NO_EFFECT_PROTECTIVE_DUST
+.only_effects
 	ld [wNoDamageOrEffect], a
 	or a
 	ret
@@ -2606,6 +2615,8 @@ Thunderspark_BenchDamageEffect:
 ; Team Magma's Groudon: return carry if the turn holder's Active Pokemon can't attack
 ; because there are at most 3 Team Magma Pokemon in play, with the reason in hl
 HandlePowerSaver::
+	call HandleMarkOfAntiquity
+	ret c
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
@@ -3884,3 +3895,614 @@ CheckIfCanEvolveFromHand::
 .can_evolve
 	or a
 	ret
+
+; ---- wave 2, part 4: Pokemon-ex
+
+GigavoltEffect:
+	ldtx de, GigavoltCoinText
+	call TossCoin
+	jr nc, .tails
+	ld a, 30
+	farcall AddToDamage
+	ret
+.tails
+	farcall ParalysisEffect
+	ret
+
+Gigavolt_AIEffect:
+	ld a, (40 + 70) / 2
+	lb de, 40, 70
+	farcall SetExpectedAIDamage
+	ret
+
+DragonWave_DiscardEffect:
+	ld b, TYPE_ENERGY_WATER
+	call DiscardAttachedEnergyOfType
+	ld b, TYPE_ENERGY_LIGHTNING
+	jp DiscardAttachedEnergyOfType
+
+GiantTail_NoDamage50PercentEffect:
+	ldtx de, DamageCheckIfTailsNoDamageText
+	call TossCoin
+	ret c
+	xor a
+	farcall SetDefiniteDamage
+	farcall SetWasUnsuccessful
+	ret
+
+GiantTail_AIEffect:
+	ld a, 120 / 2
+	lb de, 0, 120
+	farcall SetExpectedAIDamage
+	ret
+
+KingdraHydrocannon_AIEffect:
+	call KingdraHydrocannon_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; +20 for each Water Energy that isn't needed to pay the cost (3 Colorless), up to 40
+KingdraHydrocannon_DamageBoostEffect:
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld e, a
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	sub 3
+	ret c
+	ret z
+	ld c, a
+	ld a, [wAttachedEnergies + WATER]
+	cp c
+	jr nc, .got_number
+	ld c, a
+.got_number
+	ld a, c
+	cp 2
+	jr c, .got_boost
+	ld a, 2
+.got_boost
+	add a
+	ret z
+	call ATimes10
+	farcall AddToDamage
+	ret
+
+FreezeLockEffect:
+	ldtx de, FreezeLockCoinText
+	call TossCoin
+	ret nc
+	ld a, SUBSTATUS2_FREEZE_LOCK
+	farcall ApplySubstatus2ToDefendingCard
+	ret
+
+; carry, with a message in hl, if Energy can't be attached from the hand to the turn
+; holder's Active Pokemon
+IsFreezeLocked::
+	ld a, DUELVARS_ARENA_CARD_SUBSTATUS2
+	call GetTurnDuelistVariable
+	cp SUBSTATUS2_FREEZE_LOCK
+	ldtx hl, CantAttachDueToFreezeLockText
+	scf
+	ret z
+	ccf
+	ret
+
+Tonnage_PlayerSelection:
+	ldtx hl, TonnageText
+	call YesOrNoMenuWithText
+	ld a, FALSE
+	jr c, .got_choice ; No
+	inc a ; TRUE
+.got_choice
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+; only to Knock Out the Defending Pokemon, and if Regirock ex survives
+Tonnage_AISelection:
+	xor a ; FALSE
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	cp 30 + 1
+	ret c
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 60 + 1
+	ret c
+	cp 80 + 1
+	ret nc
+	ld a, TRUE
+	ldh [hTemp_ffa0], a
+	ret
+
+Tonnage_DamageBoostEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z
+	ld a, 20
+	farcall AddToDamage
+	ret
+
+Tonnage_RecoilEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z
+	ld a, 30
+	jp DealRecoilDamageToSelf
+
+SpecialFormulaEffect:
+	ldtx de, SpecialFormulaCoinText
+	call TossCoin
+	jr nc, .tails
+	farcall SleepEffect
+	farcall PoisonEffect
+	ret
+.tails
+	farcall ConfusionEffect
+	ret
+
+; the computer shows its hand
+ShowHandToPlayer::
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_PLAYER
+	ret z
+	call CreateHandCardList
+	ret c ; no cards
+	bank1call InitAndDrawCardListScreenLayout_WithSelectCheckMenu
+	ldtx hl, HandShownText
+	ldtx de, DuelistHandText
+	bank1call SetCardListHeaderText
+.wait
+	bank1call DisplayCardList
+	jr nc, .wait
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	ret
+
+; Block Dust: carry, with a message in hl, if the opponent's Active Pokemon is Vileplume ex and
+; the card in wLoadedCard1 is a Trainer card other than a Supporter
+IsBlockDustActive::
+	ld a, [wLoadedCard1Type]
+	cp TYPE_TRAINER
+	jr nz, .no
+	ld a, [wLoadedCard1 + CARD_DATA_TRAINER_KIND]
+	cp TRAINER_SUPPORTER
+	jr z, .no
+	push de
+	call GetOpponentsActiveCardID
+	cp16 VILEPLUME_EX
+	pop de
+	jr nz, .no
+	call IsToxicGasActive
+	ccf
+	ldtx hl, CantPlayTrainersDueToBlockDustText
+	ret
+.no
+	or a
+	ret
+
+; output: de = ID of the opponent's Active Pokemon
+GetOpponentsActiveCardID:
+	call SwapTurn
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	jp SwapTurn
+
+; Mark of Antiquity: carry, with a message in hl, if the turn holder's Active Pokemon is Groudon ex,
+; Kyogre ex or Rayquaza ex, and the opponent's is Groudon ex or Kyogre ex (but not the same)
+HandleMarkOfAntiquity:
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld b, 1
+	cp16 GROUDON_EX
+	jr z, .check_opponent
+	inc b
+	cp16 KYOGRE_EX
+	jr z, .check_opponent
+	inc b
+	cp16 RAYQUAZA_EX
+	jr nz, .can_attack
+.check_opponent
+	push bc
+	call GetOpponentsActiveCardID
+	pop bc
+	ld c, 1
+	cp16 GROUDON_EX
+	jr z, .compare
+	inc c
+	cp16 KYOGRE_EX
+	jr nz, .can_attack
+.compare
+	ld a, b
+	cp c
+	jr z, .can_attack
+	call IsToxicGasActive
+	ccf
+	ldtx hl, UnableToAttackDueToMarkOfAntiquityText
+	ret
+.can_attack
+	or a
+	ret
+
+; carry if Conductivity of the turn holder's opponent is on
+IsConductivityActive:
+	call IsToxicGasActive
+	ccf
+	ret nc
+	call SwapTurn
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+	ld l, DUELVARS_ARENA_CARD
+.loop
+	ld a, [hli]
+	push hl
+	call GetCardIDFromDeckIndex
+	pop hl
+	cp16 AMPHAROS_EX
+	scf
+	jr z, .done
+	dec b
+	jr nz, .loop
+	or a
+.done
+	jp SwapTurn
+
+; an Energy card was attached from the hand to the Pokemon at [hTempPlayAreaLocation_ff9d].
+; carry if that Pokemon was Knocked Out
+HandleConductivity::
+	call IsConductivityActive
+	ret nc
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	or a
+	ret z
+	sub 10
+	ld [hl], a
+	push af
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	ldtx hl, ConductivityText
+	call DrawWideTextBox_WaitForInput
+	pop af
+	or a
+	ret nz
+	scf
+	ret
+
+; carry if the computer can't or shouldn't attach Energy to its Pokemon at
+; [hTempPlayAreaLocation_ff9d]
+AIShouldNotAttachEnergy::
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a ; cp PLAY_AREA_ARENA
+	call z, IsFreezeLocked
+	ret c
+	call IsConductivityActive
+	ret nc
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	cp 10 + 1
+	ret
+
+; ---- Kingdra ex's Genetic Memory: like Copy, with the attacks of the cards it evolved from
+
+; load attack e of the card with deck index d into wLoadedAttack. preserves de.
+; carry if it's empty or not an attack
+GeneticMemory_LoadAttack:
+	push de
+	call CopyAttackDataAndDamage_FromDeckIndex
+	pop de
+	ld hl, wLoadedAttackName
+	ld a, [hli]
+	or [hl]
+	scf
+	ret z
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	scf
+	ret z
+	or a
+	ret
+
+GeneticMemory_PlayerSelection:
+	farcall GeneticMemory_ChooseCard
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	ldh a, [hTempList]
+	cp $ff
+	scf
+	ret z ; cancelled
+	ld d, a
+	call GeneticMemory_ChooseAttack
+	ret c
+	push de
+	call GeneticMemory_LoadAttack
+	pop de
+	ldtx hl, CantUseThatAttackText
+	jr c, .cant_use
+	ld hl, wMetronomeSelectedAttack
+	ld [hl], d
+	inc hl
+	ld [hl], e
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_1
+	call TryExecuteEffectCommandFunction
+	jr c, .cant_use
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_2
+	call TryExecuteEffectCommandFunction
+	ret c
+
+; the other Game Boy loads the same attack
+	call SendAttackDataToLinkOpponent
+	ld a, OPPACTION_USE_METRONOME_ATTACK
+	call SetOppAction_SerialSendDuelData
+	ld hl, wMetronomeSelectedAttack
+	ld d, [hl]
+	inc hl
+	ld e, [hl]
+	ld c, 1 << METRONOME_OWN_CARD_F
+	call SerialSend8Bytes
+	ldh a, [hTempCardIndex_ff9f]
+	ld [wPlayerAttackingCardIndex], a
+	ld a, [wSelectedAttack]
+	ld [wPlayerAttackingAttackIndex], a
+	ld_var_var wPlayerAttackingCardID, wTempCardID_ccc2
+	or a
+	ret
+
+.cant_use
+	call DrawWideTextBox_WaitForInput
+	scf
+	ret
+
+; menu with the attacks of the card with deck index d. START shows the card.
+; output: d and e = card and attack, or carry if cancelled
+GeneticMemory_ChooseAttack:
+	xor a
+	ldh [hCurSelectionItem], a
+.start
+	push de
+; the menu is made for the Active Pokemon, so put this card there for a moment
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	ld e, [hl]
+	ld [hl], d
+	push de
+	bank1call PrintAndLoadAttacksToDuelTempList
+	pop de
+	push af
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	ld [hl], e
+	ldh a, [hCurSelectionItem]
+	ld hl, .menu_parameters
+	call InitializeMenuParameters
+	pop af
+	ld [wNumMenuItems], a
+	bank1call GetAttackMenuTopRow
+	ld [wMenuCursorYOffset], a
+	call EnableLCD
+	pop de
+.loop_input
+	push de
+	call DoFrame
+	pop de
+	ldh a, [hKeysPressed]
+	bit B_PAD_B, a
+	jr nz, .cancel
+	and PAD_START
+	jr nz, .open_page
+	push de
+	call HandleMenuInput
+	pop de
+	jr nc, .loop_input
+	cp MENU_CANCEL
+	jr z, .loop_input
+	ldh a, [hCurMenuItem]
+	add a
+	ld e, a
+	ld d, 0
+	ld hl, wDuelTempList
+	add hl, de
+	ld d, [hl]
+	inc hl
+	ld e, [hl]
+	call .Redraw
+	or a
+	ret
+.cancel
+	call .Redraw
+	scf
+	ret
+.open_page
+	push de
+	ldh a, [hCurMenuItem]
+	ldh [hCurSelectionItem], a
+	ld a, d
+	call LoadCardDataToBuffer1_FromDeckIndex
+	bank1call OpenAttackPage
+	call .Redraw
+	pop de
+	jr .start
+
+.Redraw
+	push de
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	pop de
+	ret
+
+.menu_parameters
+	db 1, 13 ; cursor x, cursor y
+	db 2 ; y displacement between items
+	db 2 ; number of items
+	db SYM_CURSOR_R ; cursor tile number
+	db SYM_SPACE ; tile behind cursor
+	dw NULL ; function pointer if non-0
+
+; find the card with stage b (BASIC or STAGE1) at c (CARD_LOCATION_*). preserves bc
+; output: carry and d = its deck index
+GeneticMemory_FindCard:
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	ld a, [hl]
+	cp c
+	jr nz, .next
+	ld a, l
+	push hl
+	push bc
+	call LoadCardDataToBuffer2_FromDeckIndex
+	pop bc
+	pop hl
+	ld a, [wLoadedCard2Type]
+	cp TYPE_ENERGY
+	jr nc, .next
+	ld a, [wLoadedCard2Stage]
+	cp b
+	jr nz, .next
+	ld d, l
+	scf
+	ret
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	or a
+	ret
+
+; input: a = PLAY_AREA_* of Kingdra ex
+; [wMetronomeSelectedAttack] = the attack that does the most damage. carry if there's none,
+; and then it's $ff. changes wLoadedAttack
+GeneticMemory_FindBestAttack:
+	or CARD_LOCATION_PLAY_AREA
+	ld c, a
+	ld b, BASIC
+	ld a, $ff
+	ld [wMetronomeSelectedAttack], a
+	xor a
+	ld [wMetronomeEnergyCost], a ; most damage + 1
+.loop_stages
+	call GeneticMemory_FindCard
+	jr nc, .next_stage
+	ld e, 0
+.loop_attacks
+	push bc
+	push de
+	call GeneticMemory_LoadAttack
+	jr c, .next_attack
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_1
+	call TryExecuteEffectCommandFunction
+	jr c, .next_attack
+	ld a, [wDamage]
+	ld [wAIMinDamage], a
+	ld [wAIMaxDamage], a
+	ld a, EFFECTCMDTYPE_AI
+	call TryExecuteEffectCommandFunction
+	pop de
+	push de
+	ld hl, wMetronomeEnergyCost
+	ld a, [wAIMaxDamage]
+	inc a
+	cp [hl]
+	jr c, .next_attack
+	jr z, .next_attack
+	ld [hl], a
+	ld hl, wMetronomeSelectedAttack
+	ld [hl], d
+	inc hl
+	ld [hl], e
+.next_attack
+	pop de
+	pop bc
+	inc e
+	ld a, e
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop_attacks
+.next_stage
+	inc b
+	ld a, b
+	cp STAGE1 + 1
+	jr c, .loop_stages
+	ld hl, wMetronomeEnergyCost
+	ld a, [hl]
+	ld [hl], 0
+	cp 1 ; carry if none
+	ret
+
+GeneticMemory_LoadBestAttack:
+	ld hl, wMetronomeSelectedAttack
+	ld d, [hl]
+	inc hl
+	ld e, [hl]
+	jp CopyAttackDataAndDamage_FromDeckIndex
+
+; the computer's estimate is that of the chosen attack
+GeneticMemory_AIEffect:
+	ldh a, [hTempCardIndex_ff9f]
+	ld d, a
+	ld a, [wSelectedAttack]
+	ld e, a
+	push de
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	call GeneticMemory_FindBestAttack
+	jr c, .none
+	call GeneticMemory_LoadBestAttack
+	ld a, [wDamage]
+	ld [wAIMinDamage], a
+	ld [wAIMaxDamage], a
+	ld a, EFFECTCMDTYPE_AI
+	call TryExecuteEffectCommandFunction
+	pop de
+	jp Copy_RestoreAttacker
+.none
+	pop de
+	jp CopyAttackDataAndDamage_FromDeckIndex
+
+; choose the attack, and what that attack asks for
+GeneticMemory_AISelection:
+	ldh a, [hTempCardIndex_ff9f]
+	ld d, a
+	ld a, [wSelectedAttack]
+	ld e, a
+	push de
+	xor a ; PLAY_AREA_ARENA
+	call GeneticMemory_FindBestAttack
+	jr c, .done
+	call GeneticMemory_LoadBestAttack
+	ld a, EFFECTCMDTYPE_AI_SELECTION
+	call TryExecuteEffectCommandFunction
+.done
+	pop de
+	jp Copy_RestoreAttacker
+
+; if the computer is about to use Genetic Memory, load the attack that it chose instead
+GeneticMemory_AILoadAttack:
+	ld hl, wLoadedAttackEffectCommands
+	ld a, [hli]
+	cp LOW(KingdraExGeneticMemoryEffectCommands)
+	ret nz
+	ld a, [hl]
+	cp HIGH(KingdraExGeneticMemoryEffectCommands)
+	ret nz
+	ld a, [wMetronomeSelectedAttack]
+	cp $ff
+	ret z
+	ldh a, [hTempCardIndex_ff9f]
+	ld d, a
+	ld a, [wSelectedAttack]
+	ld e, a
+	push de
+	call GeneticMemory_LoadBestAttack
+	pop de
+	jp Copy_RestoreAttacker

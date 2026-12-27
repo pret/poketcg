@@ -404,6 +404,7 @@ NoDamageOrEffectTextIDTable::
 	tx NoDamageOrEffectDueToNShieldText      ; NO_DAMAGE_OR_EFFECT_NSHIELD
 	tx NoEffectDueToProtectiveDustText       ; NO_EFFECT_PROTECTIVE_DUST
 	tx NoDamageOrEffectDueToSafeguardText    ; NO_DAMAGE_OR_EFFECT_SAFEGUARD
+	tx NoEffectDueToCrystalBodyText          ; NO_EFFECT_CRYSTAL_BODY
 
 ; return z if damage can be done to the defending Pokemon, going by wNoDamageOrEffect
 IsDamagePrevented::
@@ -411,6 +412,8 @@ IsDamagePrevented::
 	and $7f
 	ret z
 	cp NO_EFFECT_PROTECTIVE_DUST
+	ret z
+	cp NO_EFFECT_CRYSTAL_BODY
 	ret
 
 ; returns carry if Pokemon in turn holder's Play Area location in register a

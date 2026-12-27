@@ -1675,6 +1675,11 @@ IsCardEnergyOfType::
 HandleEnergyAttachedFromHand:
 	push af
 	farcall HandleNaturalCureAndRemedy
+	farcall HandleConductivity
+	jr nc, .not_knocked_out
+	pop af
+	jp HandleDestinyBondAndBetweenTurnKnockOuts
+.not_knocked_out
 	pop af
 	call GetCardIDFromDeckIndex
 	cp16 WARP_ENERGY
@@ -6968,9 +6973,12 @@ OppAction_UseMetronomeAttack:
 .asm_6b56
 	call SerialRecv8Bytes
 	push bc
-	call SwapTurn
+	bit METRONOME_OWN_CARD_F, c
+	push af
+	call z, SwapTurn
 	call CopyAttackDataAndDamage_FromDeckIndex
-	call SwapTurn
+	pop af
+	call z, SwapTurn
 	ldh a, [hTempCardIndex_ff9f]
 	ld [wPlayerAttackingCardIndex], a
 	ld a, [wSelectedAttack]
@@ -6979,6 +6987,7 @@ OppAction_UseMetronomeAttack:
 	call UpdateArenaCardIDsAndClearTwoTurnDuelVars
 	pop bc
 	ld a, c
+	and $ff ^ (1 << METRONOME_OWN_CARD_F)
 	ld [wMetronomeEnergyCost], a
 	ret
 
@@ -8103,6 +8112,8 @@ GetLoadedCard1TrainerKind:
 ; be played now: the turn holder already played one this turn, or it's the first turn of the duel.
 ; or if it's a Stadium, and the turn holder already played one this turn.
 CheckCantPlaySupporter::
+	farcall IsBlockDustActive
+	ret c
 	call GetLoadedCard1TrainerKind
 	cp TRAINER_STADIUM
 	jr nz, .not_stadium
@@ -9399,6 +9410,8 @@ HandleHealingPokeBodies:
 	jr z, .has_body
 	cp16 LOMBRE_LV24
 	jr z, .has_body
+	cp16 REGIROCK_EX
+	jr z, .has_body
 	cp16 ROOT_FOSSIL
 .has_body
 	pop de
@@ -9428,6 +9441,9 @@ HandleHealingPokeBodies:
 	call GetCardIDFromDeckIndex
 	pop hl
 	cp16 ROOT_FOSSIL
+	jr z, .got_text
+	ldtx hl, HealingStoneHealText
+	cp16 REGIROCK_EX
 	jr z, .got_text
 	call LoadCardDataToBuffer2_FromCardID
 	ld a, [wLoadedCard2Name]

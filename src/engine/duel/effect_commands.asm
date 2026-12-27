@@ -2090,3 +2090,69 @@ WigglytuffExDoTheWaveEffectCommands:
 	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, DoTheWave_DamageBoostEffect
 	far_effect3 EFFECTCMDTYPE_AI, DoTheWave_AIEffect
 	db  $00
+
+AmpharosExGigavoltEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, GigavoltEffect
+	far_effect3 EFFECTCMDTYPE_AI, Gigavolt_AIEffect
+	db  $00
+
+DragoniteExCallForPowerEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, CallForPower_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, CallForPowerEffect
+	db  $00
+
+DragoniteExDragonWaveEffectCommands:
+	far_effect3 EFFECTCMDTYPE_DISCARD_ENERGY, DragonWave_DiscardEffect
+	db  $00
+
+DragoniteExGiantTailEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, GiantTail_NoDamage50PercentEffect
+	far_effect3 EFFECTCMDTYPE_AI, GiantTail_AIEffect
+	db  $00
+
+KingdraExGeneticMemoryEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, GeneticMemory_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, GeneticMemory_AISelection
+	far_effect3 EFFECTCMDTYPE_AI, GeneticMemory_AIEffect
+	db  $00
+
+KingdraExHydrocannonEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, KingdraHydrocannon_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, KingdraHydrocannon_AIEffect
+	db  $00
+
+GroudonExCrushingMantleEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, CrushingMantle_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, CrushingMantle_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, CrushingMantle_AISelection
+	db  $00
+
+KyogreExWaterArrowEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, WaterArrow20_ArenaDamageEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, WaterArrow20_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, WaterArrow20_AISelection
+	far_effect EFFECTCMDTYPE_AI, WaterArrow20_AIEffect
+	db  $00
+
+KyogreExSuperTidalWaveEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, SuperTidalWave_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, SuperTidalWave_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, SuperTidalWave_ShuffleEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, SuperTidalWave_AISelection
+	db  $00
+
+RegiceExFreezeLockEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, FreezeLockEffect
+	db  $00
+
+RegirockExTonnageEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, Tonnage_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, Tonnage_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, Tonnage_RecoilEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, Tonnage_AISelection
+	db  $00
+
+VileplumeExSpecialFormulaEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SpecialFormulaEffect
+	db  $00

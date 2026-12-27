@@ -350,6 +350,14 @@
 	const NINETALES_EX                  ; $15d
 	const REGISTEEL_EX                  ; $15e
 	const WIGGLYTUFF_EX                 ; $15f
+	const AMPHAROS_EX                   ; $160
+	const DRAGONITE_EX                  ; $161
+	const KINGDRA_EX                    ; $162
+	const GROUDON_EX                    ; $163
+	const KYOGRE_EX                     ; $164
+	const REGICE_EX                     ; $165
+	const REGIROCK_EX                   ; $166
+	const VILEPLUME_EX                  ; $167
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery

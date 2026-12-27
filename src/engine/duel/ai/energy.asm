@@ -177,6 +177,9 @@ AIProcessEnergyCards:
 	call AIEncourage
 
 .check_if_active
+	farcall AIShouldNotAttachEnergy
+	ld a, $ff
+	call c, AIDiscourage
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	or a
 	jr nz, .bench
@@ -1085,6 +1088,9 @@ AITryToPlayMagmaEnergy:
 
 ; attach the Energy card [hTemp_ffa0] to the arena Pokemon
 AIAttachEnergyToArenaPokemon:
+	farcall IsFreezeLocked
+	ccf
+	ret nc
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ffa1], a
 	ld a, OPPACTION_PLAY_ENERGY
