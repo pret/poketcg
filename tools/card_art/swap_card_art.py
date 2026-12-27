@@ -5,10 +5,15 @@
     python tools/card_art/swap_card_art.py                      all cards in card_art.csv
     python tools/card_art/swap_card_art.py --only aron lairon
     python tools/card_art/swap_card_art.py --convert in.jpg aron.png
+    python tools/card_art/swap_card_art.py --full               full color, full size
 
 Downloads each card once through cardart.py (kept in art-cache/, which git ignores), clips the art,
 converts it to the game's format (64x48, 4 Game Boy Color colors, light to dark)
 and writes it over the file of the same name in src/gfx/cards/.
+
+With --full the game isn't touched: the clipped art is saved in full color and at the largest size the
+site has, under the same file names as src/gfx/cards/, in tools/card_art/full-art/ (git ignores it too).
+Art that is already there is skipped, so you can stop and carry on later. Delete a file to get it again.
 
 The art belongs to The Pokemon Company and its partners: keep the result on your
 own computer, and don't commit or push it. Undo with:  git checkout -- src/gfx/cards
@@ -85,7 +90,19 @@ def set_slug(name):
     return cardart.slug(name.replace("&", " and "))
 
 
-def fetch(row, web, cache, opts):
+def card_image(card, web, large):
+    """Download the card's picture: the page's own, or the biggest it offers."""
+    if large and card.large and card.large != card.image:
+        try:
+            img = cardart.load_image(web.get(card.large).content)
+            if 0.65 < img.width / img.height < 0.78:    # a card, not a banner or a logo
+                return img
+        except cardart.CardArtError:
+            pass
+    return cardart.load_image(web.get(card.image).content)
+
+
+def fetch(row, web, cache, opts, large=False):
     """Return the clipped art for one card, downloading the card if needed."""
     saved = cache / f"{row['file']}.png"
     if saved.exists():
@@ -98,12 +115,14 @@ def fetch(row, web, cache, opts):
     card = cardart.parse_card_page(web.get(links[0]).text, links[0])
     if not card:
         raise cardart.CardArtError(f"found no card on {links[0]}")
-    img = cardart.load_image(web.get(card.image).content)
+    img = card_image(card, web, large)
     opts = argparse.Namespace(**{**vars(opts), "layout": row.get("layout") or "auto"})
     layout, box = cardart.choose_box(img, card, opts)
     art = cardart.render(img, box, opts)
-    cache.mkdir(exist_ok=True)
-    art.save(saved)
+    cache.mkdir(parents=True, exist_ok=True)
+    part = saved.with_suffix(".part")     # so that stopping halfway leaves no broken file
+    art.save(part, "PNG")
+    part.replace(saved)
     return art
 
 
@@ -114,6 +133,8 @@ def main():
     p.add_argument("--only", nargs="+", metavar="FILE", help="just these art files, e.g. aron lairon")
     p.add_argument("--list", type=Path, default=HERE / "card_art.csv", help="card list (default: card_art.csv)")
     p.add_argument("--cache", type=Path, default=HERE / "art-cache", help="folder for downloaded art")
+    p.add_argument("--full", nargs="?", type=Path, const=HERE / "full-art", metavar="FOLDER",
+                   help="save full color, full size art in FOLDER instead (default: full-art/ here)")
     p.add_argument("--convert", nargs=2, metavar=("IN", "OUT"), help="convert one picture and stop")
     p.add_argument("--dither", type=float, default=0.5, help="0 is flat color, 1 is strong (default: 0.5)")
     a = p.parse_args()
@@ -134,6 +155,9 @@ def main():
             p.error("not in the card list: " + ", ".join(sorted(unknown)))
         rows = [r for r in rows if r["file"] in a.only]
 
+    if a.full and a.full.resolve() == cards.resolve():
+        p.error("--full can't write into src/gfx/cards: the game needs its own small pictures there")
+
     web = cardart.Web(1.5)
     opts = cardart.build_parser().parse_args(["-"])
     badge = a.repo / "tools/add_ex_badge.py"
@@ -142,6 +166,17 @@ def main():
         target = cards / f"{row['file']}.png"
         if not target.exists():
             print(f"  {row['file']}: not in this branch, skipped")
+            continue
+        if a.full:
+            try:
+                had = (a.full / target.name).exists()
+                art = fetch(row, web, a.full, opts, large=True)
+            except (cardart.CardArtError, OSError) as e:
+                failed.append(row["file"])
+                print(f"  {row['file']}: {e}", file=sys.stderr)
+                continue
+            done += 1
+            print(f"  {target.name}  {art.width}x{art.height}" + ("  (already there)" if had else f"  ({row['name']}, {row['set']} {row['number']})"))
             continue
         try:
             art = convert(fetch(row, web, a.cache, opts), float(row["focus"]), a.dither)
@@ -154,7 +189,7 @@ def main():
             continue
         done += 1
         print(f"  {target.name}  ({row['name']}, {row['set']} {row['number']})")
-    print(f"{done} replaced, {len(failed)} failed" + (": " + " ".join(failed) if failed else ""))
+    print(f"{done} {'in ' + str(a.full) if a.full else 'replaced'}, {len(failed)} failed" + (": " + " ".join(failed) if failed else ""))
     sys.exit(bool(failed))
 
 

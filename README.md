@@ -410,6 +410,9 @@ It downloads each card listed in `tools/card_art/card_art.csv` (every card excep
 ours to share, so keep it on your computer: **don't commit or push it**, because this repo is
 public. `git checkout -- src/gfx/cards` puts the placeholders back.
 
+Add `--full` to get the same art in full color and at the largest size the site has instead. It goes in
+`tools/card_art/full-art/`, with the same file names as `src/gfx/cards/`. The game isn't changed, and git ignores that folder.
+
 Differences from the printed cards:
 
 - Effects that let a player pick a type (Conversion and Shift) only offer the original six.
