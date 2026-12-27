@@ -28,7 +28,6 @@ AIDecidePlayPokemonCard:
 
 	ld a, 130
 	ld [wAIScore], a
-	call AIDecidePlayLegendaryBirds
 
 ; if Play Area has more than 4 Pokémon, decrease AI score
 ; else, increase AI score
@@ -114,12 +113,7 @@ AIDecideEvolution:
 	jp z, .done
 	ld [wTempAIPokemonCard], a
 
-; check if Prehistoric Power is active
-; and if so, skip to next card in hand
 	push hl
-	call IsPrehistoricPowerActive
-	jp c, .done_hand_card
-
 ; load evolution data to buffer1
 ; skip if it's not a Pokémon card
 ; and if it's a basic stage card
@@ -155,7 +149,6 @@ AIDecideEvolution:
 	ldh [hTempPlayAreaLocation_ff9d], a
 	ld a, $80
 	ld [wAIScore], a
-	call AIDecideSpecialEvolutions
 
 ; check if the card can use any attacks
 ; and if any of those attacks can KO
@@ -247,20 +240,12 @@ AIDecideEvolution:
 .check_defending_can_ko_evolution
 	ld a, [wTempAI]
 	or a
-	jr nz, .check_mr_mime
+	jr nz, .check_defending_can_ko
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
 	call CheckIfDefendingPokemonCanKnockOut
-	jr nc, .check_mr_mime
+	jr nc, .check_defending_can_ko
 	ld a, 5
-	call AIDiscourage
-
-; if evolution can't damage player's Mr Mime, lower AI score
-.check_mr_mime
-	ld a, [wTempAI]
-	call CheckDamageToMrMime
-	jr c, .check_defending_can_ko
-	ld a, 20
 	call AIDiscourage
 
 ; if defending Pokémon can KO current card, raise AI score
@@ -313,50 +298,34 @@ AIDecideEvolution:
 	ld e, a
 	call GetCardDamageAndMaxHP
 	or a
-	jr z, .check_mysterious_fossil
+	jr z, .check_fossil
 	srl a
 	srl a
 	call ConvertHPToDamageCounters_Bank5
 	call AIDiscourage
 
-; if is Mysterious Fossil or
+; if is a Fossil or
 ; wLoadedCard1AIInfo is AI_INFO_ENCOURAGE_EVO,
 ; raise AI score
-.check_mysterious_fossil
+.check_fossil
 	ld a, [wTempAI]
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
-	cp16_var wLoadedCard1ID, MYSTERIOUS_FOSSIL
-	jr z, .mysterious_fossil
+	ld_de_var wLoadedCard1ID
+	call IsFossilCardID
+	jr z, .fossil
 	ld a, [wLoadedCard1AIInfo]
 	; bug, should mask out HAS_EVOLUTION flag first
 	cp AI_INFO_ENCOURAGE_EVO
-	jr nz, .pikachu_deck
+	jr nz, .check_score
 	ld a, 2
 	call AIEncourage
-	jr .pikachu_deck
+	jr .check_score
 
-.mysterious_fossil
+.fossil
 	ld a, 5
 	call AIEncourage
-
-; in Pikachu Deck, decrease AI score for evolving Pikachu
-.pikachu_deck
-	ld a, [wOpponentDeckID]
-	cp PIKACHU_DECK_ID
-	jr nz, .check_score
-	cp16_var wLoadedCard1ID, PIKACHU_LV12
-	jr z, .pikachu
-	cp16_var wLoadedCard1ID, PIKACHU_LV14
-	jr z, .pikachu
-	cp16_var wLoadedCard1ID, PIKACHU_LV16
-	jr z, .pikachu
-	cp16_var wLoadedCard1ID, PIKACHU_ALT_LV16
-	jr nz, .check_score
-.pikachu
-	ld a, 3
-	call AIDiscourage
 
 ; if AI score >= 133, go through with the evolution
 .check_score
@@ -382,237 +351,4 @@ AIDecideEvolution:
 	jp .next_hand_card
 .done
 	or a
-	ret
-
-; determine AI score for evolving
-; Combusken, Magikarp, Dragonair and Grimer
-; in certain decks
-AIDecideSpecialEvolutions:
-; check if deck applies
-	ld a, [wOpponentDeckID]
-	cp LEGENDARY_DRAGONITE_DECK_ID
-	jr z, .legendary_dragonite
-	cp INVINCIBLE_RONALD_DECK_ID
-	jr z, .invincible_ronald
-	cp LEGENDARY_RONALD_DECK_ID
-	jr z, .legendary_ronald
-	ret
-
-.legendary_dragonite
-	cp16_var wLoadedCard2ID, COMBUSKEN
-	jr z, .charmeleon
-	cp16_var wLoadedCard2ID, MAGIKARP
-	jr z, .magikarp
-	cp16_var wLoadedCard2ID, DRAGONAIR
-	jr z, .dragonair
-	ret
-
-; check if number of energy cards attached to Combusken are at least 3
-; and if adding the energy cards in hand makes at least 6 energy cards
-.charmeleon
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	ld e, a
-	call CountNumberOfEnergyCardsAttached
-	cp 3
-	jr c, .not_enough_energy
-	push af
-	farcall CountOppEnergyCardsInHand
-	pop bc
-	add b
-	cp 6
-	jr c, .not_enough_energy
-	ld a, 3
-	call AIEncourage
-	ret
-.not_enough_energy
-	ld a, 10
-	call AIDiscourage
-	ret
-
-; check if Magikarp is not the active card
-; and has at least 2 energy cards attached
-.magikarp
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	or a ; active card
-	ret z
-	ld e, a
-	call CountNumberOfEnergyCardsAttached
-	cp 2
-	ret c
-	ld a, 3
-	call AIEncourage
-	ret
-
-.invincible_ronald
-	cp16_var wLoadedCard2ID, GRIMER
-	jr z, .grimer
-	ret
-
-; check if Grimer is not active card
-.grimer
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	or a ; active card
-	ret z
-	ld a, 10
-	call AIEncourage
-	ret
-
-.legendary_ronald
-	cp16_var wLoadedCard2ID, DRAGONAIR
-	jr z, .dragonair
-	ret
-
-.dragonair
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	or a ; active card
-	jr z, .is_active
-
-; if Dragonair is benched, check all Pokémon in Play Area
-; and sum all the damage in HP of all cards
-; if this result is >= 70, check if there's
-; a Muk in any duelist's Play Area
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld b, a
-	ld c, 0
-.loop
-	dec b
-	ld e, b
-	push bc
-	call GetCardDamageAndMaxHP
-	pop bc
-	add c
-	ld c, a
-	ld a, b
-	or a
-	jr nz, .loop
-	ld a, 70
-	cp c
-	jr c, .check_muk
-.lower_score
-	ld a, 10
-	call AIDiscourage
-	ret
-
-; if there's no Muk, raise score
-.check_muk
-	call IsToxicGasActive
-	jr c, .lower_score
-	ld a, 10
-	call AIEncourage
-	ret
-
-; if Dragonair is active, check its damage in HP
-; if this result is >= 50,
-; and if at least 3 energy cards attached,
-; check if there's a Muk in any duelist's Play Area
-.is_active
-	ld e, 0
-	call GetCardDamageAndMaxHP
-	cp 50
-	jr c, .lower_score
-	ld e, PLAY_AREA_ARENA
-	call GetPlayAreaCardAttachedEnergies
-	ld a, [wTotalAttachedEnergies]
-	cp 3
-	jr c, .lower_score
-	jr .check_muk
-
-; determine AI score for the legendary cards
-; Moltres, Zapdos and Articuno
-AIDecidePlayLegendaryBirds:
-; check if deck applies
-	ld a, [wOpponentDeckID]
-	cp LEGENDARY_ZAPDOS_DECK_ID
-	jr z, .begin
-	cp LEGENDARY_ARTICUNO_DECK_ID
-	jr z, .begin
-	cp LEGENDARY_RONALD_DECK_ID
-	jr z, .begin
-	ret
-
-; check if card applies
-.begin
-	cp16_var wLoadedCard1ID, ARTICUNO_LV37
-	jr z, .articuno
-	cp16_var wLoadedCard1ID, MOLTRES_LV37
-	jr z, .moltres
-	cp16_var wLoadedCard1ID, ZAPDOS_LV68
-	jr z, .zapdos
-	ret
-
-.articuno
-	; exit if not enough Pokemon in Play Area
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	cp 2
-	ret c
-
-	call CheckIfActiveCardCanKnockOut
-	jr c, .subtract
-	call CanArenaCardUseNonResidualAttack
-	jr nc, .subtract
-	call AIDecideWhetherToRetreat
-	jr c, .subtract
-
-	; checks for player's active card status
-	ld a, DUELVARS_ARENA_CARD_STATUS
-	call GetNonTurnDuelistVariable
-	and CNF_SLP_PRZ
-	or a
-	jr nz, .subtract
-
-	; checks for player's Pokemon Power
-	call SwapTurn
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	ld d, a
-	ld e, FIRST_ATTACK_OR_PKMN_POWER
-	call CopyAttackDataAndDamage_FromDeckIndex
-	call SwapTurn
-	ld a, [wLoadedAttackCategory]
-	cp POKEMON_POWER
-	jr z, .check_muk_and_snorlax
-
-	; return if no space on the bench
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	cp MAX_BENCH_POKEMON
-	jr c, .check_muk_and_snorlax
-	ret
-
-.check_muk_and_snorlax
-	; checks for Muk in both Play Areas
-	call IsToxicGasActive
-	jr c, .subtract
-	; checks if player's active card is Snorlax
-	ld a, DUELVARS_ARENA_CARD
-	call GetNonTurnDuelistVariable
-	call SwapTurn
-	call GetCardIDFromDeckIndex
-	call SwapTurn
-	cp16 SNORLAX
-	jr z, .subtract
-
-; add
-	ld a, 70
-	call AIEncourage
-	ret
-.subtract
-	ld a, 100
-	call AIDiscourage
-	ret
-
-.moltres
-	; checks if there's enough cards in deck
-	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
-	call GetTurnDuelistVariable
-	cp 56 ; max number of cards not in deck to activate
-	jr nc, .subtract
-	ret
-
-.zapdos
-	; checks for Muk in both Play Areas
-	call IsToxicGasActive
-	jr c, .subtract
 	ret

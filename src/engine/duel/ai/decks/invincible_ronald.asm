@@ -15,7 +15,7 @@ AIActionTable_InvincibleRonald:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,40 +32,36 @@ AIActionTable_InvincibleRonald:
 	ret
 
 .list_arena
-	dw KANGASKHAN
-	dw MAGMAR_LV31
-	dw CHANSEY
-	dw ARON
-	dw SCYTHER
-	dw GRIMER
+	dw MAWILE
+	dw HITMONCHAN_EX
+	dw ONIX
+	dw ARON_LV12
+	dw ARON_LV13
 	dw NULL
 
 .list_bench
-	dw GRIMER
-	dw SCYTHER
-	dw ARON
-	dw CHANSEY
-	dw MAGMAR_LV31
-	dw KANGASKHAN
+	dw ARON_LV12
+	dw ARON_LV13
+	dw ONIX
+	dw MAWILE
+	dw HITMONCHAN_EX
 	dw NULL
 
-.list_retreat
-	ai_retreat GRIMER, -1
-	dw NULL
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy GRIMER,         1, -1
-	ai_energy MUK,            3, -1
-	ai_energy SCYTHER,        4, +1
-	ai_energy MAGMAR_LV31,    2, +0
-	ai_energy ARON,        2, +0
-	ai_energy LAIRON,       4, +0
-	ai_energy CHANSEY,        4, +0
-	ai_energy KANGASKHAN,     4, -1
+	ai_energy ARON_LV12,     5, +0
+	ai_energy ARON_LV13,     5, +0
+	ai_energy LAIRON_LV32,   5, +0
+	ai_energy AGGRON_EX,     5, +0
+	ai_energy ONIX,          4, +0
+	ai_energy STEELIX,       4, +0
+	ai_energy MAWILE,        2, +0
+	ai_energy HITMONCHAN_EX, 3, +0
 	dw NULL
 
 .list_prize
-	dw GAMBLER
+	dw AGGRON_EX
+	dw STEELIX
 	dw NULL
 
 .store_list_pointers
@@ -73,6 +69,5 @@ AIActionTable_InvincibleRonald:
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
 	ret

@@ -1,24 +1,4 @@
 ; moved here from text1.asm to make room for the new text offsets
-IfHeadPlus10IfTails10ToYourselfText:
-	text "If Heads, + 10 damage!"
-	line "If Tails, +10 damage to yourself!"
-	done
-
-DamageToOppBenchIfHeadsDamageToYoursIfTailsText:
-	text "10 damage to opponent's Bench if"
-	line "Heads, damage to yours if Tails."
-	done
-
-IfHeadsChangeOpponentsActivePokemonText:
-	text "If Heads, change opponent's"
-	line "Active Pokémon."
-	done
-
-IfHeadsHealIsSuccessfulText:
-	text "If Heads,"
-	line "Heal is successful."
-	done
-
 IfTailsDamageToYourselfTooText:
 	text "If Tails, <RAMNUM> damage"
 	line "to yourself, too."
@@ -32,16 +12,6 @@ SuccessCheckIfHeadsAttackIsSuccessfulText:
 TrainerCardSuccessCheckText:
 	text "Trainer card success check!"
 	line "If Heads, you're successful!"
-	done
-
-CardCheckIfHeads8CardsIfTails1CardText:
-	text "Card check!"
-	line "If Heads, 8 cards! If Tails, 1 card!"
-	done
-
-IfHeadsNoDamageNextTurnText:
-	text "If Heads, you will not receive"
-	line "damage during opponent's next turn!"
 	done
 
 UnusedText00f2: ; Unused
@@ -60,115 +30,52 @@ DamageCheckIfHeadsXDamageText:
 
 ; ---- text added by this hack ----
 
-RazorEdgeName:
-	text "Razor Edge"
+OranBerryName:
+	text "Oran Berry"
 	done
 
-FetchStickName:
-	text "Fetch Stick"
+OranBerryDescription:
+	text "POKéMON TOOL (one per Pokémon)"
+	line "Between turns, if the Pokémon this"
+	line "is attached to has at least 2 damage"
+	line "counters, remove 2 of them. Then"
+	line "discard Oran Berry."
 	done
 
-FlameDashName:
-	text "Flame Dash"
+ProfessorBirchName:
+	text "Professor Birch"
 	done
 
-SeaLullabyName:
-	text "Sea Lullaby"
-	done
-
-TidalWaveName:
-	text "Tidal Wave"
-	done
-
-StaticSparkName:
-	text "Static Spark"
-	done
-
-StoneGripName:
-	text "Stone Grip"
-	done
-
-CaveInName:
-	text "Cave-in"
-	done
-
-DrowsyHazeName:
-	text "Drowsy Haze"
-	done
-
-DreamNibbleName:
-	text "Dream Nibble"
-	done
-
-CuriousSniffName:
-	text "Curious Sniff"
-	done
-
-PlayfulPounceName:
-	text "Playful Pounce"
-	done
-
-ContagiousYawnName:
-	text "Contagious Yawn"
-	done
-
-BellyFlopName:
-	text "Belly Flop"
-	done
-
-RazorEdgeDescription:
-	text "Flip a coin. If heads, this attack"
-	line "does 20 damage plus 10 more damage;"
-	line "if tails, this attack does 20 damage."
-	done
-
-DrawACardDescription:
-	text "Draw a card."
-	done
-
-DreamNibbleDescription:
-	text "If this attack damages the"
-	line "Defending Pokémon, remove 1 damage"
-	line "counter from this Pokémon."
-	done
-
-FieldMedicName:
-	text "Field Medic"
-	done
-
-FieldMedicDescription:
-	text "Remove 1 damage counter from each"
-	line "of your Pokémon that has any."
-	done
-
-CarePackageName:
-	text "Care Package"
-	done
-
-CarePackageDescription:
-	text "Draw cards until you have 5 cards"
+ProfessorBirchDescription:
+	text "SUPPORTER (one per turn)"
+	line "Draw cards until you have 6 cards"
 	line "in your hand."
 	done
 
-LuckyCoinsName:
-	text "Lucky Coins"
+DesertRuinsName:
+	text "Desert Ruins"
 	done
 
-LuckyCoinsDescription:
-	text "Flip 3 coins. For each heads,"
-	line "draw a card."
+DesertRuinsDescription:
+	text "STADIUM (one per turn)"
+	line "Stays in play until another Stadium"
+	line "comes into play. Between turns, each"
+	line "player puts 1 damage counter on his"
+	line "or her Pokémon-ex that have a"
+	line "maximum HP of at least 100."
 	done
 
-FreshStartName:
-	text "Fresh Start"
+ProfessorOaksResearchName:
+	text "Prof. Oak's Research"
 	done
 
-FreshStartDescription:
-	text "Shuffle your hand into your deck,"
+ProfessorOaksResearchDescription:
+	text "SUPPORTER (one per turn)"
+	line "Shuffle your hand into your deck,"
 	line "then draw 5 cards."
 	done
 
-LuckyCoinsTossText:
+LuckyCoinsTossText: ; Unused
 	text "Card check!"
 	line "Draw 1 card for each Heads!"
 	done
@@ -255,8 +162,8 @@ FirestarterDescription:
 	line "attack), you may attach 1 <FIRE> Energy"
 	line "card from your discard pile to 1 of"
 	line "your Benched Pokémon. This power"
-	line "can't be used if Blaziken is Asleep,"
-	line "Confused, or Paralyzed."
+	line "can't be used if Blaziken is"
+	line "affected by a Special Condition."
 	done
 
 FireStreamName:
@@ -294,8 +201,8 @@ WaterCallDescription:
 	line "attack), you may attach 1 <WATER> Energy"
 	line "card from your hand to your Active"
 	line "Pokémon. This power can't be used"
-	line "if Swampert is Asleep, Confused, or"
-	line "Paralyzed."
+	line "if Swampert is affected by a"
+	line "Special Condition."
 	done
 
 HypnoSplashName:
@@ -345,8 +252,8 @@ PsyShadowDescription:
 
 PsyShadowDescriptionCont:
 	text "This power can't be used if"
-	line "Gardevoir is Asleep, Confused, or"
-	line "Paralyzed."
+	line "Gardevoir is affected by a Special"
+	line "Condition."
 	done
 
 EnergyBurstName:
@@ -502,8 +409,8 @@ LazyName:
 
 LazyDescription:
 	text "As long as Slaking is your Active"
-	line "Pokémon, your opponent can't choose"
-	line "to use any Pokémon Powers."
+	line "Pokémon, your opponent's Pokémon"
+	line "can't use any Poké-Powers."
 	done
 
 CriticalMoveName:
@@ -575,8 +482,8 @@ EnergyDrawDescription:
 	line "attack), you may discard 1 Energy"
 	line "card from your hand. Then draw 3"
 	line "cards. This power can't be used if"
-	line "Delcatty is Asleep, Confused, or"
-	line "Paralyzed."
+	line "Delcatty is affected by a Special"
+	line "Condition."
 	done
 
 MaxEnergySourceName:
@@ -862,21 +769,16 @@ MetalEnergyName:
 	done
 
 MetalEnergyDescription:
-	text "Damage done by attacks to the"
-	line "Pokémon this card is attached to"
-	line "is reduced by 10 (after applying"
-	line "Weakness and Resistance), if it's"
-	line "a <METAL> Pokémon. Provides <METAL> Energy."
-	line "(Doesn't count as a basic Energy"
-	line "card.)"
+	text "Provides <METAL> Energy. Attacks do"
+	line "10 less damage to the Pokémon"
+	line "this card is attached to (after"
+	line "Weakness and Resistance)."
+	line "(Only works on <METAL> Pokémon.)"
+	line "(Not a basic Energy card.)"
 	done
 
 MetalPokemonText:
 	text "Metal Pokémon"
-	done
-
-MetalSymbolText:
-	textfw "<METAL>"
 	done
 
 SurpriseAttackName:
@@ -1040,10 +942,10 @@ DriveOffDescription:
 	text "Once during your turn (before your"
 	line "attack), if Swellow is your Active"
 	line "Pokémon, you may have your opponent"
-	line "switch the Defending Pokémon with a"
-	line "Benched Pokémon of their choice."
-	line "This power can't be used if Swellow"
-	line "is Asleep, Confused, or Paralyzed."
+	line "switch the Defending Pokémon with 1"
+	line "of his or her Benched Pokémon. This"
+	line "power can't be used if Swellow is"
+	line "affected by a Special Condition."
 	done
 
 SwallowName:
@@ -1168,7 +1070,7 @@ BeckonName:
 
 RainDishHealText:
 	text "Rain Dish removed 1 damage counter"
-	line "from Ludicolo."
+	line "from <RAMTEXT>."
 	done
 
 ChooseOpponentsPokemonToDamageText:
@@ -1281,21 +1183,17 @@ DarknessEnergyName:
 	done
 
 DarknessEnergyDescription:
-	text "If the <DARKNESS> Pokémon this card is"
-	line "attached to attacks, the attack"
-	line "does 10 more damage to the Active"
-	line "Pokémon (before applying Weakness"
-	line "and Resistance). Provides <DARKNESS>"
-	line "Energy. (Doesn't count as a basic"
-	line "Energy card.)"
+	text "Provides <DARKNESS> Energy. Attacks by"
+	line "the Pokémon this card is attached"
+	line "to do 10 more damage to the Active"
+	line "Pokémon (before Weakness and"
+	line "Resistance)."
+	line "(Only works on <DARKNESS> Pokémon.)"
+	line "(Not a basic Energy card.)"
 	done
 
 DarknessPokemonText:
 	text "Darkness Pokémon"
-	done
-
-DarknessSymbolText:
-	textfw "<DARKNESS>"
 	done
 
 PokemonExRuleDescription:
@@ -1583,4 +1481,204 @@ ExtraPoisonDescription:
 	text "If the Defending Pokémon is"
 	line "Pokémon-ex, the Defending Pokémon"
 	line "is now Asleep and Poisoned."
+	done
+
+NoDrawOnFirstTurnText:
+	text "You go first, so you don't"
+	line "draw a card this turn."
+	done
+
+DrawExtraCardsForMulligansText:
+	text "Opponent redrew. Draw <RAMNUM> card(s)?"
+	done
+
+NoSupporterOnFirstTurnText:
+	text "Whoever goes first can't play a"
+	line "Supporter on their first turn."
+	done
+
+OneSupporterPerTurnText:
+	text "You already played a Supporter"
+	line "this turn."
+	done
+
+AllPokemonHaveToolText:
+	text "All of your Pokémon already"
+	line "have a Pokémon Tool."
+	done
+
+ChoosePokemonToAttachToolToText:
+	text "Choose a Pokémon to attach"
+	line "the Pokémon Tool to."
+	done
+
+AlreadyHasToolText:
+	text "That Pokémon already has"
+	line "a Pokémon Tool."
+	done
+
+OranBerryHealText:
+	text "Oran Berry removed"
+	line "2 damage counters!"
+	done
+
+OneStadiumPerTurnText:
+	text "You already played a Stadium"
+	line "this turn."
+	done
+
+StadiumInPlayText:
+	text "Stadium"
+	done
+
+DesertRuinsText:
+	text "Desert Ruins put a damage counter"
+	line "on each Pokémon-ex with 100+ HP."
+	done
+
+RainbowEnergyName:
+	text "Rainbow Energy"
+	done
+
+RainbowEnergyDescription:
+	text "Provides every type of Energy, but"
+	line "only 1 Energy at a time. When you"
+	line "attach it from your hand, put 1"
+	line "damage counter on that Pokémon."
+	line "Doesn't count as basic Energy."
+	done
+
+RainbowEnergyDamageText:
+	text "Rainbow Energy put a damage"
+	line "counter on the Pokémon."
+	done
+
+PokeBodyText:
+	text "Poké-Body"
+	done
+
+HavePokeBodyText:
+	text "<RAMTEXT> has a"
+	line "Poké-Body."
+	done
+
+NoPokemonForRareCandyText:
+	text "No card in hand can evolve"
+	line "your Basic Pokémon."
+	done
+
+EnergyRestoreCoinText:
+	text "Get 1 basic Energy card"
+	line "for each heads."
+	done
+
+ChooseEvolutionCardFromDeckText:
+	text "Choose an Evolution card"
+	line "from your deck."
+	done
+
+ChooseEvolutionCardText:
+	text "Choose an"
+	line "Evolution card."
+	done
+
+ChoosePokemonToHealText:
+	text "Choose a Pokémon to heal."
+	done
+
+ChooseABasicEnergyCardText:
+	text "Choose a basic"
+	line "Energy card."
+	done
+
+ChooseUpTo3EnergyText:
+	text "Choose up to 3"
+	line "different Energy."
+	done
+
+ChooseUpTo3BasicPokemonText:
+	text "Choose up to 3 Basic"
+	line "of different types."
+	done
+
+ChooseABasicPokemonText:
+	text "Choose a"
+	line "Basic Pokémon."
+	done
+
+DualBallCoinText:
+	text "Get 1 Basic Pokémon"
+	line "for each heads."
+	done
+
+ChooseOpponentsTypeText:
+	text "Choose a Pokémon of"
+	line "an opponent's type."
+	done
+
+DrewCardsDiscardOneText:
+	text "Drew 3 cards."
+	line "Discard 1 card."
+	done
+
+WasDiscardedText:
+	text "<RAMTEXT>"
+	line "was discarded."
+	done
+
+Choose2CardsForHandText:
+	text "Choose 2 cards"
+	line "for your hand."
+	done
+
+ChooseBottomCardText:
+	text "Choose the"
+	line "bottom card."
+	done
+
+ChoosePokemonOrEnergyText:
+	text "Choose a Pokémon"
+	line "or Energy card."
+	done
+
+ChooseCardForTopText:
+	text "Choose the card"
+	line "to put on top."
+	done
+
+Choose2CardsForTopText:
+	text "Choose 2 cards. The"
+	line "1st goes on top."
+	done
+
+Choose5PokemonOrEnergyText:
+	text "Choose 5 Pokémon or"
+	line "basic Energy cards."
+	done
+
+NoPokemonOrEnergyInDiscardPileText:
+	text "There are no Pokémon or basic"
+	line "Energy in the discard pile."
+	done
+
+CantChoosePokemonExText:
+	text "You can't choose a Pokémon-ex."
+	done
+
+NoBasicEnergyAttachedText:
+	text "There's no basic Energy attached."
+	done
+
+ChooseEnergyToMoveText:
+	text "Choose a Pokémon and the"
+	line "basic Energy to move."
+	done
+
+OnlyBasicEnergyText:
+	text "It has to be a basic Energy."
+	done
+
+ChoosePokemonToMoveEnergyToText:
+	text "Choose the Pokémon to"
+	line "move the Energy to."
 	done

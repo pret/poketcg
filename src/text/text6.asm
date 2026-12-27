@@ -1,14 +1,3 @@
-RonaldChallengeCup2Missed2Text:
-	text "The Challenge Cup is over already! "
-	line "Too bad you couldn't enter!"
-	line "The prize belongs to me! <Lv>8 Mew!"
-	line "You really should enter the next"
-	line "Challenge Cup! But then again, "
-	line "why bother, since I'll also win "
-	line "that one, too! See ya!"
-	line "Ha ha ha ha ha ha!"
-	done
-
 Clerk13Text:
 	text "We do not accept entrants at"
 	line "this reception area."
@@ -52,17 +41,17 @@ Clerk12ChallengeCupLostText:
 	done
 
 Clerk12ChallengeCup1ActiveText:
-	text "The first Challenge Cup is"
-	line "now underway!"
-	line "Defeat 3 opponents to win the"
-	line "wonderful prize of <Lv>60 Mewtwo!"
+	text "The first Challenge Cup is now"
+	line "underway! Defeat 3 opponents to"
+	line "win the wonderful prize of Mewtwo"
+	line "ex!"
 	done
 
 Clerk12ChallengeCup2ActiveText:
-	text "The second Challenge Cup is"
-	line "now under way!"
-	line "Defeat 3 opponents to win the"
-	line "wonderful prize of <Lv>8 Mew!"
+	text "The second Challenge Cup is now"
+	line "under way! Defeat 3 opponents to"
+	line "win the wonderful prize of"
+	line "Aerodactyl ex!"
 	done
 
 Clerk12ChallengeCup3ActiveText:
@@ -147,10 +136,9 @@ RonaldChallengeCup2Or3PlayerLostText:
 	done
 
 RonaldChallengeCup1PlayerLostText:
-	text "Ha ha ha! How about that!?!"
-	line "I win!!"
-	line "2 more opponents to go and"
-	line "the <Lv>8 Mew belongs to me!"
+	text "Ha ha ha! How about that!?! I"
+	line "win!! 2 more opponents to go and"
+	line "the Aerodactyl ex belongs to me!"
 	done
 
 Clerk12ChallengeCupRound1PlayerWonText:
@@ -190,17 +178,14 @@ Clerk12ChallengeCupRound3ChallengerText:
 	done
 
 RonaldChallengeCup2BeforeDuelText:
-	text "Hey, <RAMNAME>!"
-	line "I'm not gonna lose to you!"
-	line ""
-	text "<Lv>60 Mewtwo belongs to me!!!"
+	text "Hey, <RAMNAME>! I'm not gonna lose"
+	line "to you! Mewtwo ex belongs to me!!!"
 	done
 
 RonaldChallengeCup1BeforeDuelText:
-	text "<RAMNAME>!"
-	line "I'm going to defeat you!"
-	line ""
-	text "<Lv>8 Mew belongs to me!!!"
+	text "<RAMNAME>! I'm going to defeat"
+	line "you! Aerodactyl ex belongs to"
+	line "me!!!"
 	done
 
 Clerk12ChallengeCupRound3DuelReadyText:
@@ -336,15 +321,15 @@ Text055b:
 	done
 
 Text055c:
-	text "Congratulations! "
-	line "You're the Champ!"
-	line "My Zapdos card belongs to you!"
+	text "Congratulations! You're the Champ!"
+	line "My Gardevoir ex card belongs to"
+	line "you!"
 	done
 
 Text055d:
-	text "Congratulations!"
-	line "You're the Champ!"
-	line "Please treasure my Zapdos card!"
+	text "Congratulations! You're the Champ!"
+	line "Please treasure my Gardevoir ex"
+	line "card!"
 	done
 
 Text055e:
@@ -430,8 +415,8 @@ Text056b:
 	done
 
 Text056c:
-	text "Grand Master of Lightning,"
-	line "Thunder Steve!"
+	text "Grand Master of the mind, Mystic"
+	line "Steve!"
 	done
 
 Text056d:
@@ -535,10 +520,10 @@ Text057c:
 	done
 
 Text057d:
-	text "I, Thunder Steve, am your next "
+	text "I, Mystic Steve, am your next"
 	line "opponent. Hey! Do you want the"
-	line "Legendary Pokémon Cards!?!"
-	line "Then you must defeat me first!"
+	line "Legendary Pokémon Cards!?! Then"
+	line "you must defeat me first!"
 	done
 
 Text057e:
@@ -1059,24 +1044,14 @@ Tech5ChallengeMachineExplanationText:
 	line "give it a try, <RAMNAME>!"
 	done
 
-Text05cb:
-	text "OK, let's start using the practice"
-	line "Deck. Listen and follow Dr. Mason's"
-	line "instructions."
-	done
-
-Text05cc:
-	text "Practice with Sam?"
-	done
-
 Text05cd:
-	text "You should practice again if there"
-	line "is anything you don't understand."
+	text "Ask me again if there is anything"
+	line "you don't understand."
 	done
 
 Text05ce:
-	text "OK, a 2-Prize duel using"
-	line "the practice deck!"
+	text "OK, a 2-Prize duel! Use your own"
+	line "deck. I play Fire and Water."
 	done
 
 Text05cf:
@@ -1103,13 +1078,6 @@ Text05d3:
 	line "you should be able to win."
 	line "Why don't you practice "
 	line "a little more?"
-	done
-
-Text05d4:
-	text "So, have you learned how to "
-	line "play the game?"
-	line "I hope you enjoy playing the"
-	line "Pokémon Trading Card Game!"
 	done
 
 Text05d5:
@@ -1150,7 +1118,7 @@ Text05d8:
 	line "the Retreat command. If the "
 	line "Active Pokémon is in danger,"
 	line "move it back to your Bench."
-	line "Energy is required in order"
+	line "Once a turn, use Energy"
 	line "to Retreat. The number of "
 	line "Energy cards required varies,"
 	line "depending on the Pokémon."
@@ -1175,15 +1143,14 @@ Text05d9:
 	done
 
 Text05da:
-	text "Some Pokémon have special"
-	line "abilities called Pokémon Powers."
-	line "Some Pokémon Powers are used as"
-	line "soon as the Pokémon is played,"
-	line "while others must be used by"
-	line "choosing the PKMN Power command."
-	line "There are many different Pokémon"
-	line "Powers, so read each card's text"
-	line "carefully."
+	text "Some Pokémon have Poké-Powers or"
+	line "Poké-Bodies. Some Poké-Powers are"
+	line "used as soon as the Pokémon is"
+	line "played, while others must be used by"
+	line "choosing the Poké-Power command."
+	line "Poké-Bodies are always on."
+	line "There are many different ones, so"
+	line "read each card's text carefully."
 	done
 
 	ds $bc

@@ -353,21 +353,34 @@ AddBoosterEnergyToDrawnEnergies:
 
 ; generates a random energy card
 GenerateRandomEnergy:
-	ld a, NUM_COLORED_TYPES
+	ld a, (.EndEnergyIDs - .EnergyIDs) / 2
 	call Random
-	ld hl, GRASS_ENERGY
+	add a
 	ld e, a
 	ld d, 0
+	ld hl, .EnergyIDs
 	add hl, de
-	ld e, l
-	ld d, h
-	cp DOUBLE_COLORLESS_ENERGY - GRASS_ENERGY ; 1-byte ID ok
-	jr c, AddBoosterEnergyToDrawnEnergies
-	; the IDs of Metal and Darkness Energy don't follow the others
-	ld de, METAL_ENERGY
-	jr z, AddBoosterEnergyToDrawnEnergies
-	ld de, DARKNESS_ENERGY
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
 	jr AddBoosterEnergyToDrawnEnergies
+
+.EnergyIDs
+	dw GRASS_ENERGY
+	dw FIRE_ENERGY
+	dw WATER_ENERGY
+	dw LIGHTNING_ENERGY
+	dw FIGHTING_ENERGY
+	dw PSYCHIC_ENERGY
+	dw METAL_ENERGY
+	dw DARKNESS_ENERGY
+	dw RAINBOW_ENERGY
+	dw MULTI_ENERGY
+	dw BOOST_ENERGY
+	dw WARP_ENERGY
+	dw MAGMA_ENERGY
+	dw DOUBLE_RAINBOW_ENERGY
+.EndEnergyIDs
 
 ; generates a booster with 10 random energies
 GenerateRandomEnergyBooster:

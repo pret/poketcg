@@ -144,14 +144,6 @@ CardsVol3BookName:
 	text "Cards, Vol. 3: Trainer Cards"
 	done
 
-CardsVol3BookText:
-	text "Trainer cards are one-shot cards"
-	line "that can be used once and are "
-	line "then discarded. You can play as "
-	line "many Trainer cards as you like "
-	line "during your turn."
-	done
-
 WinOrLossOfAMatchVol1BookName:
 	text "Win or Loss of a Match, Vol. 1"
 	done
@@ -199,7 +191,7 @@ CombosBookName:
 CombosBookText:
 	text "You can create powerful combos by"
 	line "combining the abilities of 2 cards."
-	line "Pokémon Powers and Trainer Cards "
+	line "Poké-Powers and Trainer Cards "
 	line "are useful in creating combos! "
 	line "Find card combinations that will"
 	line "create your own powerful combos."
@@ -210,24 +202,27 @@ EnergyTransBookName:
 	done
 
 EnergyTransBookText:
-	text "What if you place Exeggutor in the"
-	line "arena, but you don't have any Energy"
-	line "cards? In this case, use Sceptile's"
-	line "Energy Trans to transfer Grass"
-	line "Energy and use Big Eggsplosion! If"
-	line "you attach 8 Energy cards, you can"
-	line "give your opponent up to 160 damage."
+	text "What if you attached Energy to the"
+	line "wrong Pokémon? With Sceptile's"
+	line "Energy Trans you can move your"
+	line "Grass Energy as often as you like"
+	line "during your turn. Gather it on"
+	line "Sceptile ex to attack, and move it"
+	line "away before it's Knocked Out!"
 	done
 
 ToxicGasBookName:
-	text "Toxic Gas"
+	text "Poké-Bodies"
 	done
 
 ToxicGasBookText:
-	text "Muk's Toxic Gas is very powerful!"
-	line "It can block all Pokémon Powers!"
-	line "But be careful because it also"
-	line "blocks your own Pokémon's Powers!"
+	text "Slaking's Lazy is very powerful!"
+	line "While it's Active, your opponent"
+	line "can't use any Poké-Powers."
+	line "Armaldo's Primal Veil stops"
+	line "Supporters. But be careful: Primal"
+	line "Veil stops your own Supporters,"
+	line "too!"
 	done
 
 RainDanceBookName:
@@ -235,7 +230,7 @@ RainDanceBookName:
 	done
 
 RainDanceBookText:
-	text "Swampert's Pokémon Power, Water Call,"
+	text "Swampert's Poké-Power, Water Call,"
 	line "is a great boon for your deck! Once"
 	line "during your turn, each Swampert can"
 	line "attach 1 Water Energy card from your"
@@ -244,16 +239,16 @@ RainDanceBookText:
 	done
 
 SelfdestructBookName:
-	text "Selfdestruct"
+	text "Pokémon Tools"
 	done
 
 SelfdestructBookText:
-	text "It's a good idea to use Defender"
-	line "when attacking with Selfdestruct."
-	line "That way, you'll be able to give"
-	line "major damage to your opponent's "
-	line "Active and Benched Pokémon without "
-	line "your Pokémon getting knocked out."
+	text "A Pokémon can hold one Tool. It's a"
+	line "good idea to give Oran Berry or Lum"
+	line "Berry to a Pokémon that will stay"
+	line "Active for a while. Strength Charm"
+	line "adds damage to one attack, and is"
+	line "then discarded."
 	done
 
 DamageSwapBookName:
@@ -267,34 +262,35 @@ DamageSwapBookText:
 	line "but puts 2 damage counters on it."
 	line "Use it on a Pokémon with lots of HP,"
 	line "then heal it with Potion or a trip"
-	line "to the Pokémon Center."
+	line "to the Pokémon Nurse."
 	done
 
 HyperBeamBookName:
-	text "Hyper Beam"
+	text "Removing Energy"
 	done
 
 HyperBeamBookText:
-	text "Hyper Beam is extremely powerful!"
-	line "You can remove the Energy cards "
-	line "attached to your opponent's"
-	line "Pokémon! Without Energy, they won't"
-	line "be able to Attack or Retreat!"
+	text "Removing Energy is extremely"
+	line "powerful! Energy Removal 2 can"
+	line "discard an Energy card attached to"
+	line "one of your opponent's Pokémon."
+	line "Shiftry's Fan Away returns one to"
+	line "the hand. Without Energy, they"
+	line "won't be able to Attack or Retreat!"
 	done
 
 PrehistoricPowerBookName:
-	text "Prehistoric Power"
+	text "Primal Lock"
 	done
 
 PrehistoricPowerBookText:
-	text "Use Aerodactyl's Prehistoric Power"
-	line "to block your opponent's Pokémon"
-	line "from evolving. Your own Pokémon "
-	line "can't evolve? In that case, use"
-	line "Devolution Spray on Aerodactyl "
-	line "and turn it back into a "
-	line "Mysterious Fossil. Then you'll "
-	line "be able to evolve your Pokémon!"
+	text "Use Aerodactyl ex's Primal Lock to"
+	line "stop your opponent from using"
+	line "Pokémon Tools. Tools that are"
+	line "already in play are discarded!"
+	line "Aerodactyl ex evolves straight from"
+	line "Mysterious Fossil, so it can come"
+	line "out early."
 	done
 
 PhantomCardsBookName:
@@ -338,9 +334,9 @@ DrawingDesiredCardsBookName:
 	done
 
 DrawingDesiredCardsBookText:
-	text "The Trainer card, Computer Search,"
-	line "is useful when you want to draw a"
-	line "certain card! Item Finder and"
+	text "The Trainer card, Oracle, is"
+	line "useful when you want to draw a"
+	line "certain card! Dual Ball and"
 	line "Poké Ball will also help!"
 	done
 
@@ -357,6 +353,7 @@ RetreatingBookText:
 	line "Pelipper, can retreat for free."
 	line "If you retreat right away,"
 	line "your Pokémon won't get knocked out!"
+	line "You can retreat once per turn."
 	done
 
 FightingPokemonBookName:
@@ -379,21 +376,22 @@ FightingPokemonAndCombosBookText:
 	text "It is difficult to create combos"
 	line "with a Fighting Pokémon, since"
 	line "not many Fighting Pokémon have "
-	line "Pokémon Power. However, their "
+	line "Poké-Powers. However, their "
 	line "strong attacks make up for this."
 	done
 
 DoubleColorlessEnergyBookName:
-	text "Double Colorless Energy"
+	text "Special Energy"
 	done
 
 DoubleColorlessEnergyBookText:
-	text "Double Colorless Energy is a"
-	line "very useful card. By using this "
-	line "single card, you are able to"
-	line "attach 2 Energies at once."
-	line "But be careful because the "
-	line "energy is colorless."
+	text "Special Energy cards do more than"
+	line "basic ones. Rainbow and Multi"
+	line "Energy can be any type, Boost"
+	line "Energy gives 3 Energy for one turn,"
+	line "and Warp Energy switches your"
+	line "Active Pokémon. You can only have 4"
+	line "of each in your deck."
 	done
 
 RockPokemonBookName:
@@ -455,12 +453,13 @@ WaterPokemonAttacksBookName:
 	done
 
 WaterPokemonAttacksBookText:
-	text "Water Gun and Hydro Pump are"
-	line "attacks which have variable damage."
-	line "The more Water Energy you attach,"
-	line "the more powerful the attack is!"
-	line "The attack can do up to 20 more "
-	line "damage in this way."
+	text "Seaking's and Swampert's Water"
+	line "Arrow can hit any of your"
+	line "opponent's Pokémon, even on the"
+	line "Bench. Use it to finish off a hurt"
+	line "Pokémon that retreated! Lapras ex's"
+	line "Energy Ball gets stronger with"
+	line "extra Energy."
 	done
 
 ParalyzeBookName:
@@ -471,12 +470,12 @@ ParalyzeBookText:
 	text "When a Pokémon is paralyzed, it"
 	line "is unable to do anything."
 	line "It cannot retreat, attack or use"
-	line "Pokémon Power, but the player may"
+	line "Poké-Powers, but the player may"
 	line "use any cards in his or her hand."
 	line "Paralysis lasts until the end of "
 	line "the paralyzed player's turn. "
 	line "Paralysis can be healed with"
-	line "Full Heal and Evolution cards."
+	line "Double Full Heal and Evolution."
 	done
 
 LightningPokemonBookName:
@@ -498,13 +497,12 @@ EnergyCardsBookName:
 EnergyCardsBookText:
 	text "There are 6 Basic Energy cards:"
 	line "Grass, Fire, Water, Lightning,"
-	line "Fighting and Psychic!"
-	line "There is also the Double Colorless"
-	line "Energy card."
-	line "You may include as many Energy "
-	line "cards as you like in your deck,"
-	line "but you may only include 4"
-	line "Double Colorless Energy cards."
+	line "Fighting and Psychic! You may"
+	line "include as many of them as you like"
+	line "in your deck. All the others are"
+	line "Special Energy, even Metal and"
+	line "Darkness. You may only include 4 of"
+	line "each."
 	done
 
 CardPopBookName:
@@ -546,20 +544,20 @@ PoisonBookText:
 	line "10 HP at the end of each player's "
 	line "turn. To heal a Poisoned Pokémon,"
 	line "you may retreat it to the Bench"
-	line "or use the Trainer Card, Full Heal."
+	line "or use Double Full Heal."
 	line "Evolving or Devolving the Pokémon "
 	line "are other ways of healing it."
 	done
 
 GrassPokemonPokemonBreederBookName:
-	text "Grass Pokémon & Pokémon Breeder"
+	text "Grass Pokémon & Rare Candy"
 	done
 
 GrassPokemonPokemonBreederBookText:
 	text "Many Grass Pokémon are capable of"
 	line "evolving to Stage 2 Pokémon."
-	line "Use the Trainer Card, Pokémon"
-	line "Breeder, to evolve Pokémon quickly."
+	line "Use Rare Candy to evolve a Basic"
+	line "Pokémon straight to Stage 2."
 	line "You'll be able to use powerful"
 	line "attacks early in the game."
 	done
@@ -584,27 +582,27 @@ SleepBookText:
 	text "When a Pokémon is asleep,"
 	line "it is unable to do anything."
 	line "It cannot attack, retreat or use"
-	line "Pokémon Power. A coin will be "
+	line "Poké-Powers. A coin will be "
 	line "flipped at the end of each player's "
 	line "turn. If the coin comes up heads, "
 	line "the Pokémon will wake up. If it's"
 	line "tails, the Pokémon remains asleep."
-	line "Use Full Heal to wake it up!"
+	line "Use Double Full Heal to wake it!"
 	done
 
 PokemonPowerBookName:
-	text "Pokémon Power"
+	text "Powers and Bodies"
 	done
 
 PokemonPowerBookText:
-	text "Some Pokémon have special "
-	line "abilities called Pokémon Power."
-	line "They are very powerful abilities!"
-	line "They can be used before attacking, "
-	line "even if the Pokémon with the "
-	line "Pokémon Power is still on the Bench."
-	line "There are many different Pokémon "
-	line "Powers, so check your cards!"
+	text "Some Pokémon have Poké-Powers and"
+	line "Poké-Bodies. They work even if the"
+	line "Pokémon is on the Bench!"
+	line "Poké-Powers are used before you"
+	line "attack. Most can't be used with a"
+	line "Special Condition. Poké-Bodies are"
+	line "always on, so there's nothing to"
+	line "choose. Check your cards!"
 	done
 
 ScienceClubPokemonBookName:
@@ -633,8 +631,9 @@ ConfusionBookText:
 	line "attack, you must flip a coin!"
 	line "If it's heads, the attack is "
 	line "successful, but if it's tails,"
-	line "the Pokémon will attack itself"
-	line "for 20 damage!"
+	line "you must put 3 damage counters"
+	line "on that Pokémon! It can still"
+	line "retreat as usual."
 	done
 
 UsefulButtonsBookName:
@@ -677,7 +676,7 @@ FirePokemonAttacksBookText:
 	line "Be sure to include many Energy"
 	line "cards in decks with Fire Pokémon."
 	line "It might be wise to also include"
-	line "Energy Retrieval in your deck."
+	line "Energy Restore in your deck."
 	done
 
 OriginalGameBoyCardsBookName:
@@ -708,16 +707,15 @@ ColorlessPokemonBookText:
 	done
 
 DragonPokemonBookName:
-	text "Dragon Pokémon"
+	text "Pokémon-ex"
 	done
 
 DragonPokemonBookText:
-	text "Colorless Dragon Pokémon cards"
-	line "have resistance to Psychic"
-	line "Pokémon and have no weaknesses."
-	line "They can attack with any type"
-	line "of Energy card - they are truly"
-	line "worthy of the name ”dragon!”"
+	text "Pokémon-ex are bigger and stronger"
+	line "than other Pokémon. But be careful!"
+	line "When a Pokémon-ex is Knocked Out,"
+	line "the opponent takes 2 Prizes. Don't"
+	line "fill your deck with them!"
 	done
 
 BirdPokemonBookName:
@@ -725,69 +723,28 @@ BirdPokemonBookName:
 	done
 
 BirdPokemonBookText:
-	text "Colorless Bird Pokémon cards"
-	line "have resistance to Fighting"
-	line "Pokémon but are weak against"
-	line "Lightning Pokémon. They can attack"
-	line "with any type of Energy card."
-	line "They can retreat easily, since"
-	line "they are flying."
+	text "Many Bird Pokémon, such as Swellow,"
+	line "Fearow and Pelipper, retreat for"
+	line "free. Most of them are weak against"
+	line "Lightning Pokémon. Colorless ones"
+	line "can attack with any type of Energy"
+	line "card."
 	done
 
 LegendaryPokemonCardsVol1BookName:
 	text "Legendary Pokémon Cards, Vol. 1"
 	done
 
-LegendaryPokemonCardsVol1BookText:
-	text "The first of the Legendary Pokémon"
-	line "Cards is <Lv>37 Moltres. With"
-	line "Firegiver, you can place Fire"
-	line "Energy cards in your hand! Also,"
-	line "Dive Bomb is a powerful attack!"
-	line "Grand Master Courtney, the Fire"
-	line "Queen, owns this card!"
-	done
-
 LegendaryPokemonCardsVol2BookName:
 	text "Legendary Pokémon Cards, Vol. 2"
-	done
-
-LegendaryPokemonCardsVol2BookText:
-	text "The second Legendary Pokémon Card"
-	line "is <Lv>68 Zapdos. With Peal of"
-	line "Thunder, just putting this card on"
-	line "the bench causes damage!"
-	line "Also, Big Thunder is a powerful"
-	line "attack! The Thunder Grand Master,"
-	line "Steve, owns this card!"
 	done
 
 LegendaryPokemonCardsVol3BookName:
 	text "Legendary Pokémon Cards, Vol. 3"
 	done
 
-LegendaryPokemonCardsVol3BookText:
-	text "The third Legendary Pokémon Card"
-	line "is <Lv>37 Articuno. Its Quickfreeze"
-	line "will paralyze opponents' Pokémon"
-	line "when the card is put in play!"
-	line "Also, Ice Breath is a powerful"
-	line "Attack! Grand Master Jack,"
-	line "the Ice-man, owns this card!"
-	done
-
 LegendaryPokemonCardsVol4BookName:
 	text "Legendary Pokémon Cards, Vol. 4"
-	done
-
-LegendaryPokemonCardsVol4BookText:
-	text "The fourth Legendary Pokémon Card"
-	line "is <Lv>41 Dragonite. Its Healing"
-	line "Wind will heal damage done to "
-	line "Pokémon when this card is played!"
-	line "Also, Slam is a powerful attack!"
-	line "Rod, Leader of the Grand Masters,"
-	line "owns this card!"
 	done
 
 TheGrandMastersBookName:
@@ -921,12 +878,11 @@ RonaldChallengeCup1NotStarted1Text:
 	done
 
 RonaldChallengeCup1NotStarted2Text:
-	text "I'm the one who's going to"
-	line "defeat 3 opponents! The prize, "
-	line ""
-	text "<Lv>60 Mewtwo, belongs to me!"
-	line "You just sit tight and watch me win!"
-	line "See Ya! Ha ha ha ha ha ha!"
+	text "I'm the one who's going to defeat"
+	line "3 opponents! The prize, Mewtwo ex,"
+	line "belongs to me! You just sit tight"
+	line "and watch me win! See Ya! Ha ha ha"
+	line "ha ha ha!"
 	done
 
 RonaldChallengeCup1LostActive1Text:
@@ -950,9 +906,9 @@ RonaldChallengeCup1LostInactive1Text:
 
 RonaldChallengeCup1LostInactive2Text:
 	text "The Challenge Cup is over! I"
-	line "defeated 3 opponents and won"
-	line "the prize - <Lv>60 Mewtwo!"
-	line "See ya! Ha ha ha ha ha ha!"
+	line "defeated 3 opponents and won the"
+	line "prize - Mewtwo ex! See ya! Ha ha"
+	line "ha ha ha ha!"
 	done
 
 RonaldChallengeCup1Missed1Text:
@@ -962,13 +918,12 @@ RonaldChallengeCup1Missed1Text:
 
 RonaldChallengeCup1Missed2Text:
 	text "The Challenge Cup is over! I"
-	line "defeated 3 opponents and won"
-	line "the prize - <Lv>60 Mewtwo!"
-	line "I guess you could try entering"
-	line "the next Challenge Cup, but "
-	line "you won't have a chance since "
-	line "I'll win that one, too!"
-	line "See ya! Ha ha ha ha ha ha!"
+	line "defeated 3 opponents and won the"
+	line "prize - Mewtwo ex! I guess you"
+	line "could try entering the next"
+	line "Challenge Cup, but you won't have"
+	line "a chance since I'll win that one,"
+	line "too! See ya! Ha ha ha ha ha ha!"
 	done
 
 RonaldChallengeCup2NotStarted1Text:
@@ -978,12 +933,11 @@ RonaldChallengeCup2NotStarted1Text:
 
 RonaldChallengeCup2NotStarted2Text:
 	text "No matter who enters the Challenge"
-	line "Cup, I'll be the winner! "
-	line ""
-	text "<Lv>8 Mew, this Cup's prize, will "
-	line "belong to me! Why don't you just"
-	line "give up and go home!"
-	line "See ya! Ha ha ha ha ha ha!"
+	line "Cup, I'll be the winner!"
+	line "Aerodactyl ex, this Cup's prize,"
+	line "will belong to me! Why don't you"
+	line "just give up and go home! See ya!"
+	line "Ha ha ha ha ha ha!"
 	done
 
 RonaldChallengeCup2LostActive1Text:
@@ -1005,12 +959,11 @@ RonaldChallengeCup2LostInactive1Text:
 	done
 
 RonaldChallengeCup2LostInactive2Text:
-	text "The Challenge Cup is already"
-	line "over! What? Who won?"
-	line "Who do you expect!?! Me, of "
-	line "course! The prize belongs to"
-	line "me! <Lv>8 Mew! See ya!"
-	line "Ha ha ha ha ha ha!"
+	text "The Challenge Cup is already over!"
+	line "What? Who won? Who do you"
+	line "expect!?! Me, of course! The prize"
+	line "belongs to me! Aerodactyl ex! See"
+	line "ya! Ha ha ha ha ha ha!"
 	done
 
 RonaldChallengeCup2Missed1Text:

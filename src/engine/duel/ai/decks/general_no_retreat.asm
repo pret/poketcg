@@ -33,12 +33,9 @@ AIDoTurn_GeneralNoRetreat:
 	call InitAITurnVars
 	ld a, AI_TRAINER_CARD_PHASE_01
 	call AIProcessHandTrainerCards
-	farcall HandleAIAntiMewtwoDeckStrategy
-	jp nc, .try_attack
 ; handle Pkmn Powers
 	farcall HandleAIPkmnPowers
 	ret c ; return if turn ended
-	farcall HandleAICowardice
 ; process Trainer cards
 ; phase 2 through 4.
 	ld a, AI_TRAINER_CARD_PHASE_02

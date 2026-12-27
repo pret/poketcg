@@ -126,8 +126,6 @@ InitSaveData:
 	ld [wTextSpeed], a
 
 ; miscellaneous data
-	ld a, SAVE_DATA_VERSION
-	ld [sSaveDataVersion], a
 	xor a
 	ld [sAnimationsDisabled], a
 	inc a ; TRUE

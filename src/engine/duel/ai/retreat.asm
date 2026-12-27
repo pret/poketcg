@@ -1,7 +1,7 @@
 ; determine AI score for retreating
 ; return carry if AI decides to retreat
 AIDecideWhetherToRetreat:
-	ld a, [wConfusionRetreatCheckWasUnsuccessful]
+	ld a, [wAlreadyRetreated]
 	or a
 	jp nz, .no_carry
 	xor a
@@ -107,7 +107,7 @@ AIDecideWhetherToRetreat:
 	jr z, .exit_loop_resistance_1
 	call LoadCardDataToBuffer1_FromDeckIndex
 	ld a, [wLoadedCard1Type]
-	call TranslateColorToWR
+	call TranslateColorToWR_Single
 	and b
 	jr nz, .loop_resistance_1
 	jr .check_weakness_1
@@ -118,7 +118,7 @@ AIDecideWhetherToRetreat:
 .check_weakness_1
 	ld a, [wAIPlayerColor]
 	ld b, a
-	call GetArenaCardWeakness
+	call GetArenaCardTypeWeakness
 	and b
 	jr z, .check_resistance_2
 	ld a, 2
@@ -137,7 +137,7 @@ AIDecideWhetherToRetreat:
 	jr z, .exit_loop_weakness_1
 	call LoadCardDataToBuffer1_FromDeckIndex
 	ld a, [wLoadedCard1Weakness]
-	and b
+	call CheckWeakness
 	jr nz, .loop_weakness_1
 	jr .check_resistance_2
 .exit_loop_weakness_1
@@ -170,30 +170,13 @@ AIDecideWhetherToRetreat:
 	push de
 	call LoadCardDataToBuffer1_FromDeckIndex
 	ld a, [wLoadedCard1Type]
-	call TranslateColorToWR
+	call TranslateColorToWR_Single
 	pop de
 	and b
 	jr z, .loop_weakness_2
 	ld a, 2
 	call AIEncourage
 
-	push de
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	cp16 PORYGON
-	pop de
-	jr nz, .check_weakness_3
-
-; handle Porygon
-	ld a, e
-	call CheckIfCanDamageDefendingPokemon
-	jr nc, .check_weakness_3
-	ld a, 10
-	call AIEncourage
-	jr .check_resistance_3
-
-.check_weakness_3
 	call GetArenaCardColor
 	call TranslateColorToWR
 	ld b, a
@@ -233,7 +216,7 @@ AIDecideWhetherToRetreat:
 	inc c
 	ld a, [hli]
 	cp $ff
-	jr z, .check_defending_id
+	jr z, .check_retreat_cost
 	ld a, c
 	ldh [hTempPlayAreaLocation_ff9d], a
 	push hl
@@ -261,61 +244,18 @@ AIDecideWhetherToRetreat:
 
 	ld a, [wAIOpponentPrizeCount]
 	cp 2
-	jr nc, .check_defending_id
+	jr nc, .check_retreat_cost
 	call CheckIfNotABossDeckID
-	jr c, .check_defending_id
+	jr c, .check_retreat_cost
 
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
 	call CheckIfAnyAttackKnocksOutDefendingCard
 	jr nc, .active_cant_ko_2
 	call CheckIfSelectedAttackIsUnusable
-	jp nc, .check_defending_id
+	jp nc, .check_retreat_cost
 .active_cant_ko_2
 	ld a, 40
-	call AIEncourage
-	ld a, TRUE
-	ld [wAIPlayEnergyCardForRetreat], a
-
-.check_defending_id
-	ld a, DUELVARS_ARENA_CARD
-	call GetNonTurnDuelistVariable
-	call SwapTurn
-	call GetCardIDFromDeckIndex
-	call SwapTurn
-	cp16 MR_MIME
-	jr z, .mr_mime_or_hitmonlee
-	cp16 HITMONLEE
-	jr nz, .check_retreat_cost
-
-; check bench if there's any Pokémon
-; that can damage defending Pokémon
-; this is done because of Mr. Mime's PKMN PWR
-; and Hitmonlee's ability to attack Bench
-.mr_mime_or_hitmonlee
-	xor a ; PLAY_AREA_ARENA
-	call CheckIfCanDamageDefendingPokemon
-	jr c, .check_retreat_cost
-	ld a, DUELVARS_BENCH
-	call GetTurnDuelistVariable
-	ld c, 0
-.loop_damage
-	inc c
-	ld a, [hli]
-	cp $ff
-	jr z, .check_retreat_cost
-	ld a, c
-	push hl
-	push bc
-	call CheckIfCanDamageDefendingPokemon
-	jr c, .can_damage
-	pop bc
-	pop hl
-	jr .loop_damage
-.can_damage
-	pop bc
-	pop hl
-	ld a, 5
 	call AIEncourage
 	ld a, TRUE
 	ld [wAIPlayEnergyCardForRetreat], a
@@ -366,10 +306,9 @@ AIDecideWhetherToRetreat:
 	push hl
 	call LoadCardDataToBuffer2_FromDeckIndex
 	pop hl
+	ld_de_var wLoadedCard2ID
+	call IsFossilCardID
 	pop de
-	cp16_var wLoadedCard2ID, MYSTERIOUS_FOSSIL
-	jr z, .loop_ko_2
-	cp16_var wLoadedCard2ID, CLEFAIRY_DOLL
 	jr z, .loop_ko_2
 	ld a, e
 	ldh [hTempPlayAreaLocation_ff9d], a
@@ -388,10 +327,8 @@ AIDecideWhetherToRetreat:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	cp16 MYSTERIOUS_FOSSIL
-	jr z, .mysterious_fossil_or_clefairy_doll
-	cp16 CLEFAIRY_DOLL
-	jr z, .mysterious_fossil_or_clefairy_doll
+	call IsFossilCardID
+	jr z, .fossil
 
 ; if wAIScore is at least 131, set carry
 	ld a, [wAIScore]
@@ -405,10 +342,10 @@ AIDecideWhetherToRetreat:
 	ret
 
 ; set carry regardless if active card is
-; either Mysterious Fossil or Clefairy Doll
+; a Fossil
 ; and there's a bench Pokémon who is not KO'd
 ; by defending Pokémon and can damage it
-.mysterious_fossil_or_clefairy_doll
+.fossil
 	ld e, 0
 .loop_ko_3
 	inc e
@@ -550,32 +487,9 @@ AIDecideBenchPokemonToSwitchTo:
 	call GetPlayAreaCardAttachedEnergies
 	ld a, [wTotalAttachedEnergies]
 	or a
-	jr nz, .check_mr_mime
+	jr nz, .check_defending_weak
 	ld a, 1
 	call AIDiscourage
-
-; if can damage Mr Mime, raise AI score
-.check_mr_mime
-	ld a, DUELVARS_ARENA_CARD
-	call GetNonTurnDuelistVariable
-	call SwapTurn
-	call LoadCardDataToBuffer2_FromDeckIndex
-	call SwapTurn
-	cp16_var wLoadedCard2ID, MR_MIME
-	jr nz, .check_defending_weak
-	xor a ; FIRST_ATTACK_OR_PKMN_POWER
-	call EstimateDamage_VersusDefendingCard
-	ld a, [wDamage]
-	or a
-	jr nz, .can_damage
-	ld a, SECOND_ATTACK
-	call EstimateDamage_VersusDefendingCard
-	ld a, [wDamage]
-	or a
-	jr z, .check_defending_weak
-.can_damage
-	ld a, 5
-	call AIEncourage
 
 ; if defending card is weak to this card, raise AI score
 .check_defending_weak
@@ -584,7 +498,7 @@ AIDecideBenchPokemonToSwitchTo:
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
 	ld a, [wLoadedCard1Type]
-	call TranslateColorToWR
+	call TranslateColorToWR_Single
 	ld c, a
 	ld hl, wAIPlayerWeakness
 	and [hl]
@@ -612,9 +526,12 @@ AIDecideBenchPokemonToSwitchTo:
 
 ; if this card is weak to defending Pokémon, lower AI score
 .check_weakness
+	push bc
 	ld a, [wAIPlayerColor]
-	ld hl, wLoadedCard1Weakness
-	and [hl]
+	ld b, a
+	ld a, [wLoadedCard1Weakness]
+	call CheckWeakness
+	pop bc
 	jr z, .check_retreat_cost
 	ld a, 3
 	call AIDiscourage
@@ -670,45 +587,26 @@ AIDecideBenchPokemonToSwitchTo:
 	call ConvertHPToDamageCounters_Bank5
 	call AIEncourage
 
-; raise AI score if
-;	- is a Mr Mime OR
-;	- is a MewLv8 and defending card is not basic stage
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
-	cp16_var wLoadedCard1ID, MR_MIME
-	jr z, .raise_score
-	cp16_var wLoadedCard1ID, MEW_LV8
-	jr nz, .check_if_has_bench_utility
-	ld a, DUELVARS_ARENA_CARD
-	call GetNonTurnDuelistVariable
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2Stage]
-	or a
-	jr z, .check_if_has_bench_utility
-.raise_score
-	ld a, 5
-	call AIEncourage
 
 ; if wLoadedCard1AIInfo == AI_INFO_BENCH_UTILITY,
 ; lower AI score
-.check_if_has_bench_utility
 	ld a, [wLoadedCard1AIInfo]
 	; bug, should mask out HAS_EVOLUTION flag first
 	cp AI_INFO_BENCH_UTILITY
-	jr nz, .mysterious_fossil_or_clefairy_doll
+	jr nz, .fossil
 	ld a, 2
 	call AIDiscourage
 
-; if card is Mysterious Fossil or Clefairy Doll,
+; if card is a Fossil,
 ; lower AI score
-.mysterious_fossil_or_clefairy_doll
-	cp16_var wLoadedCard1ID, MYSTERIOUS_FOSSIL
-	jr z, .lower_score_2
-	cp16_var wLoadedCard1ID, CLEFAIRY_DOLL
+.fossil
+	ld_de_var wLoadedCard1ID
+	call IsFossilCardID
 	jr nz, .ai_score_bonus
-.lower_score_2
 	ld a, 10
 	call AIDiscourage
 
@@ -766,7 +664,7 @@ AIDecideBenchPokemonToSwitchTo:
 ; handles AI action of retreating Arena Pokémon
 ; and chooses which energy cards to discard.
 ; if card can't discard, return carry.
-; in case it's Clefairy Doll or Mysterious Fossil,
+; in case it's a Fossil,
 ; handle its effect to discard itself instead of retreating.
 ; input:
 ;	- a = Play Area location (PLAY_AREA_*) of card to retreat to.
@@ -812,21 +710,44 @@ AITryToRetreat:
 	jr nz, .check_id
 	call CreateEnergyCardListFromHand
 	jr c, .check_id
-	ld a, [wDuelTempList]
+	ld hl, wDuelTempList
+.loop_energy
+	ld a, [hli]
+	cp $ff
+	jr z, .check_id
 	ldh [hTemp_ffa0], a
+	push hl
+	ld b, PLAY_AREA_ARENA
+	farcall CheckEnergyCantBeAttachedTo
+	pop hl
+	jr c, .loop_energy
+	ldh a, [hTemp_ffa0]
+	call GetCardIDFromDeckIndex
+	cp16 WARP_ENERGY
+	jr z, .warp_energy
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ffa1], a
 	ld a, OPPACTION_PLAY_ENERGY
 	bank1call AIMakeDecision
+	jr .check_id
+
+.warp_energy
+; it switches the Pokemon by itself, so there's no need to retreat
+	pop af
+	ldh [hWarpEnergyTarget], a
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ld a, OPPACTION_PLAY_ENERGY
+	bank1call AIMakeDecision
+	or a
+	ret
 
 .check_id
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	cp16 MYSTERIOUS_FOSSIL
-	jp z, .mysterious_fossil_or_clefairy_doll
-	cp16 CLEFAIRY_DOLL
-	jp z, .mysterious_fossil_or_clefairy_doll
+	call IsFossilCardID
+	jp z, .fossil
 
 ; if card is Asleep or Paralyzed, set carry and exit
 ; else, load the status in hTemp_ffa0
@@ -890,40 +811,14 @@ AITryToRetreat:
 	ld a, [wTempCardRetreatCost]
 	ld c, a
 
-; first, look for and discard double colorless energy
-; if retreat cost is >= 2
-	ld hl, wDuelTempList
 	ld de, hTempRetreatCostCards
-.loop_2
-	ld a, c
-	cp 2
-	jr c, .energy_not_same_color
-	ld a, [hli]
-	cp $ff
-	jr z, .energy_not_same_color
-	ld [de], a
-	push de
-	call GetCardIDFromDeckIndex
-	cp16 DOUBLE_COLORLESS_ENERGY
-	pop de
-	jr nz, .loop_2
-	ld a, [de]
-	call RemoveCardFromDuelTempList
-	dec hl
-	inc de
-	dec c
-	dec c
-	jr nz, .loop_2
-	jr .end_retreat_list
-
-; second, shuffle attached cards and discard energy cards
+; first, shuffle attached cards and discard energy cards
 ; that are not of the same type as the Pokémon
 ; the exception for this are cards that are needed for
 ; some attacks but are not of the same color as the Pokémon
 ; (i.e. Psyduck's Headache attack)
 ; and energy cards attached to Eevee corresponding to a
 ; color of any of its evolutions (water, fire, lightning)
-.energy_not_same_color
 	ld hl, wDuelTempList
 	call CountCardsInDuelTempList
 	call ShuffleCards
@@ -942,7 +837,7 @@ AITryToRetreat:
 	jr nz, .loop_3
 	jr .end_retreat_list
 
-; third, discard any card until
+; then, discard any card until
 ; cost requirement is met
 .any_energy
 	ld hl, wDuelTempList
@@ -952,14 +847,6 @@ AITryToRetreat:
 	jr z, .set_carry
 	ld [de], a
 	inc de
-	push de
-	call GetCardIDFromDeckIndex
-	cp16 DOUBLE_COLORLESS_ENERGY
-	pop de
-	jr nz, .not_double_colorless
-	dec c
-	jr z, .end_retreat_list
-.not_double_colorless
 	dec c
 	jr nz, .loop_4
 
@@ -976,10 +863,10 @@ AITryToRetreat:
 	scf
 	ret
 
-; handle Mysterious Fossil and Clefairy Doll
+; handle Fossils
 ; if there are bench Pokémon, use effect to discard card
 ; this is equivalent to using its Pokémon Power
-.mysterious_fossil_or_clefairy_doll
+.fossil
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetTurnDuelistVariable
 	cp 2

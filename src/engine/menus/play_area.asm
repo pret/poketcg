@@ -9,15 +9,7 @@ OpenInPlayAreaScreen::
 	ld [wCheckMenuCursorBlinkCounter], a
 	farcall DrawInPlayAreaScreen
 	call EnableLCD
-	call IsClairvoyanceActive
-	jr c, .clairvoyance_on
-
 	ld de, OpenInPlayAreaScreen_TransitionTable1
-	jr .clairvoyance_off
-
-.clairvoyance_on
-	ld de, OpenInPlayAreaScreen_TransitionTable2
-.clairvoyance_off
 	ld hl, wMenuInputTablePointer
 	ld [hl], e
 	inc hl
@@ -68,21 +60,21 @@ OpenInPlayAreaScreen::
 
 	; pressed b button.
 	call ZeroObjectPositionsAndToggleOAMCopy_Bank6
-	lb de, $3b, $9f
+	lb de, $3c, $9f
 	call SetupText
 	scf
 	ret
 
 .skip_input
 	call ZeroObjectPositionsAndToggleOAMCopy_Bank6
-	lb de, $3b, $9f
+	lb de, $3c, $9f
 	call SetupText
 	or a
 	ret
 
 .selection ; pressed a button or start button.
 	call ZeroObjectPositionsAndToggleOAMCopy_Bank6
-	lb de, $3b, $9f
+	lb de, $3c, $9f
 	call SetupText
 	ld a, [wInPlayAreaCurPosition]
 	ld [wInPlayAreaPreservedPosition], a
@@ -188,7 +180,7 @@ OpenInPlayAreaScreen::
 	ret
 
 .show_turn_holder_play_area
-	lb de, $3b, $9f
+	lb de, $3c, $9f
 	call SetupText
 	ldh a, [hWhoseTurn]
 	push af
@@ -200,7 +192,7 @@ OpenInPlayAreaScreen::
 	jp .start
 
 .show_non_turn_holder_play_area
-	lb de, $3b, $9f
+	lb de, $3c, $9f
 	call SetupText
 	ldh a, [hWhoseTurn]
 	push af

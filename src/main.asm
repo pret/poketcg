@@ -168,6 +168,9 @@ INCLUDE "data/decks.asm"
 SECTION "Cards", ROMX
 INCLUDE "data/cards.asm"
 
+SECTION "Cards 2", ROMX
+INCLUDE "data/cards2.asm"
+
 SECTION "SGB", ROMX
 INCLUDE "engine/sgb.asm"
 
@@ -187,6 +190,12 @@ INCLUDE "engine/gfx/sprites.asm"
 INCLUDE "data/sprite_animation_pointers.asm"
 INCLUDE "data/palette_pointers.asm"
 INCLUDE "data/maps/tilemaps.asm"
+
+SECTION "Effect Functions 2", ROMX
+INCLUDE "engine/duel/effect_functions2.asm"
+
+SECTION "Effect Functions 3", ROMX
+INCLUDE "engine/duel/effect_functions3.asm"
 
 SECTION "Card IDs", ROMX
 INCLUDE "engine/card_ids.asm"

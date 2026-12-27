@@ -10,29 +10,25 @@ _ShowPromotionalCardScreen:
 	ld a, e
 	or d
 	jr nz, .else
-	ld de, MOLTRES_LV37
+	ld de, RAYQUAZA_EX
 	call .legendary_card_text
-	ld de, ARTICUNO_LV37
+	ld de, SUICUNE_EX
 	call .legendary_card_text
-	ld de, ZAPDOS_LV68
+	ld de, GARDEVOIR_EX
 	call .legendary_card_text
-	ld de, DRAGONITE_LV41
+	ld de, TEAM_MAGMAS_GROUDON
 .legendary_card_text
 	ldtx hl, ReceivedLegendaryCardText
 	jr .print_text
 .else
 	ldtx hl, ReceivedCardText
-	cp16 VILEPLUME
+	cp16 BELLOSSOM
 	jr z, .print_text
 	cp16 SWAMPERT
 	jr z, .print_text
-	ldtx hl, ReceivedPromotionalFlyingPikachuText
-	cp16 FLYING_PIKACHU
+	cp16 PIKACHU_LV12
 	jr z, .print_text
-	ldtx hl, ReceivedPromotionalSurfingPikachuText
-	cp16 SURFING_PIKACHU_LV13
-	jr z, .print_text
-	cp16 SURFING_PIKACHU_ALT_LV13
+	cp16 ARCANINE_LV45
 	jr z, .print_text
 	ldtx hl, ReceivedPromotionalCardText
 .print_text

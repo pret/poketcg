@@ -158,9 +158,6 @@ Script_Sam:
 	jump_if_event_equal EVENT_SAM_MENU_CHOICE, SAM_MENU_NORMAL_DUEL, .ows_d63b
 	jump_if_event_equal EVENT_SAM_MENU_CHOICE, SAM_MENU_RULES, Script_LostToSam.ows_d6b0
 	jump_if_event_equal EVENT_SAM_MENU_CHOICE, SAM_MENU_NOTHING, .ows_d637
-; SAM_MENU_PRACTICE_DUEL
-	print_npc_text Text05cb
-	ask_question_jump Text05cc, .ows_d647
 .ows_d637
 	print_npc_text Text05cd
 	quit_script_fully
@@ -194,28 +191,18 @@ Script_Sam:
 	move_player SOUTH, 1
 	set_player_direction WEST
 	move_active_npc NPCMovement_d889
-	jump_if_event_equal EVENT_SAM_MENU_CHOICE, SAM_MENU_NORMAL_DUEL, .ows_d685
-	start_duel PRIZES_2, SAMS_PRACTICE_DECK_ID, MUSIC_DUEL_THEME_1
-	quit_script_fully
-
-.ows_d685
 	start_duel PRIZES_2, SAMS_NORMAL_DECK_ID, MUSIC_DUEL_THEME_1
 	quit_script_fully
 
 Script_BeatSam:
 	start_script
-	jump_if_event_equal EVENT_SAM_MENU_CHOICE, SAM_MENU_PRACTICE_DUEL, Script_LostToSam.ows_d6ad
 	print_npc_text Text05d1
 	give_booster_packs BOOSTER_ENERGY_RANDOM, NO_BOOSTER, NO_BOOSTER
 	print_text_quit_fully Text05d2
 
 Script_LostToSam:
 	start_script
-	jump_if_event_equal EVENT_SAM_MENU_CHOICE, SAM_MENU_PRACTICE_DUEL, .ows_d6ad
 	print_text_quit_fully Text05d3
-
-.ows_d6ad
-	print_text_quit_fully Text05d4
 
 .ows_d6b0
 	print_npc_text Text05d5

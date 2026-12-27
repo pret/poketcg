@@ -11,31 +11,9 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 ## What's different
 
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
-lecture and the forced practice duel are gone. Sam still offers both if you talk to him.
+lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**12 new cards**, found in booster packs and listed at the end of each set in the Card Album.
-
-| Card | Type | HP | Attacks | Set | Rarity |
-|---|---|---|---|---|---|
-| Scyther Lv17 | Grass | 50 | Razor Edge (GC): 20, +10 on heads | Evolution | ◆ |
-| Onix Lv25 | Fighting | 90 | Stone Grip (FF): 20, may paralyze · Cave-in (FFFC): 50 | Evolution | ◆ |
-| Drowzee Lv18 | Psychic | 50 | Drowsy Haze (P): 10, may cause sleep · Dream Nibble (PPC): 20, heal 10 | Evolution | ● |
-| Growlithe Lv12 | Fire | 60 | Fetch Stick (C): draw a card · Flame Dash (RRC): 30 | Mystery | ◆ |
-| Eevee Lv15 | Colorless | 50 | Curious Sniff (C): draw a card · Playful Pounce (CC): 20 | Mystery | ● |
-| Lapras Lv27 | Water | 80 | Sea Lullaby (W): sleep · Tidal Wave (WWC): 40 | Laboratory | ★ |
-| Voltorb Lv16 | Lightning | 50 | Static Spark (L): 10, may paralyze | Laboratory | ● |
-| Snorlax Lv35 | Colorless | 100 | Contagious Yawn (CC): sleep · Belly Flop (CCCC): 40 | Laboratory | ★ |
-
-| Trainer | Effect | Set | Rarity |
-|---|---|---|---|
-| Field Medic | Remove 1 damage counter from each of your damaged Pokémon | Evolution | ◆ |
-| Care Package | Draw until you have 5 cards in hand | Mystery | ◆ |
-| Lucky Coins | Flip 3 coins; draw a card for each heads | Mystery | ● |
-| Fresh Start | Shuffle your hand into your deck, then draw 5 cards | Laboratory | ● |
-
-![Art for the four new Trainer cards](docs/new-trainers.png)
-
-The Trainers have new art. The Pokémon reuse art already in the game.
+**321 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -75,15 +53,17 @@ Colorless one); the Game Boy Printer prints Darkness Energy with the Colorless i
 mark is now only loaded during duels, like Poisoned.
 
 **Pokémon-ex:** when a Pokémon-ex is Knocked Out, the opponent takes 2 Prize cards (1 if only 1 is
-left). Eleven ex cards from EX Ruby & Sapphire and EX Sandstorm are in: Chansey ex, Electabuzz ex,
+left). Twenty-one ex cards are in. From EX Ruby & Sapphire and EX Sandstorm: Chansey ex, Electabuzz ex,
 Hitmonchan ex, Lapras ex, Magmar ex, Mewtwo ex, Scyther ex and Sneasel ex (Basic), Raichu ex (evolves from
-Pikachu), and Aggron ex and Gardevoir ex (evolve from Lairon and Kirlia). Their card text shows the ex
+Pikachu), Kabutops ex and Aerodactyl ex (evolve from Kabuto and Mysterious Fossil), Wailord ex
+(evolves from Wailmer), and Aggron ex, Gardevoir ex and Typhlosion ex (evolve from Lairon, Kirlia and Quilava). From later
+sets: Suicune ex and Rayquaza ex (Basic), Muk ex (evolves from Grimer), and Blaziken ex, Swampert ex and Sceptile ex. Their card text shows the ex
 rule, and their art has an "ex" badge in the corner. Seviper's Extra Poison makes a Pokémon-ex Asleep
-and Poisoned. They're star-rarity cards in booster packs, and eleven opponents' decks now run one each. Limits:
-- ex cards had no level printed; here the level is half their HP.
-- They use the art of the regular card with the badge added (Sneasel ex has a placeholder).
-- Aerodactyl ex, Kabutops ex, Typhlosion ex and Wailord ex aren't in: their Pokémon aren't in the game yet.
-- Gardevoir ex's Feedback puts damage counters, but Defender and Metal Energy still reduce them.
+and Poisoned. They're star-rarity cards, most of them in booster packs, and many opponents' decks run one or two. Limits:
+- ex cards had no level printed; here the level is half their HP (99 for Wailord ex).
+- They use the art of the regular card with the badge added (Sneasel ex and the ones added
+  after it have placeholders).
+- Gardevoir ex's Feedback puts damage counters, but Metal Energy still reduce them.
 - The computer doesn't yet value Knocking Out a Pokémon-ex more than another Pokémon.
 
 **Burned:** a new Special Condition, as in the EX era. Between turns, the owner of a Burned Pokémon
@@ -100,17 +80,244 @@ Energy Search and so on).
   to the Active Pokémon for each Darkness Energy (before Weakness and Resistance).
 - Metal Energy: damage done by attacks to the Metal Pokémon it's attached to is 10 less for each
   Metal Energy (after Weakness and Resistance), on the Bench too.
-- Opponents' decks with the Aron line now run 4 Metal Energy and more of their other Energy.
 - The computer's own damage estimate doesn't count its Darkness Energy bonus yet (it does count the
   player's, and Metal Energy on both sides).
 
 **2-byte card IDs:** a card's number used to be a single byte, which left almost no room for more cards.
-It's now 2 bytes, with room for 511 cards. All existing cards keep their numbers, and nothing changes in play.
-- **Old saves are converted** the first time you start the game: the collection, built decks, all 60
-  saved decks and the diary carry over. A duel saved in the middle is dropped, so finish it first.
-  Keep a copy of the save if you may want to go back: older versions can't read a converted one.
+It's now 2 bytes, with room for 511 cards.
+- **A new save is needed.** The cards have new numbers on this branch, so a save from an older version is erased
+  when the game starts. Keep a copy of it if you may want to go back.
 - Link duels, Card Pop! and the Gift Center only work between games that both have 2-byte card IDs.
 - See [docs/ADDING_CARDS.md](docs/ADDING_CARDS.md#card-ids-in-code) for how to use card IDs in code.
+
+## EX-era rules (this branch, work in progress)
+
+The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 rules.
+
+- **First turn:** whoever goes first doesn't draw a card on that turn.
+- **Redrawn hands:** if only one player had no Basic Pokémon, the other may draw 1 card for each redraw,
+  after the Prizes are placed. You're asked first; computer opponents always draw.
+- **Retreating:** once per turn. Switch and similar cards don't count.
+- **Confusion:** a Confused Pokémon retreats normally. When it attacks, tails puts 3 damage counters on it,
+  which Weakness, Resistance, Strength Charm and Metal Energy don't change.
+
+- **Supporters:** one per turn, and none on the first turn of the duel. A Supporter stays in play until the turn
+  ends, then goes to the discard pile. Professor Birch and Professor Oak's Research are the first two; they
+  replace Care Package and Fresh Start.
+- **Pokémon Tools:** one per Pokémon. A Tool moves with its Pokémon and is discarded with it. The play area list
+  shows a symbol beside the level of a Pokémon that has one. Oran Berry is the first, in place of Field Medic.
+- **Stadiums:** one per turn. A Stadium stays in play for both players until another one replaces it, then goes to
+  its owner's discard pile. "Stadium" shows on the duel screen while one is in play; hold B and press Select to
+  read it. Desert Ruins is the first, in place of Lucky Coins.
+- **Poké-Powers and Poké-Bodies** replace Pokémon Powers, with their own labels on the cards. A Poké-Power can't be
+  used with any Special Condition, now including Poisoned and Burned. A Poké-Body is always on, even when its Pokémon
+  is Asleep, Confused or Paralyzed, and isn't in the Poké-Power menu. Toxic Gas stops both; Slaking's Lazy stops
+  all of the opponent's Poké-Powers, including those used when a Pokémon is played.
+- **Special Energy:** five new cards, up to 4 of each per deck. They can turn up wherever a pack gives a random
+  Energy.
+  - Rainbow Energy counts as every type, 1 Energy at a time, and puts 1 damage counter on the Pokémon when it's
+    attached from the hand.
+  - Multi Energy counts as every type, 1 Energy at a time, but only as Colorless if the Pokémon has any other
+    Special Energy.
+  - Boost Energy gives 3 Colorless Energy to an Evolved Pokémon, which can't retreat while it has it. It's discarded
+    at the end of the turn.
+  - Warp Energy gives 1 Colorless Energy. Attached to the Active Pokémon, it switches it with a Benched one.
+  - Magma Energy gives 2 Energy, each Fighting or Darkness, only to a Pokémon with Team Magma in its name. It's
+    discarded at the end of the turn.
+
+- **Fossils:** Claw Fossil and Root Fossil join Mysterious Fossil. All three are Trainers that you play as Colorless
+  Basic Pokémon: they can't attack, retreat or get a Special Condition, and give no Prize when Knocked Out. You can
+  discard one on your turn from the Poké-Power menu. Clefairy Doll is gone.
+
+| Fossil | HP | Poké-Body | Set |
+|---|---|---|---|
+| Mysterious Fossil | 10 | None | Mystery |
+| Claw Fossil | 40 | Jagged Stone: when an attack damages it while Active, puts 1 damage counter on the attacker | Evolution (replaces Clefairy Doll) |
+| Root Fossil | 40 | Spongy Stone: between turns, removes 1 damage counter from it | Laboratory |
+
+- **Newer versions of older Pokémon:** 17 cards now match EX Ruby & Sapphire or EX Sandstorm: Ekans, Arbok, Koffing,
+  Weezing, Growlithe, Arcanine Lv45, Psyduck, Golduck, Goldeen, Seaking, Eevee, Flareon Lv28, Jolteon Lv29,
+  Vaporeon Lv42, Pikachu Lv12, Electabuzz Lv35 and Onix Lv12. They keep their art and made-up levels. Other versions of
+  these Pokémon are still in the game for now; they leave as new cards take their place.
+  - Fire Veil (Growlithe, Arcanine): whoever damages it with an attack while it's Active is Burned.
+  - Intimidating Fang (Arbok): while it's Active, attacks do 10 less damage to all your Pokémon.
+  - Chaos Flash (Golduck): once per turn, flip a coin to Confuse the Defending Pokémon.
+
+- **Fossil Pokémon:** Omanyte, Omastar and Kabuto now match EX Sandstorm, Kabutops and Aerodactyl are Pokémon-ex, and
+  there are two Anorith, Armaldo, two Lileep and Cradily, which evolve from the new Fossils.
+  - Primal Veil (Armaldo): while it's Active, nobody can play Supporters.
+  - Super Suction Cups (Cradily): while it's Active, the opponent's Pokémon can't retreat.
+  - Primal Lock (Aerodactyl ex): the opponent can't play Pokémon Tools, and loses the ones already attached.
+  - Exoskeleton (Kabuto): attacks do 20 less damage to it.
+  - Team Assembly and Influence put Pokémon from the deck onto the Bench, even Omanyte, Kabuto, Lileep and Anorith,
+    which count as Basic Pokémon then. Pull Down and Time Spiral take away the top Evolution card.
+
+- **More EX Ruby & Sapphire Pokémon:** the last 28 cards of that set, as extra cards. Cascoon, Dustox, Carvanha and
+  Sharpedo are new; the others are second or third versions of Pokémon that were already in the game. They have
+  placeholder art.
+  - Protective Dust (Dustox): attacks still damage it, but their other effects don't work on it.
+  - Rough Skin (Carvanha, Sharpedo): puts 1 or 2 damage counters on whoever damages it with an attack.
+  - Natural Cure (Grovyle, Combusken, Marshtomp): attaching Energy of its type from your hand removes its Special
+    Conditions. Natural Remedy (Swampert) removes 1 damage counter instead.
+  - Stockpile (Pelipper): its other two attacks do 40 more damage on your next turn.
+
+- **EX Sandstorm Pokémon, part 1:** 22 extra cards: two Cacnea, Cacturne, Cyndaquil, Quilava, Typhlosion ex, Baltoy,
+  Natu, Xatu, Sandshrew, Sandslash, Spearow, Fearow, Trapinch, and new versions of Shroomish, Breloom, Seedot, Nuzleaf,
+  Shiftry, Lotad, Lombre and Wingull. Sandshrew, Sandslash, Spearow and Fearow have
+  their art from the original game; the others have placeholder art.
+  - Poison Payback (Cacnea, Cacturne): whoever damages it with an attack while it's Active is Poisoned.
+  - Rain Dish (Lotad, Lombre, as on Ludicolo): between turns, removes 1 damage counter from it.
+  - Fan Away (Shiftry): once per turn, flip a coin to return an Energy from the Defending Pokémon to the hand.
+  - Healing Wind (Xatu): once per turn, removes 1 damage counter from your Active Pokémon.
+  - Rapid Spin (Baltoy): after the damage, both players switch their Active Pokémon.
+  - Split Blast (Typhlosion ex): the part about two Defending Pokémon is left out, since there are only single duels.
+
+- **EX Sandstorm Pokémon, part 2:** 19 extra cards: Espeon, Umbreon, Steelix, Murkrow, Dunsparce, Marill, Azumarill,
+  Wailord ex, and new versions of Delcatty, Kirlia, Lairon, Linoone, Vigoroth, Aron, Ralts, Skitty, Slakoth, Wailmer
+  and Zigzagoon. They have placeholder art.
+  - Strike and Run (Dunsparce): puts up to 3 Basic Pokémon from the deck onto the Bench, then Dunsparce may switch out.
+  - Focus Energy (Vigoroth): its Slash does 90 instead of 40 on the next turn.
+  - Drizzle (Azumarill): attaches as many Water Energy as you like from your hand, up to 7 at a time. Max Bubbles then
+    flips a coin for each Energy.
+  - Super Deep Dive (Wailord ex): removes 3 damage counters and switches out. Without a Bench it can't be used.
+
+- **EX Sandstorm Pokémon, part 3:** the last 10 of the set: Lunatone, Solrock, Mawile, Sableye, Kecleon, Wobbuffet, and the
+  babies Pichu, Azurill, Elekid and Wynaut. They have placeholder art.
+  - Baby Evolution: once per turn, puts Pikachu, Marill, Electabuzz or Wobbuffet from your hand onto its baby and removes
+    all damage. It also works on the turn the baby was played and with a Special Condition. The evolved Pokémon still
+    counts as a Basic Pokémon, and can also be played without the baby.
+  - Energy Variation (Kecleon): it's every type of the basic Energy attached to it. The type icon shows the first one.
+  - Lunar Eclipse and Solar Eclipse: Lunatone becomes Darkness, or Solrock becomes Fire, until the end of the turn. The
+    other one has to be in play.
+  - Safeguard (Wobbuffet): attacks of Pokémon-ex do nothing to it, even on the Bench.
+  - Supernatural (Sableye): uses the effect of a Supporter in the opponent's hand. The card stays there. Computer
+    opponents only use Supporters that draw or search for cards.
+  - Scam (Mawile): shuffles a Supporter from the opponent's hand into their deck.
+
+- **For the headline decks:** 11 cards from later sets that the 2004 tournament decks use: Blaziken ex, Swampert ex,
+  Sceptile ex, Suicune ex and Team Aqua's Electrike and Manectric (Team Magma vs Team Aqua), Rayquaza ex, Magnemite and
+  Magneton (Dragon), and Oddish and Bellossom (Hidden Legends). They have placeholder art.
+  - Team Aqua's Manectric is Lightning and Darkness at once: both count for Weakness, Resistance and Darkness Energy.
+    The type icon shows Lightning. Power Shift moves up to 6 Energy at a time, and computer opponents don't use it.
+  - Rayquaza ex is weak to Colorless, a Weakness that the game couldn't have before.
+  - Magnetic Field (Magneton): once per turn, trade a card from your hand for up to 2 basic Energy in the discard pile.
+  - Heal Dance (Bellossom): removes 2 damage counters from 1 of your Pokémon. Only one Heal Dance per turn.
+  - Bellossom evolves from Gloom, or from Oddish with Rare Candy.
+  - Long Team names lose a letter to the level on the screen that lists the Pokémon in play.
+
+- **Team Magma:** 10 cards from EX Team Magma vs Team Aqua: Groudon, Zangoose, Baltoy, Claydol, Numel and Camerupt, the
+  Supporters Maxie and Team Magma Conspirator, Team Magma Ball, and Magma Energy (above). They have placeholder art.
+  - Groudon is Fighting and Darkness at once, and Claydol is Psychic and Darkness. The type icon shows the first one.
+  - Power Saver (Groudon): it can't attack while 3 or fewer Pokémon in play, on both sides, are Team Magma's.
+  - Magma Switch (Claydol): once per turn, moves any Energy card from a Team Magma Pokémon to another of your Pokémon.
+    Magma or Boost Energy is discarded if it can't be on that Pokémon.
+  - Overheat (Camerupt): once per turn, attaches a basic Energy card from the discard pile to Camerupt and puts 2 damage
+    counters on it. It can't be used if that would Knock Out Camerupt.
+  - Maxie: puts a Team Magma Pokémon from your hand or discard pile onto the Bench, even an Evolution card.
+  - Team Magma Ball: on heads, searches for any Team Magma Pokémon; on tails, for a Basic one.
+  - Team Magma Conspirator: searches for up to 2 cards, Basic Team Magma Pokémon or basic Energy.
+
+- **New decks:** every opponent, Ronald, Imakuni? and the three starters now play cards from this era, with new deck
+  names. The 50 Auto Deck Machine decks, Dr. Mason's mail and the books are updated to match.
+  - Three Grand Masters copy a 60-card list from the 2003–04 season: Courtney has Blaziken, Jack has Swampert and Steve has
+    Gardevoir. Rod has the Team Magma list, with this game's Baltoy.
+  - Club Masters: Typhlosion ex and Camerupt, Wailord ex and Ludicolo, Sceptile and Shiftry, Manectric and Raichu ex,
+    Mewtwo ex and Dusclops, Fossil Pokémon, Hariyama and Hitmonchan ex, and Dustox and Weezing.
+  - Ronald starts with Linoone and Mightyena, then plays Slaking and Delcatty, then Aggron ex and Steelix, then
+    Rayquaza ex and Blaziken ex.
+
+- **New prizes:** the four Legendary Cards are Rayquaza ex, Suicune ex, Gardevoir ex and Team Magma's Groudon. The
+  Challenge Cups give Mewtwo ex, Aerodactyl ex and other ex cards, and Mr. Ishihara trades Swampert ex, Sceptile ex and
+  Blaziken ex for Linoone, Kecleon and Wobbuffet.
+
+- **Older cards removed:** 111 cards from before the Ruby & Sapphire era are gone, and with them Double Colorless Energy,
+  Imakuni?'s card and the 12 custom Quickstart cards. That left 255. Gloom stayed, because Bellossom
+  evolves from it, and now has its EX Hidden Legends attacks.
+  - Booster packs only hold cards from this era. The four Legendary Cards moved to the Promotional set.
+  - Two Promotional cards, Sceptile Lv64 and Sneasel ex, only come from Card Pop!.
+  - Sam's practice duel is gone until it's rewritten for the new cards and rules.
+
+- **Extra cards, wave 1 (tournament decks), part 1:** 19 more Pokémon from EX Dragon and EX Hidden Legends: the
+  Crobat, Exploud, Medicham, Banette and Lanturn lines, Grimer and Muk ex, and a second Magneton. They're in booster packs,
+  but no opponent plays them yet. They have placeholder art.
+  - Toxic Gas (Muk ex): while Muk ex is Active on either side, no other Poké-Power or Poké-Body works.
+  - Triple Poison (Crobat): 3 damage counters between turns. The screen shows it like double poison.
+  - Energy Grounding (Lanturn): when an attack Knocks Out one of your Pokémon, you're asked if you want to move one of its
+    basic Energy cards to Lanturn.
+  - The Card Album can now count and number sets of 100 cards or more. From card 100, the number has no letter.
+
+- **Wave 1, part 2:** 19 more Pokémon: the Metagross, Gorebyss, Milotic, Walrein and Furret lines, Vileplume, and Team
+  Aqua's Kyogre, Seviper, Electrike and Manectric (a second one of the last two). They're in booster packs too.
+  - Metal Juncture (Metagross): as often as you like, moves a Metal Energy from your Bench to your Active Pokémon.
+  - Healing Shower (Milotic): asks if you want to heal every Pokémon that isn't an ex, on both sides. It only works when
+    you play Milotic from your hand, so not with Ascension or Wally's Training.
+  - Crush Draw (Walrein), Scavenger Hunt (Furret) and Magnetic Call (Beldum): once per turn.
+  - Power Saver (Team Aqua's Kyogre): it can't attack while 3 or fewer Team Aqua Pokémon are in play.
+  - Addictive Pollen (Vileplume): on heads, the opponent can't play a Supporter in their next turn.
+
+- **Ditto:** Copy lets you pick any attack of the Defending Pokémon, as long as Ditto has the Energy for it. Ditto then
+  uses that attack, with its coin flips, choices and costs. Prismatic Body makes each basic Energy on Ditto count as every
+  type, so any 2 basic Energy pay for a Fire and Colorless attack. The computer copies the attack that does the most damage.
+
+- **Wave 1, Trainers and Energy:** in booster packs, and computer opponents know how to play them.
+  - Supporters: Team Aqua Conspirator, Juggler, Relic Hunter, Apricorn Maker and Traveling Salesman.
+  - Items: Master Ball (choose a Pokémon from the top 7 cards) and Fast Ball (the first Evolution card from the top).
+  - Island Cave (Stadium): attaching Energy from the hand to a Water, Fighting or Metal Pokémon cures it.
+  - Double Rainbow Energy: 2 Energy of any type, only on Evolved Pokémon that aren't an ex. Their attacks do 10 less damage.
+  - Mystery Zone and Ancient Ruins (Stadiums that both players can use once per turn): hold B and press Select to read the
+    card, then close it to be asked. Mystery Zone trades an Evolution card in your hand for a basic Energy from the deck.
+    Ancient Ruins draws a card if you have no Supporter in hand and haven't played one.
+  - Ancient Technical Machine [Rock]: attach it to an Evolved Pokémon (not an ex, and not one with an owner) to add Stone
+    Generator to its attacks for the turn, which devolves each of the opponent's Evolved Pokémon.
+
+- **Wave 2, EX Dragon (part 1):** two versions each of Vibrava, Flygon, Bagon, Shelgon and Salamence, with Swablu, Altaria,
+  Dragonair, and new versions of Trapinch and Dratini.
+  - Dragon Wind (Salamence): once per turn, switch the Defending Pokémon with a Benched one that you choose.
+  - Energy Shower (Flygon): attach any number of basic Energy from your hand, in any way you like.
+  - Sand Guard (Flygon): when an attack would damage it, a coin flip may take 20 off.
+  - Dragon Dance (Altaria): its attack does 40 more damage on your next turn.
+  - Intimidating Fang (Salamence), Energy Guard (Shelgon) and Levitate (Vibrava) are always on.
+
+- **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
+  know how to play them.
+
+| Trainer | Kind | Effect | Replaces |
+|---|---|---|---|
+| Rare Candy | Item | Evolves a Basic Pokémon into its Stage 1 or Stage 2, even on the turn it was played | Pokémon Breeder |
+| Pokémon Reversal | Item | On heads, switches the Defending Pokémon with a Benched one you choose | Gust of Wind |
+| Energy Removal 2 | Item | On heads, discards 1 Energy from an opponent's Pokémon | Energy Removal |
+| Energy Restore | Item | 3 coins: 1 basic Energy from the discard pile for each heads | Energy Retrieval |
+| Super Scoop Up | Item | On heads, returns a Pokémon and all cards attached to it to your hand | Scoop Up |
+| Double Full Heal | Item | Removes all Special Conditions | Full Heal |
+| Strength Charm | Tool | +10 damage to the Active Pokémon, then discarded at the end of the turn | PlusPower |
+| Pokémon Nurse | Supporter | Heals 1 Pokémon fully and discards its Energy | Pokémon Center |
+| Copycat | Supporter | New hand, as big as the opponent's | Imposter Professor Oak |
+| Desert Shaman | Supporter | Both players get a new hand of up to 4 cards | Lass |
+| Prof. Elm's Training Method | Supporter | Searches the deck for an Evolution card | Pokémon Trader |
+| TV Reporter | Supporter | Draw 3 cards, then discard 1 | Bill |
+| Steven's Advice | Supporter | Draw 1 card for each of the opponent's Pokémon | Professor Oak |
+| Mr. Briney's Compassion | Supporter | Returns a Pokémon that isn't an ex, and its cards, to your hand | Mr. Fuji |
+| Oracle | Supporter | Puts 2 cards from the deck on top of it | Computer Search |
+| Town Volunteers | Supporter | Shuffles 5 Pokémon or basic Energy from the discard pile into the deck | Recycle |
+| Underground Expedition | Supporter | Take 2 of the bottom 4 cards of your deck | Maintenance |
+| Lady Outing | Supporter | Searches for up to 3 different basic Energy | Super Energy Retrieval |
+| Lanette's Net Search | Supporter | Searches for up to 3 Basic Pokémon of different types | Gambler |
+| Wally's Training | Supporter | Evolves your Active Pokémon with a card from the deck | Devolution Spray |
+| PokéNav | Item | Take a Pokémon or Energy from the top 3 cards | Pokédex |
+| Dual Ball | Item | 2 coins: a Basic Pokémon from the deck for each heads | Item Finder |
+| Friend Ball | Item | Searches for a Pokémon with the type of one of the opponent's | Pokémon Flute |
+| Warp Point | Item | Both players switch their Active Pokémon | Super Energy Removal |
+| Energy Switch | Item | Moves a basic Energy to another of your Pokémon | Super Potion |
+| Lum Berry | Tool | Between turns, removes all Special Conditions, then is discarded | Defender |
+| Crystal Shard | Tool | Makes the Pokémon Colorless; discarded at the end of a turn it attacked | Revive |
+| Magnetic Storm | Stadium | Resistance doesn't reduce attacks from Psychic and Fighting Pokémon | Imakuni? |
+| High Pressure System | Stadium | Fire and Water Pokémon pay 1 less Energy to retreat | new (Laboratory) |
+| Low Pressure System | Stadium | Grass and Lightning Pokémon get 10 more HP | new (Evolution) |
+
+  When Low Pressure System leaves play, a Pokémon that only had the extra 10 HP left is Knocked Out.
+
+The in-game books and help text match. In link duels the extra cards for redraws are always drawn,
+without asking.
 
 ## Speed-up
 
@@ -191,16 +398,15 @@ Differences from the printed cards:
 - Surprise picks the card at random and shows it to both players.
 - Swellow's Drive Off always brings out the first Benched Pokémon in link duels.
 - Psy Shadow can't be used on a Pokémon with 20 HP or less, so it never Knocks Out your own Pokémon.
-- Energy Burst counts Energy cards, so Double Colorless Energy counts once.
+- Energy Burst counts Energy cards.
 - Swift ignores Weakness and Resistance, but not other effects.
-- Poké-Bodies and Poké-Powers are both shown as Pokémon Powers, so Muk's Toxic Gas stops both.
 - Max Energy Source counts Energy cards too.
 - Hariyama and the others with more than one printing use just one or two of them.
 - The printed cards have no levels, so the levels are made up (the game needs them).
 
 ### Known limits
 
-- Computer opponents don't have the new cards in their decks, and the AI has no logic for
+- The AI has no logic for
   playing the new Trainers.
 - Don't link, trade or Card Pop! with an unmodified game. It doesn't know the new cards.
 

@@ -263,6 +263,8 @@ GetLoadedCard1AttackSlot::
 ;	fallthrough
 ; return in hl the address of attack slot a, counting from hl
 GetAttackSlotFromHL::
+	cp FIRST_TECHNICAL_MACHINE_SLOT
+	jr nc, .technical_machine
 	push bc
 	ld bc, ATTACK_DATA_LENGTH
 	inc a
@@ -273,4 +275,7 @@ GetAttackSlotFromHL::
 	jr .loop
 .done
 	pop bc
+	ret
+.technical_machine
+	farcall LoadTechnicalMachineAttack
 	ret

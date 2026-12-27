@@ -34,13 +34,13 @@ MultichoiceTextbox_ConfigTable_ChooseDeckStarterDeck:
 
 SamNormalMultichoice_ConfigurationTable:
 	db $0a, $00     ; x, y to start drawing box
-	db $0a, $0a     ; width, height of box
+	db $0a, $08     ; width, height of box
 	db $0c, $02     ; x, y coordinate to start printing next text
 	tx SamNormalMenuText     ; text id to print next
 	db $ff          ; marker byte -- end text entries
 	db $0b, $02     ; cursor starting x, y
 	db $02          ; number of tiles the cursor moves per toggle
-	db $04          ; cursor max index
+	db $03          ; cursor max index
 	db SYM_CURSOR_R ; cursor image
 	db SYM_SPACE    ; tile behind cursor
 	dw NULL         ; function pointer if non-0

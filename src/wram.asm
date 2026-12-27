@@ -680,8 +680,8 @@ wGotHeadsFromSandAttackOrSmokescreenCheck:: ; cc0a
 wAlreadyPlayedEnergy:: ; cc0b
 	ds $1
 
-; set to TRUE if the confusion check coin toss in AttemptRetreat is tails
-wConfusionRetreatCheckWasUnsuccessful:: ; cc0c
+; set to TRUE once the turn holder retreats. only one retreat is allowed per turn
+wAlreadyRetreated:: ; cc0c
 	ds $1
 
 ; DUELIST_TYPE_* of the turn holder
@@ -736,7 +736,89 @@ wNPCDuelDeckID:: ; cc19
 wDuelTheme:: ; cc1a
 	ds $1
 
+; the Supporter card the turn holder played this turn (its deck index + 1), or 0 if none
+wPlayedSupporter::
+	ds $1
+
+; the Stadium card in play (its deck index + 1), or 0 if there is none
+wStadium::
+	ds $1
+
+; hWhoseTurn value of the player whose deck wStadium comes from
+wStadiumOwner::
+	ds $1
+
+; set to TRUE once the turn holder plays a Stadium. only one is allowed per turn
+wAlreadyPlayedStadium::
+	ds $1
+
+; TRUE once the turn holder used a Stadium like Mystery Zone this turn
+wUsedStadium::
+	ds $1
+
+; attack data of an attached Technical Machine. see LoadTechnicalMachineAttack
+wTechnicalMachineAttack::
+	ds ATTACK_DATA_LENGTH
+
+; the Strength Charm or Crystal Shard to discard at the end of this turn (its deck index + 1), or 0
+wUsedTool::
+	ds $1
+
 wDuelStatesEnd::
+
+; damage done by Strikes Back or a similar Poke-Body
+wStrikeBackDamage::
+	ds $1
+
+; types (WR_*) of the Pokemon that GetPlayAreaCardColor was last used on,
+; if it can have several. otherwise 0
+wMultiTypeWR::
+	ds $1
+
+; name of the Pokemon that a Baby Pokemon can evolve into
+wBabyEvolutionName::
+	ds $2
+
+; TRUE while Sableye's Supernatural is using a Supporter
+wUsingSupernatural::
+	ds $1
+
+; TRUE while handling the Knock Outs right after an attack, for Lanturn's Energy Grounding
+wAttackKnockOuts::
+	ds $1
+
+; TRUE while a Pokemon evolves with a card from the deck, for Milotic's Healing Shower
+wEvolvedFromDeck::
+	ds $1
+
+; hWhoseTurn value of the player who can't play a Supporter in their next turn
+; (Vileplume's Addictive Pollen), or 0
+wAddictivePollen::
+	ds $1
+
+; deck index of that Supporter in the opponent's deck
+wSupernaturalCard::
+	ds $1
+
+; number of times one player had to redraw their hand during the duel setup
+wNumMulligans::
+	ds $1
+
+; hWhoseTurn value of the player who may draw a card for each of wNumMulligans
+wMulliganDrawer::
+	ds $1
+
+; used by ChooseCards and AIChooseCards
+wCardFilter:: ; function that returns carry if card a can be chosen
+	ds $2
+wCardChoiceText:: ; text shown under the list
+	ds $2
+wCardListTitle:: ; text shown above the list
+	ds $2
+wCardChoiceOptional:: ; TRUE if the player may choose fewer cards with the B button
+	ds $1
+wNumChosenCards::
+	ds $1
 
 ; holds the energies attached to a given pokemon card. 1 byte for each of the
 ; 8 energy types (includes the unused one that shares byte with the colorless energy)
@@ -745,6 +827,24 @@ wAttachedEnergies:: ; cc1b
 
 ; holds the total amount of energies attached to a given pokemon card
 wTotalAttachedEnergies:: ; cc23
+	ds $1
+
+; how much of wTotalAttachedEnergies can be of any type, such as from Rainbow Energy.
+; it's also included in the amount of each colored type in wAttachedEnergies
+wAttachedAnyTypeEnergies::
+	ds $1
+
+; how much of wAttachedAnyTypeEnergies wasn't used yet to pay for an attack's cost
+wAnyTypeEnergiesLeft::
+	ds $1
+
+; how much of wTotalAttachedEnergies comes from Magma Energy, which can pay for Fighting or
+; Darkness. it's also included in both of their amounts in wAttachedEnergies
+wAttachedMagmaEnergies::
+	ds $1
+
+; how much of wAttachedMagmaEnergies wasn't used yet to pay for an attack's cost
+wMagmaEnergiesLeft::
 	ds $1
 
 ; Used as temporary storage for a card's data

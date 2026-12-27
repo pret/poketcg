@@ -5,7 +5,7 @@ HandleDoubleDamageSubstatus::
 	call GetTurnDuelistVariable
 	bit SUBSTATUS3_THIS_TURN_DOUBLE_DAMAGE_F, [hl]
 	call nz, .double_damage_at_de
-	bank1call ApplyDarknessEnergy ; +10 per Darkness Energy, before W/R
+	bank1call ApplyDamageModifiersBeforeWR
 	ret
 .double_damage_at_de
 	ld a, e
@@ -50,33 +50,34 @@ HandleDamageReduction::
 ; reduces the damage dealt to it this turn. (SUBSTATUS1 or Pkmn Powers)
 ; damage is given in de as input and the possibly updated damage is also returned in de.
 HandleDamageReductionExceptSubstatus2::
-	ld a, [wNoDamageOrEffect]
-	or a
-	jr nz, .no_damage
+	call IsDamagePrevented
+	jp nz, .no_damage
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS1
 	call GetTurnDuelistVariable
 	or a
 	jr z, .not_affected_by_substatus1
 
 	cp SUBSTATUS1_NO_DAMAGE_STIFFEN
-	jr z, .no_damage
+	jp z, .no_damage
 	cp SUBSTATUS1_NO_DAMAGE_WITHDRAW
-	jr z, .no_damage
+	jp z, .no_damage
 	cp SUBSTATUS1_NO_DAMAGE_HIDE_IN_SHELL
-	jr z, .no_damage
+	jp z, .no_damage
 	cp SUBSTATUS1_NO_DAMAGE_SCRUNCH
-	jr z, .no_damage
+	jp z, .no_damage
 	cp SUBSTATUS1_REDUCE_BY_10
-	jr z, .reduce_damage_by_10
+	jp z, .reduce_damage_by_10
 	cp SUBSTATUS1_REDUCE_BY_20
-	jr z, .reduce_damage_by_20
+	jp z, .reduce_damage_by_20
 	cp SUBSTATUS1_PREVENT_LESS_THAN_40
-	jr z, .prevent_less_than_40_damage
+	jp z, .prevent_less_than_40_damage
 	cp SUBSTATUS1_HALVE_DAMAGE
-	jr z, .halve_damage
+	jp z, .halve_damage
 
 .not_affected_by_substatus1
-	call CheckIsIncapableOfUsingPkmnPower_ArenaCard
+	xor a ; PLAY_AREA_ARENA
+	ld [wTempPlayAreaLocation_cceb], a
+	call IsToxicGasActive
 	ret c
 .pkmn_power
 	ld a, [wLoadedAttackCategory]
@@ -84,14 +85,17 @@ HandleDamageReductionExceptSubstatus2::
 	ret z
 	push de
 	ld_de_var wTempNonTurnDuelistCardID
-	ld hl, .invisible_wall
-	cp16_small MR_MIME
-	jr z, .got_power
-	ld hl, .kabuto_armor
+	ld hl, .exoskeleton
 	cp16_small KABUTO
 	jr z, .got_power
 	ld hl, .glowing_screen
 	cp16_small ILLUMISE
+	jr z, .got_power
+	ld hl, .minus_10
+	cp16_small CLAMPERL ; Exoskeleton
+	jr z, .got_power
+	ld hl, .energy_guard
+	cp16 SHELGON_LV34
 	jr z, .got_power
 	pop de
 	ret
@@ -99,22 +103,33 @@ HandleDamageReductionExceptSubstatus2::
 	pop de
 	jp hl
 
+.energy_guard
+	farcall CheckEnergyGuard
+	ret nc
+.minus_10
+	ld hl, -10
+	jr .subtract_damage
+
+; -20 after Weakness and Resistance
+.exoskeleton
+	ld hl, -20
+	jr .subtract_damage
+
 ; -30 against attacks from Fighting and Darkness Pokemon while a Volbeat is in play
 .glowing_screen
 	call SwapTurn
 	call GetArenaCardColor
 	call SwapTurn
-	cp FIGHTING
-	jr z, .glowing_screen_type
-	cp DARKNESS
-	ret nz
-.glowing_screen_type
+	call TranslateColorToWR
+	and WR_FIGHTING | WR_DARKNESS
+	ret z
 	push de
 	ld de, VOLBEAT
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call CountPokemonWithIDInBothPlayAreas
 	pop de
 	ret nc
 	ld hl, -30
+.subtract_damage
 	add hl, de
 	ld e, l
 	ld d, h
@@ -158,27 +173,6 @@ HandleDamageReductionExceptSubstatus2::
 	ld d, h
 	ret
 
-.invisible_wall
-	ld a, [wLoadedAttackCategory]
-	cp POKEMON_POWER
-	ret z
-	ld bc, 30
-	call CompareDEtoBC
-	ret c
-	ld de, 0
-	ret
-
-.kabuto_armor
-	sla d ; bug, should be sra d
-	rr e
-	bit 0, e
-	ret z
-	ld hl, -5
-	add hl, de
-	ld e, l
-	ld d, h
-	ret
-
 ; check for Invisible Wall, Kabuto Armor, NShield, or Transparency, in order to
 ; possibly reduce or make zero the damage at de.
 HandleDamageReductionOrNoDamageFromPkmnPowerEffects::
@@ -191,7 +185,7 @@ HandleDamageReductionOrNoDamageFromPkmnPowerEffects::
 	or a
 	call nz, HandleDamageReductionExceptSubstatus2.pkmn_power
 	push de ; push damage from call above, which handles Invisible Wall and Kabuto Armor
-	call HandleNoDamageOrEffectSubstatus.pkmn_power
+	farcall HandlePlayAreaNoDamage
 	call nc, HandleTransparency
 	pop de ; restore damage
 	ret nc
@@ -199,8 +193,8 @@ HandleDamageReductionOrNoDamageFromPkmnPowerEffects::
 	ld de, 0
 	ret
 
-; when MACHAMP is damaged, if its Strikes Back is active, the
-; attacking Pokemon (turn holder's arena Pokemon) takes 10 damage.
+; when a Pokemon with Strikes Back or similar is damaged, the attacking
+; Pokemon (turn holder's arena Pokemon) takes damage. see GetStrikeBackDamage.
 ; ignore if damage taken at de is 0.
 ; used to bounce back a damaging attack.
 HandleStrikesBack_AgainstDamagingAttack::
@@ -210,22 +204,14 @@ HandleStrikesBack_AgainstDamagingAttack::
 	ld a, [wIsDamageToSelf]
 	or a
 	ret nz
-	push de
-	ld_de_var wTempNonTurnDuelistCardID ; ID of defending Pokemon
-	cp16_small MACHAMP
-	pop de
-	ret nz
+	farcall GetStrikeBackDamage_PlayArea
+	or a
+	ret z
 	call IsToxicGasActive
 	ret c
 	ld a, [wLoadedAttackCategory] ; category of attack used
 	cp POKEMON_POWER
 	ret z
-	ld a, [wTempPlayAreaLocation_cceb] ; defending Pokemon's PLAY_AREA_*
-	or a ; cp PLAY_AREA_ARENA
-	jr nz, .in_bench
-	call CheckIsIncapableOfUsingPkmnPower_ArenaCard
-	ret c
-.in_bench
 	push hl
 	push de
 	; subtract 10 HP from attacking Pokemon (turn holder's arena Pokemon)
@@ -237,10 +223,13 @@ HandleStrikesBack_AgainstDamagingAttack::
 	call GetTurnDuelistVariable
 	push af
 	push hl
-	ld de, 10
+	ld a, [wStrikeBackDamage]
+	ld e, a
+	ld d, 0
+	push de
 	call SubtractHP
 	ld_var_var wTempNonTurnDuelistCardID, wLoadedCard2ID
-	ld hl, 10
+	pop hl
 	call LoadTxRam3
 	ld hl, wLoadedCard2Name
 	ld a, [hli]
@@ -269,41 +258,15 @@ HandleNShieldAndTransparency::
 	add e
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	cp16_small MEW_LV8
-	jr z, .nshield
-	cp16_small HAUNTER_LV17
-	jr z, .transparency
-.done
 	pop de
 	or a
 	ret
-.nshield
-	ld a, DUELVARS_ARENA_CARD_STAGE
-	call GetNonTurnDuelistVariable
-	or a
-	jr z, .done
-	ld a, NO_DAMAGE_OR_EFFECT_NSHIELD
-	ld [wNoDamageOrEffect], a
-	ldtx hl, NoDamageOrEffectDueToNShieldText
-.print_text
-	call DrawWideTextBox_WaitForInput
-	pop de
-	scf
-	ret
-.transparency
-	xor a
-	ld [wDuelDisplayedScreen], a
-	ldtx de, TransparencyCheckText
-	call TossCoin
-	jr nc, .done
-	ld a, NO_DAMAGE_OR_EFFECT_TRANSPARENCY
-	ld [wNoDamageOrEffect], a
-	ldtx hl, NoDamageOrEffectDueToTransparencyText
-	jr .print_text
 
 ; return carry if the turn holder's arena Pokemon is under a condition that makes
 ; it unable to attack. also return in hl the text id to be displayed
 HandleCantAttackSubstatus::
+	farcall HandlePowerSaver
+	ret c
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS2
 	call GetTurnDuelistVariable
 	or a
@@ -391,79 +354,15 @@ CheckSandAttackOrSmokescreenSubstatus::
 ; that prevents any damage or effect dealt to it for a turn.
 ; also return the cause of the substatus in wNoDamageOrEffect
 HandleNoDamageOrEffectSubstatus::
-	xor a
-	ld [wNoDamageOrEffect], a
-	ld a, [wLoadedAttackCategory]
-	cp POKEMON_POWER
-	ret z
-	ld a, DUELVARS_ARENA_CARD_SUBSTATUS1
-	call GetTurnDuelistVariable
-	ld e, NO_DAMAGE_OR_EFFECT_FLY
-	ldtx hl, NoDamageOrEffectDueToFlyText
-	cp SUBSTATUS1_FLY
-	jr z, .no_damage_or_effect
-	ld e, NO_DAMAGE_OR_EFFECT_BARRIER
-	ldtx hl, NoDamageOrEffectDueToBarrierText
-	cp SUBSTATUS1_BARRIER
-	jr z, .no_damage_or_effect
-	ld e, NO_DAMAGE_OR_EFFECT_AGILITY
-	ldtx hl, NoDamageOrEffectDueToAgilityText
-	cp SUBSTATUS1_AGILITY
-	jr z, .no_damage_or_effect
-	call CheckIsIncapableOfUsingPkmnPower_ArenaCard
-	ccf
-	ret nc
-.pkmn_power
-	ld_de_var wTempNonTurnDuelistCardID
-	cp16_small MEW_LV8
-	jr z, .neutralizing_shield
-	or a
+	farcall HandleNoDamageOrEffectSubstatus_
 	ret
-.no_damage_or_effect
-	ld a, e
-	ld [wNoDamageOrEffect], a
-	scf
-	ret
-.neutralizing_shield
-	ld a, [wIsDamageToSelf]
-	or a
-	ret nz
-	; prevent damage if attacked by a non-basic Pokemon
-	ld_de_var wTempTurnDuelistCardID
-	call LoadCardDataToBuffer2_FromCardID
-	ld a, [wLoadedCard2Stage]
-	or a
-	ret z
-	ld e, NO_DAMAGE_OR_EFFECT_NSHIELD
-	ldtx hl, NoDamageOrEffectDueToNShieldText
-	jr .no_damage_or_effect
 
 ; if the Pokemon being attacked is HAUNTER_LV17, and its Transparency is active,
 ; there is a 50% chance that any damage or effect is prevented
 ; return carry if damage is prevented
 HandleTransparency::
 	ld_de_var wTempNonTurnDuelistCardID
-	cp16_small HAUNTER_LV17
-	jr z, .transparency
-.done
 	or a
-	ret
-.transparency
-	ld a, [wLoadedAttackCategory]
-	cp POKEMON_POWER
-	jr z, .done ; Transparency has no effect against Pkmn Powers
-	ld a, [wTempPlayAreaLocation_cceb]
-	call CheckIsIncapableOfUsingPkmnPower
-	jr c, .done
-	xor a
-	ld [wDuelDisplayedScreen], a
-	ldtx de, TransparencyCheckText
-	call TossCoin
-	ret nc
-	ld a, NO_DAMAGE_OR_EFFECT_TRANSPARENCY
-	ld [wNoDamageOrEffect], a
-	ldtx hl, NoDamageOrEffectDueToTransparencyText
-	scf
 	ret
 
 ; return carry and return the appropriate text id in hl if the target has an
@@ -500,61 +399,79 @@ NoDamageOrEffectTextIDTable::
 	tx NoDamageOrEffectDueToFlyText          ; NO_DAMAGE_OR_EFFECT_FLY
 	tx NoDamageOrEffectDueToTransparencyText ; NO_DAMAGE_OR_EFFECT_TRANSPARENCY
 	tx NoDamageOrEffectDueToNShieldText      ; NO_DAMAGE_OR_EFFECT_NSHIELD
+	tx NoEffectDueToProtectiveDustText       ; NO_EFFECT_PROTECTIVE_DUST
+	tx NoDamageOrEffectDueToSafeguardText    ; NO_DAMAGE_OR_EFFECT_SAFEGUARD
 
-; return carry if turn holder has Omanyte and its Clairvoyance Pkmn Power is active
-IsClairvoyanceActive::
-	call IsToxicGasActive
-	ccf
-	ret nc
-	push de
-	ld de, OMANYTE
-	call CountTurnDuelistPokemonWithActivePkmnPower
-	pop de
+; return z if damage can be done to the defending Pokemon, going by wNoDamageOrEffect
+IsDamagePrevented::
+	ld a, [wNoDamageOrEffect]
+	and $7f
+	ret z
+	cp NO_EFFECT_PROTECTIVE_DUST
 	ret
 
-; returns carry if turn holder's arena card is paralyzed, asleep, confused,
-; and/or toxic gas in play (i.e. its pkmn power cannot be used)
-CheckIsIncapableOfUsingPkmnPower_ArenaCard::
-	xor a ; PLAY_AREA_ARENA
-
 ; returns carry if Pokemon in turn holder's Play Area location in register a
-; cannot use its Pkmn Power
+; cannot use its Poke-Power: if it has any Special Condition, if the opponent has
+; an Active Slaking, or because of Toxic Gas. also returns the cause in hl.
+; Poke-Bodies are always on, so for them check only IsToxicGasActive.
 ; input:
 ;	a = play area location offset of the Pokémon to check (PLAY_AREA_* constant)
 CheckIsIncapableOfUsingPkmnPower::
 	or a
-	jr nz, .check_toxic_gas
+	jr nz, .check_lazy
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
-	and CNF_SLP_PRZ
+	or a
 	ldtx hl, CannotUseDueToStatusText
 	scf
 	jr nz, .done ; return carry
-.check_toxic_gas
+.check_lazy
+	call CheckLazyPower
+	ret c
 	call IsToxicGasActive
 	ldtx hl, UnableDueToToxicGasText
 .done
 	ret
 
-; return carry if any duelist has Muk and its Toxic Gas Pkmn Power is active
+; return carry if Muk ex is either player's Active Pokemon: its Toxic Gas turns off all the
+; other Poke-Powers and Poke-Bodies.
 ; preserves all registers except a
 IsToxicGasActive::
+	push hl
 	push de
-	ld de, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call .CheckArenaCard
+	jr c, .done
+	call SwapTurn
+	call .CheckArenaCard
+	call SwapTurn
+.done
 	pop de
+	pop hl
+	ret
+
+.CheckArenaCard
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	inc a ; cp -1
+	ret z ; no Active Pokemon. also nc
+	dec a
+	call GetCardIDFromDeckIndex
+	cp16_small MUK_EX
+	scf
+	ret z
+	or a
 	ret
 
 ; return, in a, the amount of times that the Pokemon card with a given ID is found in the
 ; play area of both duelists. Also return carry if the Pokemon card is at least found once.
-; if the arena Pokemon is asleep, confused, or paralyzed (Pkmn Power-incapable), it doesn't count.
+; used for Poke-Bodies, so it doesn't matter if the arena Pokemon has a Special Condition.
 ; input: de = Pokemon card ID to search
-CountPokemonWithActivePkmnPowerInBothPlayAreas::
+CountPokemonWithIDInBothPlayAreas::
 	push bc
-	call CountTurnDuelistPokemonWithActivePkmnPower
+	call CountTurnDuelistPokemonWithID
 	ld c, a
 	call SwapTurn
-	call CountTurnDuelistPokemonWithActivePkmnPower
+	call CountTurnDuelistPokemonWithID
 	call SwapTurn
 	add c
 	or a
@@ -567,12 +484,24 @@ CountPokemonWithActivePkmnPowerInBothPlayAreas::
 
 ; return, in a, the amount of times that the Pokemon card with a given ID is found in the
 ; turn holder's play area. Also return carry if the Pokemon card is at least found once.
-; if the arena Pokemon is asleep, confused, or paralyzed (Pkmn Power-incapable), it doesn't count.
+; if the arena Pokemon has a Special Condition (so it can't use its Poke-Power), it doesn't count.
 ; input: de = Pokemon card ID to search
 CountTurnDuelistPokemonWithActivePkmnPower::
 	push hl
 	push de
 	push bc
+	ld b, $ff
+	jr CountTurnDuelistPokemon
+
+; same, but count the arena Pokemon even if it has a Special Condition
+CountTurnDuelistPokemonWithID::
+	push hl
+	push de
+	push bc
+	ld b, 0
+;	fallthrough
+
+CountTurnDuelistPokemon:
 	ld_var_de wTempPokemonID_ce7c
 	ld c, $0
 	ld a, DUELVARS_ARENA_CARD
@@ -583,7 +512,7 @@ CountTurnDuelistPokemonWithActivePkmnPower::
 	jr nz, .check_bench
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
-	and CNF_SLP_PRZ
+	and b
 	jr nz, .check_bench
 	inc c
 .check_bench
@@ -597,7 +526,6 @@ CountTurnDuelistPokemonWithActivePkmnPower::
 	jr nz, .skip
 	inc c
 .skip
-	inc b
 	jr .next_bench_slot
 .done
 	ld a, c
@@ -635,7 +563,7 @@ GetLoadedCard1RetreatCost::
 	jr c, .pop_normal
 	push de
 	ld de, ILLUMISE
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call CountPokemonWithIDInBothPlayAreas
 	pop de
 	jr nc, .pop_normal
 	pop af
@@ -650,6 +578,8 @@ GetLoadedCard1RetreatCost::
 
 ; return carry if the turn holder's arena Pokemon is affected by Acid and can't retreat
 CheckUnableToRetreatDueToEffect::
+	farcall IsSuperSuctionCupsActive
+	ret c
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS2
 	call GetTurnDuelistVariable
 	or a
@@ -669,21 +599,12 @@ CheckCantUseTrainerDueToEffect::
 	call GetTurnDuelistVariable
 	or a
 	bit SUBSTATUS3_HEADACHE_F, [hl]
-	ret z
+	jr z, .no_headache
 	ldtx hl, UnableToUseTrainerDueToHeadacheText
 	scf
 	ret
-
-; return carry if any duelist has Aerodactyl and its Prehistoric Power Pkmn Power is active
-IsPrehistoricPowerActive::
-	push de
-	ld de, AERODACTYL
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
-	pop de
-	ret nc
-	call IsToxicGasActive
-	ldtx hl, UnableToEvolveDueToPrehistoricPowerText
-	ccf
+.no_headache
+	bank1call CheckCantPlaySupporter
 	ret
 
 ; clears some SUBSTATUS2 conditions from the turn holder's active Pokemon.
@@ -716,18 +637,24 @@ UpdateSubstatusConditions_StartOfTurn::
 	ld [hl], $0
 	or a
 	ret z
+	ld l, DUELVARS_ARENA_CARD_SUBSTATUS3
 	cp SUBSTATUS1_NEXT_TURN_DOUBLE_DAMAGE
+	jr z, .double_damage
+	cp SUBSTATUS1_NEXT_TURN_STOCKPILE
 	ret nz
-	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
-	call GetTurnDuelistVariable
+	set SUBSTATUS3_STOCKPILE_F, [hl]
+	ret
+.double_damage
 	set SUBSTATUS3_THIS_TURN_DOUBLE_DAMAGE_F, [hl]
 	ret
 
 ; clears the SUBSTATUS2, Headache, and updates the double damage condition of the player ending his turn
 UpdateSubstatusConditions_EndOfTurn::
+	farcall ClearEclipses
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
 	call GetTurnDuelistVariable
 	res SUBSTATUS3_HEADACHE_F, [hl]
+	res SUBSTATUS3_STOCKPILE_F, [hl]
 	push hl
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS2
 	call GetTurnDuelistVariable
@@ -783,26 +710,24 @@ HandleDestinyBondSubstatus::
 	call DrawWideTextBox_WaitForInput
 	ret
 
-; when MACHAMP is damaged, if its Strikes Back is active, the
-; attacking Pokemon (turn holder's arena Pokemon) takes 10 damage.
+; when a Pokemon with Strikes Back or similar is damaged, the attacking
+; Pokemon (turn holder's arena Pokemon) takes damage. see GetStrikeBackDamage.
 ; used to bounce back an attack of the RESIDUAL category
 HandleStrikesBack_AgainstResidualAttack::
-	ld_de_var wTempNonTurnDuelistCardID
-	cp16_small MACHAMP
-	jr z, .strikes_back
-	ret
-.strikes_back
+	farcall GetStrikeBackDamage
+	or a
+	ret z
 	ld a, [wLoadedAttackCategory]
 	and RESIDUAL
 	ret nz
 	ld a, [wDealtDamage]
 	or a
 	ret z
-	call SwapTurn
-	call CheckIsIncapableOfUsingPkmnPower_ArenaCard
-	call SwapTurn
+	call IsToxicGasActive
 	ret c
-	ld hl, 10 ; damage to be dealt to attacker
+	ld a, [wStrikeBackDamage] ; damage to be dealt to attacker
+	ld l, a
+	ld h, 0
 	call ApplyStrikesBack_AgainstResidualAttack
 	call nc, WaitForWideTextBoxInput
 	ret
@@ -836,29 +761,13 @@ ApplyStrikesBack_AgainstResidualAttack::
 	scf
 	ret
 
-; if the id of the card provided in register a as a deck index is MUK,
-; clear the changed type of all arena and bench Pokemon
-ClearChangedTypesIfMuk::
-	call GetCardIDFromDeckIndex
-	cp16_small MUK
-	ret nz
-	call SwapTurn
-	call .zero_changed_types
-	call SwapTurn
-.zero_changed_types
-	ld a, DUELVARS_ARENA_CARD_CHANGED_TYPE
-	call GetTurnDuelistVariable
-	ld c, MAX_PLAY_AREA_POKEMON
-.zero_changed_types_loop
-	xor a
-	ld [hli], a
-	dec c
-	jr nz, .zero_changed_types_loop
-	ret
-
 ; Slaking's Lazy: return carry and text in hl if the opponent of the turn
 ; duelist has Slaking as their Arena Pokemon
 CheckLazyPower::
+	call IsToxicGasActive
+	ccf
+	ret nc
+	push de
 	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
@@ -866,6 +775,7 @@ CheckLazyPower::
 	call SwapTurn
 	ldtx hl, UnableDueToLazyText
 	cp16_small SLAKING
+	pop de
 	scf
 	ret z
 	or a

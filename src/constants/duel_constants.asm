@@ -27,7 +27,6 @@ DEF OPPONENT_TURN EQUS "HIGH(wOpponentDuelVariables)"
 
 ; wDuelType constants
 DEF DUELTYPE_LINK     EQU $1
-DEF DUELTYPE_PRACTICE EQU $80
 ; for normal duels (vs AI), wDuelType is $80 + [wOpponentDeckID]
 
 ; wDuelFinished constants
@@ -101,6 +100,8 @@ DEF DUELVARS_ARENA_CARD_LAST_TURN_EFFECT      EQUS "LOW(wPlayerArenaCardLastTurn
 DEF CARD_LOCATION_DECK         EQU $00
 DEF CARD_LOCATION_HAND         EQU $01
 DEF CARD_LOCATION_DISCARD_PILE EQU $02
+DEF CARD_LOCATION_SUPPORTER    EQU $04 ; a Supporter played this turn, until the turn ends
+DEF CARD_LOCATION_STADIUM      EQU $05 ; the Stadium in play
 DEF CARD_LOCATION_PRIZE        EQU $08
 DEF CARD_LOCATION_ARENA        EQU $10
 DEF CARD_LOCATION_BENCH_1      EQU $11
@@ -137,9 +138,11 @@ DEF PARALYZED       EQU $03
 DEF BURNED          EQU $20 ; can be combined with the others
 DEF POISONED        EQU $80
 DEF DOUBLE_POISONED EQU $c0
+DEF TRIPLE_POISONED EQU $d0 ; also counts as double poisoned where the damage doesn't matter
 
 
 DEF DOUBLE_POISONED_F EQU 6
+DEF TRIPLE_POISONED_F EQU 4
 DEF POISONED_F        EQU 7
 DEF BURNED_F          EQU 5
 
@@ -165,6 +168,7 @@ DEF SUBSTATUS1_HALVE_DAMAGE            EQU $15
 DEF SUBSTATUS1_DESTINY_BOND            EQU $16
 DEF SUBSTATUS1_NO_DAMAGE_SCRUNCH       EQU $17
 DEF SUBSTATUS1_NEXT_TURN_DOUBLE_DAMAGE EQU $19
+DEF SUBSTATUS1_NEXT_TURN_STOCKPILE     EQU $1a
 DEF SUBSTATUS1_REDUCE_BY_10            EQU $1e
 
 ; SUBSTATUS2 are checked on an attacking Pokemon
@@ -184,8 +188,10 @@ DEF SUBSTATUS2_GROWL          EQU $12
 
 DEF SUBSTATUS3_THIS_TURN_DOUBLE_DAMAGE_F EQU 0
 DEF SUBSTATUS3_HEADACHE_F                EQU 1
+DEF SUBSTATUS3_STOCKPILE_F               EQU 2 ; used Stockpile in the last turn
 
 ; DUELVARS_ARENA_CARD_FLAGS constants
+DEF HP_BONUS_F                  EQU 3 ; has 10 more HP from Low Pressure System
 DEF USED_PKMN_POWER2_THIS_TURN_F EQU 4 ; a Power in slot 2-4 was used
 DEF USED_PKMN_POWER_THIS_TURN_F EQU 5
 DEF USED_LEEK_SLAP_THIS_DUEL_F  EQU 6
@@ -233,6 +239,8 @@ DEF NO_DAMAGE_OR_EFFECT_BARRIER      EQU $02
 DEF NO_DAMAGE_OR_EFFECT_FLY          EQU $03
 DEF NO_DAMAGE_OR_EFFECT_TRANSPARENCY EQU $04
 DEF NO_DAMAGE_OR_EFFECT_NSHIELD      EQU $05
+DEF NO_EFFECT_PROTECTIVE_DUST        EQU $06 ; damage is still done
+DEF NO_DAMAGE_OR_EFFECT_SAFEGUARD    EQU $07
 
 ; OppAction_* constants (OppActionTable)
 	const_def
@@ -259,6 +267,7 @@ DEF NO_DAMAGE_OR_EFFECT_NSHIELD      EQU $05
 	const OPPACTION_USE_METRONOME_ATTACK      ; $14
 	const OPPACTION_6B15                      ; $15
 	const OPPACTION_DUEL_MAIN_SCENE           ; $16
+	const OPPACTION_USE_STADIUM               ; $17
 DEF NUM_OPP_ACTIONS EQU const_value
 
 ; constants for PracticeDuelActionTable entries

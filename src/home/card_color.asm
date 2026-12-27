@@ -5,31 +5,33 @@ GetArenaCardColor::
 
 ; input: a = play area location offset (PLAY_AREA_*) of the desired card
 ; return the turn holder's card's color in a, accounting for Venomoth's Shift Pokemon Power if active
+; Kecleon can have several types: a is the first one, and [wMultiTypeWR] has all of them.
+; use TranslateColorToWR right after this to compare with all the types
 GetPlayAreaCardColor::
 	push hl
 	push de
 	ld e, a
+	xor a
+	ld [wMultiTypeWR], a
+	ld a, e
+	bank1call HasCrystalShard
+	ld a, COLORLESS
+	jr c, .got_type
+	ld a, e
 	add DUELVARS_ARENA_CARD_CHANGED_TYPE
 	call GetTurnDuelistVariable
 	bit HAS_CHANGED_COLOR_F, a
 	jr nz, .has_changed_color
 .regular_color
 	ld a, e
-	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	call GetCardType
-	cp TYPE_TRAINER
-	jr nz, .got_type
-	ld a, COLORLESS
+	farcall GetRegularCardColor
 .got_type
 	pop de
 	pop hl
 	ret
 .has_changed_color
-	ld a, e
-	call CheckIsIncapableOfUsingPkmnPower
-	jr c, .regular_color ; jump if can't use Shift
+	call IsToxicGasActive
+	jr c, .regular_color ; jump if Shift is ignored
 	ld a, e
 	add DUELVARS_ARENA_CARD_CHANGED_TYPE
 	call GetTurnDuelistVariable
@@ -80,12 +82,17 @@ GetArenaCardResistance::
 	jr c, .no_withering_dust
 	push de
 	ld de, BEAUTIFLY
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call CountPokemonWithIDInBothPlayAreas
 	pop de
 	jr nc, .no_withering_dust
 	xor a
 	ret
 .no_withering_dust
+	farcall IsResistanceIgnored
+	jr nc, .not_ignored
+	xor a
+	ret
+.not_ignored
 	ld a, DUELVARS_ARENA_CARD_CHANGED_RESISTANCE
 	call GetTurnDuelistVariable
 	or a
@@ -97,4 +104,24 @@ GetCardResistance::
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer2_FromDeckIndex
 	ld a, [wLoadedCard2Resistance]
+	ret
+
+; return nz if a Pokemon with Weakness a is weak to an attacker with type(s) b (WR_*, 0 if Colorless)
+CheckWeakness::
+	cp WR_COLORLESS
+	jr z, .colorless
+	and b
+	ret
+.colorless
+	ld a, b
+	cp 1
+	sbc a
+	ret
+
+; same as GetArenaCardWeakness, but 0 if it's Colorless. for comparing with a type's WR_*
+GetArenaCardTypeWeakness::
+	call GetArenaCardWeakness
+	inc a ; cp WR_COLORLESS
+	ret z
+	dec a
 	ret

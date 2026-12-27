@@ -186,7 +186,7 @@ HeatedBattleText:
 	done
 
 FirstStrikeText:
-	text "First-Strike"
+	text "Sky Uppercut"
 	done
 
 SqueakingMouseText:
@@ -198,7 +198,7 @@ GreatQuakeText:
 	done
 
 BoneAttackText:
-	text "Bone Attack"
+	text "Steel Wall"
 	done
 
 ExcavationText:
@@ -206,7 +206,7 @@ ExcavationText:
 	done
 
 RockCrusherText:
-	text "Rock Crusher"
+	text "Fossil Dig"
 	done
 
 BlueWaterText:
@@ -218,7 +218,7 @@ OnTheBeachText:
 	done
 
 ParalyzeText:
-	text "Paralyze!"
+	text "Confuse!"
 	done
 
 EnergyRemovalText:
@@ -234,7 +234,7 @@ CutePokemonText:
 	done
 
 PokemonFluteText:
-	text "Pokémon Flute"
+	text "Growing Up"
 	done
 
 YellowFlashText:
@@ -246,7 +246,7 @@ ElectricShockText:
 	done
 
 ZappingSelfdestructText:
-	text "Zapping Selfdestruct"
+	text "High Voltage"
 	done
 
 InsectCollectionText:
@@ -258,15 +258,15 @@ JungleText:
 	done
 
 FlowerGardenText:
-	text "Flower Garden"
+	text "Forest Wind"
 	done
 
 KaleidoscopeText:
-	text "Kaleidoscope"
+	text "Firefly Dance"
 	done
 
 FlowerPowerText:
-	text "Flower Power"
+	text "Energy Trans"
 	done
 
 PsychicPowerText:
@@ -274,7 +274,7 @@ PsychicPowerText:
 	done
 
 DreamEaterHaunterText:
-	text "Dream Eater Haunter"
+	text "Link Blast"
 	done
 
 ScavengingDusclopsText:
@@ -286,11 +286,11 @@ StrangePowerText:
 	done
 
 StrangePsyshockText:
-	text "Strange Psyshock"
+	text "Mind Games"
 	done
 
 LovelyNidoranText:
-	text "Lovely Nidoran"
+	text "Poison Gas"
 	done
 
 ScienceCorpsText:
@@ -298,7 +298,7 @@ ScienceCorpsText:
 	done
 
 FlyinPokemonText:
-	text "Flyin' Pokémon"
+	text "Eevee's Friends"
 	done
 
 PoisonText:
@@ -306,7 +306,7 @@ PoisonText:
 	done
 
 WondersOfScienceText:
-	text "Wonders of Science"
+	text "Toxic Lab"
 	done
 
 ReplaceEmAllText:
@@ -314,7 +314,7 @@ ReplaceEmAllText:
 	done
 
 ChariSaurText:
-	text "Chari-Saur"
+	text "Firestarter"
 	done
 
 TrafficLightText:
@@ -326,7 +326,7 @@ FirePokemonDeckText:
 	done
 
 FireChargeText:
-	text "Fire Charge"
+	text "Ring of Fire"
 	done
 
 TorchicAndFriendsText:
@@ -342,27 +342,27 @@ TreeckoAndFriendsText:
 	done
 
 PsychicMachampText:
-	text "Psychic Machamp"
+	text "Sun and Moon"
 	done
 
 WaterBeetleText:
-	text "Water Beetle"
+	text "Grass Evolution"
 	done
 
 LegendaryMoltresText:
-	text "Legendary Moltres"
+	text "Blaziken"
 	done
 
 LegendaryZapdosText:
-	text "Legendary Zapdos"
+	text "Gardevoir"
 	done
 
 LegendaryArticunoText:
-	text "Legendary Articuno"
+	text "Swampert"
 	done
 
 LegendaryDragoniteText:
-	text "Legendary Dragonite"
+	text "Team Magma"
 	done
 
 MysteriousPokemonText:
@@ -385,28 +385,28 @@ BattleContestDescriptionText:
 	done
 
 HeatedBattleDescriptionText:
-	text "A powerful Deck with both Fire"
-	line "and Fighting Pokémon."
+	text "A powerful Deck with Fighting,"
+	line "Fire and Lightning Pokémon."
 	done
 
 FirstStrikeDescriptionText:
-	text "A Deck for fast and furious "
-	line "attacks."
+	text "Hariyama, Hitmonchan ex and"
+	line "Breloom strike hard and fast."
 	done
 
 SqueakingMouseDescriptionText:
 	text "A Deck made of Mouse Pokémon."
-	line "Uses PlusPower to Power up!"
+	line "Uses Strength Charm to Power up!"
 	done
 
 GreatQuakeDescriptionText:
-	text "Use Dugtrio's Earthquake"
+	text "Use Sandslash's Earthquake"
 	line "to cause great damage."
 	done
 
 BoneAttackDescriptionText:
-	text "A Deck of Cubone and Marowak - "
-	line "A call for help."
+	text "A Deck of Aggron and Steelix"
+	line "that is hard to Knock Out."
 	done
 
 ExcavationDescriptionText:
@@ -415,13 +415,13 @@ ExcavationDescriptionText:
 	done
 
 RockCrusherDescriptionText:
-	text "A Deck of Rock Pokémon. It's"
-	line "Strong against Lightning Pokémon."
+	text "Armaldo, Cradily and Kabutops ex"
+	line "wake up from their Fossils!"
 	done
 
 BlueWaterDescriptionText:
-	text "A Deck of Water Pokémon: Their"
-	line "Blue Horror washes over enemies."
+	text "A Deck of Water Pokémon: A"
+	line "big wave washes over enemies."
 	done
 
 OnTheBeachDescriptionText:
@@ -430,13 +430,13 @@ OnTheBeachDescriptionText:
 	done
 
 ParalyzeDescriptionText:
-	text "Paralyze the opponent's Pokémon:"
+	text "Confuse the opponent's Pokémon:"
 	line "Stop 'em and drop 'em!"
 	done
 
 EnergyRemovalDescriptionText:
-	text "Uses Whirlpool and Hyper Beam to"
-	line "remove opponents' Energy cards."
+	text "Uses Crushing Wave and Trainers"
+	line "to remove opponents' Energy."
 	done
 
 RainDancerDescriptionText:
@@ -450,8 +450,8 @@ CutePokemonDescriptionText:
 	done
 
 PokemonFluteDescriptionText:
-	text "Use the Pokémon Flute to revive"
-	line "opponents' Pokémon and Attack!"
+	text "Evolve Pichu and Elekid early,"
+	line "and heal them as they grow!"
 	done
 
 YellowFlashDescriptionText:
@@ -460,17 +460,17 @@ YellowFlashDescriptionText:
 	done
 
 ElectricShockDescriptionText:
-	text "A Deck which Shocks and Paralyzes"
-	line "opponents with its Attacks."
+	text "Raichu ex and Electabuzz ex hit"
+	line "hard with Lightning attacks."
 	done
 
 ZappingSelfdestructDescriptionText:
-	text "Selfdestruct causes great damage "
-	line "- even to the opponent's Bench."
+	text "Manectric, Jolteon and Raichu ex:"
+	line "The more Energy, the better!"
 	done
 
 InsectCollectionDescriptionText:
-	text "A Deck made of Insect Pokémon"
+	text "A Deck made of Insect Pokémon."
 	line "Go Bug Power!"
 	done
 
@@ -480,18 +480,18 @@ JungleDescriptionText:
 	done
 
 FlowerGardenDescriptionText:
-	text "A Deck of Flower Pokémon:"
-	line "Beautiful but Dangerous"
+	text "Shiftry's Fan Away blows Energy"
+	line "back to the opponent's hand."
 	done
 
 KaleidoscopeDescriptionText:
-	text "Uses Venomoth's Pokémon Power to"
-	line "change the opponent's Weakness."
+	text "Volbeat and Illumise light up"
+	line "the night and help each other."
 	done
 
 FlowerPowerDescriptionText:
-	text "A powerful Big Eggsplosion "
-	line "and Energy Transfer combo!"
+	text "Move Grass Energy where you need"
+	line "it with Sceptile's Energy Trans!"
 	done
 
 PsychicPowerDescriptionText:
@@ -500,8 +500,8 @@ PsychicPowerDescriptionText:
 	done
 
 DreamEaterHaunterDescriptionText:
-	text "Uses Haunter's Dream Eater"
-	line "to cause great damage!"
+	text "Strongest when both Active Pokémon"
+	line "have the same amount of Energy."
 	done
 
 ScavengingDusclopsDescriptionText:
@@ -515,13 +515,13 @@ StrangePowerDescriptionText:
 	done
 
 StrangePsyshockDescriptionText:
-	text "Use Gardevoir's Psy Shadow"
-	line "to power up with extra Energy!"
+	text "Dusclops, Espeon and Mewtwo ex"
+	line "play tricks on the opponent."
 	done
 
 LovelyNidoranDescriptionText:
-	text "Uses Nidoqueen's Boyfriends to cause"
-	line "great damage to the opponent."
+	text "Weezing and Seviper fill the"
+	line "room with Poison and Confusion."
 	done
 
 ScienceCorpsDescriptionText:
@@ -530,8 +530,8 @@ ScienceCorpsDescriptionText:
 	done
 
 FlyinPokemonDescriptionText:
-	text "Pokémon with feathers flock "
-	line "together! Retreating is easy!"
+	text "Eevee and its Evolutions: one"
+	line "for every kind of opponent!"
 	done
 
 PoisonDescriptionText:
@@ -540,13 +540,13 @@ PoisonDescriptionText:
 	done
 
 WondersOfScienceDescriptionText:
-	text "Block Pokémon Powers with "
-	line "Muk and attack with Mewtwo!"
+	text "Dustox, Weezing and Arbok make"
+	line "Poison even more dangerous."
 	done
 
 ReplaceEmAllDescriptionText:
-	text "A Deck that shuffles"
-	line "the opponent's cards"
+	text "A Deck that shuffles the hands"
+	line "of both players."
 	done
 
 ChariSaurDescriptionText:
@@ -560,58 +560,58 @@ TrafficLightDescriptionText:
 	done
 
 FirePokemonDescriptionText:
-	text "With Fire Pokémon like Blaziken, "
-	line "Camerupt and Magmar, it's hot!"
+	text "With Fire Pokémon like Blaziken,"
+	line "Camerupt and Magmar ex, it's hot!"
 	done
 
 FireChargeDescriptionText:
-	text "Desperate attacks Damage your "
-	line "opponent and you!"
+	text "Typhlosion ex traps the opponent"
+	line "and burns whatever is left!"
 	done
 
 TorchicAndFriendsDescriptionText:
-	text "A Fire, Grass and Water Deck:"
-	line "Torchic, Seviper and Wingull"
+	text "A Fire, Lightning, Fighting Deck:"
+	line "Torchic, Pikachu and Makuhita"
 	done
 
 MudkipAndFriendsDescriptionText:
-	text "A Water, Fire, and Lightning Deck:"
-	line "Mudkip, Torchic and Pikachu"
+	text "A Water, Psychic, Fighting Deck:"
+	line "Mudkip, Ralts and Makuhita"
 	done
 
 TreeckoAndFriendsDescriptionText:
-	text "A Grass, Lightning and Psychic Deck:"
-	line "Treecko, Pikachu and Ralts"
+	text "A Grass, Water and Fire Deck:"
+	line "Treecko, Wingull and Eevee"
 	done
 
 PsychicMachampDescriptionText:
-	text "Machamp, Hitmonlee, Hitmonchan"
-	line "Gengar and Gardevoir are furious!"
+	text "Solrock, Lunatone and Hariyama"
+	line "fight side by side!"
 	done
 
 WaterBeetleDescriptionText:
-	text "An Evolution Deck with Seedot, "
-	line "Nidoran♂ and Bellsprout."
+	text "An Evolution Deck with Seedot,"
+	line "Treecko and Wurmple."
 	done
 
 LegendaryMoltresDescriptionText:
-	text "Gather Fire Energy with the"
-	line "Legendary Moltres!"
+	text "Grand Master Courtney's Deck, with"
+	line "Blaziken ex and Rayquaza ex!"
 	done
 
 LegendaryZapdosDescriptionText:
-	text "Zap opponents with the"
-	line "Legandary Zapdos!"
+	text "Grand Master Steve's Deck, with"
+	line "Gardevoir ex's Psystorm!"
 	done
 
 LegendaryArticunoDescriptionText:
-	text "Paralyze opponents with the"
-	line "Legendary Articuno!"
+	text "Grand Master Jack's Deck, with"
+	line "Swampert ex and Suicune ex!"
 	done
 
 LegendaryDragoniteDescriptionText:
-	text "Heal your Pokémon with the"
-	line "Legendary Dragonite!"
+	text "Grand Master Rod's Deck: Team"
+	line "Magma's Pokémon work together!"
 	done
 
 MysteriousPokemonDescriptionText:
@@ -632,7 +632,7 @@ GlossaryMenuPage1Text:
 	done
 
 GlossaryMenuPage2Text:
-	text "Energy Card         Pokémon Power "
+	text "Energy Card         Powers, Bodies"
 	line "Trainer Card        Weakness       "
 	line "Basic Pokémon       Resistance"
 	line "Evolution Card      Retreat       "
@@ -701,7 +701,7 @@ AboutAttackingText:
 	done
 
 AboutPokemonPowerText:
-	text "About Pokémon Power"
+	text "About Powers and Bodies"
 	done
 
 AboutWeaknessText:
@@ -719,8 +719,8 @@ AboutRetreatingText:
 DeckDescriptionText:
 	text "The Deck is the pile of cards"
 	line "you will be drawing from."
-	line "At the beginning of your turn, you"
-	line "will draw 1 card from your Deck."
+	line "You draw 1 card at the start of each"
+	line "turn, except the first of the duel."
 	line "If there are no cards to draw"
 	line "from the Deck, you lose the game."
 	done
@@ -866,13 +866,12 @@ AttackingDescriptionText:
 	done
 
 PokemonPowerDescriptionText:
-	text "Unlike Attacks, Pokémon Power"
-	line "can be used by Active or Benched"
-	line "Pokémon. Some Pokémon Power are"
-	line "effective by just placing the"
-	line "Pokémon in the Play Area, but for"
-	line "some you must choose the"
-	line "command, PKMN Power."
+	text "Poké-Powers can be used by Active"
+	line "or Benched Pokémon: choose"
+	line "Poké-Power in the menu. A Special"
+	line "Condition usually stops them."
+	line "Poké-Bodies are always on while"
+	line "the Pokémon is in play."
 	done
 
 WeaknessDescriptionText:
@@ -898,9 +897,9 @@ RetreatingDescriptionText:
 	line "your Active Pokémon."
 	line "The amount of Energy required to"
 	line "Retreat differs for each Pokémon."
-	line "To Retreat, you must discard"
-	line "Energy equal to the Retreat Cost"
-	line "of the retreating Pokémon."
+	line "Once per turn, you can Retreat by"
+	line "discarding Energy equal to its"
+	line "Retreat Cost."
 	done
 
 UnusedText031e: ; Unused
@@ -1054,16 +1053,6 @@ PauseMenuOptionsText:
 	line "Card"
 	line "Config"
 	line "Exit"
-	done
-
-DebugPauseMenuOptionsText:
-	text "Status"
-	line "Diary"
-	line "Deck"
-	line "Card"
-	line "Config"
-	line "Debug"
-	line "Close"
 	done
 
 PlayerStatusNameText:
@@ -1866,27 +1855,27 @@ AaronNPCName:
 	done
 
 MewtwoTradeCardName:
-	text "<Lv>60 MEWTWO "
+	text "MEWTWO EX "
 	done
 
 MewTradeCardName:
-	text "<Lv>8 MEW "
+	text "AERODACTYL EX "
 	done
 
 ArcanineTradeCardName:
-	text "<Lv>34 ARCANINE"
+	text "BLAZIKEN EX"
 	done
 
 PikachuTradeCardName:
-	text "<Lv>16 PIKACHU"
+	text "RAICHU EX"
 	done
 
 SurfingPikachuTradeCardName:
-	text "<Lv>13 SURFING PIKACHU"
+	text "SWAMPERT EX"
 	done
 
 ElectabuzzTradeCardName:
-	text "<Lv>20 ELECTABUZZ"
+	text "ELECTABUZZ EX"
 	done
 
 DuskullTradeCardName:
@@ -1894,31 +1883,31 @@ DuskullTradeCardName:
 	done
 
 JigglypuffTradeCardName:
-	text "<Lv>12 JIGGLYPUFF"
+	text "CHANSEY EX"
 	done
 
 ZapdosLegendaryCardName:
-	text "<Lv>68 ZAPDOS"
+	text "GARDEVOIR EX"
 	done
 
 MoltresLegendaryCardName:
-	text "<Lv>37 MOLTRES"
+	text "RAYQUAZA EX"
 	done
 
 ArticunoLegendaryCardName:
-	text "<Lv>37 ARTICUNO"
+	text "SUICUNE EX"
 	done
 
 DragoniteLegendaryCardName:
-	text "<Lv>41 DRAGONITE"
+	text "TEAM MAGMA'S GROUDON"
 	done
 
 SuperEnergyRetrievalTradeCardName:
-	text "Super Energy Retrieval"
+	text "Lady Outing"
 	done
 
 FlyingPikachuTradeCardName:
-	text "<Lv>12 FLYING PIKACHU"
+	text "SCEPTILE EX"
 	done
 
 LightningAndFireDeckChoiceText:
@@ -1960,8 +1949,7 @@ HowCanIHelpText:
 	done
 
 SamNormalMenuText:
-	text "Normal Duel"
-	line "Practice"
+	text "Duel"
 	line "Rules"
 	line "Nothing"
 	done
@@ -1971,7 +1959,7 @@ SamRulesMenuText:
 	line "Attacking"
 	line "Retreating"
 	line "Evolving Pokémon"
-	line "Using Pokémon Power"
+	line "Using Poké-Powers"
 	line "Ending Your Turn"
 	line "Win or Loss of a Duel"
 	line "Nothing to Ask"

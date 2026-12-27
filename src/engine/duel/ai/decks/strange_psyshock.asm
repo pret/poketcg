@@ -15,7 +15,7 @@ AIActionTable_StrangePsyshock:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,43 +32,35 @@ AIActionTable_StrangePsyshock:
 	ret
 
 .list_arena
-	dw KANGASKHAN
-	dw CHANSEY
-	dw SNORLAX
-	dw MR_MIME
-	dw RALTS
+	dw WOBBUFFET
+	dw WYNAUT
+	dw DUSKULL_LV18
+	dw EEVEE
+	dw MEWTWO_EX
 	dw NULL
 
 .list_bench
-	dw RALTS
-	dw MR_MIME
-	dw KANGASKHAN
-	dw SNORLAX
-	dw CHANSEY
+	dw DUSKULL_LV18
+	dw EEVEE
+	dw MEWTWO_EX
+	dw WYNAUT
+	dw WOBBUFFET
 	dw NULL
 
-.list_retreat
-	ai_retreat RALTS,       -3
-	ai_retreat SNORLAX,    -3
-	ai_retreat KANGASKHAN, -1
-	ai_retreat CHANSEY,    -1
-	dw NULL
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy RALTS,       3, +1
-	ai_energy KIRLIA,    3, +0
-	ai_energy GARDEVOIR,   3, +0
-	ai_energy MR_MIME,    2, +0
-	ai_energy CHANSEY,    2, -2
-	ai_energy KANGASKHAN, 4, -2
-	ai_energy SNORLAX,    0, -8
+	ai_energy MEWTWO_EX,    3, +0
+	ai_energy DUSKULL_LV18, 3, +0
+	ai_energy DUSCLOPS,     3, +0
+	ai_energy EEVEE,        3, +0
+	ai_energy ESPEON,       3, +0
+	ai_energy WYNAUT,       1, +0
+	ai_energy WOBBUFFET,    3, +0
 	dw NULL
 
 .list_prize
-	dw GAMBLER
-	dw MR_MIME
-	dw GARDEVOIR
-	dw SWITCH
+	dw MEWTWO_EX
+	dw ESPEON
 	dw NULL
 
 .store_list_pointers
@@ -76,6 +68,5 @@ AIActionTable_StrangePsyshock:
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
 	ret

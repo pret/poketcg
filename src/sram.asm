@@ -31,9 +31,6 @@ sReceivedLegendaryCards:: ; a00a
 	ds $1
 sUnusedSaveDataValidationByte:: ; a00b
 	ds $1
-; SAVE_DATA_VERSION, or something else if the save data has to be converted
-; see ConvertOldSaveData
-sSaveDataVersion:: ; a00c
 	ds $1
 	ds $3
 

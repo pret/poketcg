@@ -87,6 +87,10 @@ RetrievePlayAreaAIScoreFromBackup1:
 ; have AI decide whether to play energy card from hand
 ; and determine which card is best to attach it.
 AIProcessAndTryToPlayEnergy:
+	call AITryToPlayBoostEnergy
+	ret c
+	call AITryToPlayMagmaEnergy
+	ret c
 	xor a
 	ld [wAIEnergyAttachLogicFlags], a
 
@@ -114,9 +118,6 @@ AIProcessEnergyCards:
 	ld [hli], a
 	dec b
 	jr nz, .loop
-
-; Legendary Articuno Deck has its own energy card logic
-	call HandleLegendaryArticunoEnergyScoring
 
 ; start the main Play Area loop
 	ld b, PLAY_AREA_ARENA
@@ -181,17 +182,6 @@ AIProcessEnergyCards:
 	jr nz, .bench
 
 ; arena
-	ld a, [wAIBarrierFlagCounter]
-	bit AI_MEWTWO_MILL_F, a
-	jr z, .add_to_score
-
-; subtract from score instead
-; if Player is running MewtwoLv53 mill deck.
-	ld a, 5
-	call AIDiscourage
-	jr .check_defending_can_ko
-
-.add_to_score
 	ld a, 4
 	call AIEncourage
 
@@ -478,8 +468,6 @@ DetermineAIScoreOfAttackEnergyRequirement:
 ; if current card is ZapdosLv64, don't add to score.
 ; if there is no surplus energy, encourage playing energy.
 .discard_energy
-	cp16_var wLoadedCard1ID, ZAPDOS_LV64
-	jr z, .check_evolution
 	call CheckIfNoSurplusEnergyForAttack
 	jr c, .asm_166cd
 	jr .asm_166c5
@@ -729,10 +717,6 @@ GetEnergyCardForDiscardOrEnergyBoostAttack:
 ; or Exeggutor's Big Eggsplosion,
 ; for these to be treated differently.
 ; for both attacks, load its energy cost.
-	cp16_var wLoadedCard2ID, ZAPDOS_LV64
-	jr z, .zapdos
-	cp16_var wLoadedCard2ID, EXEGGUTOR
-	jr z, .exeggutor
 	ld a, [wSelectedAttack]
 	ld hl, wLoadedCard2Atk1EnergyCost
 	call GetAttackSlotFromHL
@@ -796,18 +780,6 @@ GetEnergyCardForDiscardOrEnergyBoostAttack:
 	scf
 	ret
 
-; for ZapdosLv64's Thunderbolt attack, return with no carry.
-.zapdos
-	or a
-	ret
-
-; Blaziken's Fire Spin and Exeggutor's Big Eggsplosion,
-; return carry.
-.exeggutor
-	lb bc, FALSE, TRUE
-	scf
-	ret
-
 ; called after the AI has decided which card to attach
 ; energy from hand. AI does checks to determine whether
 ; this card needs more energy or not, and chooses the
@@ -838,7 +810,6 @@ AITryToPlayEnergyCard:
 ; neither attack needs energy cards to be used.
 ; check whether these attacks can be given
 ; extra energy cards for their effects.
-.check_discard_or_energy_boost
 	ld a, $01
 	ld [wTempAI], a
 
@@ -875,11 +846,7 @@ AITryToPlayEnergyCard:
 	call GetEnergyCardForDiscardOrEnergyBoostAttack
 	ret nc
 
-; some decks allow basic Pokémon to be given double colorless
-; in anticipation for evolution, so play card if that is the case.
 .check_deck
-	call CheckSpecificDecksToAttachDoubleColorless
-	jr c, .play_energy_card
 
 	ld a, b
 	or a
@@ -889,7 +856,35 @@ AITryToPlayEnergyCard:
 ; look for basic energy card needed in hand and play it.
 	call LookForCardIDInHand
 	ldh [hTemp_ffa0], a
-	jr nc, .play_energy_card
+	jp nc, .play_energy_card
+; if there's none, look for Multi Energy
+	ld de, MULTI_ENERGY
+	call LookForCardIDInHand
+	ldh [hTemp_ffa0], a
+	jp nc, .play_energy_card
+; Rainbow Energy will also do, unless its damage counter would be a Knock Out
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	cp 10 + 1
+	jr c, .colorless_energy
+	ld de, RAINBOW_ENERGY
+	call LookForCardIDInHand
+	ldh [hTemp_ffa0], a
+	jp nc, .play_energy_card
+; or Double Rainbow Energy, on an Evolved Pokemon
+	ld de, DOUBLE_RAINBOW_ENERGY
+	call LookForCardIDInHand
+	jr c, .colorless_energy
+	ldh [hTemp_ffa0], a
+	push bc
+	ld c, a
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld b, a
+	ld a, c
+	farcall CheckEnergyCantBeAttachedTo
+	pop bc
+	jp nc, .play_energy_card
 
 ; in this case Pokémon just needs colorless (any basic energy card).
 ; if active card, check if it needs 2 colorless.
@@ -901,24 +896,11 @@ AITryToPlayEnergyCard:
 	jr nz, .look_for_any_energy
 	ld a, c
 	or a
-	jr z, .check_if_done
+	jp z, .check_if_done
 	cp 2
 	jr nz, .look_for_any_energy
 
-	; needs two colorless
-	ld hl, wDuelTempList
-.loop_1
-	ld a, [hli]
-	cp $ff
-	jr z, .look_for_any_energy
-	ldh [hTemp_ffa0], a
-	call GetCardIDFromDeckIndex
-	cp16 DOUBLE_COLORLESS_ENERGY
-	jr nz, .loop_1
-	jr .play_energy_card
-
 ; otherwise, look for any card and play it.
-; if it's a boss deck, don't play double colorless in this situation.
 .look_for_any_energy
 	ld hl, wDuelTempList
 	call CountCardsInDuelTempList
@@ -926,22 +908,53 @@ AITryToPlayEnergyCard:
 .loop_2
 	ld a, [hli]
 	cp $ff
-	jr z, .check_if_done
-	call CheckIfOpponentHasBossDeckID
-	jr nc, .load_card
+	jp z, .check_if_done
 	push af
+	push hl
 	call GetCardIDFromDeckIndex
-	cp16 DOUBLE_COLORLESS_ENERGY
-	pop bc
-	jr z, .loop_2
-	ld a, b
-.load_card
+	pop hl
+	; don't use Rainbow or Multi Energy only for their Colorless Energy.
+	; Boost and Magma Energy have their own logic, and so does Warp Energy on the arena Pokemon
+	cp16 RAINBOW_ENERGY
+	jr z, .skip_card
+	cp16 MULTI_ENERGY
+	jr z, .skip_card
+	cp16 BOOST_ENERGY
+	jr z, .skip_card
+	cp16 MAGMA_ENERGY
+	jr z, .skip_card
+	cp16 DOUBLE_RAINBOW_ENERGY
+	jr nz, .not_double_rainbow
+	pop af
+	push af
+	push hl
+	ld c, a
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld b, a
+	ld a, c
+	farcall CheckEnergyCantBeAttachedTo
+	pop hl
+	jr c, .skip_card
+	jr .can_play_card
+.not_double_rainbow
+	cp16 WARP_ENERGY
+	jr nz, .can_play_card
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a ; cp PLAY_AREA_ARENA
+	jr nz, .can_play_card
+.skip_card
+	pop af
+	jr .loop_2
+.can_play_card
+	pop af
 	ldh [hTemp_ffa0], a
 
 ; plays energy card loaded in hTemp_ffa0 and sets carry flag.
 .play_energy_card
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	ldh [hTempPlayAreaLocation_ffa1], a
+	ld a, $ff
+	ldh [hWarpEnergyTarget], a
 	ld a, OPPACTION_PLAY_ENERGY
 	bank1call AIMakeDecision
 	scf
@@ -962,87 +975,135 @@ AITryToPlayEnergyCard:
 	jp c, .next_attack
 	ret
 
-; check if playing certain decks so that AI can decide whether to play
-; double colorless to some specific cards.
-; these are cards that do not need double colorless to any of their attacks
-; but are required by their evolutions.
-; return carry if there's a double colorless in hand to attach
-; and it's one of the card IDs from these decks.
-; output:
-;	[hTemp_ffa0] = card index of double colorless in hand;
-;	carry set if can play energy card.
-CheckSpecificDecksToAttachDoubleColorless:
-	push bc
-	push de
-	push hl
-
-; check if AI is playing any of the applicable decks.
-	ld a, [wOpponentDeckID]
-	cp LEGENDARY_DRAGONITE_DECK_ID
-	jr z, .legendary_dragonite_deck
-	cp FIRE_CHARGE_DECK_ID
-	jr z, .fire_charge_deck
-	cp LEGENDARY_RONALD_DECK_ID
-	jr z, .legendary_ronald_deck
-
-.no_carry
-	pop hl
-	pop de
-	pop bc
-	or a
-	ret
-
-; if playing Legendary Dragonite deck,
-; check for Torchic and Dratini.
-.legendary_dragonite_deck
-	call .get_id
-	cp16 TORCHIC
-	jr z, .check_colorless_attached
-	cp16 DRATINI
-	jr z, .check_colorless_attached
-	jr .no_carry
-
-; if playing Fire Charge deck,
-; check for Growlithe.
-.fire_charge_deck
-	call .get_id
-	cp16 GROWLITHE
-	jr z, .check_colorless_attached
-	jr .no_carry
-
-; if playing Legendary Ronald deck,
-; check for Dratini.
-.legendary_ronald_deck
-	call .get_id
-	cp16 DRATINI
-	jr z, .check_colorless_attached
-	jr .no_carry
-
-; check if card has any colorless energy cards attached,
-; and if there are any, return no carry.
-.check_colorless_attached
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	ld e, a
-	call GetPlayAreaCardAttachedEnergies
-	ld a, [wAttachedEnergies + COLORLESS]
-	or a
-	jr nz, .no_carry
-
-; card has no colorless energy, so look for double colorless
-; in hand and if found, return carry and its card index.
-	ld de, DOUBLE_COLORLESS_ENERGY
+; attach Boost Energy to the arena Pokemon if it's an Evolved Pokemon that can use
+; one of its attacks this turn only because of it. return carry if it was played
+AITryToPlayBoostEnergy:
+	ld de, BOOST_ENERGY
 	call LookForCardIDInHand
 	jr c, .no_carry
 	ldh [hTemp_ffa0], a
-	pop hl
-	pop de
-	pop bc
+	ld a, DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	or a ; cp BASIC
+	ret z
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	and CNF_SLP_PRZ
+	cp ASLEEP
+	jr nc, .no_carry ; asleep or paralyzed
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	ld a, NUM_ATTACK_SLOTS - 1
+.loop_attacks
+	ld [wSelectedAttack], a
+	call CheckEnergyNeededForAttack
+	ret nc ; it can already use this attack
+	ld a, b
+	or a
+	jr nz, .next_attack
+	ld a, c
+	cp 2
+	jr c, .next_attack ; no attack here, or another Energy card is enough
+	cp 3 + 1
+	jr c, .play
+.next_attack
+	ld a, [wSelectedAttack]
+	sub 1
+	jr nc, .loop_attacks
+.no_carry
+	or a
+	ret
+.play
+	ld a, $ff
+	ldh [hWarpEnergyTarget], a
+	jr AIAttachEnergyToArenaPokemon
+
+; same for Magma Energy: the arena Pokemon must be Team Magma's, and need 2 more Energy
+; (or 1, if this is the only Energy card in hand) to use one of its attacks this turn
+AITryToPlayMagmaEnergy:
+	ld de, MAGMA_ENERGY
+	call LookForCardIDInHand
+	jr c, AITryToPlayBoostEnergy.no_carry
+	ldh [hTemp_ffa0], a
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	farcall IsTeamMagmaPokemon
+	ret nc
+	bank1call HandleCantAttackSubstatus
+	ccf
+	ret nc
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	and CNF_SLP_PRZ
+	cp ASLEEP
+	ret nc ; asleep or paralyzed
+	call CreateEnergyCardListFromHand
+	ld a, [wDuelTempList + 1]
+	inc a ; cp $ff
+	ld a, 2
+	jr nz, .got_minimum
+	dec a
+.got_minimum
+	push af
+	ld a, NUM_ATTACK_SLOTS - 1
+.loop_attacks
+	ld [wSelectedAttack], a
+	call CheckEnergyNeededForAttack
+	jr nc, .no_carry ; it can already use this attack
+	ld a, b
+	or a
+	jr z, .got_type
+	cp16 FIGHTING_ENERGY
+	jr z, .got_type
+	cp16 DARKNESS_ENERGY
+	jr nz, .next_attack
+.got_type
+	ld a, b
+	add c
+	ld c, a
+	pop af
+	push af
+	ld b, a
+	ld a, c
+	cp 2 + 1
+	jr nc, .next_attack ; not enough
+	cp b
+	jr nc, .play
+.next_attack
+	ld a, [wSelectedAttack]
+	sub 1
+	jr nc, .loop_attacks
+.no_carry
+	pop af
+	or a
+	ret
+.play
+	pop af
+	ld a, $ff
+	ldh [hWarpEnergyTarget], a
+;	fallthrough
+
+; attach the Energy card [hTemp_ffa0] to the arena Pokemon
+AIAttachEnergyToArenaPokemon:
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ld a, OPPACTION_PLAY_ENERGY
+	bank1call AIMakeDecision
 	scf
 	ret
 
-.get_id:
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	ret
+; if there's a Warp Energy in hand and no Energy was attached yet this turn, attach it to
+; the arena Pokemon to switch it with [wAIPlayAreaCardToSwitch], instead of retreating.
+; return carry if it was played
+AITryToPlayWarpEnergy:
+	ld a, [wAlreadyPlayedEnergy]
+	or a
+	ret nz
+	ld de, WARP_ENERGY
+	call LookForCardIDInHand
+	ccf
+	ret nc
+	ldh [hTemp_ffa0], a
+	ld a, [wAIPlayAreaCardToSwitch]
+	ldh [hWarpEnergyTarget], a
+	jr AIAttachEnergyToArenaPokemon

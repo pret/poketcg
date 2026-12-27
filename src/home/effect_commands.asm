@@ -71,6 +71,19 @@ CheckMatchingCommand::
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
+	; far_effect pointers have the top bit set, and are in the second bank.
+	; for far_effect3 the next bit is reset too, and they're in the third
+	bit 7, h
+	jr z, .got_function
+	res 7, h
+	ld a, BANK("Effect Functions 2")
+	bit 6, h
+	jr nz, .got_bank
+	set 6, h
+	ld a, BANK("Effect Functions 3")
+.got_bank
+	ld [wEffectFunctionsBank], a
+.got_function
 	; restore bank and return nc
 	pop af
 	call BankswitchROM

@@ -479,5 +479,6 @@ ENDM
 	txsymbol "POISONED"   ; $38, only loaded during duels
 	txsymbol "ASLEEP"     ; $39, only loaded during duels
 	txsymbol "BURNED"     ; $3a, only loaded during duels
+	txsymbol "RAINBOW"    ; $3b, only loaded during duels
 
 SETCHARMAP main

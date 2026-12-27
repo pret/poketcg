@@ -1,8 +1,5 @@
 DEF NONE EQU $0
 
-; value of sSaveDataVersion. older save data has 0, and card IDs of 1 byte
-DEF SAVE_DATA_VERSION            EQU 2
-DEF SAVE_DATA_VERSION_CONVERTING EQU $fe
 
 ; sCardCollection constants
 DEF CARD_COLLECTION_SIZE EQU $200 ; cards, one byte per card ID
@@ -99,6 +96,10 @@ DEF ATTACK_DATA_LENGTH EQU CARD_DATA_ATTACK2 - CARD_DATA_ATTACK1
 ; a Pokemon card has up to 4 slots for attacks and Pokemon Powers.
 ; slots 1 and 2 are stored with the card, slots 3 and 4 in ExtraAttackPointers.
 DEF NUM_ATTACK_SLOTS EQU 4
+; attack slots from this one on are attacks of attached Technical Machines
+DEF FIRST_TECHNICAL_MACHINE_SLOT EQU NUM_ATTACK_SLOTS
+DEF NUM_TECHNICAL_MACHINES EQU 1
+DEF MAX_ATTACK_MENU_ITEMS EQU 5
 DEF NUM_EXTRA_ATTACK_SLOTS EQU NUM_ATTACK_SLOTS - 2
 
 ; generic type (color) constants
@@ -162,6 +163,15 @@ DEF TYPE_PKMN      EQU %1111 ; extracts the color from an Energy card type
 DEF TYPE_ENERGY_F  EQU 4
 DEF TYPE_TRAINER_F EQU 5
 
+; what kind of Trainer card it is. stored right after the card's descriptions
+DEF CARD_DATA_TRAINER_KIND EQU 15 ; offset in a Trainer card's data
+	const_def
+	const TRAINER_ITEM
+	const TRAINER_SUPPORTER ; only one per turn, and not on the first turn of the duel
+	const TRAINER_TOOL      ; attached to a Pokemon that has no other Pokemon Tool
+	const TRAINER_STADIUM   ; one per turn. stays in play until another one replaces it
+	const TRAINER_TECHNICAL_MACHINE ; attached to a Pokemon until the end of the turn. see TechnicalMachines
+
 ; CARD_DATA_RARITY constants
 DEF CIRCLE    EQU $0
 DEF DIAMOND   EQU $1
@@ -207,6 +217,7 @@ DEF WR_FIGHTING  EQU $08
 DEF WR_PSYCHIC   EQU $04
 DEF WR_METAL     EQU $02
 DEF WR_DARKNESS  EQU $01
+DEF WR_COLORLESS EQU $ff ; only as a Weakness, and not together with others. see CheckWeakness
 
 ; CARD_DATA_ATTACK*_CATEGORY constants
 DEF DAMAGE_NORMAL EQU $00
@@ -285,6 +296,10 @@ DEF FIRST_ATTACK_OR_PKMN_POWER EQU $0
 DEF SECOND_ATTACK              EQU $1
 DEF THIRD_ATTACK               EQU $2
 DEF FOURTH_ATTACK              EQU $3
+
+; EFFECT_PARAM of a POKEMON_POWER that is a Poke-Body (always on) instead of a Poke-Power
+DEF POKE_BODY_F EQU 7
+DEF POKE_BODY   EQU 1 << POKE_BODY_F
 
 ; special EFFECT_PARAM values to be used with the HEAL_USER flag
 DEF HEALING_EQUALS_10_HP             EQU $1

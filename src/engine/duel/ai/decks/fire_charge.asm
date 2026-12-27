@@ -15,7 +15,7 @@ AIActionTable_FireCharge:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,42 +32,34 @@ AIActionTable_FireCharge:
 	ret
 
 .list_arena
-	dw JIGGLYPUFF_LV14
-	dw CHANSEY
-	dw ZANGOOSE
-	dw MAGMAR_LV24
-	dw JIGGLYPUFF_LV12
+	dw MAGMAR_EX
 	dw GROWLITHE
+	dw CYNDAQUIL
+	dw NUMEL
 	dw NULL
 
 .list_bench
-	dw JIGGLYPUFF_LV14
-	dw CHANSEY
+	dw CYNDAQUIL
+	dw NUMEL
 	dw GROWLITHE
-	dw MAGMAR_LV24
-	dw JIGGLYPUFF_LV12
-	dw ZANGOOSE
+	dw MAGMAR_EX
 	dw NULL
 
-.list_retreat
-	ai_retreat JIGGLYPUFF_LV12, -1
-	ai_retreat CHANSEY,         -1
-	ai_retreat GROWLITHE,       -1
-	dw NULL
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy GROWLITHE,       3, +0
-	ai_energy ARCANINE_LV45,   4, +0
-	ai_energy MAGMAR_LV24,     3, +0
-	ai_energy JIGGLYPUFF_LV12, 3, +0
-	ai_energy JIGGLYPUFF_LV14, 2, +0
-	ai_energy WIGGLYTUFF,      3, +0
-	ai_energy CHANSEY,         4, +0
-	ai_energy ZANGOOSE,          3, +0
+	ai_energy CYNDAQUIL,     5, +0
+	ai_energy QUILAVA,       5, +0
+	ai_energy TYPHLOSION_EX, 5, +0
+	ai_energy NUMEL,         4, +0
+	ai_energy CAMERUPT,      4, +0
+	ai_energy GROWLITHE,     3, +0
+	ai_energy ARCANINE_LV45, 3, +0
+	ai_energy MAGMAR_EX,     3, +0
 	dw NULL
 
 .list_prize
-	dw GAMBLER
+	dw TYPHLOSION_EX
+	dw CAMERUPT
 	dw NULL
 
 .store_list_pointers
@@ -75,6 +67,5 @@ AIActionTable_FireCharge:
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
 	ret

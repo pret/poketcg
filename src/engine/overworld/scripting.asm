@@ -1080,7 +1080,7 @@ ScriptCommand_JumpIfAnyEnergyCardsInCollection:
 	add b
 	ld b, a
 	inc de
-	cp16 DOUBLE_COLORLESS_ENERGY + 1
+	cp16 PSYCHIC_ENERGY + 1
 	jr c, .loop
 	ld a, b
 	or a
@@ -1112,7 +1112,7 @@ ScriptCommand_RemoveAllEnergyCardsFromCollection:
 
 .no_energy
 	inc de
-	cp16 DOUBLE_COLORLESS_ENERGY + 1
+	cp16 PSYCHIC_ENERGY + 1
 	jr c, .next_energy
 	jp IncreaseScriptPointerBy1
 
@@ -1498,50 +1498,41 @@ ScriptCommand_PickChallengeCupPrizeCard:
 	jp IncreaseScriptPointerBy1
 
 ChallengeCupPrizeCards:
-	dw MEWTWO_LV60
+	dw MEWTWO_EX
 	tx MewtwoTradeCardName
 
-	dw MEW_LV8
+	dw AERODACTYL_EX
 	tx MewTradeCardName
 
-	dw ARCANINE_LV34
+	dw RAICHU_EX
+	tx PikachuTradeCardName
+
+	dw ELECTABUZZ_EX
+	tx ElectabuzzTradeCardName
+
+	dw SWAMPERT_EX
+	tx SurfingPikachuTradeCardName
+
+	dw SCEPTILE_EX
+	tx FlyingPikachuTradeCardName
+
+	dw BLAZIKEN_EX
 	tx ArcanineTradeCardName
 
-	dw PIKACHU_LV16
-	tx PikachuTradeCardName
-
-	dw PIKACHU_ALT_LV16
-	tx PikachuTradeCardName
-
-	dw SURFING_PIKACHU_LV13
-	tx SurfingPikachuTradeCardName
-
-	dw SURFING_PIKACHU_ALT_LV13
-	tx SurfingPikachuTradeCardName
-
-	dw ELECTABUZZ_LV20
-	tx ElectabuzzTradeCardName
+	dw CHANSEY_EX
+	tx JigglypuffTradeCardName
 
 	dw DUSKULL_LV9
 	tx DuskullTradeCardName
 
-	dw MEWTWO_ALT_LV60
+	dw MEWTWO_EX
 	tx MewtwoTradeCardName
 
-	dw MEWTWO_LV60
-	tx MewtwoTradeCardName
-
-	dw MEW_LV8
+	dw AERODACTYL_EX
 	tx MewTradeCardName
 
-	dw JIGGLYPUFF_LV12
-	tx JigglypuffTradeCardName
-
-	dw SUPER_ENERGY_RETRIEVAL
+	dw LADY_OUTING
 	tx SuperEnergyRetrievalTradeCardName
-
-	dw FLYING_PIKACHU
-	tx FlyingPikachuTradeCardName
 .end
 
 ScriptCommand_PickLegendaryCard:
@@ -1574,16 +1565,16 @@ ScriptCommand_PickLegendaryCard:
 	jr ScriptCommand_PickChallengeCupPrizeCard.get_card_from_list
 
 LegendaryCards:
-	dw ZAPDOS_LV68
+	dw GARDEVOIR_EX
 	tx ZapdosLegendaryCardName
 
-	dw MOLTRES_LV37
+	dw RAYQUAZA_EX
 	tx MoltresLegendaryCardName
 
-	dw ARTICUNO_LV37
+	dw SUICUNE_EX
 	tx ArticunoLegendaryCardName
 
-	dw DRAGONITE_LV41
+	dw TEAM_MAGMAS_GROUDON
 	tx DragoniteLegendaryCardName
 
 LegendaryCardEvents:

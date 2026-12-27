@@ -59,11 +59,11 @@ Script_Lass2:
 	print_text_quit_fully Text06ee
 
 .ows_e648
-	jump_if_card_owned ODDISH, .ows_e64f
+	jump_if_card_owned ODDISH_LV12, .ows_e64f
 	print_text_quit_fully Text06ef
 
 .ows_e64f
-	jump_if_card_in_collection ODDISH, .ows_e656
+	jump_if_card_in_collection ODDISH_LV12, .ows_e656
 	print_text_quit_fully Text06f0
 
 .ows_e656
@@ -71,9 +71,9 @@ Script_Lass2:
 	set_event EVENT_LASS2_TRADE_STATE, LASS2_TRADE_2_AVAILABLE
 	print_npc_text Text06f1
 	print_text Text06f2
-	take_card ODDISH
-	give_card VILEPLUME
-	show_card_received_screen VILEPLUME
+	take_card ODDISH_LV12
+	give_card BELLOSSOM
+	show_card_received_screen BELLOSSOM
 	print_text_quit_fully Text06f3
 
 .ows_e66a
@@ -97,8 +97,8 @@ Script_Lass2:
 	print_npc_text Text06f9
 	print_text Text06fa
 	take_card ZIGZAGOON
-	give_card PIKACHU_LV16
-	show_card_received_screen PIKACHU_LV16
+	give_card PIKACHU_LV12
+	show_card_received_screen PIKACHU_LV12
 	print_text_quit_fully Text06f3
 
 .ows_e6a1

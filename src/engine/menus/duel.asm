@@ -146,21 +146,11 @@ OpenYourOrOppPlayAreaScreen_NonTurnHolderDiscardPile:
 	ret
 
 ; opens the Opp. Play Area submenu
-; if clairvoyance is active, add the option to check
-; opponent's hand
 DuelCheckMenu_OppPlayArea:
 	call ResetCheckMenuCursorPositionAndBlink
-	call IsClairvoyanceActive
-	jr c, .clairvoyance1
-
 	ld a, %10000000
 	ld [wce5e], a
-	jr .begin
-.clairvoyance1
-	xor a
-	ld [wce5e], a
 
-.begin
 	ldh a, [hWhoseTurn]
 .turns
 	ld l, a
@@ -195,15 +185,7 @@ DuelCheckMenu_OppPlayArea:
 	xor a
 	ld [wCheckMenuCursorBlinkCounter], a
 
-; place text items depending on clairvoyance
-; when active, allows to look at opp. hand
-	call IsClairvoyanceActive
-	jr c, .clairvoyance2
 	ld hl, OppPlayAreaMenuData
-	call PlaceTextItems
-	jr .loop
-.clairvoyance2
-	ld hl, OppPlayAreaMenuData_WithClairvoyance
 	call PlaceTextItems
 
 ; handle input
@@ -248,12 +230,6 @@ YourPlayAreaMenuData:
 
 OppPlayAreaMenuData:
 	textitem  2, 14, OpponentsPokemonText
-	textitem  2, 16, OpponentsDiscardPileText2
-	db $ff
-
-OppPlayAreaMenuData_WithClairvoyance:
-	textitem  2, 14, OpponentsPokemonText
-	textitem 12, 14, OpponentsHandText
 	textitem  2, 16, OpponentsDiscardPileText2
 	db $ff
 

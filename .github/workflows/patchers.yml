@@ -8,7 +8,7 @@ name: Patchers
 
 on:
   push:
-    branches: [hoenn, speedup, bigcards]
+    branches: [hoenn, speedup, bigcards, era-rules]
   workflow_dispatch:
 
 permissions:
@@ -50,7 +50,7 @@ jobs:
 
       - name: Build each version
         run: |
-          for b in hoenn speedup bigcards; do
+          for b in hoenn speedup bigcards era-rules; do
             git worktree add -q ../b/$b origin/$b
             make -C ../b/$b -j$(nproc)
           done
@@ -58,13 +58,14 @@ jobs:
       - name: Make the patchers
         run: |
           mkdir site
-          cp ../b/hoenn/docs/index.html site/
+          cp ../b/era-rules/docs/index.html site/ # it lists every version
           touch site/.nojekyll
           base=../b/master/poketcg.gbc
           mk() { python3 tools/make_patcher.py $base ../b/$1/poketcg_quickstart.gbc "site/$2" "$3" "$4" "$(git rev-parse origin/$1)"; }
           mk hoenn    TCG_Hoenn_Patcher.html            "TCG Hoenn patcher"                     poketcg_hoenn.gbc
           mk speedup  TCG_Hoenn_Fast_Patcher.html       "TCG Hoenn Fast patcher"                poketcg_hoenn_fast.gbc
           mk bigcards TCG_BigCards_Test_Patcher.html    "TCG Hoenn bigger cards (test) patcher" poketcg_bigcards_test.gbc
+          mk era-rules TCG_EraRules_Test_Patcher.html   "TCG Hoenn era rules (test) patcher"    poketcg_era_rules_test.gbc
           ls -la site
 
       - name: Publish to gh-pages
@@ -73,5 +74,5 @@ jobs:
           git init -q -b gh-pages
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "Patchers built from hoenn $(git -C .. rev-parse --short origin/hoenn), speedup $(git -C .. rev-parse --short origin/speedup), bigcards $(git -C .. rev-parse --short origin/bigcards)"
+            commit -qm "Patchers built from hoenn $(git -C .. rev-parse --short origin/hoenn), speedup $(git -C .. rev-parse --short origin/speedup), bigcards $(git -C .. rev-parse --short origin/bigcards), era-rules $(git -C .. rev-parse --short origin/era-rules)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

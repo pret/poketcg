@@ -15,7 +15,7 @@ AIActionTable_GoGoRainDance:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,41 +32,33 @@ AIActionTable_GoGoRainDance:
 	ret
 
 .list_arena
-	dw LAPRAS
-	dw WAILMER
-	dw GOLDEEN
-	dw MUDKIP
+	dw WAILMER_LV22
+	dw CLAW_FOSSIL
+	dw ROOT_FOSSIL
+	dw LAPRAS_EX
+	dw LOTAD_LV11
 	dw NULL
 
 .list_bench
-	dw MUDKIP
-	dw WAILMER
-	dw GOLDEEN
-	dw LAPRAS
+	dw WAILMER_LV22
+	dw LOTAD_LV11
+	dw LAPRAS_EX
 	dw NULL
 
-.list_retreat
-	ai_retreat MUDKIP,  -3
-	ai_retreat MARSHTOMP, -2
-	ai_retreat WAILMER,    -1
-	dw NULL
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy MUDKIP,  2, +0
-	ai_energy MARSHTOMP, 3, +0
-	ai_energy SWAMPERT, 5, +0
-	ai_energy GOLDEEN,   1, +0
-	ai_energy SEAKING,   2, +0
-	ai_energy WAILMER,    2, +0
-	ai_energy WAILORD,    3, +0
-	ai_energy LAPRAS,    3, +0
+	ai_energy WAILMER_LV22, 5, +0
+	ai_energy WAILORD_EX,   4, +0
+	ai_energy WAILORD,      5, +0
+	ai_energy LOTAD_LV11,   3, +0
+	ai_energy LOMBRE,       3, +0
+	ai_energy LUDICOLO,     3, +0
+	ai_energy LAPRAS_EX,    3, +0
 	dw NULL
 
 .list_prize
-	dw GAMBLER
-	dw ENERGY_RETRIEVAL
-	dw SUPER_ENERGY_RETRIEVAL
-	dw SWAMPERT
+	dw WAILORD_EX
+	dw WAILORD
 	dw NULL
 
 .store_list_pointers
@@ -74,6 +66,5 @@ AIActionTable_GoGoRainDance:
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
 	ret

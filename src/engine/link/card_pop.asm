@@ -326,7 +326,7 @@ DecideCardToReceiveFromCardPop:
 	and $1 ; get lower bit
 	ld de, SCEPTILE_LV64
 	jr z, .got_card_id
-	ld de, MEW_LV15
+	ld de, SNEASEL_EX
 	jr .got_card_id
 
 ; picks a random card out of all cards that:

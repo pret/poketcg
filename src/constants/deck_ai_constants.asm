@@ -45,7 +45,7 @@ DEF AI_ENERGY_FLAG_SKIP_ARENA_CARD EQU 1 << 7 ; whether to include Arena card in
 	const AI_TRAINER_CARD_PHASE_05 ; $5
 	; (Super) Energy Removal
 	; Revive
-	; Clefairy Doll
+	; Claw Fossil
 	; Mysterious Fossil
 
 	const AI_TRAINER_CARD_PHASE_06 ; $6

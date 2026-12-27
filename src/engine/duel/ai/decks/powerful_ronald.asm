@@ -15,7 +15,7 @@ AIActionTable_PowerfulRonald:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,54 +32,34 @@ AIActionTable_PowerfulRonald:
 	ret
 
 .list_arena
-	dw KANGASKHAN
-	dw ELECTABUZZ_LV35
-	dw HITMONCHAN
-	dw MR_MIME
-	dw LICKITUNG
-	dw HITMONLEE
 	dw ZANGOOSE
-	dw JYNX
-	dw MEWTWO_LV53
 	dw TAILLOW
+	dw SKITTY_LV15
+	dw SLAKOTH_LV12
 	dw NULL
 
 .list_bench
-	dw KANGASKHAN
-	dw HITMONLEE
-	dw HITMONCHAN
-	dw ZANGOOSE
+	dw SLAKOTH_LV12
+	dw SKITTY_LV15
 	dw TAILLOW
-	dw JYNX
-	dw MEWTWO_LV53
-	dw ELECTABUZZ_LV35
-	dw MR_MIME
-	dw LICKITUNG
+	dw ZANGOOSE
 	dw NULL
 
-.list_retreat
-	ai_retreat KANGASKHAN, -1
-	ai_retreat TAILLOW,      -1
-	ai_retreat SWELLOW,     -1
-	dw NULL
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy ELECTABUZZ_LV35, 2, +1
-	ai_energy HITMONLEE,       3, +1
-	ai_energy HITMONCHAN,      3, +1
-	ai_energy MR_MIME,         2, +0
-	ai_energy JYNX,            3, +0
-	ai_energy MEWTWO_LV53,     2, +0
-	ai_energy TAILLOW,           3, -1
-	ai_energy SWELLOW,          3, -1
-	ai_energy LICKITUNG,       2, +0
-	ai_energy KANGASKHAN,      4, -1
-	ai_energy ZANGOOSE,          3, +0
+	ai_energy SLAKOTH_LV12,  4, +0
+	ai_energy VIGOROTH_LV30, 4, +0
+	ai_energy SLAKING,       4, +0
+	ai_energy SKITTY_LV15,   3, +0
+	ai_energy DELCATTY_LV34, 3, +0
+	ai_energy TAILLOW,       2, +0
+	ai_energy SWELLOW,       2, +0
+	ai_energy ZANGOOSE,      3, +0
 	dw NULL
 
 .list_prize
-	dw GAMBLER
-	dw ENERGY_REMOVAL
+	dw SLAKING
+	dw DELCATTY_LV34
 	dw NULL
 
 .store_list_pointers
@@ -87,6 +67,5 @@ AIActionTable_PowerfulRonald:
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
 	ret

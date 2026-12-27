@@ -1,0 +1,3553 @@
+; more effect functions, used with far_effect3. The functions that choose cards with a filter
+; have to be in effect_functions2.asm
+
+; ---- Ditto's Prismatic Body: basic Energy provides every type, 1 at a time
+
+; input: a = CARD_LOCATION_*. carry if it's a Ditto of the turn holder and Toxic Gas isn't active.
+; preserves all registers but af
+IsPrismaticBodyAtLocation::
+	bit CARD_LOCATION_PLAY_AREA_F, a
+	ret z ; also nc
+	push hl
+	push de
+	and CARD_LOCATION_PLAY_AREA - 1
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	inc a ; cp -1
+	jr z, .no
+	dec a
+	call GetCardIDFromDeckIndex
+	cp16 DITTO
+	jr nz, .no
+	call IsToxicGasActive
+	ccf
+	jr .done
+.no
+	or a
+.done
+	pop de
+	pop hl
+	ret
+
+; the first step of AddAnyTypeEnergies: count basic Energy on Ditto as Energy of any type
+; input: e = CARD_LOCATION_* of the Pokemon
+ApplyPrismaticBody::
+	ld a, e
+	call IsPrismaticBodyAtLocation
+	ret nc
+	ld hl, wAttachedEnergies
+	lb bc, 0, TYPE_ENERGY_FIRST_SPECIAL - TYPE_ENERGY
+.loop
+	ld a, [hl]
+	add b
+	ld b, a
+	xor a
+	ld [hli], a
+	dec c
+	jr nz, .loop
+	ld hl, wAttachedAnyTypeEnergies
+	ld a, [hl]
+	add b
+	ld [hl], a
+	ld hl, wTotalAttachedEnergies
+	ld a, [hl]
+	sub b
+	ld [hl], a ; it's added again as any type
+	ret
+
+; input: b = CARD_LOCATION_*
+; output: a = basic Energy card there, if it's on Ditto. carry if not found
+FindBasicEnergyOnDitto::
+	ld a, b
+	call IsPrismaticBodyAtLocation
+	ccf
+	ret c
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	ld a, [hl]
+	cp b
+	jr nz, .next
+	ld a, l
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	cp TYPE_ENERGY
+	jr c, .next
+	cp TYPE_ENERGY_FIRST_SPECIAL
+	jr nc, .next
+	ld a, l
+	or a
+	ret
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	scf
+	ret
+
+; ---- Ditto's Copy: the chosen attack replaces Copy in wLoadedAttack, and is used in its place
+
+; input: b = attack slot. [wAttachedEnergies] = Energy of the Pokemon that copies
+; output: d = the Defending Pokemon's deck index, e = the slot.
+;         carry if Ditto doesn't have the Energy, or it's not an attack, or it's Copy
+; preserves bc
+Copy_CanUseSlot:
+	push bc
+	ld a, DUELVARS_ARENA_CARD
+	call GetNonTurnDuelistVariable
+	ld d, a
+	ld e, b
+	push de
+	call SwapTurn
+	bank1call CheckIfEnoughEnergiesForGivenAttack
+	call SwapTurn
+	pop de
+	jr c, .done
+	push de
+	ld a, e
+	call GetLoadedCard1AttackSlot
+	ld bc, CARD_DATA_ATTACK1_EFFECT_COMMANDS - CARD_DATA_ATTACK1
+	add hl, bc
+	pop de
+	ld a, [hli]
+	cp LOW(DittoCopyEffectCommands)
+	jr nz, .can_use
+	ld a, [hl]
+	cp HIGH(DittoCopyEffectCommands)
+	scf
+	jr z, .done
+.can_use
+	or a
+.done
+	pop bc
+	ret
+
+; load the Defending Pokemon's attack e (deck index d) into wLoadedAttack
+Copy_LoadAttack:
+	call SwapTurn
+	call CopyAttackDataAndDamage_FromDeckIndex
+	jp SwapTurn
+
+; return carry if there's no attack that can be copied
+Copy_Check:
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld b, 0
+.loop
+	call Copy_CanUseSlot
+	ret nc
+	inc b
+	ld a, b
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
+	ldtx hl, CantCopyAttackText
+	scf
+	ret
+
+Copy_PlayerSelection:
+	ldtx hl, ChooseAttackToCopyText
+	call DrawWideTextBox_WaitForInput
+	farcall HandleDefendingPokemonAttackSelection
+	ret c ; cancelled
+	push de
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	pop de
+	ld b, e
+	call Copy_CanUseSlot
+	ldtx hl, CantCopyAttackText
+	jr c, .cant_use
+	ld hl, wMetronomeSelectedAttack
+	ld [hl], d
+	inc hl
+	ld [hl], e
+	call Copy_LoadAttack
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_1
+	call TryExecuteEffectCommandFunction
+	jr c, .cant_use
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_2
+	call TryExecuteEffectCommandFunction
+	ret c
+
+; the other Game Boy loads the same attack
+	call SendAttackDataToLinkOpponent
+	ld a, OPPACTION_USE_METRONOME_ATTACK
+	call SetOppAction_SerialSendDuelData
+	ld hl, wMetronomeSelectedAttack
+	ld d, [hl]
+	inc hl
+	ld e, [hl]
+	ld c, 0 ; the copied attack's own cost counts
+	call SerialSend8Bytes
+	ldh a, [hTempCardIndex_ff9f]
+	ld [wPlayerAttackingCardIndex], a
+	ld a, [wSelectedAttack]
+	ld [wPlayerAttackingAttackIndex], a
+	ld_var_var wPlayerAttackingCardID, wTempCardID_ccc2
+	or a
+	ret
+
+.cant_use
+	call DrawWideTextBox_WaitForInput
+	scf
+	ret
+
+; [wMetronomeSelectedAttack] = the usable attack that does the most damage.
+; carry if there's none, and then it's $ff. changes wLoadedAttack
+Copy_FindBestAttack:
+	ld a, $ff
+	ld [wMetronomeSelectedAttack], a
+	lb bc, 0, 0 ; c = most damage + 1
+.loop
+	call Copy_CanUseSlot
+	jr c, .next
+	push bc
+	push de
+	call Copy_LoadAttack
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_1
+	call TryExecuteEffectCommandFunction
+	jr c, .cant_use
+	ld a, [wDamage]
+	ld [wAIMinDamage], a
+	ld [wAIMaxDamage], a
+	ld a, EFFECTCMDTYPE_AI
+	call TryExecuteEffectCommandFunction
+	or a
+.cant_use
+	pop de
+	pop bc
+	jr c, .next
+	ld a, [wAIMaxDamage]
+	inc a
+	cp c
+	jr c, .next
+	jr z, .next
+	ld c, a
+	ld hl, wMetronomeSelectedAttack
+	ld [hl], d
+	inc hl
+	ld [hl], e
+.next
+	inc b
+	ld a, b
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
+	ld a, c
+	cp 1 ; carry if none
+	ret
+
+; load the attack that Copy_FindBestAttack found
+Copy_LoadBestAttack:
+	ld hl, wMetronomeSelectedAttack
+	ld d, [hl]
+	inc hl
+	ld e, [hl]
+	jp Copy_LoadAttack
+
+; the computer's estimate is that of the copied attack
+Copy_AIEffect:
+	ldh a, [hTempCardIndex_ff9f]
+	ld d, a
+	ld a, [wSelectedAttack]
+	ld e, a
+	push de
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld e, a
+	call GetPlayAreaCardAttachedEnergies
+	call Copy_FindBestAttack
+	jr c, .none
+	call Copy_LoadBestAttack
+	ld a, [wDamage]
+	ld [wAIMinDamage], a
+	ld [wAIMaxDamage], a
+	ld a, EFFECTCMDTYPE_AI
+	call TryExecuteEffectCommandFunction
+	pop de
+	jr Copy_RestoreAttacker
+.none
+	pop de
+	jp CopyAttackDataAndDamage_FromDeckIndex
+
+Copy_RestoreAttacker:
+	ld a, d
+	ldh [hTempCardIndex_ff9f], a
+	ld a, e
+	ld [wSelectedAttack], a
+	ret
+
+; choose the attack, and what that attack asks for
+Copy_AISelection:
+	ldh a, [hTempCardIndex_ff9f]
+	ld d, a
+	ld a, [wSelectedAttack]
+	ld e, a
+	push de
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	call Copy_FindBestAttack
+	jr c, .done
+	call Copy_LoadBestAttack
+	ld a, EFFECTCMDTYPE_AI_SELECTION
+	call TryExecuteEffectCommandFunction
+.done
+	pop de
+	jr Copy_RestoreAttacker
+
+; if the computer is about to use Copy, load the attack that it chose instead
+Copy_AILoadAttack::
+	ld hl, wLoadedAttackEffectCommands
+	ld a, [hli]
+	cp LOW(DittoCopyEffectCommands)
+	ret nz
+	ld a, [hl]
+	cp HIGH(DittoCopyEffectCommands)
+	ret nz
+	ld a, [wMetronomeSelectedAttack]
+	cp $ff
+	ret z
+	ldh a, [hTempCardIndex_ff9f]
+	ld d, a
+	ld a, [wSelectedAttack]
+	ld e, a
+	push de
+	call Copy_LoadBestAttack
+	pop de
+	jr Copy_RestoreAttacker
+
+; ---- Double Rainbow Energy
+
+; the damage done to the opponent's Pokemon (de) is 10 less for each Double Rainbow Energy
+; attached to the turn holder's Pokemon at b (CARD_LOCATION_*). preserves bc
+ApplyDoubleRainbowPenalty::
+	push bc
+	push hl
+	push de
+	ldh a, [hWhoseTurn]
+	ld h, a
+	ld de, DOUBLE_RAINBOW_ENERGY
+	call CountCardIDInLocation
+	pop de
+	call ATimes10
+	ld c, a
+	ld a, e
+	sub c
+	ld e, a
+	ld a, d
+	sbc 0
+	ld d, a
+	bit 7, d
+	jr z, .done
+	ld de, 0
+.done
+	pop hl
+	pop bc
+	ret
+
+; discard the turn holder's Double Rainbow Energy if it's on a Pokemon that it can't be attached to.
+; preserves bc, de and hl
+DiscardDoubleRainbowEnergy::
+	push bc
+	push de
+	push hl
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	bit CARD_LOCATION_PLAY_AREA_F, [hl]
+	jr z, .next
+	ld a, l
+	call GetCardIDFromDeckIndex
+	cp16 DOUBLE_RAINBOW_ENERGY
+	jr nz, .next
+	ld a, [hl]
+	and CARD_LOCATION_PLAY_AREA - 1
+	ld b, a
+	ld a, l
+	push hl
+	farcall CheckEnergyCantBeAttachedTo
+	pop hl
+	jr nc, .next
+	ld a, l
+	push hl
+	call PutCardInDiscardPile
+	pop hl
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	pop hl
+	pop de
+	pop bc
+	ret
+
+; ---- Island Cave: an Energy card was attached from the hand to the Pokemon at
+; [hTempPlayAreaLocation_ff9d]. preserves af, the deck index of the Energy card
+HandleIslandCave::
+	push af
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a ; cp PLAY_AREA_ARENA
+	jr nz, .done ; no Special Conditions on the Bench
+	bank1call GetStadiumCardID
+	cp16 ISLAND_CAVE
+	jr nz, .done
+	xor a ; PLAY_AREA_ARENA
+	call GetPlayAreaCardColor
+	call TranslateColorToWR
+	and WR_WATER | WR_FIGHTING | WR_METAL
+	jr z, .done
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	or a
+	jr z, .done
+	ld [hl], NO_STATUS
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	ldtx hl, IslandCaveText
+	call DrawWideTextBox_WaitForInput
+.done
+	pop af
+	ret
+
+; ---- moved from effect_functions2.asm
+
+; return carry if every Pokemon in the turn holder's play area has a Pokemon Tool
+Tool_PlayAreaCheck:
+	call SwapTurn
+	farcall IsPrimalLockActive
+	call SwapTurn
+	ldtx hl, CantPlayToolsDueToPrimalLockText
+	ret c
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	ld e, PLAY_AREA_ARENA
+.loop
+	bank1call GetAttachedTool
+	jr nc, .can_attach
+	inc e
+	dec d
+	jr nz, .loop
+	ldtx hl, AllPokemonHaveToolText
+	scf
+	ret
+.can_attach
+	or a
+	ret
+
+; flip 3 coins and choose that many basic Energy cards.
+; output: hTempList = $ff-terminated list of cards
+EnergyRestore_PlayerSelection:
+	ldtx de, EnergyRestoreCoinText
+	ld a, 3
+	farcall Serial_TossCoinATimes
+	ld de, hTempList
+	or a
+	jr z, .done ; all tails
+	ld b, a ; how many can be chosen
+	push de
+	push bc
+	farcall CreateEnergyCardListFromDiscardPile_OnlyBasic
+	pop bc
+	pop de
+	; count them
+	ld hl, wDuelTempList
+	ld c, 0
+.count
+	ld a, [hli]
+	inc c
+	cp $ff
+	jr nz, .count
+	dec c
+	ld a, b
+	cp c
+	jr nc, .take_all
+.select_card
+	push bc
+	push de
+	bank1call InitAndDrawCardListScreenLayout
+	ldtx hl, ChooseABasicEnergyCardText
+	ldtx de, PlayerDiscardPileText
+	bank1call SetCardListHeaderText
+.read_input
+	bank1call DisplayCardList
+	jr c, .read_input ; must choose
+	ldh a, [hTempCardIndex_ff98]
+	call RemoveCardFromDuelTempList
+	pop de
+	pop bc
+	ldh a, [hTempCardIndex_ff98]
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .select_card
+	jr .done
+.take_all
+	ld hl, wDuelTempList
+.take_next
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	ld [de], a
+	inc de
+	jr .take_next
+.done
+	ld a, $ff
+	ld [de], a
+	or a
+	ret
+
+EnergyRestore_AddToHandEffect:
+	ld hl, hTempList
+	ld de, wDuelTempList
+.loop
+	ld a, [hli]
+	ld [de], a
+	inc de
+	cp $ff
+	jr z, .done
+	call MoveDiscardPileCardToHand
+	call AddCardToHand
+	jr .loop
+.done
+	ld a, [wDuelTempList]
+	cp $ff
+	ret z ; no cards
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_PLAYER
+	ret z
+	bank1call DisplayCardListDetails
+	ret
+
+PokemonNurse_HealDiscardEnergyEffect:
+	ldh a, [hTemp_ffa0]
+	ldh [hTempPlayAreaLocation_ff9d], a
+	ld e, a
+	call GetCardDamageAndMaxHP
+	ld e, a
+	farcall HealPlayAreaCardHP
+; discard all Energy cards attached to it
+	ldh a, [hTemp_ffa0]
+	or CARD_LOCATION_PLAY_AREA
+	ld e, a
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	ld a, [hl]
+	cp e
+	jr nz, .next
+	push de
+	ld a, l
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	pop de
+	bit TYPE_ENERGY_F, a
+	jr z, .next
+	ld a, l
+	push de
+	call PutCardInDiscardPile
+	pop de
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	ret
+
+UndergroundExpedition_AddToHandEffect:
+	ld hl, hTempList
+	ld c, 2
+.loop
+	ld a, [hli]
+	cp $ff
+	ret z
+	call SearchCardInDeckAndAddToHand
+	call AddCardToHand
+	dec c
+	jr nz, .loop
+	ld a, [hl]
+	cp $ff
+	ret z
+	; card a goes to the bottom, below the other one
+	ld b, a
+	ldh a, [hWhoseTurn]
+	ld h, a
+	ld l, DUELVARS_DECK_CARDS + DECK_SIZE - 2
+	ld a, [hli]
+	cp b
+	ret nz ; it's already there
+	ld a, [hl]
+	ld [hl], b
+	dec l
+	ld [hl], a
+	ret
+
+Pokenav_ReorderDeckEffect:
+	ldh a, [hTempList]
+	ld [wDuelTempList + 0], a
+	cp $fe
+	jr z, .others
+	call SearchCardInDeckAndAddToHand
+	call AddCardToHand
+	ld a, $ff
+	ld [wDuelTempList + 1], a
+	farcall ShowCardsToPlayer
+.others
+	ld hl, hTempList + 1
+;	fallthrough
+
+; put the cards of the list at hl on top of the deck. the first one ends up at the top
+PutCardsOnTopOfDeck:
+	ld c, 0
+.take
+	ld a, [hli]
+	cp $ff
+	jr z, .taken
+	call SearchCardInDeckAndAddToHand
+	inc c
+	jr .take
+.taken
+	dec hl
+	ld a, c
+	or a
+	ret z
+.put_back
+	dec hl
+	ld a, [hl]
+	call ReturnCardToDeck
+	dec c
+	jr nz, .put_back
+	ret
+
+Oracle_ReorderDeckEffect:
+	; shuffling before taking them out is the same as shuffling the rest
+	farcall ShuffleDeckAfterSearch
+	ld hl, hTempList
+	jr PutCardsOnTopOfDeck
+
+; output:
+;	[hTemp_ffa0] = the turn holder's choice, or $ff if they have no Bench
+;	[hTempPlayAreaLocation_ffa1] = the opponent's choice, or $ff
+WarpPoint_PlayerSelection:
+	call WarpPoint_OpponentSelection
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp 2
+	jr c, .done
+	ldtx hl, SelectPkmnOnBenchToSwitchWithActiveText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInBench
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select ; must choose
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTemp_ffa0], a
+.done
+	or a
+	ret
+
+WarpPoint_OpponentSelection:
+	ld a, $ff
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	cp 2
+	ret c
+	ldh a, [hTempCardIndex_ff9f]
+	push af
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetNonTurnDuelistVariable
+	cp DUELIST_TYPE_PLAYER
+	jr z, .player_or_link
+	cp DUELIST_TYPE_LINK_OPP
+	jr z, .player_or_link
+	call SwapTurn
+	bank1call AIDoAction_ForcedSwitch
+	call SwapTurn
+	jr .done
+.player_or_link
+	farcall DuelistSelectForcedSwitch
+.done
+	pop af
+	ldh [hTempCardIndex_ff9f], a
+	; the computer's decision overwrote the effect commands of Warp Point
+	call LoadNonPokemonCardEffectCommands
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ret
+
+; return carry if there's a single Pokemon, or no basic Energy attached
+EnergySwitch_Check:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ldtx hl, EffectNoPokemonOnTheBenchText
+	cp 2
+	ret c
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	bit CARD_LOCATION_PLAY_AREA_F, [hl]
+	jr z, .next
+	ld a, l
+	push hl
+	farcall BasicEnergyFilter
+	pop hl
+	ccf
+	ret nc
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	ldtx hl, NoBasicEnergyAttachedText
+	scf
+	ret
+
+; output:
+;	[hTemp_ffa0] = where it comes from
+;	[hTempPlayAreaLocation_ffa1] = deck index of the Energy card
+;	[hPlayAreaEffectTarget] = where it goes
+EnergySwitch_PlayerSelection:
+	ldtx hl, ChooseEnergyToMoveText
+	call DrawWideTextBox_WaitForInput
+.choose_energy
+	farcall HandlePokemonAndEnergySelectionScreen
+	ret c
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	farcall BasicEnergyFilter
+	jr c, .choose_target
+	ldtx hl, OnlyBasicEnergyText
+	call DrawWideTextBox_WaitForInput
+	jr .choose_energy
+.choose_target
+	call EmptyScreen
+	ldtx hl, ChoosePokemonToMoveEnergyToText
+	call DrawWideTextBox_WaitForInput
+.read_input
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	ret c
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld b, a
+	ldh a, [hTemp_ffa0]
+	cp b
+	jr z, .read_input ; it has to be another Pokemon
+	ld a, b
+	ldh [hPlayAreaEffectTarget], a
+	or a
+	ret
+
+; High Pressure System: Fire and Water Pokemon pay 1 less to retreat.
+; a = Retreat Cost of the turn holder's Pokemon at [hTempPlayAreaLocation_ff9d]
+ApplyHighPressureSystem::
+	or a
+	ret z
+	push hl
+	push de
+	push bc
+	ld c, a
+	push bc
+	call .IsLevitating
+	pop bc
+	jr c, .free
+	bank1call GetStadiumCardID
+	cp16 HIGH_PRESSURE_SYSTEM
+	jr nz, .done
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	call GetPlayAreaCardColor
+	call TranslateColorToWR
+	and WR_FIRE | WR_WATER
+	jr z, .done
+	dec c
+.done
+	ld a, c
+.got_cost
+	pop bc
+	pop de
+	pop hl
+	ret
+.free
+	xor a
+	jr .got_cost
+
+; Beldum's Levitate: carry if the Pokemon in wLoadedCard1 is that Beldum, with any Energy attached
+.IsLevitating
+	ld c, TYPE_ENERGY_FIRST_SPECIAL ; basic Energy
+	cp16_var wLoadedCard1ID, VIBRAVA_LV35
+	jr z, .levitate
+	ld c, TYPE_TRAINER ; any Energy
+	cp16_var wLoadedCard1ID, BELDUM_LV14
+	jr nz, .not_levitating
+.levitate
+	call IsToxicGasActive
+	ccf
+	ret nc
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or CARD_LOCATION_PLAY_AREA
+	ld b, a
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop_cards
+	ld a, [hl]
+	cp b
+	jr nz, .next_card
+	ld a, l
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	cp c
+	jr nc, .next_card
+	cp TYPE_ENERGY
+	ccf
+	ret c
+.next_card
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop_cards
+.not_levitating
+	or a
+	ret
+
+; Magnetic Storm: return carry if the attacker (the opponent of the turn holder) is
+; Psychic or Fighting, so that the turn holder's Resistance doesn't matter
+IsResistanceIgnored::
+	; Vaporeon's Aqua Sonic
+	ld a, [wLoadedAttackEffectCommands + 0]
+	cp LOW(VaporeonAquaSonicEffectCommands)
+	jr nz, .check_stadium
+	ld a, [wLoadedAttackEffectCommands + 1]
+	cp HIGH(VaporeonAquaSonicEffectCommands)
+	scf
+	ret z
+.check_stadium
+	push de
+	bank1call GetStadiumCardID
+	cp16 MAGNETIC_STORM
+	pop de
+	jr nz, .no
+	call SwapTurn
+	call GetArenaCardColor
+	call SwapTurn
+	call TranslateColorToWR
+	and WR_PSYCHIC | WR_FIGHTING
+	scf
+	ret nz
+.no
+	or a
+	ret
+
+; return carry if the Energy card that the player chose, [hTempCardIndex_ff98], can't be
+; attached to the Pokemon at [hTempPlayAreaLocation_ff9d], with the reason in hl
+CheckCantAttachEnergy::
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld b, a
+	ldh a, [hTempCardIndex_ff98]
+;	fallthrough
+
+; same, for the card with deck index a and the turn holder's Pokemon at b (PLAY_AREA_*).
+; preserves bc
+CheckEnergyCantBeAttachedTo::
+	call GetCardIDFromDeckIndex
+	cp16 MAGMA_ENERGY
+	jr z, .magma_energy
+	cp16 DOUBLE_RAINBOW_ENERGY
+	jr z, .double_rainbow
+	cp16 BOOST_ENERGY
+	jr nz, .can_attach
+	ld a, b
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	or a ; cp BASIC
+	jr nz, .can_attach
+	ldtx hl, OnlyToEvolvedPokemonText
+	scf
+	ret
+.double_rainbow
+	ldtx hl, OnlyToEvolvedNotExText
+	push hl
+	ld a, b
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	or a ; cp BASIC
+	scf
+	jr z, .got_result
+	ld a, b
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	push bc
+	farcall CheckPokemonExCardID
+	pop bc
+.got_result
+	pop hl
+	ret
+.magma_energy
+	ld a, b
+	farcall IsTeamMagmaPokemon
+	ldtx hl, OnlyToTeamMagmaPokemonText
+	ccf
+	ret
+.can_attach
+	or a
+	ret
+
+; Warp Energy: when the player attaches it from the hand to the arena Pokemon, choose the
+; Benched Pokemon that replaces it.
+; input: [hTemp_ffa0] = the Energy card, [hTempPlayAreaLocation_ffa1] = where it was attached
+; output: [hWarpEnergyTarget] = PLAY_AREA_*, or $ff if there's no switch
+WarpEnergy_PlayerSelection::
+	ld a, $ff
+	ldh [hWarpEnergyTarget], a
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	or a ; cp PLAY_AREA_ARENA
+	ret nz
+	ldh a, [hTemp_ffa0]
+	call GetCardIDFromDeckIndex
+	cp16 WARP_ENERGY
+	ret nz
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp 2
+	ret c
+	ldtx hl, SelectPkmnOnBenchToSwitchWithActiveText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInBench
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hWarpEnergyTarget], a
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	ldh [hTempPlayAreaLocation_ff9d], a
+	ldh a, [hTemp_ffa0]
+	ldh [hTempCardIndex_ff98], a
+	ret
+
+; Fire Veil: if the Defending Pokemon has it and was just damaged by an attack,
+; the Attacking Pokemon (the turn holder's) is now Burned
+HandleFireVeil::
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	ret z
+	ld hl, wDealtDamage
+	ld a, [hli]
+	or [hl]
+	ret z
+	ld_de_var wTempNonTurnDuelistCardID
+	cp16 GROWLITHE
+	jr z, .fire_veil
+	cp16 ARCANINE_LV45
+	ret nz
+.fire_veil
+	call IsToxicGasActive
+	ret c
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	or a
+	ret z ; Knocked Out
+	ld l, DUELVARS_ARENA_CARD_STATUS
+	bit BURNED_F, [hl]
+	ret nz
+	set BURNED_F, [hl]
+	ld l, DUELVARS_ARENA_CARD
+	ld a, [hl]
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld hl, wLoadedCard2Name
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call LoadTxRam2
+	bank1call DrawDuelHUDs
+	ldtx hl, IsNowBurnedByFireVeilText
+	jp DrawWideTextBox_WaitForInput
+
+; discard the Pokemon Tools attached to the Pokemon of the opponent of Aerodactyl ex
+HandlePrimalLock:
+	call .TurnHolder
+	call SwapTurn
+	call .TurnHolder
+	jp SwapTurn
+
+.TurnHolder
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	or a
+	ret z ; no Pokemon yet, during the duel setup
+	push af
+	call SwapTurn
+	farcall IsPrimalLockActive
+	call SwapTurn
+	pop de ; d = number of Pokemon in play. doesn't change carry
+	ret nc
+	ld e, PLAY_AREA_ARENA
+.loop
+	bank1call GetAttachedTool
+	jr nc, .next
+	push de
+	call PutCardInDiscardPile
+	pop de
+.next
+	inc e
+	dec d
+	jr nz, .loop
+	ret
+
+; put the Pokemon in hTempList from the deck onto the Bench, as Basic Pokemon even if
+; they aren't, and shuffle the deck
+PutChosenCardsOnBenchEffect:
+	ld hl, hTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	push hl
+	push af
+	call SearchCardInDeckAndAddToHand
+	call AddCardToHand
+	call PutHandPokemonCardInPlayArea
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	ld [hl], BASIC
+	farcall IsPlayerTurn2
+	jr c, .skip_show_card
+	pop af
+	push af
+	ldtx hl, PlacedOnTheBenchText
+	bank1call DisplayCardDetailScreen
+.skip_show_card
+	pop af
+	pop hl
+	jr .loop
+.done
+	farcall ShuffleDeckAfterSearch
+	ret
+
+; the computer looks for a card that evolves one of its Pokemon first
+FastEvolution_AISelection:
+	farcall FastEvolution_SetUp
+	ld hl, wDuelTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .any
+	push hl
+	push af
+	call .EvolvesAnyPokemon
+	pop bc
+	pop hl
+	jr nc, .loop
+	ld a, b
+	farcall AddChosenCard
+	ret
+.any
+	ld c, 1
+	farcall AIChooseCards
+	ret
+
+.EvolvesAnyPokemon
+	push af
+	farcall EvolutionCardFilter
+	pop bc
+	ret nc
+	ld d, b
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld e, PLAY_AREA_ARENA
+.loop_play_area
+	push bc
+	push de
+	call CheckIfCanEvolveInto
+	pop de
+	pop bc
+	ccf
+	ret c
+	inc e
+	dec c
+	jr nz, .loop_play_area
+	ret ; nc
+
+; remove the highest Stage card of the turn holder's Pokemon at PLAY_AREA_* a.
+; output: e = deck index of that card, which still has to be put somewhere.
+;         carry if the Pokemon isn't Evolved or can't be affected
+DevolvePokemon:
+	ldh [hTempPlayAreaLocation_ff9d], a
+	or a ; cp PLAY_AREA_ARENA
+	jr nz, .can_affect
+	farcall HandleNoDamageOrEffect
+	ret c
+.can_affect
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	or a ; cp BASIC
+	scf
+	ret z
+	bank1call GetCardOneStageBelow
+	ld a, d
+	cp $ff
+	scf
+	ret z
+	farcall PrintDevolvedCardNameAndLevelText
+	ld a, d
+	farcall UpdateDevolvedCardHPAndStage
+	farcall ResetDevolvedCardStatus
+; a Pokemon put into play by Team Assembly or Influence is a Basic Pokemon again
+	push de
+	ld a, CARD_LOCATION_DISCARD_PILE
+	call .MoveRemovedCard ; so that it isn't counted
+	bank1call GetCardOneStageBelow
+	jr c, .got_stage
+	ld a, d
+	cp $ff
+	jr nz, .got_stage
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	ld [hl], BASIC
+.got_stage
+	pop de
+	farcall UpdateHPBonuses
+	xor a
+	ld [wDuelDisplayedScreen], a
+	ret
+
+.MoveRemovedCard
+	ld b, a
+	ld a, e
+	call GetTurnDuelistVariable
+	ld [hl], b
+	ret
+
+LurePoison_SwitchAndPoisonEffect:
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	jr z, .poison
+	ld e, a
+	push de
+	farcall HandleNoDamageOrEffect
+	pop de
+	ret c
+	call SwapTurn
+	call SwapArenaWithBenchPokemon
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld_var_de wTempNonTurnDuelistCardID
+	call SwapTurn
+	xor a
+	ld [wNoDamageOrEffect], a ; that was about the other Pokemon
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+.poison
+	farcall PoisonEffect
+	ret
+
+; on heads, discard a card at random from the opponent's hand
+DiscardRandomCardFromHandEffect:
+	ldtx de, IfHeadsDiscardFromHandText
+	ld a, 1
+	farcall TossCoinATimes_BankB
+	or a
+	ret z ; tails
+	call SwapTurn
+	call CreateHandCardList
+	jr c, .done ; no cards in hand
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	call Random
+	ld e, a
+	ld d, 0
+	ld hl, wDuelTempList
+	add hl, de
+	ld a, [hl]
+	push af
+	call RemoveCardFromHand
+	call PutCardInDiscardPile
+	pop af
+	ldtx hl, WasDiscardedText
+	bank1call DisplayCardDetailScreen
+.done
+	jp SwapTurn
+
+; 10 damage (30 for Kirlia) if the amounts of Energy of the two Active Pokemon are different
+LinkBlast_DamageEffect:
+	ld a, 10
+	jr LinkBlast_Damage
+
+LinkBlast30_DamageEffect:
+	ld a, 30
+;	fallthrough
+
+LinkBlast_Damage:
+	push af
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	push af
+	call SwapTurn
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	call SwapTurn
+	pop af
+	ld hl, wTotalAttachedEnergies
+	cp [hl]
+	jr z, .same_amount
+	pop af
+	farcall SetDefiniteDamage
+	ret
+.same_amount
+	pop af
+	ret
+
+; a Pokemon got an Energy card from the hand: Natural Cure removes its Special Conditions,
+; and Natural Remedy 1 damage counter
+; input: a = deck index of the Energy, [hTempPlayAreaLocation_ff9d] = the Pokemon
+HandleNaturalCureAndRemedy::
+	farcall UpdateHPBonuses ; Kecleon's type may be different
+	farcall HandleIslandCave
+	call GetCardIDFromDeckIndex
+	ld b, d
+	ld c, e ; bc = ID of the Energy
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld hl, .Pokemon
+.loop
+	ld a, [hli]
+	or [hl]
+	ret z ; end of the list
+	dec hl
+	ld a, [hli]
+	cp e
+	ld a, [hli]
+	jr nz, .next
+	cp d
+	jr nz, .next
+	ld a, [hli]
+	cp c
+	ret nz ; another type of Energy
+	ld a, [hl]
+	cp b
+	ret nz
+	call IsToxicGasActive
+	ret c
+	cp16 SWAMPERT_LV46
+	jr z, .natural_remedy
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a ; cp PLAY_AREA_ARENA
+	ret nz
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	or a
+	ret z
+	ld [hl], NO_STATUS
+	ldtx hl, NaturalCureText
+.print
+	push hl
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	pop hl
+	jp DrawWideTextBox_WaitForInput
+.next
+	inc hl
+	inc hl
+	jr .loop
+
+.natural_remedy
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld e, a
+	call GetCardDamageAndMaxHP
+	or a
+	ret z ; not damaged
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	add 10
+	ld [hl], a
+	ldtx hl, NaturalRemedyText
+	jr .print
+
+.Pokemon ; and the type of Energy it needs
+	dw COMBUSKEN_LV29, FIRE_ENERGY
+	dw GROVYLE_LV27, GRASS_ENERGY
+	dw MARSHTOMP_LV28, WATER_ENERGY
+	dw SWAMPERT_LV46, WATER_ENERGY
+	dw 0 ; end
+
+; discard if there's Energy to spare, and the Defending Pokemon will still
+; be there and isn't Burned yet
+BurningClaw_AISelection:
+	farcall BurningClaw_FindEnergy
+	ret c
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	and BURNED
+	jr nz, .dont_discard
+	ld l, DUELVARS_ARENA_CARD_HP
+	ld a, [hl]
+	cp 40 + 1
+	jr c, .dont_discard
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	cp 3 + 1
+	ret nc
+.dont_discard
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ret
+
+RapidSpin_AISelection:
+	ld a, [wSelectedAttack]
+	push af
+	farcall AIDecideBenchPokemonToSwitchTo
+	jr nc, .got_pokemon
+	ld a, $ff ; no Bench
+.got_pokemon
+	ldh [hTemp_ffa0], a
+	pop af
+	ld [wSelectedAttack], a
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	ret
+
+RapidSpin_SwitchEffect:
+	; Strikes Back and similar Bodies hit Baltoy, not the Pokemon that replaces it
+	; (bank1call because it calls a bank 1 function directly)
+	bank1call HandleStrikesBack_AgainstResidualAttack
+	xor a
+	ld [wDealtDamage], a
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	farcall HandleSwitchDefendingPokemonEffect
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	or a
+	ret z ; Baltoy was Knocked Out
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	ld e, a
+	call SwapArenaWithBenchPokemon
+	xor a
+	ld [wDuelDisplayedScreen], a
+	ret
+
+FanAway_ReturnEnergyEffect:
+	ldh a, [hTemp_ffa0]
+	add DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	ldtx de, IfHeadsReturnEnergyText
+	call TossCoin
+	ldh [hAIPkmnPowerEffectParam], a
+	ret nc
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_LINK_OPP
+	jr z, .link_opp
+	and DUELIST_TYPE_AI_OPP
+	jr nz, .got_energy
+; player
+	ldh a, [hTemp_ffa0]
+	push af
+	farcall GolduckHyperBeam_PlayerSelectEffect
+	ldh a, [hTemp_ffa0]
+	ldh [hPlayAreaEffectTarget], a
+	ld b, a
+	pop af
+	ldh [hTemp_ffa0], a
+	ld a, b
+	call SerialSend8Bytes
+	jr .got_energy
+.link_opp
+	call SerialRecv8Bytes
+	ldh [hPlayAreaEffectTarget], a
+.got_energy
+	ldh a, [hPlayAreaEffectTarget]
+	call SwapTurn
+	call AddCardToHand
+	call SwapTurn
+	ldtx hl, WasReturnedToHandText
+	bank1call DisplayCardDetailScreen
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	call ExchangeRNG
+	ret
+
+Psyimpact_DamageCountersEffect:
+	ld c, FALSE
+	jr PutDamageCounterOnOpponentsPokemon
+
+PainAmplifier_DamageCountersEffect:
+	ld c, TRUE
+;	fallthrough
+
+; 1 damage counter on each of the opponent's Pokemon, or if c = TRUE, only on those
+; that already have some.
+PutDamageCounterOnOpponentsPokemon:
+	push bc
+	farcall HandleNoDamageOrEffect
+	pop bc
+	ld e, PLAY_AREA_ARENA
+	jr nc, .start
+	inc e ; the Active Pokemon is protected
+.start
+	call SwapTurn
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+.loop
+	ld a, e
+	cp d
+	jr nc, .done
+	push de
+	push bc
+	ld a, c
+	or a ; FALSE
+	jr z, .put_counter
+	push de
+	call GetCardDamageAndMaxHP
+	pop de
+	or a
+	jr z, .next
+.put_counter
+	farcall PutDamageCounterOnPokemon
+.next
+	pop bc
+	pop de
+	inc e
+	jr .loop
+.done
+	jp SwapTurn
+
+; the same for the Active Pokemon, after an attack. the turn holder is the attacker.
+; this is also where Poison Payback happens
+GetStrikeBackDamage::
+	call HandlePoisonPayback
+;	fallthrough
+
+GetStrikeBackDamageAmount:
+	push hl
+	push de
+	push bc
+	ld_de_var wTempNonTurnDuelistCardID
+	ld hl, .StrikeBackCards
+.loop
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
+	jr z, .got_damage
+	call CompareDEtoBC
+	ld a, [hli]
+	jr nz, .loop
+.got_damage
+	ld [wStrikeBackDamage], a
+	pop bc
+	pop de
+	pop hl
+	ret
+
+.StrikeBackCards
+	dwb CLAW_FOSSIL, 10
+	dwb CARVANHA, 10
+	dwb SHARPEDO, 20
+	dw 0 ; end
+
+; Poison Payback (Cacnea and Cacturne): the Attacking Pokemon is now Poisoned.
+; turn holder = attacker. preserves all registers except af
+HandlePoisonPayback:
+	push hl
+	push de
+	push bc
+	call .Handle
+	pop bc
+	pop de
+	pop hl
+	ret
+
+.Handle
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	ret z
+	ld hl, wDealtDamage
+	ld a, [hli]
+	or [hl]
+	ret z
+	ld_de_var wTempNonTurnDuelistCardID
+	cp16 CACNEA_LV12
+	jr z, .has_body
+	cp16 CACTURNE
+	ret nz
+.has_body
+	call IsToxicGasActive
+	ret c
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	or a
+	ret z ; the attacker was Knocked Out
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	cp16 ZANGOOSE ; Poison Resistance
+	ret z
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	bit POISONED_F, a
+	ret nz
+	and CNF_SLP_PRZ | BURNED
+	or POISONED
+	ld [hl], a
+	ldtx hl, PoisonPaybackText
+	jp DrawWideTextBox_WaitForInput
+
+; +10 for each Energy attached to all of the opponent's Pokemon
+EnergyCrush_DamageEffect:
+	call SwapTurn
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	lb bc, 0, PLAY_AREA_ARENA ; b = total
+.loop
+	push bc
+	push de
+	ld e, c
+	call GetPlayAreaCardAttachedEnergies
+	pop de
+	pop bc
+	ld a, [wTotalAttachedEnergies]
+	add b
+	ld b, a
+	inc c
+	dec d
+	jr nz, .loop
+	call SwapTurn
+	ld a, b
+	cp 23
+	jr c, .got_energy
+	ld a, 23 ; the most that fits in a byte
+.got_energy
+	or a
+	ret z
+	call ATimes10
+	jp AddToDamage
+
+StrikeAndRunEffect:
+	call PutChosenCardsOnBenchEffect
+; choose whether to switch. [hTemp_ffa0] = the Benched Pokemon, or $ff
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp 2
+	ret c ; no Bench
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_LINK_OPP
+	jr z, .link_opp
+	and DUELIST_TYPE_AI_OPP
+	jr nz, .ai
+; player
+	bank1call DrawDuelMainScene
+	ldtx hl, SwitchDunsparceText
+	call YesOrNoMenuWithText
+	jr c, .send ; No
+	farcall Teleport_PlayerSelectEffect
+.send
+	ldh a, [hTemp_ffa0]
+	call SerialSend8Bytes
+	jr .switch
+.link_opp
+	call SerialRecv8Bytes
+	ldh [hTemp_ffa0], a
+	jr .switch
+.ai
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	farcall CheckIfDefendingPokemonCanKnockOut
+	call c, RapidSpin_AISelection
+.switch
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	farcall Teleport_SwitchEffect
+	ret
+
+; color of a Pokemon without a changed type.
+; input: a = PLAY_AREA_*. preserves all registers except af
+GetRegularCardColor::
+	push hl
+	push de
+	push bc
+	ld c, a
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	cp16 KECLEON
+	jr z, .kecleon
+.printed_type
+	push de
+	call GetSecondType
+	pop de
+	call GetCardType
+	cp TYPE_TRAINER
+	jr nz, .done
+	ld a, COLORLESS
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; Energy Variation: every type of basic Energy attached to it.
+; output: a = the first of them, [wMultiTypeWR] = all of them
+.kecleon
+	call IsToxicGasActive
+	jr c, .printed_type
+	ld a, c
+	or CARD_LOCATION_PLAY_AREA
+	ld c, a
+	lb de, COLORLESS, 0 ; first type, all types
+	ldh a, [hWhoseTurn]
+	ld h, a
+	ld l, DUELVARS_CARD_LOCATIONS
+.loop
+	ld a, [hl]
+	cp c
+	jr nz, .next
+	push de
+	ld a, l
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	pop de
+	cp TYPE_ENERGY
+	jr c, .next
+	cp TYPE_ENERGY_FIRST_SPECIAL
+	jr nc, .next
+	sub TYPE_ENERGY
+	cp d
+	jr nc, .got_first
+	ld d, a
+.got_first
+	push hl
+	add LOW(InvertedPowersOf2)
+	ld l, a
+	ld a, HIGH(InvertedPowersOf2)
+	adc 0
+	ld h, a
+	ld a, [hl]
+	pop hl
+	or e
+	ld e, a
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	ld a, e
+	ld [wMultiTypeWR], a
+	ld a, d
+	jr .done
+
+LunarEclipse_Check:
+	ld de, SOLROCK
+	ldtx hl, SolrockNotInPlayText
+	jr Eclipse_Check
+
+SolarEclipse_Check:
+	ld de, LUNATONE
+	ldtx hl, LunatoneNotInPlayText
+;	fallthrough
+
+; return carry if the Power can't be used. de = the Pokemon that must be in play
+Eclipse_Check:
+	push hl
+	push de
+	farcall OncePerTurnPower_Check
+	pop de
+	jr c, .cant_use
+	call CountPokemonWithIDInBothPlayAreas
+	pop hl
+	ccf
+	ret
+.cant_use
+	pop de
+	ret
+
+LunarEclipse_ChangeTypeEffect:
+	ld b, DARKNESS
+	ldtx hl, LunarEclipseText
+	jr Eclipse_ChangeTypeEffect
+
+SolarEclipse_ChangeTypeEffect:
+	ld b, FIRE
+	ldtx hl, SolarEclipseText
+;	fallthrough
+
+; the type is back to normal at the end of the turn: see ClearEclipses
+Eclipse_ChangeTypeEffect:
+	push hl
+	ldh a, [hTemp_ffa0]
+	add DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	ldh a, [hTemp_ffa0]
+	add DUELVARS_ARENA_CARD_CHANGED_TYPE
+	ld l, a
+	ld a, b
+	or HAS_CHANGED_COLOR
+	ld [hl], a
+	farcall UpdateHPBonuses
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	pop hl
+	jp DrawWideTextBox_WaitForInput
+
+; at the end of the turn
+ClearEclipses::
+; Addictive Pollen ends with the turn too
+	ldh a, [hWhoseTurn]
+	ld hl, wAddictivePollen
+	cp [hl]
+	jr nz, .not_pollen
+	ld [hl], 0
+.not_pollen
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	or a
+	ret z
+	ld c, a
+	ld b, PLAY_AREA_ARENA
+.loop
+	ld a, b
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	cp16 LUNATONE
+	jr z, .clear
+	cp16 SOLROCK
+	jr nz, .next
+.clear
+	ld a, b
+	add DUELVARS_ARENA_CARD_CHANGED_TYPE
+	call GetTurnDuelistVariable
+	ld [hl], 0
+.next
+	inc b
+	dec c
+	jr nz, .loop
+	ret
+
+HandleNoDamageOrEffectSubstatus_::
+	xor a
+	ld [wNoDamageOrEffect], a
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	ret z
+	ld a, DUELVARS_ARENA_CARD_SUBSTATUS1
+	call GetTurnDuelistVariable
+	ld e, NO_DAMAGE_OR_EFFECT_FLY
+	ldtx hl, NoDamageOrEffectDueToFlyText
+	cp SUBSTATUS1_FLY
+	jr z, .no_damage_or_effect
+	ld e, NO_DAMAGE_OR_EFFECT_BARRIER
+	ldtx hl, NoDamageOrEffectDueToBarrierText
+	cp SUBSTATUS1_BARRIER
+	jr z, .no_damage_or_effect
+	ld e, NO_DAMAGE_OR_EFFECT_AGILITY
+	ldtx hl, NoDamageOrEffectDueToAgilityText
+	cp SUBSTATUS1_AGILITY
+	jr z, .no_damage_or_effect
+	call IsToxicGasActive
+	ccf
+	ret nc
+	; Dustox's Protective Dust only prevents effects
+	cp16_var wTempNonTurnDuelistCardID, DUSTOX
+	jr nz, .pkmn_power
+	ld a, NO_EFFECT_PROTECTIVE_DUST
+	ld [wNoDamageOrEffect], a
+	or a
+	ret
+.pkmn_power
+	ld_de_var wTempNonTurnDuelistCardID
+	cp16 WOBBUFFET
+	jr z, .safeguard
+	or a
+	ret
+.no_damage_or_effect
+	ld a, e
+	ld [wNoDamageOrEffect], a
+	scf
+	ret
+.safeguard
+	ld a, [wIsDamageToSelf]
+	or a
+	ret nz
+	; prevent everything from the attacks of Pokemon-ex
+	ld_de_var wTempTurnDuelistCardID
+	farcall CheckPokemonExCardID
+	ret nc
+	ld e, NO_DAMAGE_OR_EFFECT_SAFEGUARD
+	ldtx hl, NoDamageOrEffectDueToSafeguardText
+	jr .no_damage_or_effect
+
+; the Safeguard and Neutralizing Shield part, for a Pokemon in the play area
+; that's being damaged. return carry if that's prevented
+HandlePlayAreaNoDamage::
+	ld a, [wNoDamageOrEffect]
+	push af
+	call HandleNoDamageOrEffectSubstatus_.pkmn_power
+	jr c, .prevented
+	pop af
+	or a
+	ret
+.prevented
+	ld a, [wTempPlayAreaLocation_cceb]
+	or a ; cp PLAY_AREA_ARENA
+	jr z, .arena
+	pop af
+	ld [wNoDamageOrEffect], a ; the Active Pokemon isn't protected
+	scf
+	ret
+.arena
+	pop af
+	scf
+	ret
+
+MetalHook_SwitchEffect:
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	ld e, a
+	push de
+	farcall HandleNoDamageOrEffect
+	pop de
+	ret c
+	call SwapTurn
+	call SwapArenaWithBenchPokemon
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld_var_de wTempNonTurnDuelistCardID
+	call HandleNoDamageOrEffectSubstatus_ ; for the new Pokemon
+	call SwapTurn
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	ret
+
+; use the effect of a Supporter in the opponent's hand.
+; both the choice of the card and its own choices are sent in link duels
+SupernaturalEffect:
+	ld hl, wLoadedAttackEffectCommands
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	push hl
+	ld a, TRUE
+	ld [wUsingSupernatural], a
+	call .UseSupporter
+	xor a
+	ld [wUsingSupernatural], a
+	pop hl
+	ld a, l
+	ld [wLoadedAttackEffectCommands + 0], a
+	ld a, h
+	ld [wLoadedAttackEffectCommands + 1], a
+	farcall UpdateHPBonuses
+	xor a
+	ld [wDuelDisplayedScreen], a
+	ret
+
+.UseSupporter
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_LINK_OPP
+	jr z, .link_opp
+	and DUELIST_TYPE_AI_OPP
+	jr nz, .ai
+
+.player
+	call SwapTurn
+	farcall OpponentsSupporter_SetUp
+	farcall ChooseCards
+	call SwapTurn
+	ldh a, [hTempList]
+	ld [wSupernaturalCard], a
+	cp $ff
+	jr z, .player_chose
+	call .LoadEffect
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_1
+	call TryExecuteEffectCommandFunction
+	jr nc, .can_use
+	call DrawWideTextBox_WaitForInput
+	jr .player
+.can_use
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_2
+	call TryExecuteEffectCommandFunction
+	jr c, .player
+.player_chose
+	ld a, [wSupernaturalCard]
+	call SerialSend8Bytes
+	cp $ff
+	ret z
+	ld a, EFFECTCMDTYPE_REQUIRE_SELECTION
+	call TryExecuteEffectCommandFunction
+	farcall SendTempList
+	jr .execute
+
+.link_opp
+	call SerialRecv8Bytes
+	ld [wSupernaturalCard], a
+	cp $ff
+	ret z
+	call .LoadEffect
+	farcall RecvTempList
+	jr .show_card
+
+.ai
+	call Supernatural_AIChooseCard
+	ld [wSupernaturalCard], a
+	cp $ff
+	ret z
+	ld a, EFFECTCMDTYPE_AI_SELECTION
+	call TryExecuteEffectCommandFunction
+.show_card
+	ld a, [wSupernaturalCard]
+	call SwapTurn
+	ldtx hl, UsedTheEffectOfText
+	bank1call DisplayCardDetailScreen
+	call SwapTurn
+.execute
+	ld a, EFFECTCMDTYPE_BEFORE_DAMAGE
+	jp TryExecuteEffectCommandFunction
+
+; load the effect commands of the opponent's card with deck index a
+.LoadEffect
+	call SwapTurn
+	call LoadCardDataToBuffer1_FromDeckIndex
+	call SwapTurn
+	ld a, [wLoadedCard1EffectCommands + 0]
+	ld [wLoadedAttackEffectCommands + 0], a
+	ld a, [wLoadedCard1EffectCommands + 1]
+	ld [wLoadedAttackEffectCommands + 1], a
+	ret
+
+; output: a = the best Supporter that the computer can use now, or $ff.
+;         its effect commands are loaded
+Supernatural_AIChooseCard:
+	ld hl, .Supporters
+.loop
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	jr z, .none
+	push hl
+	call SwapTurn
+	call .FindInHand
+	call SwapTurn
+	jr nc, .next
+	push af
+	call SupernaturalEffect.LoadEffect
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_1
+	call TryExecuteEffectCommandFunction
+	jr c, .cant_use
+	pop af
+	pop hl
+	ret
+.cant_use
+	pop af
+.next
+	pop hl
+	jr .loop
+.none
+	ld a, $ff
+	ret
+
+; carry and a = deck index if card ID de is in the turn holder's hand
+.FindInHand
+	push de
+	call CreateHandCardList
+	pop bc
+	ld hl, wDuelTempList
+.find_loop
+	ld a, [hli]
+	cp $ff
+	ret z ; nc
+	push af
+	call GetCardIDFromDeckIndex
+	call CompareDEtoBC
+	jr z, .found
+	pop af
+	jr .find_loop
+.found
+	pop af
+	scf
+	ret
+
+.Supporters
+	dw STEVENS_ADVICE
+	dw PROFESSOR_BIRCH
+	dw TV_REPORTER
+	dw LANETTES_NET_SEARCH
+	dw UNDERGROUND_EXPEDITION
+	dw LADY_OUTING
+	dw 0 ; end
+
+; output: carry if the card in buffer 2 is a Baby Pokemon,
+;         and hl = name of the Pokemon it evolves into
+GetBabyEvolutionName:
+	push de
+	push bc
+	ld a, [wLoadedCard2ID + 0]
+	ld e, a
+	ld a, [wLoadedCard2ID + 1]
+	ld d, a
+	ld hl, .Babies
+.loop
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
+	jr z, .done ; nc
+	call CompareDEtoBC
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	jr nz, .loop
+	ld l, c
+	ld h, b
+	scf
+.done
+	pop bc
+	pop de
+	ret
+
+.Babies
+	dw PICHU
+	tx PikachuName
+	dw AZURILL
+	tx MarillName
+	dw ELEKID
+	tx ElectabuzzName
+	dw WYNAUT
+	tx WobbuffetName
+	dw 0 ; end
+
+BabyEvolution_EvolveEffect:
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_LINK_OPP
+	jr z, .link_opp
+	and DUELIST_TYPE_AI_OPP
+	jr nz, .ai
+; player
+	ldh a, [hTemp_ffa0]
+	push af
+	farcall BabyEvolution_SetUp
+	farcall ChooseCards
+	pop af
+	ld b, a
+	ldh a, [hTempList]
+	call SerialSend8Bytes
+	jr .got_card
+.link_opp
+	call SerialRecv8Bytes
+	push af
+	ldh a, [hTemp_ffa0]
+	ld b, a
+	pop af
+	jr .got_card
+.ai
+	ldh a, [hTemp_ffa0]
+	ld b, a
+	ldh a, [hPlayAreaEffectTarget]
+.got_card
+	; a = card, b = play area location
+	ldh [hTemp_ffa0], a
+	ld a, b
+	ldh [hTempPlayAreaLocation_ffa1], a
+	push bc
+	farcall RareCandy_EvolveEffect
+	pop bc
+; remove all damage counters
+	ld e, b
+	push bc
+	call GetCardDamageAndMaxHP
+	pop bc
+	ld c, a
+	ld a, b
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	add c
+	ld [hl], a
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	call ExchangeRNG
+	ret
+
+; the computer doesn't Knock Out its own Pokemon with this
+EnergyRetrieval_AISelection:
+	farcall AIChoosePokemonForEnergy
+	push bc
+	farcall EnergyRetrieval_SetUp
+	pop bc
+	push bc
+	ld a, b
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	ld c, 2
+	cp 20 + 1
+	jr nc, .choose
+	dec c
+	cp 10 + 1
+	jr c, .done
+.choose
+	farcall AIChooseCards
+.done
+	pop bc
+	ld a, b
+	ldh [hTempList + 3], a
+	ret
+
+EnergyRetrieval_AttachEffect:
+	ld c, 0
+	ld hl, hTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .attached
+	push hl
+	push bc
+	push af
+	call MoveDiscardPileCardToHand
+	call AddCardToHand
+	ldh a, [hTempList + 3]
+	ld e, a
+	pop af
+	push af
+	call PutHandCardInPlayArea
+	pop af
+	ldtx hl, WasAttachedText
+	bank1call DisplayCardDetailScreen
+	pop bc
+	pop hl
+	inc c
+	jr .loop
+.attached
+	ld a, c
+	or a
+	ret z
+	call ATimes10
+	push af
+	farcall UpdateHPBonuses
+	ld a, ATK_ANIM_BENCH_HIT
+	ld [wLoadedAttackAnimation], a
+	ldh a, [hTempList + 3]
+	ld b, a
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld_var_de wTempNonTurnDuelistCardID
+	pop af
+	ld e, a
+	ld d, 0
+	ld c, 0
+	ld a, b
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	push hl
+	bank1call PlayAttackAnimation_DealAttackDamageSimple
+	pop hl
+	jp PrintKnockedOutIfHLZero
+
+; Pokemon with two types: [wMultiTypeWR] = both. input: de = card ID
+GetSecondType:
+	ld hl, .DualTypes
+.loop
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
+	ret z
+	call CompareDEtoBC
+	ld a, [hli]
+	jr nz, .loop
+	ld [wMultiTypeWR], a
+	ret
+
+.DualTypes
+	dwb TEAM_AQUAS_MANECTRIC, WR_LIGHTNING | WR_DARKNESS
+	dwb TEAM_AQUAS_KYOGRE, WR_WATER | WR_DARKNESS
+	dwb METAGROSS, WR_PSYCHIC | WR_METAL
+	dwb TEAM_MAGMAS_GROUDON,  WR_FIGHTING | WR_DARKNESS
+	dwb TEAM_MAGMAS_CLAYDOL,  WR_PSYCHIC | WR_DARKNESS
+	dw 0 ; end
+
+; +20 for each basic Energy that isn't needed to pay the cost (1 Colorless), up to 4
+HyperPump_DamageBoostEffect:
+	farcall CountBasicEnergyOnArenaCard
+	ld e, PLAY_AREA_ARENA
+	push bc
+	call GetPlayAreaCardAttachedEnergies
+	pop bc
+	ld a, [wTotalAttachedEnergies]
+	or a
+	ret z
+	dec a
+	cp c
+	jr nc, .got_number
+	ld c, a ; one of the basic Energy cards pays the cost
+.got_number
+	ld a, c
+	cp 4
+	jr c, .got_boost
+	ld a, 4
+.got_boost
+	or a
+	ret z
+	add a
+	call ATimes10
+	jp AddToDamage
+
+; damage to a Benched Pokemon, then on heads the opponent discards an Energy from the target
+CrushingWave_AfterDamageEffect:
+	farcall ThunderSpear_BenchDamageEffect
+	ldh a, [hTemp_ffa0]
+	or a ; cp PLAY_AREA_ARENA
+	jr nz, .can_affect
+	farcall HandleNoDamageOrEffect
+	ret c
+.can_affect
+	ldtx de, CrushingWaveCoinText
+	call TossCoin
+	ret nc
+;	fallthrough
+
+; the opponent of the turn holder discards an Energy card from their Pokemon at [hTemp_ffa0]
+OpponentDiscardsEnergy:
+	call SwapTurn
+	ldh a, [hTemp_ffa0]
+	call CreateArenaOrBenchEnergyCardList
+	jr c, .done ; no Energy
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_PLAYER
+	jr nz, .first_card
+	ld a, [wDuelType]
+	cp DUELTYPE_LINK
+	jr z, .first_card
+; the player chooses
+	ldtx hl, ChooseEnergyToDiscardText
+	call DrawWideTextBox_WaitForInput
+	ldh a, [hTemp_ffa0]
+	bank1call DisplayEnergyDiscardScreen
+.loop_input
+	bank1call HandleEnergyDiscardMenuInput
+	jr c, .loop_input
+	ldh a, [hTempCardIndex_ff98]
+	jr .discard
+; so that nothing has to be sent in link duels
+.first_card
+	ld a, [wDuelTempList]
+.discard
+	push af
+	call PutCardInDiscardPile
+	pop af
+	ldtx hl, WasDiscardedText
+	bank1call DisplayCardDetailScreen
+	farcall UpdateHPBonuses
+	xor a
+	ld [wDuelDisplayedScreen], a
+.done
+	jp SwapTurn
+
+GreenHeal_HealEffect:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld b, PLAY_AREA_ARENA
+.loop
+	push bc
+	farcall GreenHeal_GetAmount
+	pop bc
+	or a
+	jr z, .next
+	ld e, a
+	ld a, b
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	add e
+	ld [hl], a
+.next
+	inc b
+	dec c
+	jr nz, .loop
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	ldtx hl, GreenHealText
+	jp DrawWideTextBox_WaitForInput
+
+; 10 times the Energy attached to all of the turn holder's Pokemon
+MagneticForce_DamageEffect:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	lb bc, 0, PLAY_AREA_ARENA ; b = total
+.loop
+	push bc
+	push de
+	ld e, c
+	call GetPlayAreaCardAttachedEnergies
+	pop de
+	pop bc
+	ld a, [wTotalAttachedEnergies]
+	add b
+	ld b, a
+	inc c
+	dec d
+	jr nz, .loop
+	ld a, b
+	farcall SetDamageToTensOfA
+	ret
+
+HealDance_Check:
+	farcall OncePerTurnPower_Check
+	ret c
+	; only one Heal Dance each turn
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld b, PLAY_AREA_ARENA
+.loop
+	ld a, b
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	cp16 BELLOSSOM
+	jr nz, .next
+	ld a, b
+	add DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	bit USED_PKMN_POWER_THIS_TURN_F, a
+	jr nz, .already_used
+.next
+	inc b
+	dec c
+	jr nz, .loop
+	farcall CheckIfPlayAreaHasAnyDamage
+	ldtx hl, NoPokemonWithDamageCountersText
+	ret
+.already_used
+	ldtx hl, OnlyOncePerTurnText
+	scf
+	ret
+
+HealDance_HealEffect:
+	ldh a, [hTemp_ffa0]
+	add DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	farcall CheckWhoChooses
+	jr z, .link_opp
+	jr c, .got_target
+	ldtx hl, ChoosePokemonToHealText
+	call DrawWideTextBox_WaitForInput
+	bank1call HasAlivePokemonInPlayArea
+.select
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hPlayAreaEffectTarget], a
+	ld e, a
+	call GetCardDamageAndMaxHP
+	or a
+	jr z, .select ; not damaged
+	ldh a, [hPlayAreaEffectTarget]
+	call SerialSend8Bytes
+	jr .got_target
+.link_opp
+	call SerialRecv8Bytes
+	ldh [hPlayAreaEffectTarget], a
+.got_target
+	ldh a, [hPlayAreaEffectTarget]
+	ld e, a
+	call GetCardDamageAndMaxHP
+	cp 20
+	jr c, .got_amount
+	ld a, 20
+.got_amount
+	ld c, a
+	ldh a, [hPlayAreaEffectTarget]
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	add c
+	ld [hl], a
+	ldh a, [hPlayAreaEffectTarget]
+	farcall DrawPlayAreaScreenToShowChanges
+	call ExchangeRNG
+	ret
+
+; [hTemp_ffa0] = number in the list of Special Conditions, or $ff
+MiraclePowder_PlayerSelection:
+	farcall MiraclePowder_TossCoin
+	ret nc
+	call EmptyScreen
+	lb de, 0, 0
+	lb bc, 20, 12
+	call DrawRegularTextBox
+	lb de, 3, 1
+	ldtx hl, SpecialConditionListText
+	call InitTextPrinting_ProcessTextFromID
+	ldtx hl, ChooseSpecialConditionText
+	call DrawWideTextBox_PrintText
+	ld hl, .menu_params
+	xor a
+	call InitializeMenuParameters
+	call EnableLCD
+.loop_input
+	call DoFrame
+	call HandleMenuInput
+	jr nc, .loop_input
+	cp MENU_CANCEL
+	jr z, .loop_input ; must choose
+	ldh [hTemp_ffa0], a
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	or a
+	ret
+
+.menu_params
+	db 1, 1 ; cursor x, cursor y
+	db 2 ; y displacement between items
+	db 5 ; number of items
+	db SYM_CURSOR_R ; cursor tile number
+	db SYM_SPACE ; tile behind cursor
+	dw NULL ; function pointer if non-0
+
+MiraclePowder_StatusEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	jr z, .asleep
+	dec a
+	jr z, .burned
+	dec a
+	jr z, .confused
+	dec a
+	jr z, .paralyzed
+	dec a
+	ret nz ; tails
+	farcall PoisonEffect
+	ret
+.asleep
+	farcall SleepEffect
+	ret
+.burned
+	farcall BurnEffect
+	ret
+.confused
+	farcall ConfusionEffect
+	ret
+.paralyzed
+	farcall ParalysisEffect
+	ret
+
+PowerShift_Check:
+	farcall OncePerTurnPower_Check
+	ret c
+	ldh a, [hTemp_ffa0]
+	push af
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	cp 2
+	jr c, .cant_use
+	ld b, PLAY_AREA_ARENA
+.loop
+	farcall PowerShift_CanMoveFrom
+	jr c, .can_use
+	inc b
+	dec c
+	jr nz, .loop
+.cant_use
+	pop af
+	ldtx hl, NoTeamAquaEnergyText
+	scf
+	ret
+.can_use
+	pop af
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+; hTempList = up to 6 Energy cards and $ff, [hTempList + 7] = the Pokemon that gets them
+PowerShift_MoveEffect:
+	ldh a, [hTemp_ffa0]
+	add DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	push hl
+	farcall CheckWhoChooses
+	jr z, .link_opp
+	ld a, $ff
+	ldh [hTempList], a
+	call nc, .Choose ; the computer doesn't use this Power
+	farcall SendTempList
+	jr .move
+.link_opp
+	farcall RecvTempList
+.move
+	pop hl
+	ldh a, [hTempList]
+	cp $ff
+	jr z, .done ; cancelled
+	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	ld hl, hTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	ld b, a
+	ldh a, [hTempList + 7]
+	ld e, a
+	ld a, b
+	push hl
+	call AddCardToHand
+	call PutHandCardInPlayArea
+	pop hl
+	jr .loop
+.done
+	farcall UpdateHPBonuses
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	call ExchangeRNG
+	ret
+
+.Choose
+	ldtx hl, ChooseTeamAquaPokemonText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .cancel
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld b, a
+	farcall PowerShift_CanMoveFrom
+	jr nc, .select
+	push bc
+	farcall PowerShift_SetUp
+	farcall ChooseCards
+	pop bc
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	farcall ChooseAnotherPokemonForEnergy
+	ld a, b
+	ldh [hTempList + 7], a
+	ret
+.cancel
+	ld a, $ff
+	ldh [hTempList], a
+	ret
+
+Thunderspark_BenchDamageEffect:
+	ld a, TRUE
+	ld [wIsDamageToSelf], a
+	call .DamageBench
+	xor a ; FALSE
+	ld [wIsDamageToSelf], a
+	call SwapTurn
+	call .DamageBench
+	jp SwapTurn
+
+; 10 damage to each of the turn holder's Benched Pokemon with Energy
+.DamageBench
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld b, PLAY_AREA_ARENA
+	jr .next
+.loop
+	push bc
+	ld a, b
+	call CreateArenaOrBenchEnergyCardList
+	pop bc
+	jr c, .next ; no Energy
+	push bc
+	ld de, 10
+	call DealDamageToPlayAreaPokemon_RegularAnim
+	pop bc
+.next
+	inc b
+	dec c
+	jr nz, .loop
+	ret
+
+; Team Magma's Groudon: return carry if the turn holder's Active Pokemon can't attack
+; because there are at most 3 Team Magma Pokemon in play, with the reason in hl
+HandlePowerSaver::
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	cp16 TEAM_AQUAS_KYOGRE
+	jr z, .kyogre
+	cp16 TEAM_MAGMAS_GROUDON
+	jr nz, .can_attack
+	call IsToxicGasActive
+	ccf
+	ret nc
+	farcall CountTeamMagmaPokemon
+	cp 3 + 1
+	ldtx hl, UnableToAttackDueToPowerSaverText
+	ret
+.kyogre
+	call IsToxicGasActive
+	ccf
+	ret nc
+	ld d, TRUE
+	farcall CountTeamPokemon
+	cp 3 + 1
+	ldtx hl, AquaPowerSaverText
+	ret
+.can_attack
+	or a
+	ret
+
+; for each heads, choose where the damage counter goes
+Psymist_DamageCountersEffect:
+	ldtx de, PsymistCoinText
+	ld a, 2
+	call TossCoinATimes
+	or a
+	ret z
+	ld c, a
+.loop
+	call .IsAnyPokemonLeft
+	ret z ; the first damage counter Knocked Out the last one
+	push bc
+	call .ChooseTarget ; e = PLAY_AREA_*
+	ld a, e
+	or a ; cp PLAY_AREA_ARENA
+	jr nz, .put_counter
+	push de
+	farcall HandleNoDamageOrEffect
+	pop de
+	jr c, .next
+.put_counter
+	call SwapTurn
+	farcall PutDamageCounterOnPokemon
+	call SwapTurn
+.next
+	pop bc
+	dec c
+	jr nz, .loop
+	ret
+
+; output: nz if at least 1 of the opponent's Pokemon isn't Knocked Out. preserves bc
+.IsAnyPokemonLeft
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	ld d, a
+	ld l, DUELVARS_ARENA_CARD_HP
+.loop_hp
+	ld a, [hli]
+	or a
+	ret nz
+	dec d
+	jr nz, .loop_hp
+	ret
+
+.ChooseTarget
+	farcall CheckWhoChooses
+	jr z, .link_opp
+	jr c, .computer
+	ldtx hl, ChoosePokemonForDamageCounterText
+	call DrawWideTextBox_WaitForInput
+	call SwapTurn
+.select
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select
+	call SwapTurn
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempList], a
+	farcall SendTempList
+	jr .got_target
+.link_opp
+	farcall RecvTempList
+.got_target
+	ldh a, [hTempList]
+	ld e, a
+	ret
+
+; the Pokemon with the least HP left that isn't Knocked Out yet
+.computer
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	ld b, a
+	ld c, 255
+	ld e, PLAY_AREA_ARENA
+.loop_ai
+	ld a, b
+	add DUELVARS_ARENA_CARD_HP - 1
+	call GetNonTurnDuelistVariable
+	or a
+	jr z, .next_ai
+	cp c
+	jr z, .found
+	jr nc, .next_ai
+.found
+	ld c, a
+	ld e, b
+	dec e
+.next_ai
+	dec b
+	jr nz, .loop_ai
+	ret
+
+; the same choice as Energy Switch, from a Team Magma Pokemon.
+; output: a = card, and carry
+MagmaSwitch_AIChooseCard::
+	ld a, [wSelectedAttack]
+	push af
+	farcall AIDecide_EnergySwitch
+	ld c, a
+	jr nc, .no
+	call GetTurnDuelistVariable ; its location
+	and CARD_LOCATION_PLAY_AREA ^ %11111
+	farcall IsTeamMagmaPokemon
+	jr nc, .no
+	pop af
+	ld [wSelectedAttack], a
+	ld a, c
+	scf
+	ret
+.no
+	pop af
+	ld [wSelectedAttack], a
+	or a
+	ret
+
+Maxie_PutOnBenchEffect:
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	call GetTurnDuelistVariable
+	cp CARD_LOCATION_DISCARD_PILE
+	ldh a, [hTempList]
+	jr nz, .in_hand
+	call MoveDiscardPileCardToHand
+	call AddCardToHand
+.in_hand
+	call PutHandPokemonCardInPlayArea
+	ld e, a
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	ld b, [hl]
+	ld [hl], BASIC
+	ld a, b
+	cp STAGE2
+	jr nz, .show
+	ld a, e
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	sub 20
+	ld [hl], a
+.show
+	ldh a, [hTempList]
+	ldtx hl, PlacedOnTheBenchText
+	bank1call DisplayCardDetailScreen
+	ret
+
+; discard if there's Energy to spare, and the Defending Pokemon has some and will still be there
+ShadowCrush_AISelection:
+	farcall ShadowCrush_FindEnergy
+	ret c
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 10 + 1
+	jr c, .dont_discard
+	call SwapTurn
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	call SwapTurn
+	ld a, [wTotalAttachedEnergies]
+	or a
+	jr z, .dont_discard
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	cp 2
+	ret nc
+.dont_discard
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ret
+
+; input: b = first type, c = last type + 1
+; output: a = how many cards in the turn holder's discard pile have a type in that range
+CountCardsInDiscardPile:
+	push bc
+	call CreateDiscardPileCardList
+	pop bc
+	ld hl, wDuelTempList
+	ld d, 0
+.loop
+	ld a, [hli]
+	cp $ff
+	ld a, d
+	ret z
+	dec hl
+	ld a, [hli]
+	push de
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	pop de
+	cp b
+	jr c, .loop
+	cp c
+	jr nc, .loop
+	inc d
+	jr .loop
+
+MetalJuncture_Check:
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTemp_ffa0], a
+	call CheckIsIncapableOfUsingPkmnPower
+	ret c
+; output: a = the first Metal Energy on the Bench. carry if there's none
+.FindOnBench
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+.loop
+	dec b
+	jr z, .none
+	call .FindMetalEnergy
+	jr nc, .loop
+	or a
+	ret
+.none
+	ldtx hl, NoMetalOnBenchText
+	scf
+	ret
+
+; output: a = Metal Energy attached to the Pokemon at b, and carry. preserves bc
+.FindMetalEnergy
+	push bc
+	ld a, b
+	or CARD_LOCATION_PLAY_AREA
+	ld b, a
+	ld de, METAL_ENERGY
+	farcall FindCardInLocation
+	pop bc
+	ccf
+	ret
+
+; if the Active Pokemon is Metagross or a Metal Pokemon with less than 4 Energy.
+; output: a = Metal Energy on the Bench, and carry
+MetalJuncture_AIChooseCard::
+	xor a ; PLAY_AREA_ARENA
+	call GetPlayAreaCardColor
+	cp METAL
+	jr z, .can_use_metal
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	cp16 METAGROSS
+	jr nz, .no
+.can_use_metal
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	cp 4
+	jr nc, .no
+	call MetalJuncture_Check.FindOnBench
+	ccf
+	ret
+.no
+	or a
+	ret
+
+MysticWater_DamageEffect:
+	ld c, 0
+	call .Count
+	call SwapTurn
+	call .Count
+	call SwapTurn
+	ld a, c
+	cp 20
+	jr c, .got_count
+	ld a, 20
+.got_count
+	call ATimes10
+	jp AddToDamage
+
+; add the Psychic Energy attached to the turn holder's Pokemon to c
+.Count
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+.loop
+	dec b
+	ld e, b
+	push bc
+	call GetPlayAreaCardAttachedEnergies
+	pop bc
+	ld a, [wAttachedEnergies + PSYCHIC]
+	add c
+	ld c, a
+	ld a, b
+	or a
+	jr nz, .loop
+	ret
+
+FreezingBreathEffect:
+	ldtx de, FreezingBreathCoinText
+	call TossCoin
+	jr nc, InflictSleep
+	farcall ParalysisEffect
+	ret
+
+InflictSleep:
+	farcall SleepEffect
+	ret
+
+AquaTripEffect:
+	ldtx de, AquaTripCoinText
+	call TossCoin
+	jr nc, InflictSleep
+InflictConfusion:
+	farcall ConfusionEffect
+	ret
+
+PoisonScentEffect:
+	farcall PoisonEffect
+	ldtx de, PoisonScentCoinText
+	call TossCoin
+	jr nc, InflictSleep
+	jr InflictConfusion
+
+ThickPoisonEffect:
+	farcall PoisonEffect
+	ldtx de, ThickPoisonCoinText
+	call TossCoin
+	ret nc
+	jr InflictConfusion
+
+AquaBeamEffect:
+	call SwapTurn
+	xor a ; PLAY_AREA_ARENA
+	farcall IsTeamMagmaPokemon
+	call SwapTurn
+	ret nc
+	jr InflictConfusion
+
+; [hTempList] = the first Evolution card from the top of the deck, or $ff
+FastBall_FindCard:
+	ld c, DECK_SIZE
+	farcall GetCardsAtTopOfDeck
+	inc c
+.loop
+	dec c
+	ld a, $ff
+	jr z, .got_card
+	ld a, [hli]
+	push af
+	push hl
+	push bc
+	farcall EvolutionCardFilter
+	pop bc
+	pop hl
+	jr c, .found
+	pop af
+	jr .loop
+.found
+	pop af
+.got_card
+	ldh [hTempList], a
+	ld a, $ff
+	ldh [hTempList + 1], a
+	or a
+	ret
+
+; ---- Stadiums that each player can use once per turn: Mystery Zone and Ancient Ruins
+
+; carry if the turn holder can't use the Stadium in play. hl = the reason, or 0 if it's another
+; Stadium
+CheckCantUseStadium:
+	bank1call GetStadiumCardID
+	cp16 MYSTERY_ZONE
+	jr z, .mystery_zone
+	cp16 ANCIENT_RUINS
+	jr z, .ancient_ruins
+	ld hl, 0
+	scf
+	ret
+
+.mystery_zone
+	call .CheckUsedOrNoDeck
+	ret c
+	farcall MysteryZone_Check
+	ldtx hl, NoEvolutionCardInHandText
+	ret
+
+.ancient_ruins
+	call .CheckUsedOrNoDeck
+	ret c
+	ld a, [wPlayedSupporter]
+	or a
+	ldtx hl, AlreadyPlayedSupporterText
+	jr nz, .cant_use
+; any Supporters in the hand?
+	call CreateHandCardList
+	ld hl, wDuelTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	ret z ; also nc
+	push hl
+	farcall SupporterFilter
+	pop hl
+	jr nc, .loop
+	ldtx hl, SupporterInHandText
+.cant_use
+	scf
+	ret
+
+.CheckUsedOrNoDeck
+	ld a, [wUsedStadium]
+	or a
+	ldtx hl, AlreadyUsedStadiumText
+	jr nz, .cant_use
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	cp DECK_SIZE
+	ccf
+	ldtx hl, NoCardsLeftInTheDeckText
+	ret
+
+; the player looked at the Stadium's card page: ask whether to use it
+TryToUseStadium::
+	call CheckCantUseStadium
+	jr nc, .ask
+	ld a, h
+	or l
+	ret z
+	push hl
+	bank1call DrawDuelMainScene
+	pop hl
+	jp DrawWideTextBox_WaitForInput
+.ask
+	bank1call DrawDuelMainScene
+	ldtx hl, UseStadiumText
+	call YesOrNoMenuWithText
+	ret c
+	ld a, OPPACTION_USE_STADIUM
+	call SetOppAction_SerialSendDuelData
+;	fallthrough
+
+UseStadium:
+	ld a, TRUE
+	ld [wUsedStadium], a
+	bank1call GetStadiumCardID
+	cp16 ANCIENT_RUINS
+	jr z, AncientRuinsEffect
+	farcall MysteryZoneEffect
+	ret
+
+; the computer or the other Game Boy uses it
+OpponentUsesStadium::
+	ldtx hl, OpponentUsesStadiumText
+	call DrawWideTextBox_WaitForInput
+	jr UseStadium
+
+; the turn holder has no Supporter in the hand: show it, unless it's this player's, and draw a card
+AncientRuinsEffect:
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_PLAYER
+	jr z, .draw
+	call CreateHandCardList
+	jr c, .draw ; no cards
+	bank1call InitAndDrawCardListScreenLayout_WithSelectCheckMenu
+	ldtx hl, HandShownText
+	ldtx de, DuelistHandText
+	bank1call SetCardListHeaderText
+.wait
+	bank1call DisplayCardList
+	jr nc, .wait
+.draw
+	ld a, 1
+	farcall DrawNCardsEffect
+	farcall FinishPower
+	ret
+
+; use the Stadium if that helps: always for Ancient Ruins, and Mystery Zone if there's no
+; Energy in the hand, but an Evolution card that isn't needed now
+AIUseStadium::
+	call CheckCantUseStadium
+	ret c
+	bank1call GetStadiumCardID
+	cp16 ANCIENT_RUINS
+	jr z, .use
+	farcall ListEnergyCardsInHand
+	ret nc
+	call MysteryZone_AIFindCard
+	ret nc
+.use
+	ld a, OPPACTION_USE_STADIUM
+	bank1call AIMakeDecision
+	ret
+
+; output: a = Evolution card in the hand that none of the Pokemon in play evolves into, and carry
+MysteryZone_AIFindCard::
+	call CreateHandCardList
+	ld hl, wDuelTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	ret z ; also nc
+	push hl
+	push af
+	farcall EvolutionCardFilter
+	jr nc, .next
+	pop af
+	push af
+	ld d, a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld e, PLAY_AREA_ARENA
+.loop_play_area
+	push bc
+	push de
+	call CheckIfCanEvolveInto
+	pop de
+	pop bc
+	jr nc, .next ; it's needed
+	inc e
+	dec c
+	jr nz, .loop_play_area
+	pop af
+	pop hl
+	scf
+	ret
+.next
+	pop af
+	pop hl
+	jr .loop
+
+; ---- Technical Machines: Trainers attached to a Pokemon, which can use their attack until the
+; end of the turn. The attack is in attack slot FIRST_TECHNICAL_MACHINE_SLOT + its number here
+
+TechnicalMachines:
+	table_width 2 + ATTACK_DATA_LENGTH
+
+	dw ANCIENT_TECHNICAL_MACHINE_ROCK
+	energy COLORLESS, 1 ; energies
+	tx StoneGeneratorName ; name
+	tx StoneGeneratorDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw StoneGeneratorEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	assert_table_length NUM_TECHNICAL_MACHINES
+
+; input: a = attack slot
+; output: hl = its entry in TechnicalMachines, de = the ID of the card. preserves bc
+GetTechnicalMachine:
+	sub FIRST_TECHNICAL_MACHINE_SLOT
+	cp NUM_TECHNICAL_MACHINES
+	jr c, .got_number
+	xor a
+.got_number
+	push bc
+	ld hl, TechnicalMachines
+	ld bc, 2 + ATTACK_DATA_LENGTH
+	inc a
+.loop
+	dec a
+	jr z, .found
+	add hl, bc
+	jr .loop
+.found
+	pop bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	dec hl
+	ret
+
+; input: a = attack slot
+; output: hl = wTechnicalMachineAttack, with the data of that attack. preserves bc and de
+LoadTechnicalMachineAttack::
+	push bc
+	push de
+	call GetTechnicalMachine
+	inc hl
+	inc hl
+	ld de, wTechnicalMachineAttack
+	ld c, ATTACK_DATA_LENGTH
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .copy
+	pop de
+	pop bc
+	ld hl, wTechnicalMachineAttack
+	ret
+
+; load the card of the Technical Machine with attack slot a into wLoadedCard1
+LoadTechnicalMachineCard::
+	call GetTechnicalMachine
+	jp LoadCardDataToBuffer1_FromCardID
+
+; carry if the Technical Machine with attack slot a is attached to the turn holder's arena Pokemon.
+; preserves all registers but af
+IsTechnicalMachineAttached::
+	push hl
+	push de
+	push bc
+	call GetTechnicalMachine
+	ld b, PLAY_AREA_ARENA
+	bank1call HasCardAttached
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; at the end of the turn. h = the turn holder
+DiscardTechnicalMachines::
+	ld a, FIRST_TECHNICAL_MACHINE_SLOT
+.loop
+	push af
+	call GetTechnicalMachine
+	ldh a, [hWhoseTurn]
+	ld h, a
+	call MoveCardToDiscardPileIfInPlayArea
+	pop af
+	inc a
+	cp FIRST_TECHNICAL_MACHINE_SLOT + NUM_TECHNICAL_MACHINES
+	jr c, .loop
+	ret
+
+; carry if a Technical Machine can't be attached to the turn holder's Pokemon at a (PLAY_AREA_*):
+; it has to be Evolved, not an ex, and without an owner in its name. preserves bc
+CheckCantAttachTechnicalMachine::
+	push bc
+	ld b, a
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	or a ; cp BASIC
+	scf
+	jr z, .done
+	ld a, b
+	farcall IsTeamMagmaPokemon
+	jr c, .done
+	ld a, b
+	farcall IsTeamAquaPokemon
+	jr c, .done
+	ld a, b
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	farcall CheckPokemonExCardID
+.done
+	pop bc
+	ret
+
+; carry if there's no Pokemon that can use it
+TechnicalMachine_PlayAreaCheck:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+.loop
+	dec b
+	ld a, b
+	call CheckCantAttachTechnicalMachine
+	ret nc
+	ld a, b
+	or a
+	jr nz, .loop
+	ldtx hl, NoPokemonForTMText
+	scf
+	ret
+
+TechnicalMachine_PlayerSelection:
+	ldtx hl, ChoosePokemonForTMText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	ret c
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTemp_ffa0], a
+	call CheckCantAttachTechnicalMachine
+	ret nc
+	ldtx hl, CantUseTMText
+	call DrawWideTextBox_WaitForInput
+	jr .select
+
+; the computer attaches it to its Active Pokemon, to use it this turn
+TechnicalMachine_AISelection:
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTemp_ffa0], a
+	ret
+
+; if the computer played a Technical Machine, use it. output: [wSelectedAttack] = slot, and carry
+AIChooseTechnicalMachineAttack::
+	ld a, FIRST_TECHNICAL_MACHINE_SLOT
+.loop
+	push af
+	call IsTechnicalMachineAttached
+	jr c, .found
+	pop af
+	inc a
+	cp FIRST_TECHNICAL_MACHINE_SLOT + NUM_TECHNICAL_MACHINES
+	jr c, .loop
+	or a
+	ret
+.found
+	pop af
+	ld [wSelectedAttack], a
+	scf
+	ret
+
+; ---- wave 2, part 1: EX Dragon
+
+; Dragon Dance: 40 more damage in the next turn (see SUBSTATUS3_STOCKPILE_F)
+DragonSongEffect:
+	farcall SleepEffect
+DragonSong_DamageEffect:
+	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
+	call GetTurnDuelistVariable
+	bit SUBSTATUS3_STOCKPILE_F, [hl]
+	ret z
+	ld a, 40
+	farcall AddToDamage
+	ret
+
+DragonSong_AIEffect:
+	call DragonSong_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; [hTemp_ffa0] = 0 if tails
+DragonSpark_DamageEffect:
+	ldtx de, DragonSparkCoinText
+	call TossCoin
+	ldh [hTemp_ffa0], a
+	jr c, .heads
+	xor a
+	farcall SetDefiniteDamage
+	farcall SetWasUnsuccessful
+	ret
+.heads
+	ld a, 20
+	farcall SetDefiniteDamage
+	ret
+
+DragonSpark_BenchDamageEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z ; tails
+	call SwapTurn
+	ld a, 20
+	farcall DealDamageToAllBenchedPokemon
+	jp SwapTurn
+
+RainbowBurn_AIEffect:
+	call RainbowBurn_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+RainbowBurn_DamageEffect:
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+	ld c, 0 ; a bit for each type
+.loop
+	ld a, [hl]
+	cp CARD_LOCATION_ARENA
+	jr nz, .next
+	ld a, l
+	push hl
+	push bc
+	farcall BasicEnergyFilter
+	pop bc
+	pop hl
+	jr nc, .next
+	ld a, [wLoadedCard2Type]
+	and TYPE_PKMN
+	ld b, a
+	inc b
+	ld a, $80
+.loop_bit
+	rlca
+	dec b
+	jr nz, .loop_bit
+	or c
+	ld c, a
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	xor a
+	ld b, 8
+.loop_count
+	rl c
+	jr nc, .next_bit
+	add 10
+.next_bit
+	dec b
+	jr nz, .loop_count
+	or a
+	ret z
+	farcall AddToDamage
+	ret
+
+ScrunchEffect:
+	ldtx de, ScrunchCoinText
+	call TossCoin
+	ret nc
+	ld a, SUBSTATUS1_NO_DAMAGE_SCRUNCH
+	farcall ApplySubstatus1ToAttackingCard
+	ret
+
+; output: e = PLAY_AREA_* of the turn holder's Pokemon with the most damage, a = that damage
+FindMostDamagedPokemon::
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	ld e, PLAY_AREA_ARENA
+	lb bc, 0, PLAY_AREA_ARENA
+.loop
+	push de
+	push bc
+	call GetCardDamageAndMaxHP
+	pop bc
+	pop de
+	cp b
+	jr c, .next
+	jr z, .next
+	ld b, a
+	ld c, e
+.next
+	inc e
+	dec d
+	jr nz, .loop
+	ld e, c
+	ld a, b
+	ret
+
+DragonDew_AISelection:
+	call FindMostDamagedPokemon
+	cp 20
+	jr c, .got_amount
+	ld a, 20
+.got_amount
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ld a, e
+	ldh [hTemp_ffa0], a
+	ret
+
+; Shelgon's Energy Guard: carry if the turn holder's Pokemon being attacked, at
+; [wTempPlayAreaLocation_cceb], has any basic Energy cards attached. preserves de
+CheckEnergyGuard::
+	ld a, [wIsDamageToSelf]
+	or a
+	ret nz
+	push de
+	ld a, [wTempPlayAreaLocation_cceb]
+	or CARD_LOCATION_PLAY_AREA
+	ld b, a
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	ld a, [hl]
+	cp b
+	jr nz, .next
+	ld a, l
+	push hl
+	push bc
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	pop bc
+	pop hl
+	cp TYPE_ENERGY
+	jr c, .next
+	cp TYPE_ENERGY_FIRST_SPECIAL
+	jr c, .done
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	or a
+.done
+	pop de
+	ret
+
+; Flygon's Sand Guard, for the turn holder's Pokemon damaged by an attack of the opponent.
+; input and output: de = damage
+HandleSandGuard::
+	ld a, e
+	or d
+	ret z
+	ld a, [wIsDamageToSelf]
+	or a
+	ret nz
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	ret z
+	push de
+	ld_de_var wTempNonTurnDuelistCardID
+	cp16 FLYGON_LV52
+	pop de
+	ret nz
+	call IsToxicGasActive
+	ret c
+	push hl
+	push bc
+	push de
+	ldtx de, SandGuardCoinText
+	call TossCoin
+	pop de
+	jr nc, .done ; tails
+	ld hl, -20
+	add hl, de
+	ld e, l
+	ld d, h
+	jr c, .done
+	ld de, 0
+.done
+	pop bc
+	pop hl
+	ret

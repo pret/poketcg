@@ -15,7 +15,7 @@ AIActionTable_ImRonald:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,42 +32,34 @@ AIActionTable_ImRonald:
 	ret
 
 .list_arena
-	dw LAPRAS
-	dw WINGULL
-	dw TORCHIC
-	dw CUBONE
+	dw ZIGZAGOON_LV11
+	dw POOCHYENA_LV10
 	dw MUDKIP
-	dw GROWLITHE
+	dw TORCHIC
 	dw NULL
 
 .list_bench
+	dw ZIGZAGOON_LV11
+	dw POOCHYENA_LV10
 	dw TORCHIC
 	dw MUDKIP
-	dw WINGULL
-	dw CUBONE
-	dw GROWLITHE
-	dw LAPRAS
 	dw NULL
 
-.list_retreat
-	dw NULL
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy TORCHIC,     3, +0
-	ai_energy COMBUSKEN,     5, +0
-	ai_energy GROWLITHE,      2, +0
-	ai_energy ARCANINE_LV45,  4, +0
-	ai_energy MUDKIP,       2, +0
+	ai_energy ZIGZAGOON_LV11, 2, +0
+	ai_energy LINOONE,        2, +0
+	ai_energy POOCHYENA_LV10, 3, +0
+	ai_energy MIGHTYENA,      3, +0
+	ai_energy TORCHIC,        3, +0
+	ai_energy COMBUSKEN,      3, +0
+	ai_energy MUDKIP,         3, +0
 	ai_energy MARSHTOMP,      3, +0
-	ai_energy WINGULL,           3, +0
-	ai_energy PELIPPER,        4, +0
-	ai_energy LAPRAS,         3, +0
-	ai_energy CUBONE,         3, +0
-	ai_energy MAROWAK_LV26,   3, +0
 	dw NULL
 
 .list_prize
-	dw LAPRAS
+	dw COMBUSKEN
+	dw LINOONE
 	dw NULL
 
 .store_list_pointers
@@ -75,6 +67,5 @@ AIActionTable_ImRonald:
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
 	ret

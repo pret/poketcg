@@ -19,10 +19,10 @@ Script_fbf1:
 	jump_if_event_true EVENT_RECEIVED_LEGENDARY_CARDS, .ows_fc10
 	max_out_event_value EVENT_RECEIVED_LEGENDARY_CARDS
 	print_text Text05b8
-	give_card ZAPDOS_LV68
-	give_card MOLTRES_LV37
-	give_card ARTICUNO_LV37
-	give_card DRAGONITE_LV41
+	give_card GARDEVOIR_EX
+	give_card RAYQUAZA_EX
+	give_card SUICUNE_EX
+	give_card TEAM_MAGMAS_GROUDON
 	show_card_received_screen LEGENDARY_CARDS
 .ows_fc05
 	flash_screen 0

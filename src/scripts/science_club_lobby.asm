@@ -88,9 +88,9 @@ Script_Specs2:
 	print_text_quit_fully Text074d
 
 Data_ebe7:
-	dw PORYGON
-	dw DITTO
-	dw MUK
+	dw KECLEON
+	dw MAGNETON
+	dw SABLEYE
 	dw WEEZING
 
 NPCMovement_ebeb:

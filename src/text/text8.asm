@@ -653,19 +653,16 @@ Text06ea:
 	done
 
 Text06eb:
-	text "Oddish, Oddish,"
-	line "Roly-Poly Oddish!"
-	line "Oddish is so Roly-Poly "
-	line "and so cute!"
-	line "I'll give you this Vileplume"
+	text "Oddish, Oddish, Roly-Poly Oddish!"
+	line "Oddish is so Roly-Poly and so"
+	line "cute! I'll give you this Bellossom"
 	line "if you give me an Oddish!"
 	done
 
 Text06ec:
-	text "Hi!"
-	line "Did you bring me an Oddish?"
-	line "Will you trade your Oddish"
-	line "for my Vileplume?"
+	text "Hi! Did you bring me an Oddish?"
+	line "Will you trade your Oddish for my"
+	line "Bellossom?"
 	done
 
 Text06ed:
@@ -683,22 +680,20 @@ Text06ef:
 	done
 
 Text06f0:
-	text "Then let's trade!"
-	line "Vileplume for an Oddish!"
-	line "Oops!"
-	line "Your Oddish is in your Deck!"
-	line "I can't take that!"
+	text "Then let's trade! Bellossom for an"
+	line "Oddish! Oops! Your Oddish is in"
+	line "your Deck! I can't take that!"
 	line "Please trade me some other time."
 	done
 
 Text06f1:
-	text "OK then, let's trade!"
-	line "Vileplume for an Oddish."
+	text "OK then, let's trade! Bellossom"
+	line "for an Oddish."
 	done
 
 Text06f2:
-	text "<RAMNAME> traded an Oddish"
-	line "for a Vileplume!"
+	text "<RAMNAME> traded an Oddish for a"
+	line "Bellossom!"
 	done
 
 Text06f3:
@@ -1061,24 +1056,21 @@ Text0728:
 	done
 
 Text0729:
-	text "Hello, <RAMNAME>."
-	line "I guess you're here because you"
-	line "heard the rumor that I'm looking"
-	line "for a Linoone..."
-	line "I'm thinking about trading"
-	line "my Surfing Pikachu for it."
-	line "Do you have a Linoone?"
+	text "Hello, <RAMNAME>. I guess you're"
+	line "here because you heard the rumor"
+	line "that I'm looking for a Linoone..."
+	line "I'm thinking about trading my"
+	line "Swampert ex for it. Do you have a"
+	line "Linoone?"
 	done
 
 Text072a:
-	text "Hello, <RAMNAME>."
-	line "Are you enjoying the "
-	line "Pokémon Trading Card Game?"
-	line "By the way, I'm looking for a "
-	line "Linoone..."
-	line "I'm thinking about trading"
-	line "my Surfing Pikachu for it."
-	line "Do you have a Linoone?"
+	text "Hello, <RAMNAME>. Are you enjoying"
+	line "the Pokémon Trading Card Game? By"
+	line "the way, I'm looking for a"
+	line "Linoone... I'm thinking about"
+	line "trading my Swampert ex for it. Do"
+	line "you have a Linoone?"
 	done
 
 Text072b:
@@ -1114,8 +1106,8 @@ Text072f:
 	done
 
 Text0730:
-	text "<RAMNAME> traded a Linoone"
-	line "for a Surfing Pikachu!"
+	text "<RAMNAME> traded a Linoone for a"
+	line "Swampert ex!"
 	done
 
 Text0731:
@@ -1124,100 +1116,89 @@ Text0731:
 	done
 
 Text0732:
-	text "Hello, <RAMNAME>."
-	line "I suppose you're here because you"
-	line "heard that I was looking for"
-	line "a Ditto this time..."
-	line "I'm thinking about trading"
-	line "my Flying Pikachu for one."
-	line "Do you have a Ditto?"
+	text "Hello, <RAMNAME>. I suppose you're"
+	line "here because you heard that I was"
+	line "looking for a Kecleon this time..."
+	line "I'm thinking about trading my"
+	line "Sceptile ex for one. Do you have a"
+	line "Kecleon?"
 	done
 
 Text0733:
-	text "Hello, <RAMNAME>. "
-	line "Are you enjoying the"
-	line "Pokémon Trading Card Game?"
-	line "I'm looking for a Ditto"
-	line "this time..."
-	line "I'm thinking about trading"
-	line "my Flying Pikachu for one."
-	line "Do you have a Ditto?"
+	text "Hello, <RAMNAME>. Are you enjoying"
+	line "the Pokémon Trading Card Game? I'm"
+	line "looking for a Kecleon this time..."
+	line "I'm thinking about trading my"
+	line "Sceptile ex for one. Do you have a"
+	line "Kecleon?"
 	done
 
 Text0734:
-	text "Hmmm..."
-	line "I see you don't have a Ditto card."
-	line "I will only trade my"
-	line "Flying Pikachu for a Ditto."
-	line "Please trade with me"
-	line "some other time..."
+	text "Hmmm... I see you don't have a"
+	line "Kecleon card. I will only trade my"
+	line "Sceptile ex for a Kecleon. Please"
+	line "trade with me some other time..."
 	done
 
 Text0735:
-	text "Hmmm...I see all your Ditto cards"
-	line "are in your Deck."
-	line "I can't very well take a card"
-	line "you are using in duels."
-	line "Please trade with me"
-	line "some other time..."
+	text "Hmmm...I see all your Kecleon"
+	line "cards are in your Deck. I can't"
+	line "very well take a card you are"
+	line "using in duels. Please trade with"
+	line "me some other time..."
 	done
 
 Text0736:
-	text "<RAMNAME> traded a Ditto"
-	line "for a Flying Pikachu!"
+	text "<RAMNAME> traded a Kecleon for a"
+	line "Sceptile ex!"
 	done
 
 Text0737:
-	text "Thank you for this Ditto."
-	line "You've been a great help!"
+	text "Thank you for this Kecleon. You've"
+	line "been a great help!"
 	done
 
 Text0738:
-	text "Hello, <RAMNAME>."
-	line "You're really current on the news!"
-	line "I'm looking for a Chansey this "
-	line "time! I'm thinking about trading"
-	line "my Surfing Pikachu for it."
-	line "This one has a different "
-	line "illustration than the last one."
-	line "Do you have a Chansey?"
+	text "Hello, <RAMNAME>. You're really"
+	line "current on the news! I'm looking"
+	line "for a Wobbuffet this time! I'm"
+	line "thinking about trading my Blaziken"
+	line "ex for it. It goes well with the"
+	line "other two. Do you have a"
+	line "Wobbuffet?"
 	done
 
 Text0739:
-	text "Hello, <RAMNAME>. "
-	line "Are you enjoying the"
-	line "Pokémon Trading Card Game?"
-	line "I'm looking for a Chansey"
-	line "this time! I'm thinking about "
-	line "trading my Surfing Pikachu for "
-	line "one. This one has a different "
-	line "illustration than the last one."
-	line "Do you have a Chansey to trade?"
+	text "Hello, <RAMNAME>. Are you enjoying"
+	line "the Pokémon Trading Card Game? I'm"
+	line "looking for a Wobbuffet this time!"
+	line "I'm thinking about trading my"
+	line "Blaziken ex for one. It goes well"
+	line "with the other two. Do you have a"
+	line "Wobbuffet to trade?"
 	done
 
 Text073a:
-	text "Hmmm..."
-	line "I see you don't have a Chansey."
-	line "Please trade with me"
+	text "Hmmm... I see you don't have a"
+	line "Wobbuffet. Please trade with me"
 	line "some other time..."
 	done
 
 Text073b:
-	text "Hmmm...I see all your Chansey"
-	line "are in your Deck."
-	line "I can't very well take a card"
-	line "you are using in duels."
-	line "Please trade with me"
-	line "some other time..."
+	text "Hmmm...I see all your Wobbuffet"
+	line "are in your Deck. I can't very"
+	line "well take a card you are using in"
+	line "duels. Please trade with me some"
+	line "other time..."
 	done
 
 Text073c:
-	text "<RAMNAME> traded a Chansey"
-	line "for a Surfing Pikachu!"
+	text "<RAMNAME> traded a Wobbuffet for a"
+	line "Blaziken ex!"
 	done
 
 Text073d:
-	text "Thank you for this Chansey."
+	text "Thank you for this Wobbuffet."
 	line "You've been a great help!"
 	done
 

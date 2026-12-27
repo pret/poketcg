@@ -61,12 +61,8 @@ AIProcessAttacks:
 	jr .attack_chosen
 
 .no_pluspower
-; if Player is running MewtwoLv53 mill deck,
-; skip attack if Barrier counter is 0.
-	ld a, [wAIBarrierFlagCounter]
-	cp AI_MEWTWO_MILL + 0
-	jp z, .dont_attack
-
+	farcall AIChooseTechnicalMachineAttack
+	jp c, .attack_chosen
 ; determine the AI score of every attack slot and keep the best one.
 ; slots are scored from last to first, and a later attack wins ties.
 	ld a, NUM_ATTACK_SLOTS - 1
@@ -104,7 +100,6 @@ AIProcessAttacks:
 ; first check if chosen attack has at least minimum score.
 ; then check if first attack is better than second attack
 ; in case the second one was chosen.
-.check_score
 	cp $50 ; minimum score to use attack
 	jr c, .dont_attack
 	; enough score, proceed
@@ -399,17 +394,8 @@ GetAIScoreOfAttack:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	cp16 CHANSEY
-	jr z, .chansey
-	cp16 WEEZING
-	jr z, .weezing
 	ld b, 20 ; bench damage
 	jr .check_bench_kos
-.weezing
-	ld b, 10 ; bench damage
-	jr .check_bench_kos
-.chansey
-	ld b, 0 ; no bench damage
 
 .check_bench_kos
 	push bc
@@ -602,8 +588,6 @@ GetAIScoreOfAttack:
 	call GetCardIDFromDeckIndex
 	call SwapTurn
 	; skip if player has Snorlax
-	cp16 SNORLAX
-	jp z, .handle_special_atks
 
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetNonTurnDuelistVariable

@@ -7,7 +7,7 @@ AIActionTable_LegendaryDragonite:
 	dw .take_prize
 
 .do_turn
-	call AIDoTurn_LegendaryDragonite
+	call AIMainTurnLogic
 	ret
 
 .start_duel
@@ -15,7 +15,7 @@ AIActionTable_LegendaryDragonite:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,43 +32,32 @@ AIActionTable_LegendaryDragonite:
 	ret
 
 .list_arena
-	dw KANGASKHAN
-	dw LAPRAS
-	dw TORCHIC
-	dw DRATINI
-	dw MAGIKARP
+	dw TEAM_MAGMAS_ZANGOOSE
+	dw TEAM_MAGMAS_NUMEL
+	dw TEAM_MAGMAS_BALTOY
+	dw TEAM_MAGMAS_GROUDON
 	dw NULL
 
 .list_bench
-	dw TORCHIC
-	dw MAGIKARP
-	dw DRATINI
-	dw LAPRAS
-	dw KANGASKHAN
+	dw TEAM_MAGMAS_BALTOY
+	dw TEAM_MAGMAS_NUMEL
+	dw TEAM_MAGMAS_GROUDON
+	dw TEAM_MAGMAS_ZANGOOSE
 	dw NULL
 
-.list_retreat
-	ai_retreat TORCHIC, -1
-	ai_retreat MAGIKARP,   -5
-	dw NULL
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy TORCHIC,     3, +1
-	ai_energy COMBUSKEN,     4, +1
-	ai_energy BLAZIKEN,      5, +0
-	ai_energy MAGIKARP,       3, +1
-	ai_energy GYARADOS,       4, -1
-	ai_energy DRATINI,        2, +0
-	ai_energy DRAGONAIR,      4, +0
-	ai_energy DRAGONITE_LV41, 3, -1
-	ai_energy KANGASKHAN,     2, -2
-	ai_energy LAPRAS,         3, +0
+	ai_energy TEAM_MAGMAS_GROUDON,  3, +0
+	ai_energy TEAM_MAGMAS_ZANGOOSE, 3, +0
+	ai_energy TEAM_MAGMAS_CLAYDOL,  3, +0
+	ai_energy TEAM_MAGMAS_BALTOY,   3, +0
+	ai_energy TEAM_MAGMAS_CAMERUPT, 3, +0
+	ai_energy TEAM_MAGMAS_NUMEL,    3, +0
 	dw NULL
 
 .list_prize
-	dw GAMBLER
-	dw DRAGONITE_LV41
-	dw KANGASKHAN
+	dw TEAM_MAGMAS_GROUDON
+	dw TEAM_MAGMAS_CAMERUPT
 	dw NULL
 
 .store_list_pointers
@@ -76,90 +65,5 @@ AIActionTable_LegendaryDragonite:
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
-	ret
-
-AIDoTurn_LegendaryDragonite:
-; initialize variables
-	call InitAITurnVars
-	ld a, AI_TRAINER_CARD_PHASE_01
-	call AIProcessHandTrainerCards
-	farcall HandleAIAntiMewtwoDeckStrategy
-	jp nc, .try_attack
-; process Trainer cards
-	ld a, AI_TRAINER_CARD_PHASE_02
-	call AIProcessHandTrainerCards
-; play Pokemon from hand
-	call AIDecidePlayPokemonCard
-	ret c ; return if turn ended
-	ld a, AI_TRAINER_CARD_PHASE_07
-	call AIProcessHandTrainerCards
-	call AIProcessRetreat
-	ld a, AI_TRAINER_CARD_PHASE_10
-	call AIProcessHandTrainerCards
-	ld a, AI_TRAINER_CARD_PHASE_11
-	call AIProcessHandTrainerCards
-; play Energy card if possible
-	ld a, [wAlreadyPlayedEnergy]
-	or a
-	jr nz, .skip_energy_attach_1
-
-; if Arena card is Kangaskhan and doesn't
-; have Energy cards attached, try attaching from hand.
-; otherwise run normal AI energy attach routine.
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	cp16 KANGASKHAN
-	jr nz, .attach_normally
-	call CreateEnergyCardListFromHand
-	jr c, .skip_energy_attach_1
-	ld e, PLAY_AREA_ARENA
-	call CountNumberOfEnergyCardsAttached
-	or a
-	jr nz, .attach_normally
-	xor a ; PLAY_AREA_ARENA
-	ldh [hTempPlayAreaLocation_ff9d], a
-	call AITryToPlayEnergyCard
-	jr c, .skip_energy_attach_1
-.attach_normally
-	call AIProcessAndTryToPlayEnergy
-
-.skip_energy_attach_1
-; play Pokemon from hand again
-	call AIDecidePlayPokemonCard
-	ld a, AI_TRAINER_CARD_PHASE_15
-	call AIProcessHandTrainerCards
-; if used Professor Oak, process new hand
-; if not, then proceed to attack.
-	ld a, [wPreviousAIFlags]
-	and AI_FLAG_USED_PROFESSOR_OAK
-	jr z, .try_attack
-	ld a, AI_TRAINER_CARD_PHASE_01
-	call AIProcessHandTrainerCards
-	ld a, AI_TRAINER_CARD_PHASE_02
-	call AIProcessHandTrainerCards
-	call AIDecidePlayPokemonCard
-	ret c ; return if turn ended
-	ld a, AI_TRAINER_CARD_PHASE_07
-	call AIProcessHandTrainerCards
-	call AIProcessRetreat
-	ld a, AI_TRAINER_CARD_PHASE_10
-	call AIProcessHandTrainerCards
-	ld a, AI_TRAINER_CARD_PHASE_11
-	call AIProcessHandTrainerCards
-	ld a, [wAlreadyPlayedEnergy]
-	or a
-	jr nz, .skip_energy_attach_2
-	call AIProcessAndTryToPlayEnergy
-.skip_energy_attach_2
-	call AIDecidePlayPokemonCard
-.try_attack
-; attack if possible, if not,
-; finish turn without attacking.
-	call AIProcessAndTryToUseAttack
-	ret c ; return if turn ended
-	ld a, OPPACTION_FINISH_NO_ATTACK
-	bank1call AIMakeDecision
 	ret

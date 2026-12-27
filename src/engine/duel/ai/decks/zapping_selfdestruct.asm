@@ -15,7 +15,7 @@ AIActionTable_ZappingSelfdestruct:
 	call .store_list_pointers
 	call SetUpBossStartingHandAndDeck
 	call TrySetUpBossStartingPlayArea
-	ret nc
+	ret nc ; Play Area set up was successful
 	call AIPlayInitialBasicCards
 	ret
 
@@ -32,37 +32,36 @@ AIActionTable_ZappingSelfdestruct:
 	ret
 
 .list_arena
-	dw KANGASKHAN
-	dw ELECTABUZZ_LV35
-	dw ZANGOOSE
-	dw ELECTRIKE_LV13
-	dw VOLTORB
+	dw ELECTABUZZ_EX
+	dw ELECTRIKE_LV15
+	dw PIKACHU_LV12
+	dw PICHU
+	dw EEVEE
 	dw NULL
 
 .list_bench
-	dw ELECTRIKE_LV13
-	dw VOLTORB
-	dw ELECTABUZZ_LV35
-	dw ZANGOOSE
-	dw KANGASKHAN
+	dw ELECTRIKE_LV15
+	dw PIKACHU_LV12
+	dw EEVEE
+	dw PICHU
+	dw ELECTABUZZ_EX
 	dw NULL
 
-.list_retreat
-	ai_retreat VOLTORB, -1
-	dw NULL
-
+; the most Energy that each Pokemon or its Evolutions need
 .list_energy
-	ai_energy ELECTRIKE_LV13,  3, +1
-	ai_energy MANECTRIC_LV28,   4, +0
-	ai_energy VOLTORB,         3, +1
-	ai_energy ELECTRODE_LV35,  3, +0
-	ai_energy ELECTABUZZ_LV35, 1, +0
-	ai_energy KANGASKHAN,      2, -2
-	ai_energy ZANGOOSE,          3, +0
+	ai_energy ELECTRIKE_LV15, 3, +0
+	ai_energy MANECTRIC_LV35, 3, +0
+	ai_energy PICHU,          1, +0
+	ai_energy PIKACHU_LV12,   3, +0
+	ai_energy RAICHU_EX,      3, +0
+	ai_energy EEVEE,          3, +0
+	ai_energy JOLTEON_LV29,   3, +0
+	ai_energy ELECTABUZZ_EX,  3, +0
 	dw NULL
 
 .list_prize
-	dw KANGASKHAN
+	dw RAICHU_EX
+	dw ELECTABUZZ_EX
 	dw NULL
 
 .store_list_pointers
@@ -70,6 +69,5 @@ AIActionTable_ZappingSelfdestruct:
 	store_list_pointer wAICardListArenaPriority, .list_arena
 	store_list_pointer wAICardListBenchPriority, .list_bench
 	store_list_pointer wAICardListPlayFromHandPriority, .list_bench
-	; missing store_list_pointer wAICardListRetreatBonus, .list_retreat
 	store_list_pointer wAICardListEnergyBonus, .list_energy
 	ret

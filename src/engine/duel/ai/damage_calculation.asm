@@ -142,7 +142,7 @@ CalculateDamage_VersusDefendingPokemon:
 	call SwapTurn
 	call GetArenaCardWeakness
 	call SwapTurn
-	and b
+	call CheckWeakness
 	jr z, .not_weak
 	; double de
 	sla e
@@ -161,14 +161,14 @@ CalculateDamage_VersusDefendingPokemon:
 	ld d, h
 
 .not_resistant
-	; apply pluspower and defender boosts
+	; apply Strength Charm and Metal Energy
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add CARD_LOCATION_ARENA
 	ld b, a
-	call ApplyAttachedPlusPower
+	bank1call ApplyStrengthCharm
 	call SwapTurn
 	ld b, CARD_LOCATION_ARENA
-	call ApplyAttachedDefender
+	bank1call ApplyMetalEnergy
 	call HandleDamageReduction
 	; test if de underflowed
 	bit 7, d
@@ -180,6 +180,9 @@ CalculateDamage_VersusDefendingPokemon:
 	call GetTurnDuelistVariable
 	and DOUBLE_POISONED
 	jr z, .not_poisoned
+	bit TRIPLE_POISONED_F, [hl]
+	ld c, 30
+	jr nz, .add_poison
 	ld c, 20
 	and DOUBLE_POISONED & (POISONED ^ $ff)
 	jr nz, .add_poison
@@ -366,7 +369,7 @@ CalculateDamage_FromDefendingPokemon:
 	call LoadCardDataToBuffer2_FromDeckIndex
 	ld a, [wLoadedCard2Weakness]
 .unchanged_weak
-	and b
+	call CheckWeakness
 	jr z, .not_weak
 	; double de
 	sla e
@@ -397,15 +400,15 @@ CalculateDamage_FromDefendingPokemon:
 	ld d, h
 
 .not_resistant
-	; apply pluspower and defender boosts
+	; apply Strength Charm and Metal Energy
 	call SwapTurn
 	ld b, CARD_LOCATION_ARENA
-	call ApplyAttachedPlusPower
+	bank1call ApplyStrengthCharm
 	call SwapTurn
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add CARD_LOCATION_ARENA
 	ld b, a
-	call ApplyAttachedDefender
+	bank1call ApplyMetalEnergy
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	or a
 	call z, HandleDamageReduction
@@ -421,6 +424,9 @@ CalculateDamage_FromDefendingPokemon:
 	call GetTurnDuelistVariable
 	and DOUBLE_POISONED
 	jr z, .done
+	bit TRIPLE_POISONED_F, [hl]
+	ld c, 60
+	jr nz, .add_poison
 	ld c, 40
 	and DOUBLE_POISONED & (POISONED ^ $ff)
 	jr nz, .add_poison

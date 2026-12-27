@@ -34,12 +34,9 @@ AIMainTurnLogic:
 	call InitAITurnVars
 	ld a, AI_TRAINER_CARD_PHASE_01
 	call AIProcessHandTrainerCards
-	farcall HandleAIAntiMewtwoDeckStrategy
-	jp nc, .try_attack
 ; handle Pkmn Powers
 	farcall HandleAIPkmnPowers
 	ret c ; return if turn ended
-	farcall HandleAICowardice
 ; process Trainer cards
 ; phase 2 through 4.
 	ld a, AI_TRAINER_CARD_PHASE_02
@@ -145,6 +142,8 @@ AIProcessRetreat:
 	ld a, [wAIRetreatedThisTurn]
 	or a
 	ret nz ; return, already retreated this turn
+	bank1call HasBoostEnergy
+	ret c ; can't retreat
 
 	call AIDecideWhetherToRetreat
 	ret nc ; return if not retreating
@@ -164,6 +163,9 @@ AIProcessRetreat:
 	ld a, [wPreviousAIFlags]
 	and AI_FLAG_USED_SWITCH
 	jr nz, .used_switch
+; ... or Warp Energy...
+	call AITryToPlayWarpEnergy
+	ret c
 ; ... else try retreating normally.
 	ld a, [wAIPlayAreaCardToSwitch]
 	call AITryToRetreat
