@@ -12,8 +12,7 @@ CheckIfPlayerHasPokemonOtherThanMewtwoLv53:
 	ld a, [wLoadedCard2Type]
 	cp TYPE_ENERGY
 	jp nc, .next ; can be a jr
-	ld a, [wLoadedCard2ID]
-	cp MEWTWO_LV53
+	cp16_var wLoadedCard2ID, MEWTWO_LV53
 	jr nz, .not_mewtwo1
 .next
 	inc e
@@ -103,9 +102,8 @@ FindBasicEnergyCardsInLocation:
 	push hl
 	call GetCardIDFromDeckIndex
 	pop hl
-	ld a, e
+	cp16 DOUBLE_COLORLESS_ENERGY
 	pop de
-	cp DOUBLE_COLORLESS_ENERGY
 	; only basic energy cards
 	; will set carry here
 	jr nc, .next_card
@@ -162,8 +160,7 @@ AIPickEnergyCardToDiscard:
 	add b
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempCardID], a
+	ld_var_de wTempCardID
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, [wLoadedCard1Type]
 	or TYPE_ENERGY
@@ -220,8 +217,7 @@ PickAttachedEnergyCardToRemove:
 	add b
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempCardID], a
+	ld_var_de wTempCardID
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, [wLoadedCard1Type]
 	or TYPE_ENERGY
@@ -235,8 +231,7 @@ PickAttachedEnergyCardToRemove:
 	jr z, .check_useful
 	push hl
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp DOUBLE_COLORLESS_ENERGY
+	cp16 DOUBLE_COLORLESS_ENERGY
 	pop hl
 	jr z, .found
 	inc hl
@@ -298,8 +293,7 @@ PickTwoAttachedEnergyCards:
 	add b
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempCardID], a
+	ld_var_de wTempCardID
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, [wLoadedCard1Type]
 	or TYPE_ENERGY
@@ -316,8 +310,7 @@ PickTwoAttachedEnergyCards:
 	jr z, .check_useful
 	push hl
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp DOUBLE_COLORLESS_ENERGY
+	cp16 DOUBLE_COLORLESS_ENERGY
 	pop hl
 	jr z, .found_double_colorless
 	inc hl
@@ -498,53 +491,54 @@ CalculateBDividedByA_Bank8:
 	ret
 
 ; returns in a the deck index of the first
-; instance of card with ID equal to the ID in e
+; instance of card with ID equal to the ID in de
 ; in card location a.
 ; returns carry if found.
 ; input:
 ;   a = CARD_LOCATION_*
-;   e = card ID to look for
+;   de = card ID to look for
 LookForCardIDInLocation_Bank8:
 	ld b, a
-	ld c, e
-	lb de, 0, 0 ; d is never used
+	ld c, 0
 .loop
 	ld a, DUELVARS_CARD_LOCATIONS
-	add e
+	add c
 	call GetTurnDuelistVariable
 	cp b
 	jr nz, .next
-	ld a, e
-	push de
-	call GetCardIDFromDeckIndex
-	ld a, e
-	pop de
-	cp c
+	ld a, c
+	push bc
+	call GetCardIDFromDeckIndex_bc
+	call CompareDEtoBC
+	pop bc
 	jr z, .found
 .next
-	inc e
+	inc c
 	ld a, DECK_SIZE
-	cp e
+	cp c
 	jr nz, .loop
 
 ; not found
 	or a
 	ret
 .found
-	ld a, e
+	ld a, c
+	ld e, a
 	scf
 	ret
 
-; return carry if card ID loaded in a is found in hand
+; return carry if card ID loaded in de is found in hand
 ; and outputs in a the deck index of that card
+; preserves de
 ; input:
-;	a = card ID
+;	de = card ID
 ; output:
 ;	a = card deck index, if found
 ;	carry set if found
 LookForCardIDInHandList_Bank8:
-	ld [wTempCardIDToLook], a
+	push de
 	call CreateHandCardList
+	pop de
 	ld hl, wDuelTempList
 
 .loop
@@ -554,52 +548,49 @@ LookForCardIDInHandList_Bank8:
 
 	ldh [hTempCardIndex_ff98], a
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld b, a
-	ld a, [wTempCardIDToLook]
-	cp b
+	ld a, [wLoadedCard1ID + 0]
+	cp e
+	jr nz, .loop
+	ld a, [wLoadedCard1ID + 1]
+	cp d
 	jr nz, .loop
 
 	ldh a, [hTempCardIndex_ff98]
 	scf
 	ret
 
-; searches in deck for card ID 1 in a, and
-; if found, searches in Hand/Play Area for card ID 2 in b, and
+; searches in deck for card ID 1 in de, and
+; if found, searches in Hand/Play Area for card ID 2 in bc, and
 ; if found, searches for card ID 1 in Hand/Play Area, and
 ; if none found, return carry and output deck index
 ; of the card ID 1 in deck.
 ; input:
-;   a = card ID 1
-;   b = card ID 2
+;   de = card ID 1
+;   bc = card ID 2
 ; output:
 ;   a = index of card ID 1 in deck
 LookForCardIDInDeck_GivenCardIDInHandAndPlayArea:
-; store a in wCurCardCanAttack
-; and b in wTempAI
-	ld c, a
-	ld a, b
-	ld [wTempAI], a
-	ld a, c
-	ld [wCurCardCanAttack], a
+	push de
+	push bc
 
 ; look for the card ID 1 in deck
-	ld e, a
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
-	ret nc
+	pop de ; card ID 2
+	jr nc, .pop_no_carry
 
 ; was found, store its deck index in memory
 	ld [wTempAIPokemonCard], a
 
 ; look for the card ID 2
 ; in Hand and Play Area, return if not found.
-	ld a, [wTempAI]
 	call LookForCardIDInHandAndPlayArea
+.pop_no_carry
+	pop de ; card ID 1
 	ret nc
 
 ; look for the card ID 1 in the Hand and Play Area
 ; if any card is found, return no carry.
-	ld a, [wCurCardCanAttack]
 	call LookForCardIDInHandAndPlayArea
 	jr c, .no_carry
 ; none found
@@ -612,60 +603,52 @@ LookForCardIDInDeck_GivenCardIDInHandAndPlayArea:
 	or a
 	ret
 
-; returns carry if card ID in a
+; returns carry if card ID in de
 ; is found in Play Area or in hand
+; preserves de
 ; input:
-;	a = card ID
+;	de = card ID
 LookForCardIDInHandAndPlayArea:
-	ld b, a
-	push bc
 	call LookForCardIDInHandList_Bank8
-	pop bc
 	ret c
 
-	ld a, b
 	ld b, PLAY_AREA_ARENA
 	call LookForCardIDInPlayArea_Bank8
 	ret c
 	or a
 	ret
 
-; searches in deck for card ID 1 in a, and
-; if found, searches in Hand Area for card ID 2 in b, and
+; searches in deck for card ID 1 in de, and
+; if found, searches in Hand Area for card ID 2 in bc, and
 ; if found, searches for card ID 1 in Hand/Play Area, and
 ; if none found, return carry and output deck index
 ; of the card ID 1 in deck.
 ; input:
-;   a = card ID 1
-;   b = card ID 2
+;   de = card ID 1
+;   bc = card ID 2
 ; output:
 ;   a = index of card ID 1 in deck
 LookForCardIDInDeck_GivenCardIDInHand:
-; store a in wCurCardCanAttack
-; and b in wTempAI
-	ld c, a
-	ld a, b
-	ld [wTempAI], a
-	ld a, c
-	ld [wCurCardCanAttack], a
+	push de
+	push bc
 
 ; look for the card ID 1 in deck
-	ld e, a
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
-	ret nc
+	pop de ; card ID 2
+	jr nc, .pop_no_carry
 
 ; was found, store its deck index in memory
 	ld [wTempAIPokemonCard], a
 
 ; look for the card ID 2 in hand, return if not found.
-	ld a, [wTempAI]
 	call LookForCardIDInHandList_Bank8
+.pop_no_carry
+	pop de ; card ID 1
 	ret nc
 
 ; look for the card ID 1 in the Hand and Play Area
 ; if any card is found, return no carry.
-	ld a, [wCurCardCanAttack]
 	call LookForCardIDInHandAndPlayArea
 	jr c, .no_carry
 ; none found
@@ -678,17 +661,17 @@ LookForCardIDInDeck_GivenCardIDInHand:
 	or a
 	ret
 
-; returns carry if card ID in a
+; returns carry if card ID in de
 ; is found in Play Area, starting with
 ; location in b
+; preserves de
 ; input:
-;	a = card ID
+;	de = card ID
 ;	b = PLAY_AREA_* to start with
 ; output:
 ;	a = PLAY_AREA_* of found card
 ;	carry set if found
 LookForCardIDInPlayArea_Bank8:
-	ld [wTempCardIDToLook], a
 .loop
 	ld a, DUELVARS_ARENA_CARD
 	add b
@@ -696,10 +679,13 @@ LookForCardIDInPlayArea_Bank8:
 	cp $ff
 	ret z
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld c, a
-	ld a, [wTempCardIDToLook]
-	cp c
+	ld a, [wLoadedCard1ID + 0]
+	cp e
+	jr nz, .next
+	ld a, [wLoadedCard1ID + 1]
+	cp d
 	jr z, .found
+.next
 	inc b
 	ld a, MAX_PLAY_AREA_POKEMON
 	cp b
@@ -797,55 +783,56 @@ RemoveFromListDifferentCardOfGivenType:
 
 ; used in Pokemon Trader checks to look for a specific
 ; card in the deck to trade with a card in hand that
-; has a card ID different from e.
+; has a card ID different from bc.
 ; returns carry if successful.
 ; input:
-;   a = card ID 1
-;   e = card ID 2
+;   de = card ID 1
+;   bc = card ID 2
 ; output:
 ;   a = deck index of card ID 1 found in deck
 ;   e = deck index of Pokemon card in hand different than card ID 2
 LookForCardIDToTradeWithDifferentHandCard:
-	ld hl, wCurCardCanAttack
-	ld [hl], e
-	ld [wTempAI], a
+	push bc
 
 ; if card ID 1 is in hand, return no carry.
 	call LookForCardIDInHandList_Bank8
-	jr c, .no_carry
+	ccf
+	jr nc, .got_deck_index
 
 ; if card ID 1 is not in deck, return no carry.
-	ld a, [wTempAI]
-	ld e, a
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
-	jr nc, .no_carry
+.got_deck_index
+	pop bc
+	ret nc
 
 ; store its deck index
 	ld [wTempAI], a
 
 ; look in hand for Pokemon card ID that
 ; is different from card ID 2.
-	ld a, [wCurCardCanAttack]
-	ld c, a
+	push bc
 	call CreateHandCardList
+	pop bc
 	ld hl, wDuelTempList
 
 .loop_hand
 	ld a, [hli]
 	cp $ff
 	jr z, .no_carry
-	ld b, a
+	ldh [hTempCardIndex_ff98], a
 	call LoadCardDataToBuffer1_FromDeckIndex
-	cp c
+	call GetCardIDFromDeckIndex
+	call CompareDEtoBC
 	jr z, .loop_hand
+	ldh a, [hTempCardIndex_ff98]
+	ld e, a
 	ld a, [wLoadedCard1Type]
 	cp TYPE_ENERGY
 	jr nc, .loop_hand
 
 ; found, output deck index of card ID 1 in deck
 ; and deck index of card found in hand, and set carry
-	ld e, b
 	ld a, [wTempAI]
 	scf
 	ret
@@ -857,12 +844,13 @@ LookForCardIDToTradeWithDifferentHandCard:
 ; returns carry if at least one card in the hand
 ; has the card ID of input. Outputs its index.
 ; input:
-;   a = card ID to look for
+;   de = card ID to look for
 ; output:
 ;   a = deck index of card in hand found
 CheckIfHasCardIDInHand:
-	ld [wTempCardIDToLook], a
+	push de
 	call CreateHandCardList
+	pop de
 	ld hl, wDuelTempList
 	ld c, 0
 
@@ -872,9 +860,11 @@ CheckIfHasCardIDInHand:
 	ret z
 	ldh [hTempCardIndex_ff98], a
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld b, a
-	ld a, [wTempCardIDToLook]
-	cp b
+	ld a, [wLoadedCard1ID + 0]
+	cp e
+	jr nz, .loop_hand
+	ld a, [wLoadedCard1ID + 1]
+	cp d
 	jr nz, .loop_hand
 	ld a, c
 	or a
@@ -926,27 +916,23 @@ FindDuplicatePokemonCards:
 	cp $ff
 	jr z, .done
 	call GetCardIDFromDeckIndex
-	ld b, e
 	push hl
 
 .loop_hand_inner
 	ld a, [hli]
 	cp $ff
 	jr z, .loop_hand_outer
-	ld c, a
-	call GetCardIDFromDeckIndex
-	ld a, e
-	cp b
+	ldh [hTempCardIndex_ff98], a
+	call GetCardIDFromDeckIndex_bc
+	call CompareDEtoBC
 	jr nz, .loop_hand_inner
 
 ; found two cards with same ID,
 ; if they are Pokemon cards, store its deck index.
-	push bc
 	call GetCardType
-	pop bc
 	cp TYPE_ENERGY
 	jr nc, .loop_hand_outer
-	ld a, c
+	ldh a, [hTempCardIndex_ff98]
 	ld [wTempAI], a
 	; for some reason loop still continues
 	; even though if some other duplicate

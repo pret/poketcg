@@ -34,7 +34,7 @@ _DoCardPop:
 
 ; show the received card detail page
 ; and play the corresponding song
-	ld a, [wLoadedCard1ID]
+	ld_de_var wLoadedCard1ID
 	call AddCardToCollectionAndUpdateAlbumProgress
 	ld hl, wLoadedCard1Name
 	ld a, [hli]
@@ -246,7 +246,7 @@ LookUpNameInCardPopNameList:
 ; is not from a Promotional set, with the exception
 ; of SceptileLv64 and MewLv15
 ; output:
-; - e = card ID chosen
+; - de = card ID chosen
 DecideCardToReceiveFromCardPop:
 	ld a, PLAYER_TURN
 	ldh [hWhoseTurn], a
@@ -305,15 +305,9 @@ DecideCardToReceiveFromCardPop:
 .got_rarity
 	ld [wCardPopCardObtainSong], a
 	ld a, b
-	call CreateCardPopCandidateList
-	; shuffle candidates and pick first from list
-	call ShuffleCards
-	ld a, [hl]
-	ld e, a
+	call PickCardPopCandidate
 .got_card_id
-	ld d, $0
 	call LoadCardDataToBuffer1_FromCardID
-	ld a, e
 	ret
 
 .venusaur1_or_mew2
@@ -328,63 +322,68 @@ DecideCardToReceiveFromCardPop:
 ; as a result, SceptileLv64 is functionally unobtainable
 	ld a, MUSIC_MEDAL
 	ld [wCardPopCardObtainSong], a
-	ld e, SCEPTILE_LV64
 	ld a, d
 	and $1 ; get lower bit
+	ld de, SCEPTILE_LV64
 	jr z, .got_card_id
-	ld e, MEW_LV15
+	ld de, MEW_LV15
 	jr .got_card_id
 
-; lists in wCardPopCardCandidates all cards that:
+; picks a random card out of all cards that:
 ; - are not Energy cards;
 ; - have the same rarity as input register a;
 ; - are not from Promotional set.
 ; input:
 ; - a = card rarity
 ; output:
-; - a = number of candidates
-CreateCardPopCandidateList:
-	ld hl, wPlayerDeck
-	push hl
-	push de
+; - de = card ID
+PickCardPopCandidate:
 	push bc
 	ld b, a
 
-	lb de, 0, GRASS_ENERGY
-.loop_card_ids
+; count all the candidates
+	ld c, 0
+	ld de, 0
+.loop_count
+	call .GetNextCandidate
+	jr c, .pick_card
+	inc c
+	jr .loop_count
+
+.pick_card
+	ld a, c
+	call Random ; 0 to c - 1
+	ld c, a
+	inc c
+	ld de, 0
+.loop_find_card
+	call .GetNextCandidate
+	dec c
+	jr nz, .loop_find_card
+	pop bc
+	ret
+
+; input:
+; - b = card rarity
+; - de = card ID
+; output:
+; - de = next card ID after the input one that is a candidate
+; - carry set if there are none
+.GetNextCandidate
+	inc de
 	call LoadCardDataToBuffer1_FromCardID
-	jr c, .count ; no more card IDs
+	ret c ; no more card IDs
 	ld a, [wLoadedCard1Type]
 	and TYPE_ENERGY
-	jr nz, .next_card_id ; not Pokemon card
+	jr nz, .GetNextCandidate ; not Pokemon card
 	ld a, [wLoadedCard1Rarity]
 	cp b
-	jr nz, .next_card_id ; not equal rarity
+	jr nz, .GetNextCandidate ; not equal rarity
 	ld a, [wLoadedCard1Set]
 	and $f0
 	cp PROMOTIONAL
-	jr z, .next_card_id ; no promos
-	ld [hl], e
-	inc hl
-.next_card_id
-	inc de
-	jr .loop_card_ids
-
-; count all the cards that were listed
-; and return it in a
-.count
-	ld [hl], $00 ; invalid card ID as end of list
-	ld hl, wPlayerDeck
-	ld c, -1
-.loop_count
-	inc c
-	ld a, [hli]
+	jr z, .GetNextCandidate ; no promos
 	or a
-	jr nz, .loop_count
-	ld a, c
-	pop bc
-	pop de
-	pop hl
 	ret
 
 ; creates a unique two-byte hash from the name given in hl

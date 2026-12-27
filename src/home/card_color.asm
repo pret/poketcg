@@ -76,11 +76,12 @@ GetPlayAreaCardResistance::
 ; if [DUELVARS_ARENA_CARD_CHANGED_RESISTANCE] != 0, return it instead
 GetArenaCardResistance::
 	; Beautifly's Withering Dust: no Resistance for Active Pokemon
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	jr c, .no_withering_dust
-	ld a, BEAUTIFLY
+	push de
+	ld de, BEAUTIFLY
 	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	pop de
 	jr nc, .no_withering_dust
 	xor a
 	ret

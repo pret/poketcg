@@ -4,21 +4,18 @@
 ; a = CARD_SET_* constant
 CreateCardSetList:
 	push af
-	ld a, DECK_SIZE
-	ld hl, wFilteredCardList
-	call ClearMemory_Bank2
-	ld a, DECK_SIZE
-	ld hl, wOwnedCardsCountList
-	call ClearMemory_Bank2
 	xor a
+	ld hl, wFilteredCardList
+	ld bc, wOwnedCardsCountListEnd - wFilteredCardList
+	call FillMemoryWithA
 	ld [wOwnedPhantomCardFlags], a
 	pop af
 
 	ld hl, 0
-	lb de, 0, 0
+	ld de, 0
 	ld b, a
 .loop_all_cards
-	inc e
+	inc de
 	call LoadCardDataToBuffer1_FromCardID
 	jr c, .done_pkmn_cards
 	ld a, [wLoadedCard1Set]
@@ -28,30 +25,15 @@ CreateCardSetList:
 	jr nz, .loop_all_cards
 
 ; it's same set as input
-	ld a, e
-	cp SCEPTILE_LV64
+	cp16 SCEPTILE_LV64
 	jp z, .SetSceptileLv64OwnedFlag
-	cp MEW_LV15
+	cp16 MEW_LV15
 	jp z, .SetMewLv15OwnedFlag
 
-	push bc
-	push hl
-	ld bc, wFilteredCardList
-	add hl, bc
-	ld [hl], e ; card ID
-
-	ld hl, wTempCardCollection
-	add hl, de
-	ld a, [hl]
-	pop hl
-	push hl
-	ld bc, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], a ; card count in collection
-	pop hl
-
-	inc l
-	pop bc
+	ld a, l
+	cp MAX_CARDS_IN_CARD_LIST - NUM_ENERGY_CARDS_IN_ALBUM
+	jr nc, .loop_all_cards ; no more room
+	call .AddCardToList
 	jr .loop_all_cards
 
 .done_pkmn_cards
@@ -65,80 +47,48 @@ CreateCardSetList:
 
 ; colosseum
 ; places all basic energy cards in wFilteredCardList
-	lb de, 0, 0
+	ld de, GRASS_ENERGY - 1
 .loop_basic_energy_cards
-	inc e
-	ld a, e
-	cp DARKNESS_ENERGY + 1
+	inc de
+	cp16 DARKNESS_ENERGY + 1
 	jr z, .skip_energy_cards
-	cp DOUBLE_COLORLESS_ENERGY
+	cp16 DOUBLE_COLORLESS_ENERGY
 	jr nz, .add_basic_energy
-	ld e, METAL_ENERGY ; last one
+	ld de, METAL_ENERGY ; last one
 .add_basic_energy
-	push bc
-	push hl
-	ld bc, wFilteredCardList
-	add hl, bc
-	ld [hl], e
-	ld hl, wTempCardCollection
-	add hl, de
-	ld a, [hl]
-	pop hl
-	push hl
-	ld bc, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], a
-	pop hl
-	inc l
-	pop bc
+	call .AddCardToList
 	jr .loop_basic_energy_cards
 
 .mystery
 ; places double colorless energy card in wFilteredCardList
-	lb de, 0, 0
-.loop_find_double_colorless
-	inc e
-	ld a, e
-	cp TREECKO
-	jr z, .skip_energy_cards
-	cp DOUBLE_COLORLESS_ENERGY
-	jr nz, .loop_find_double_colorless
-	; double colorless energy
-	push bc
-	push hl
-	ld bc, wFilteredCardList
-	add hl, bc
-	ld [hl], e
-	ld hl, wTempCardCollection
-	add hl, de
-	ld a, [hl]
-	pop hl
-	push hl
-	ld bc, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], a
-	pop hl
-	inc l
-	pop bc
-	jr .loop_find_double_colorless
+	ld de, DOUBLE_COLORLESS_ENERGY
+	call .AddCardToList
 
 .skip_energy_cards
 	ld a, [wOwnedPhantomCardFlags]
 	bit SCEPTILE_OWNED_PHANTOM_F, a
 	jr z, .check_mew
-	call .PlaceSceptileLv64InList
+	ld de, SCEPTILE_LV64
+	ld a, 1
+	call .AddCardToListWithCount
 .check_mew
 	bit MEW_OWNED_PHANTOM_F, a
 	jr z, .find_first_owned
-	call .PlaceMewLv15InList
+	ld de, MEW_LV15
+	ld a, 1
+	call .AddCardToListWithCount
 
 .find_first_owned
-	dec l
+; remove the cards after the last one that has been owned
 	ld c, l
 	ld b, h
-.loop_owned_cards
 	ld hl, wOwnedCardsCountList
 	add hl, bc
+.loop_owned_cards
+	ld a, c
+	or a
+	jr z, .found_owned
+	dec hl
 	ld a, [hl]
 	cp CARD_NOT_OWNED
 	jr nz, .found_owned
@@ -146,17 +96,48 @@ CreateCardSetList:
 	jr .loop_owned_cards
 
 .found_owned
-	inc c
 	ld a, c
 	ld [wNumEntriesInCurFilter], a
 	xor a
 	ld hl, wFilteredCardList
 	add hl, bc
+	add hl, bc
+	ld [hli], a
 	ld [hl], a
 	ld a, $ff ; terminator byte
 	ld hl, wOwnedCardsCountList
 	add hl, bc
 	ld [hl], a
+	ret
+
+; adds card in register de, and its count in the collection,
+; as entry l of the lists, then increments l
+; preserves bc and de
+.AddCardToList
+	push hl
+	ld hl, wTempCardCollection
+	add hl, de
+	ld a, [hl]
+	pop hl
+
+; same as .AddCardToList, but a = card count
+.AddCardToListWithCount
+	push bc
+	push hl
+	ld bc, wOwnedCardsCountList
+	add hl, bc
+	ld [hl], a ; card count in collection
+	pop hl
+	push hl
+	add hl, hl
+	ld bc, wFilteredCardList
+	add hl, bc
+	ld [hl], e ; card ID
+	inc hl
+	ld [hl], d
+	pop hl
+	inc l
+	pop bc
 	ret
 
 .SetMewLv15OwnedFlag
@@ -184,41 +165,14 @@ CreateCardSetList:
 	ld a, (1 << SCEPTILE_OWNED_PHANTOM_F)
 	jr .SetPhantomOwnedFlag
 
-.PlaceSceptileLv64InList
-	push af
-	push hl
-	ld e, SCEPTILE_LV64
-;	fallthrough
-
-; places card in register e directly in the list
-.PlaceCardInList
-	ld bc, wFilteredCardList
-	add hl, bc
-	ld [hl], e
-	pop hl
-	push hl
-	ld bc, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], $01
-	pop hl
-	inc l
-	pop af
-	ret
-
-.PlaceMewLv15InList
-	push af
-	push hl
-	ld e, MEW_LV15
-	jr .PlaceCardInList
-
 ; a = CARD_SET_* constant
 CreateCardSetListAndInitListCoords:
 	push af
 	ld hl, sCardCollection
 	ld de, wTempCardCollection
-	ld b, CARD_COLLECTION_SIZE - 1
+	ld bc, CARD_COLLECTION_SIZE
 	call EnableSRAM
-	call CopyNBytesFromHLToDE
+	call CopyDataHLtoDE
 	call DisableSRAM
 	pop af
 
@@ -304,13 +258,15 @@ PrintCardSetListEntries:
 	ld b, a
 	ld de, wFilteredCardList
 	push hl
+	add hl, hl
 	add hl, de
-	ld a, [hl]
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
 	pop hl
 	inc l
-	or a
+	or d
 	jr z, .no_down_cursor
-	ld e, a
 	call AddCardIDToVisibleList
 	call LoadCardDataToBuffer1_FromCardID
 	push bc
@@ -358,9 +314,10 @@ PrintCardSetListEntries:
 
 .handle_down_cursor
 	ld de, wFilteredCardList
+	add hl, hl
 	add hl, de
-	ld a, [hl]
-	or a
+	ld a, [hli]
+	or [hl]
 	jr z, .no_down_cursor
 	pop de
 	xor a ; FALSE
@@ -388,19 +345,23 @@ PrintCardSetListEntries:
 	push bc
 	push de
 	ld de, wFilteredCardList
+	add hl, hl
 	add hl, de
 	dec hl
-	ld a, [hl]
-	cp DOUBLE_COLORLESS_ENERGY + 1
-	jr c, .energy_card
-	cp METAL_ENERGY
+	ld a, [hld]
+	ld d, a
+	ld e, [hl]
+	cp16 METAL_ENERGY
 	jr z, .metal_energy_card
-	cp DARKNESS_ENERGY
+	cp16 DARKNESS_ENERGY
 	jr z, .darkness_energy_card
-	cp SCEPTILE_LV64
-	jr z, .phantom_card
-	cp MEW_LV15
-	jr z, .phantom_card
+	cp16 SCEPTILE_LV64
+	jp z, .phantom_card
+	cp16 MEW_LV15
+	jp z, .phantom_card
+	cp16 DOUBLE_COLORLESS_ENERGY + 1
+	ld a, e
+	jr c, .energy_card
 
 	ld a, [wNumVisibleCardListEntries]
 	sub b
@@ -435,10 +396,10 @@ PrintCardSetListEntries:
 	ret
 
 .darkness_energy_card
-	ld a, DOUBLE_COLORLESS_ENERGY + 2 ; show it as E09
+	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 2) ; show it as E09
 	jr .energy_card
 .metal_energy_card
-	ld a, DOUBLE_COLORLESS_ENERGY + 1 ; show it as E08
+	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 1) ; show it as E08
 .energy_card
 	call CalculateOnesAndTensDigits
 	ld hl, wDecimalDigitsSymbols
@@ -504,8 +465,10 @@ HandleCardAlbumCardPage:
 	ld h, [hl]
 	ld l, a
 	add hl, bc
+	add hl, bc
 	ld e, [hl]
-	ld d, $00
+	inc hl
+	ld d, [hl]
 	push de
 	call LoadCardDataToBuffer1_FromCardID
 	lb de, $38, $9f
@@ -569,13 +532,15 @@ HandleCardAlbumCardPage:
 	ld c, a
 	ld b, $00
 	add hl, bc
+	add hl, bc
 	ld a, [wCardListVisibleOffset]
 	inc a
 	ld c, a
 	ld b, $00
 	add hl, bc
-	ld a, [hl]
-	or a
+	add hl, bc
+	ld a, [hli]
+	or [hl]
 	jr z, .open_card_page_pop_af_1
 	ld a, [wCardListVisibleOffset]
 	inc a
@@ -784,7 +749,8 @@ CardAlbum:
 	ld b, $00
 .loop_card_ids
 	ld a, [hli]
-	or a
+	or [hl]
+	inc hl
 	jr z, .asm_aa1f
 	inc b
 	jr .loop_card_ids
@@ -939,8 +905,9 @@ CardAlbum:
 	; this is still the case by checking the collection
 	ld a, CARD_SET_PROMOTIONAL
 	call CreateCardSetListAndInitListCoords
-	ld a, [wFilteredCardList]
-	or a
+	ld hl, wFilteredCardList
+	ld a, [hli]
+	or [hl]
 	jr nz, .set_has_promotional
 	; still has no promotional, print empty Card Set name
 	ld a, TRUE

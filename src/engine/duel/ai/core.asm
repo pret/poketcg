@@ -197,55 +197,65 @@ AITryUseAttack:
 CheckIfEnergyIsUseful:
 	push de
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp DOUBLE_COLORLESS_ENERGY
-	jr z, .set_carry
+	cp16 DOUBLE_COLORLESS_ENERGY
+	jp z, .set_carry
 	ld a, [wTempCardType]
 	cp TYPE_ENERGY_DOUBLE_COLORLESS
-	jr z, .set_carry
-	ld a, [wTempCardID]
+	jp z, .set_carry
 
-	ld d, PSYCHIC_ENERGY
-	cp EXEGGCUTE
+	push hl
+	push bc
+	ld l, e
+	ld h, d ; hl = ID of the energy card
+	ld_de_var wTempCardID
+
+	ld bc, PSYCHIC_ENERGY
+	cp16 EXEGGCUTE
 	jr z, .check_energy
-	cp EXEGGUTOR
+	cp16 EXEGGUTOR
 	jr z, .check_energy
-	cp PSYDUCK
+	cp16 PSYDUCK
 	jr z, .check_energy
-	cp GOLDUCK
+	cp16 GOLDUCK
 	jr z, .check_energy
 
-	ld d, WATER_ENERGY
-	cp SURFING_PIKACHU_LV13
+	ld bc, WATER_ENERGY
+	cp16 SURFING_PIKACHU_LV13
 	jr z, .check_energy
-	cp SURFING_PIKACHU_ALT_LV13
+	cp16 SURFING_PIKACHU_ALT_LV13
 	jr z, .check_energy
 
-	cp EEVEE
+	cp16 EEVEE
+	ld e, l
+	ld d, h
 	jr nz, .check_type
-	ld a, e
-	cp WATER_ENERGY
-	jr z, .set_carry
-	cp FIRE_ENERGY
-	jr z, .set_carry
-	cp LIGHTNING_ENERGY
-	jr z, .set_carry
+	cp16 WATER_ENERGY
+	jr z, .useful
+	cp16 FIRE_ENERGY
+	jr z, .useful
+	cp16 LIGHTNING_ENERGY
+	jr z, .useful
 
 .check_type
-	ld d, $00 ; unnecessary?
 	call GetCardType
 	ld d, a
 	ld a, [wTempCardType]
 	cp d
-	jr z, .set_carry
+	jr z, .useful
+	pop bc
+	pop hl
 	pop de
 	or a
 	ret
 
 .check_energy
-	ld a, d
-	cp e
+	ld e, l
+	ld d, h
+	call CompareDEtoBC
 	jr nz, .check_type
+.useful
+	pop bc
+	pop hl
 .set_carry
 	pop de
 	scf
@@ -390,7 +400,7 @@ CheckIfSelectedAttackIsUnusable:
 ; output:
 ;	b = basic energy still needed
 ;	c = colorless energy still needed
-;	e = output of ConvertColorToEnergyCardID, or $0 if not an attack
+;	de = output of ConvertColorToEnergyCardID, or $0 if not an attack
 ;	carry set if no attack
 ;	       OR if it's a Pokémon Power
 ;	       OR if not enough energy for attack
@@ -411,7 +421,7 @@ CheckEnergyNeededForAttack:
 	jr nz, .is_attack
 .no_attack
 	lb bc, 0, 0
-	ld e, c
+	ld de, 0
 	scf
 	ret
 
@@ -479,8 +489,6 @@ CheckEnergyNeededForAttack:
 	ld b, a ; basic energy still needed
 	ld a, [wTempLoadedAttackEnergyNeededType]
 	call ConvertColorToEnergyCardID
-	ld e, a
-	ld d, 0
 	scf
 	ret
 
@@ -521,29 +529,30 @@ CheckIfEnoughParticularAttachedEnergy:
 ; input:
 ;	a = energy type
 ; output:
-;	a = energy card ID
+;	de = energy card ID
 ConvertColorToEnergyCardID:
 	push hl
-	push de
 	ld e, a
 	ld d, 0
 	ld hl, .card_id
 	add hl, de
-	ld a, [hl]
-	pop de
+	add hl, de
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
 	pop hl
 	ret
 
 .card_id
-	db FIRE_ENERGY
-	db GRASS_ENERGY
-	db LIGHTNING_ENERGY
-	db WATER_ENERGY
-	db FIGHTING_ENERGY
-	db PSYCHIC_ENERGY
-	db METAL_ENERGY
-	db DARKNESS_ENERGY
-	db DOUBLE_COLORLESS_ENERGY
+	dw FIRE_ENERGY
+	dw GRASS_ENERGY
+	dw LIGHTNING_ENERGY
+	dw WATER_ENERGY
+	dw FIGHTING_ENERGY
+	dw PSYCHIC_ENERGY
+	dw METAL_ENERGY
+	dw DARKNESS_ENERGY
+	dw DOUBLE_COLORLESS_ENERGY
 
 ; returns carry if loaded attack effect has
 ; an "initial effect 2" or "require selection" command type
@@ -677,7 +686,7 @@ CreateEnergyCardListFromHand:
 ; this function doesn't create a list
 ; and preserves hl, de and bc
 ; input:
-;	a = card ID
+;	de = card ID
 ; output:
 ;	a = card deck index, if found
 ;	carry set if NOT found
@@ -685,7 +694,6 @@ LookForCardIDInHand:
 	push hl
 	push de
 	push bc
-	ld b, a
 	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
 	call GetTurnDuelistVariable
 	ld c, a
@@ -695,9 +703,10 @@ LookForCardIDInHand:
 
 .loop
 	ld a, [hli]
-	call GetCardIDFromDeckIndex
-	ld a, e
-	cp b
+	push bc
+	call GetCardIDFromDeckIndex_bc
+	call CompareDEtoBC
+	pop bc
 	jr z, .no_carry
 .next
 	dec c
@@ -726,18 +735,20 @@ AIProcessHandTrainerCards:
 
 INCLUDE "engine/duel/ai/deck_ai.asm"
 
-; return carry if card ID loaded in a is found in hand
+; return carry if card ID loaded in de is found in hand
 ; and outputs in a the deck index of that card
 ; as opposed to LookForCardIDInHand, this function
 ; creates a list in wDuelTempList
+; preserves de
 ; input:
-;	a = card ID
+;	de = card ID
 ; output:
 ;	a = card deck index, if found
 ;	carry set if found
 LookForCardIDInHandList_Bank5:
-	ld [wTempCardIDToLook], a
+	push de
 	call CreateHandCardList
+	pop de
 	ld hl, wDuelTempList
 
 .loop
@@ -746,26 +757,28 @@ LookForCardIDInHandList_Bank5:
 	ret z
 	ldh [hTempCardIndex_ff98], a
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld b, a
-	ld a, [wTempCardIDToLook]
-	cp b
+	ld a, [wLoadedCard1ID + 0]
+	cp e
+	jr nz, .loop
+	ld a, [wLoadedCard1ID + 1]
+	cp d
 	jr nz, .loop
 
 	ldh a, [hTempCardIndex_ff98]
 	scf
 	ret
 
-; returns carry if card ID in a
+; returns carry if card ID in de
 ; is found in Play Area, starting with
 ; location in b
+; preserves de
 ; input:
-;	a = card ID
+;	de = card ID
 ;	b = PLAY_AREA_* to start with
 ; output:
 ;	a = PLAY_AREA_* of found card
 ;	carry set if found
 LookForCardIDInPlayArea_Bank5:
-	ld [wTempCardIDToLook], a
 .loop
 	ld a, DUELVARS_ARENA_CARD
 	add b
@@ -773,10 +786,13 @@ LookForCardIDInPlayArea_Bank5:
 	cp $ff
 	ret z
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld c, a
-	ld a, [wTempCardIDToLook]
-	cp c
+	ld a, [wLoadedCard1ID + 0]
+	cp e
+	jr nz, .next
+	ld a, [wLoadedCard1ID + 1]
+	cp d
 	jr z, .found
+.next
 	inc b
 	ld a, MAX_PLAY_AREA_POKEMON
 	cp b
@@ -792,26 +808,22 @@ LookForCardIDInPlayArea_Bank5:
 	scf
 	ret
 
-; check if energy card ID in e is in AI hand and,
-; if so, attaches it to card ID in d in Play Area.
+; check if energy card ID in de is in AI hand and,
+; if so, attaches it to card ID in bc in Play Area.
 ; input:
-;	e = Energy card ID
-;	d = Pokemon card ID
+;	de = Energy card ID
+;	bc = Pokemon card ID
 AIAttachEnergyInHandToCardInPlayArea:
-	ld a, e
-	push de
+	push bc
 	call LookForCardIDInHandList_Bank5
 	pop de
 	ret nc ; not in hand
 	ld b, PLAY_AREA_ARENA
 
 .attach
-	ld e, a
-	ld a, d
+	ldh [hTemp_ffa0], a
 	call LookForCardIDInPlayArea_Bank5
 	ldh [hTempPlayAreaLocation_ffa1], a
-	ld a, e
-	ldh [hTemp_ffa0], a
 	ld a, OPPACTION_PLAY_ENERGY
 	bank1call AIMakeDecision
 	ret
@@ -819,8 +831,7 @@ AIAttachEnergyInHandToCardInPlayArea:
 ; same as AIAttachEnergyInHandToCardInPlayArea but
 ; only look for card ID in the Bench.
 AIAttachEnergyInHandToCardInBench:
-	ld a, e
-	push de
+	push bc
 	call LookForCardIDInHandList_Bank5
 	pop de
 	ret nc
@@ -839,7 +850,7 @@ INCLUDE "engine/duel/ai/init.asm"
 ; output:
 ;	b = basic energy still needed
 ;	c = colorless energy still needed
-;	e = output of ConvertColorToEnergyCardID, or $0 if not an attack
+;	de = output of ConvertColorToEnergyCardID, or $0 if not an attack
 ;	carry set if no attack
 ;	       OR if it's a Pokémon Power
 ;	       OR if not enough energy for attack
@@ -860,7 +871,7 @@ CheckEnergyNeededForAttackAfterDiscard:
 	jr nz, .is_attack
 .no_attack
 	lb bc, 0, 0
-	ld e, c
+	ld de, 0
 	scf
 	ret
 
@@ -868,7 +879,7 @@ CheckEnergyNeededForAttackAfterDiscard:
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	farcall AIPickEnergyCardToDiscard
 	call LoadCardDataToBuffer1_FromDeckIndex
-	cp DOUBLE_COLORLESS_ENERGY
+	cp16_var wLoadedCard1ID, DOUBLE_COLORLESS_ENERGY
 	jr z, .double_colorless
 
 ; color energy
@@ -943,8 +954,6 @@ CheckEnergyNeededForAttackAfterDiscard:
 	ld b, a ; basic energy still needed
 	ld a, [wTempLoadedAttackEnergyNeededType]
 	call ConvertColorToEnergyCardID
-	ld e, a
-	ld d, 0
 	scf
 	ret
 
@@ -1044,42 +1053,41 @@ CountNumberOfEnergyCardsAttached:
 	pop hl
 	ret
 
-; returns carry if any card with ID in e is found
+; returns carry if any card with ID in de is found
 ; in card location in a
 ; input:
 ;	a = CARD_LOCATION_* constant
-;	e = card ID to look for
+;	de = card ID to look for
 ; output:
 ;	a & e = deck index of a matching card, if any
 ;	carry set if found
 LookForCardIDInLocation_Bank5:
 	ld b, a
-	ld c, e
-	lb de, 0, 0 ; d is never used
+	ld c, 0
 .loop
 	ld a, DUELVARS_CARD_LOCATIONS
-	add e
+	add c
 	call GetTurnDuelistVariable
 	cp b
 	jr nz, .next
-	ld a, e
-	push de
-	call GetCardIDFromDeckIndex
-	ld a, e
-	pop de
-	cp c
+	ld a, c
+	push bc
+	call GetCardIDFromDeckIndex_bc
+	call CompareDEtoBC
+	pop bc
 	jr z, .found
 .next
-	inc e
+	inc c
 	ld a, DECK_SIZE
-	cp e
+	cp c
 	jr nz, .loop
 
 ; not found
 	or a
 	ret
 .found
-	ld a, e
+	ld a, c
+	ld e, a
 	scf
 	ret
 
@@ -1121,17 +1129,16 @@ CountOppEnergyCardsInHandAndAttached:
 	jr nz, .loop_play_area
 	ret
 
-; returns carry if any card with ID in e is found
+; returns carry if any card with ID in de is found
 ; in the list that is pointed by hl.
 ; if one is found, it is removed from the list.
 ; input:
-;   e  = card ID to look for.
+;   de = card ID to look for.
 ;   hl = list to look in
 RemoveCardIDInList:
 	push hl
 	push de
 	push bc
-	ld c, e
 
 .loop_1
 	ld a, [hli]
@@ -1139,9 +1146,8 @@ RemoveCardIDInList:
 	jr z, .no_carry
 
 	ldh [hTempCardIndex_ff98], a
-	call GetCardIDFromDeckIndex
-	ld a, c
-	cp e
+	call GetCardIDFromDeckIndex_bc
+	call CompareDEtoBC
 	jr nz, .loop_1
 
 ; found
@@ -1224,11 +1230,15 @@ TrySetUpBossStartingPlayArea:
 ; returns carry if hand doesn't have any card in list.
 .loop_id_list
 	ld a, [de]
+	ld c, a
 	inc de
-	or a
-	jr z, .not_found
+	ld a, [de]
+	inc de
 	push de
-	ld e, a
+	ld d, a
+	ld e, c
+	or e
+	jr z, .not_found
 	call RemoveCardIDInList
 	pop de
 	jr nc, .loop_id_list
@@ -1241,10 +1251,11 @@ TrySetUpBossStartingPlayArea:
 	ret
 
 .not_found
+	pop de
 	scf
 	ret
 
-; expects a $00-terminated list of 3-byte data with the following:
+; expects a $00-terminated list of 4-byte data with the following:
 ; - non-zero value (anything but $1 is ignored)
 ; - card ID to look for in Play Area
 ; - number of energy cards
@@ -1258,6 +1269,9 @@ Func_1585b:
 	dec a
 	jr nz, .next_1
 	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
 	ld b, PLAY_AREA_BENCH_1
 	push hl
 	call LookForCardIDInPlayArea_Bank5
@@ -1276,6 +1290,7 @@ Func_1585b:
 .next_1
 	inc hl
 	inc hl
+	inc hl
 	jr Func_1585b
 
 .next_2
@@ -1292,7 +1307,7 @@ Func_1585b:
 	scf
 	ret
 
-; expects a $00-terminated list of 3-byte data with the following:
+; expects a $00-terminated list of 4-byte data with the following:
 ; - non-zero value
 ; - card ID
 ; - number of energy cards
@@ -1311,6 +1326,9 @@ Func_15886:
 	or a
 	ret z ; done
 	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
 	ld b, PLAY_AREA_ARENA
 	push hl
 	call LookForCardIDInPlayArea_Bank5
@@ -1365,8 +1383,7 @@ CheckDamageToMrMime:
 	call SwapTurn
 	call GetCardIDFromDeckIndex
 	call SwapTurn
-	ld a, e
-	cp MR_MIME
+	cp16 MR_MIME
 	pop bc
 	jr nz, .set_carry
 	ld a, b
@@ -1465,7 +1482,6 @@ LookForEnergyNeededInHand:
 	ld a, b
 	or a
 	jr z, .one_colorless
-	ld a, e
 	call LookForCardIDInHandList_Bank5
 	ret c
 	jr .no_carry
@@ -1477,7 +1493,7 @@ LookForEnergyNeededInHand:
 	ret
 
 .two_colorless
-	ld a, DOUBLE_COLORLESS_ENERGY
+	ld de, DOUBLE_COLORLESS_ENERGY
 	call LookForCardIDInHandList_Bank5
 	ret c
 	jr .no_carry
@@ -1511,7 +1527,6 @@ LookForEnergyNeededForAttackInHand:
 	ld a, b
 	or a
 	jr z, .one_colorless
-	ld a, e
 	call LookForCardIDInHandList_Bank5
 	ret c
 	jr .done
@@ -1523,12 +1538,12 @@ LookForEnergyNeededForAttackInHand:
 	ret
 
 .two_colorless
-	ld a, DOUBLE_COLORLESS_ENERGY
+	ld de, DOUBLE_COLORLESS_ENERGY
 	call LookForCardIDInHandList_Bank5
 	ret c
 	jr .done
 
-; goes through $00 terminated list pointed
+; goes through $0000 terminated list pointed
 ; by wAICardListPlayFromHandPriority and compares it to each card in hand.
 ; Sorts the hand in wDuelTempList so that the found card IDs
 ; are in the same order as the list pointed by de.
@@ -1544,15 +1559,19 @@ SortTempHandByIDList:
 	ld c, 0
 .loop_list_id
 ; get this item's ID
-; if $00, list has ended
+; if $0000, list has ended
+	ld hl, wTempCardIDToLook
 	ld a, [de]
-	or a
-	ret z ; return when list is over
 	inc de
+	ld [hli], a
+	ld a, [de]
+	inc de
+	ld [hld], a
+	or [hl]
+	ret z ; return when list is over
 	ld hl, wDuelTempList
 	ld b, 0
 	add hl, bc
-	ld b, a
 
 ; search in the hand card list
 .next_hand_card
@@ -1560,13 +1579,15 @@ SortTempHandByIDList:
 	ldh [hTempCardIndex_ff98], a
 	cp -1
 	jr z, .loop_list_id
-	push bc
 	push de
 	call GetCardIDFromDeckIndex
-	ld a, e
+	ld a, [wTempCardIDToLook + 0]
+	cp e
+	jr nz, .compared
+	ld a, [wTempCardIDToLook + 1]
+	cp d
+.compared
 	pop de
-	pop bc
-	cp b
 	jr nz, .not_same
 
 ; found
@@ -1594,6 +1615,7 @@ SortTempHandByIDList:
 ; input:
 ;	a = energy flags needed
 CheckEnergyFlagsNeededInList:
+	push bc
 	ld e, a
 	ld hl, wDuelTempList
 .loop_cards
@@ -1602,68 +1624,51 @@ CheckEnergyFlagsNeededInList:
 	jr z, .no_carry
 	push de
 	call GetCardIDFromDeckIndex
-	ld a, e
-	pop de
-
-; fire
-	cp FIRE_ENERGY
-	jr nz, .grass
-	ld a, FIRE_F
-	jr .check_energy
-.grass
-	cp GRASS_ENERGY
-	jr nz, .lightning
-	ld a, GRASS_F
-	jr .check_energy
-.lightning
-	cp LIGHTNING_ENERGY
-	jr nz, .water
-	ld a, LIGHTNING_F
-	jr .check_energy
-.water
-	cp WATER_ENERGY
-	jr nz, .fighting
-	ld a, WATER_F
-	jr .check_energy
-.fighting
-	cp FIGHTING_ENERGY
-	jr nz, .psychic
-	ld a, FIGHTING_F
-	jr .check_energy
-.psychic
-	cp PSYCHIC_ENERGY
-	jr nz, .metal
-	ld a, PSYCHIC_F
-	jr .check_energy
-.metal
-	cp METAL_ENERGY
-	jr nz, .darkness
-	ld a, METAL_F
-	jr .check_energy
-.darkness
-	cp DARKNESS_ENERGY
-	jr nz, .colorless
-	ld a, DARKNESS_F
-	jr .check_energy
-.colorless
+	ld b, FIRE_F
+	cp16 FIRE_ENERGY
+	jr z, .check_energy
+	ld b, GRASS_F
+	cp16 GRASS_ENERGY
+	jr z, .check_energy
+	ld b, LIGHTNING_F
+	cp16 LIGHTNING_ENERGY
+	jr z, .check_energy
+	ld b, WATER_F
+	cp16 WATER_ENERGY
+	jr z, .check_energy
+	ld b, FIGHTING_F
+	cp16 FIGHTING_ENERGY
+	jr z, .check_energy
+	ld b, PSYCHIC_F
+	cp16 PSYCHIC_ENERGY
+	jr z, .check_energy
+	ld b, METAL_F
+	cp16 METAL_ENERGY
+	jr z, .check_energy
+	ld b, DARKNESS_F
+	cp16 DARKNESS_ENERGY
+	jr z, .check_energy
 	; there's no Colorless bit: a Colorless cost sets them all
-	cp DOUBLE_COLORLESS_ENERGY
+	cp16 DOUBLE_COLORLESS_ENERGY
+	pop de
 	jr nz, .loop_cards
 	ld a, e
 	inc a
 	jr nz, .loop_cards
+.set_carry
+	pop bc
 	scf
 	ret
 
 ; if energy card matches required energy, return carry
 .check_energy
-	ld d, e
-	and e
-	ld e, d
+	pop de
+	ld a, e
+	and b
 	jr z, .loop_cards
-	scf
-	ret
+	jr .set_carry
 .no_carry
+	pop bc
 	or a
 	ret
 
@@ -2083,16 +2088,15 @@ AISelectSpecialAttackParameters:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp MEW_LV23
+	cp16 MEW_LV23
 	jr z, .DevolutionBeam
-	cp MEWTWO_ALT_LV60
+	cp16 MEWTWO_ALT_LV60
 	jr z, .EnergyAbsorption
-	cp MEWTWO_LV60
+	cp16 MEWTWO_LV60
 	jr z, .EnergyAbsorption
-	cp EXEGGUTOR
+	cp16 EXEGGUTOR
 	jr z, .Teleport
-	cp ELECTRODE_LV35
+	cp16 ELECTRODE_LV35
 	jr z, .EnergySpike
 	; fallthrough
 
@@ -2129,7 +2133,7 @@ AISelectSpecialAttackParameters:
 	ldh [hTempRetreatCostCards], a
 
 ; search for Psychic energy cards in Discard Pile
-	ld e, PSYCHIC_ENERGY
+	ld de, PSYCHIC_ENERGY
 	ld a, CARD_LOCATION_DISCARD_PILE
 	call LookForCardIDInLocation_Bank5
 	ldh [hTemp_ffa0], a
@@ -2180,7 +2184,7 @@ AISelectSpecialAttackParameters:
 
 ; if none were found in Deck, return carry...
 	ld a, CARD_LOCATION_DECK
-	ld e, LIGHTNING_ENERGY
+	ld de, LIGHTNING_ENERGY
 
 ; if none were found in Deck, return carry...
 	call LookForCardIDInLocation_Bank5
@@ -2541,11 +2545,11 @@ AIChooseRandomlyNotToDoAction:
 ; as input, and sets carry if it has more than
 ; half health and can use its second attack
 ; input:
-;	a = card ID to check for
+;	de = card ID to check for
 ; output:
 ;	carry set if the above requirements are met
 CheckForBenchIDAtHalfHPAndCanUseSecondAttack:
-	ld [wSamePokemonCardID], a
+	ld_var_de wSamePokemonCardID
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	ld d, a
 	ld a, [wSelectedAttack]
@@ -2578,8 +2582,12 @@ CheckForBenchIDAtHalfHPAndCanUseSecondAttack:
 	pop de
 	jr nc, .loop
 	; half max HP < current HP
-	ld a, [wLoadedCard1ID]
 	ld hl, wSamePokemonCardID
+	ld a, [wLoadedCard1ID + 0]
+	cp [hl]
+	jr nz, .loop
+	inc hl
+	ld a, [wLoadedCard1ID + 1]
 	cp [hl]
 	jr nz, .loop
 
@@ -2606,26 +2614,23 @@ CheckForBenchIDAtHalfHPAndCanUseSecondAttack:
 	ret
 
 ; add 5 to wPlayAreaEnergyAIScore AI score corresponding to all cards
-; in bench that have same ID as register a
+; in bench that have same ID as register de
 ; input:
-;	a = card ID to look for
+;	de = card ID to look for
 RaiseAIScoreToAllMatchingIDsInBench:
-	ld d, a
 	ld a, DUELVARS_BENCH
 	call GetTurnDuelistVariable
-	ld e, 0
+	ld c, 0
 .loop
-	inc e
+	inc c
 	ld a, [hli]
 	cp $ff
 	ret z
-	push de
-	call GetCardIDFromDeckIndex
-	ld a, e
-	pop de
-	cp d
+	push bc
+	call GetCardIDFromDeckIndex_bc
+	call CompareDEtoBC
+	pop bc
 	jr nz, .loop
-	ld c, e
 	ld b, $00
 	push hl
 	ld hl, wPlayAreaEnergyAIScore
@@ -2682,8 +2687,7 @@ HandleAIEnergyScoringForRepeatedBenchPokemon:
 	push de
 	ld a, [wSamePokemonCardID]
 	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wSamePokemonCardID], a
+	ld_var_de wSamePokemonCardID
 	pop de
 
 	; calculate score of this Pokémon
@@ -2698,8 +2702,12 @@ HandleAIEnergyScoringForRepeatedBenchPokemon:
 	jr z, .tally_repeated_pokemon
 	push de
 	call GetCardIDFromDeckIndex
-	ld a, [wSamePokemonCardID]
+	ld a, [wSamePokemonCardID + 0]
 	cp e
+	jr nz, .compared_id
+	ld a, [wSamePokemonCardID + 1]
+	cp d
+.compared_id
 	pop de
 	jr nz, .loop_search_same_card_id
 	call .CalculateScore

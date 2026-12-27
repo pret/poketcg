@@ -167,10 +167,9 @@ AIProcessEnergyCards:
 ; and there's SceptileLv67 in own Play Area,
 ; add to AI score
 .check_venusaur
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	jr c, .check_if_active
-	ld a, SCEPTILE_LV67
+	ld de, SCEPTILE_LV67
 	call CountTurnDuelistPokemonWithActivePkmnPower
 	jr nc, .check_if_active
 	ld a, 1
@@ -272,9 +271,12 @@ AIProcessEnergyCards:
 
 .loop_id_list
 	ld a, [hli]
-	or a
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
 	jr z, .check_boss_deck
-	cp e
+	call CompareDEtoBC
 	jr nz, .next_id
 
 	; number of attached energy cards
@@ -476,8 +478,7 @@ DetermineAIScoreOfAttackEnergyRequirement:
 ; if current card is ZapdosLv64, don't add to score.
 ; if there is no surplus energy, encourage playing energy.
 .discard_energy
-	ld a, [wLoadedCard1ID]
-	cp ZAPDOS_LV64
+	cp16_var wLoadedCard1ID, ZAPDOS_LV64
 	jr z, .check_evolution
 	call CheckIfNoSurplusEnergyForAttack
 	jr c, .asm_166cd
@@ -496,7 +497,6 @@ DetermineAIScoreOfAttackEnergyRequirement:
 	ld a, b
 	or a
 	jr z, .check_colorless_needed
-	ld a, e
 	call LookForCardIDInHand
 	jr c, .check_colorless_needed
 	ld a, 4
@@ -569,7 +569,6 @@ DetermineAIScoreOfAttackEnergyRequirement:
 	ld a, b
 	or a
 	jr z, .check_colorless_needed_evo
-	ld a, e
 	call LookForCardIDInHand
 	jr c, .check_colorless_needed_evo
 	ld a, 2
@@ -707,7 +706,7 @@ CheckIfEvolutionNeedsEnergyForAttack:
 	scf
 	ret
 
-; returns in e the card ID of the energy required for
+; returns in de the card ID of the energy required for
 ; the Discard/Energy Boost attack loaded in wSelectedAttack.
 ; if it's ZapdosLv64's Thunderbolt attack, return no carry.
 ; if it's Blaziken's Fire Spin or Exeggutor's Big Eggsplosion
@@ -722,7 +721,6 @@ GetEnergyCardForDiscardOrEnergyBoostAttack:
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer2_FromDeckIndex
-	ld b, a
 	ld a, [wSelectedAttack]
 	or a
 	jr z, .first_attack
@@ -731,10 +729,9 @@ GetEnergyCardForDiscardOrEnergyBoostAttack:
 ; or Exeggutor's Big Eggsplosion,
 ; for these to be treated differently.
 ; for both attacks, load its energy cost.
-	ld a, b
-	cp ZAPDOS_LV64
+	cp16_var wLoadedCard2ID, ZAPDOS_LV64
 	jr z, .zapdos
-	cp EXEGGUTOR
+	cp16_var wLoadedCard2ID, EXEGGUTOR
 	jr z, .exeggutor
 	ld a, [wSelectedAttack]
 	ld hl, wLoadedCard2Atk1EnergyCost
@@ -744,55 +741,55 @@ GetEnergyCardForDiscardOrEnergyBoostAttack:
 	ld hl, wLoadedCard2Atk1EnergyCost
 
 ; check which energy color the attack requires,
-; and load in e the card ID of corresponding energy card,
+; and load in de the card ID of corresponding energy card,
 ; then return carry flag set.
 .fire
 	ld a, [hli]
 	ld b, a
 	and $f0
 	jr z, .grass
-	ld e, FIRE_ENERGY
+	ld de, FIRE_ENERGY
 	jr .set_carry
 .grass
 	ld a, b
 	and $0f
 	jr z, .lightning
-	ld e, GRASS_ENERGY
+	ld de, GRASS_ENERGY
 	jr .set_carry
 .lightning
 	ld a, [hli]
 	ld b, a
 	and $f0
 	jr z, .water
-	ld e, LIGHTNING_ENERGY
+	ld de, LIGHTNING_ENERGY
 	jr .set_carry
 .water
 	ld a, b
 	and $0f
 	jr z, .fighting
-	ld e, WATER_ENERGY
+	ld de, WATER_ENERGY
 	jr .set_carry
 .fighting
 	ld a, [hli]
 	ld b, a
 	and $f0
 	jr z, .psychic
-	ld e, FIGHTING_ENERGY
+	ld de, FIGHTING_ENERGY
 	jr .set_carry
 .psychic
 	ld a, b
 	and $0f
-	ld e, PSYCHIC_ENERGY
+	ld de, PSYCHIC_ENERGY
 	jr nz, .set_carry
 	ld a, [hl]
 	and $f0
-	ld e, METAL_ENERGY
+	ld de, METAL_ENERGY
 	jr nz, .set_carry
 	ld a, [hl]
 	and $0f
-	ld e, DARKNESS_ENERGY
+	ld de, DARKNESS_ENERGY
 	jr nz, .set_carry
-	ld e, PSYCHIC_ENERGY ; no colored Energy needed
+	ld de, PSYCHIC_ENERGY ; no colored Energy needed
 
 .set_carry
 	lb bc, TRUE, FALSE
@@ -890,7 +887,6 @@ AITryToPlayEnergyCard:
 
 ; in this case, Pokémon needs a specific basic energy card.
 ; look for basic energy card needed in hand and play it.
-	ld a, e
 	call LookForCardIDInHand
 	ldh [hTemp_ffa0], a
 	jr nc, .play_energy_card
@@ -917,8 +913,7 @@ AITryToPlayEnergyCard:
 	jr z, .look_for_any_energy
 	ldh [hTemp_ffa0], a
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp DOUBLE_COLORLESS_ENERGY
+	cp16 DOUBLE_COLORLESS_ENERGY
 	jr nz, .loop_1
 	jr .play_energy_card
 
@@ -936,8 +931,7 @@ AITryToPlayEnergyCard:
 	jr nc, .load_card
 	push af
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp DOUBLE_COLORLESS_ENERGY
+	cp16 DOUBLE_COLORLESS_ENERGY
 	pop bc
 	jr z, .loop_2
 	ld a, b
@@ -1002,9 +996,9 @@ CheckSpecificDecksToAttachDoubleColorless:
 ; check for Torchic and Dratini.
 .legendary_dragonite_deck
 	call .get_id
-	cp TORCHIC
+	cp16 TORCHIC
 	jr z, .check_colorless_attached
-	cp DRATINI
+	cp16 DRATINI
 	jr z, .check_colorless_attached
 	jr .no_carry
 
@@ -1012,7 +1006,7 @@ CheckSpecificDecksToAttachDoubleColorless:
 ; check for Growlithe.
 .fire_charge_deck
 	call .get_id
-	cp GROWLITHE
+	cp16 GROWLITHE
 	jr z, .check_colorless_attached
 	jr .no_carry
 
@@ -1020,7 +1014,7 @@ CheckSpecificDecksToAttachDoubleColorless:
 ; check for Dratini.
 .legendary_ronald_deck
 	call .get_id
-	cp DRATINI
+	cp16 DRATINI
 	jr z, .check_colorless_attached
 	jr .no_carry
 
@@ -1036,7 +1030,7 @@ CheckSpecificDecksToAttachDoubleColorless:
 
 ; card has no colorless energy, so look for double colorless
 ; in hand and if found, return carry and its card index.
-	ld a, DOUBLE_COLORLESS_ENERGY
+	ld de, DOUBLE_COLORLESS_ENERGY
 	call LookForCardIDInHand
 	jr c, .no_carry
 	ldh [hTemp_ffa0], a
@@ -1051,5 +1045,4 @@ CheckSpecificDecksToAttachDoubleColorless:
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
 	ret

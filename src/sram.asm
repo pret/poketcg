@@ -31,112 +31,109 @@ sReceivedLegendaryCards:: ; a00a
 	ds $1
 sUnusedSaveDataValidationByte:: ; a00b
 	ds $1
-s0a00c:: ; a00c
-	ds $4
+; SAVE_DATA_VERSION, or something else if the save data has to be converted
+; see ConvertOldSaveData
+sSaveDataVersion:: ; a00c
+	ds $1
+	ds $3
 
 sPlayerName:: ; a010
 	ds NAME_BUFFER_LENGTH
 
-	ds $e0
+; card and deck save data.
+; it's backed up in the same addresses of SRAM2, like the decks in sBuiltDecks.
+sCardAndDeckSaveData:: ; a020
 
-sCardAndDeckSaveData::
-
-; for each card, how many (0-127) the player owns
+; for each card ID, how many (0-127) the player owns
 ; CARD_NOT_OWNED ($80) indicates that the player has not yet seen the card
-sCardCollection:: ; a100
-	ds $100
+sCardCollection:: ; a020
+	ds CARD_COLLECTION_SIZE
 
-sBuiltDecks::
-sDeck1:: deck_struct sDeck1 ; a200
-sDeck2:: deck_struct sDeck2 ; a254
-sDeck3:: deck_struct sDeck3 ; a2a8
-sDeck4:: deck_struct sDeck4 ; a2fc
+sSavedDecks:: ; a220
+sSavedDeck1:: deck_struct sSavedDeck1
+sSavedDeck2:: deck_struct sSavedDeck2
+sSavedDeck3:: deck_struct sSavedDeck3
+sSavedDeck4:: deck_struct sSavedDeck4
+sSavedDeck5:: deck_struct sSavedDeck5
+sSavedDeck6:: deck_struct sSavedDeck6
+sSavedDeck7:: deck_struct sSavedDeck7
+sSavedDeck8:: deck_struct sSavedDeck8
+sSavedDeck9:: deck_struct sSavedDeck9
+sSavedDeck10:: deck_struct sSavedDeck10
+sSavedDeck11:: deck_struct sSavedDeck11
+sSavedDeck12:: deck_struct sSavedDeck12
+sSavedDeck13:: deck_struct sSavedDeck13
+sSavedDeck14:: deck_struct sSavedDeck14
+sSavedDeck15:: deck_struct sSavedDeck15
+sSavedDeck16:: deck_struct sSavedDeck16
+sSavedDeck17:: deck_struct sSavedDeck17
+sSavedDeck18:: deck_struct sSavedDeck18
+sSavedDeck19:: deck_struct sSavedDeck19
+sSavedDeck20:: deck_struct sSavedDeck20
+sSavedDeck21:: deck_struct sSavedDeck21
+sSavedDeck22:: deck_struct sSavedDeck22
+sSavedDeck23:: deck_struct sSavedDeck23
+sSavedDeck24:: deck_struct sSavedDeck24
+sSavedDeck25:: deck_struct sSavedDeck25
+sSavedDeck26:: deck_struct sSavedDeck26
+sSavedDeck27:: deck_struct sSavedDeck27
+sSavedDeck28:: deck_struct sSavedDeck28
+sSavedDeck29:: deck_struct sSavedDeck29
+sSavedDeck30:: deck_struct sSavedDeck30
+sSavedDeck31:: deck_struct sSavedDeck31
+sSavedDeck32:: deck_struct sSavedDeck32
+sSavedDeck33:: deck_struct sSavedDeck33
+sSavedDeck34:: deck_struct sSavedDeck34
+sSavedDeck35:: deck_struct sSavedDeck35
+sSavedDeck36:: deck_struct sSavedDeck36
+sSavedDeck37:: deck_struct sSavedDeck37
+sSavedDeck38:: deck_struct sSavedDeck38
+sSavedDeck39:: deck_struct sSavedDeck39
+sSavedDeck40:: deck_struct sSavedDeck40
+sSavedDeck41:: deck_struct sSavedDeck41
+sSavedDeck42:: deck_struct sSavedDeck42
+sSavedDeck43:: deck_struct sSavedDeck43
+sSavedDeck44:: deck_struct sSavedDeck44
+sSavedDeck45:: deck_struct sSavedDeck45
+sSavedDeck46:: deck_struct sSavedDeck46
+sSavedDeck47:: deck_struct sSavedDeck47
+sSavedDeck48:: deck_struct sSavedDeck48
+sSavedDeck49:: deck_struct sSavedDeck49
+sSavedDeck50:: deck_struct sSavedDeck50
+sSavedDeck51:: deck_struct sSavedDeck51
+sSavedDeck52:: deck_struct sSavedDeck52
+sSavedDeck53:: deck_struct sSavedDeck53
+sSavedDeck54:: deck_struct sSavedDeck54
+sSavedDeck55:: deck_struct sSavedDeck55
+sSavedDeck56:: deck_struct sSavedDeck56
+sSavedDeck57:: deck_struct sSavedDeck57
+sSavedDeck58:: deck_struct sSavedDeck58
+sSavedDeck59:: deck_struct sSavedDeck59
+sSavedDeck60:: deck_struct sSavedDeck60
 
-sSavedDecks::
-sSavedDeck1::  deck_struct sSavedDeck1  ; a350
-sSavedDeck2::  deck_struct sSavedDeck2  ; a3a4
-sSavedDeck3::  deck_struct sSavedDeck3  ; a3f8
-sSavedDeck4::  deck_struct sSavedDeck4  ; a44c
-sSavedDeck5::  deck_struct sSavedDeck5  ; a4a0
-sSavedDeck6::  deck_struct sSavedDeck6  ; a4f4
-sSavedDeck7::  deck_struct sSavedDeck7  ; a548
-sSavedDeck8::  deck_struct sSavedDeck8  ; a59c
-sSavedDeck9::  deck_struct sSavedDeck9  ; a5f0
-sSavedDeck10:: deck_struct sSavedDeck10 ; a644
-sSavedDeck11:: deck_struct sSavedDeck11 ; a698
-sSavedDeck12:: deck_struct sSavedDeck12 ; a6ec
-sSavedDeck13:: deck_struct sSavedDeck13 ; a740
-sSavedDeck14:: deck_struct sSavedDeck14 ; a794
-sSavedDeck15:: deck_struct sSavedDeck15 ; a7e8
-sSavedDeck16:: deck_struct sSavedDeck16 ; a83c
-sSavedDeck17:: deck_struct sSavedDeck17 ; a890
-sSavedDeck18:: deck_struct sSavedDeck18 ; a8e4
-sSavedDeck19:: deck_struct sSavedDeck19 ; a938
-sSavedDeck20:: deck_struct sSavedDeck20 ; a98c
-sSavedDeck21:: deck_struct sSavedDeck21 ; a9e0
-sSavedDeck22:: deck_struct sSavedDeck22 ; aa34
-sSavedDeck23:: deck_struct sSavedDeck23 ; aa88
-sSavedDeck24:: deck_struct sSavedDeck24 ; aadc
-sSavedDeck25:: deck_struct sSavedDeck25 ; ab30
-sSavedDeck26:: deck_struct sSavedDeck26 ; ab84
-sSavedDeck27:: deck_struct sSavedDeck27 ; abd8
-sSavedDeck28:: deck_struct sSavedDeck28 ; ac2c
-sSavedDeck29:: deck_struct sSavedDeck29 ; ac80
-sSavedDeck30:: deck_struct sSavedDeck30 ; acd4
-sSavedDeck31:: deck_struct sSavedDeck31 ; ad28
-sSavedDeck32:: deck_struct sSavedDeck32 ; ad7c
-sSavedDeck33:: deck_struct sSavedDeck33 ; add0
-sSavedDeck34:: deck_struct sSavedDeck34 ; ae24
-sSavedDeck35:: deck_struct sSavedDeck35 ; ae78
-sSavedDeck36:: deck_struct sSavedDeck36 ; aecc
-sSavedDeck37:: deck_struct sSavedDeck37 ; af20
-sSavedDeck38:: deck_struct sSavedDeck38 ; af74
-sSavedDeck39:: deck_struct sSavedDeck39 ; afc8
-sSavedDeck40:: deck_struct sSavedDeck40 ; b01c
-sSavedDeck41:: deck_struct sSavedDeck41 ; b070
-sSavedDeck42:: deck_struct sSavedDeck42 ; b0c4
-sSavedDeck43:: deck_struct sSavedDeck43 ; b118
-sSavedDeck44:: deck_struct sSavedDeck44 ; b16c
-sSavedDeck45:: deck_struct sSavedDeck45 ; b1c0
-sSavedDeck46:: deck_struct sSavedDeck46 ; b214
-sSavedDeck47:: deck_struct sSavedDeck47 ; b268
-sSavedDeck48:: deck_struct sSavedDeck48 ; b2bc
-sSavedDeck49:: deck_struct sSavedDeck49 ; b310
-sSavedDeck50:: deck_struct sSavedDeck50 ; b364
-sSavedDeck51:: deck_struct sSavedDeck51 ; b3b8
-sSavedDeck52:: deck_struct sSavedDeck52 ; b40c
-sSavedDeck53:: deck_struct sSavedDeck53 ; b460
-sSavedDeck54:: deck_struct sSavedDeck54 ; b4b4
-sSavedDeck55:: deck_struct sSavedDeck55 ; b508
-sSavedDeck56:: deck_struct sSavedDeck56 ; b55c
-sSavedDeck57:: deck_struct sSavedDeck57 ; b5b0
-sSavedDeck58:: deck_struct sSavedDeck58 ; b604
-sSavedDeck59:: deck_struct sSavedDeck59 ; b658
-sSavedDeck60:: deck_struct sSavedDeck60 ; b6ac
-
-sCurrentlySelectedDeck:: ; b700
+sCurrentlySelectedDeck:: ; b7b0
 	ds $1
 
 ; keeps track of how many unnamed decks have been built
 ; this is the number that gets appended at the end of
 ; an unnamed deck (i.e. DECK XXX)
 ; max number is MAX_UNNAMED_DECK_NUM
-sUnnamedDeckCounter:: ; b701
+sUnnamedDeckCounter:: ; b7b1
 	ds $2
 
 ; whether player has had Promotional cards
 ; to decide whether to show the option
 ; in the Card Album PC menu
-sHasPromotionalCards:: ; b703
+sHasPromotionalCards:: ; b7b3
 	ds $1
 
 ; these are initialized to 1 when
 ; creating a new game but are never used
-sb704:: ; b704
+sb704:: ; b7b4
 	ds $3
 sCardAndDeckSaveDataEnd::
 
-	ds $f9
+	ds $49
 
 sGeneralSaveData::
 sb800:: ; b800
@@ -247,60 +244,70 @@ sb86b:: ; b86b
 sEventVars:: ; b87b
 	ds $40
 
-	ds $45
-sGeneralSaveDataEnd::
+	ds $41
 
-	ds $141
+; number of different cards collected and to collect (see sBackupAlbumProgress)
+sAlbumProgress:: ; b8fc
+	ds $4
+sGeneralSaveDataEnd::
 
 ; 0: normal duel
 ; 1: skip
 ; unused?
-sDebugDuelMode:: ; ba41
+sDebugDuelMode:: ; b900
 	ds $1
 
-sChallengeMachineMagic:: ; ba42
+sChallengeMachineMagic:: ; b901
 	ds $2
 
-sChallengeMachineStart:: ; ba44
+sChallengeMachineStart:: ; b903
 
-sPlayerInChallengeMachine:: ; ba44
+sPlayerInChallengeMachine:: ; b903
 	ds $1
 
-sTotalChallengeMachineWins:: ; ba45
+sTotalChallengeMachineWins:: ; b904
 	ds $2
 
-sPresentConsecutiveWins:: ; ba47
+sPresentConsecutiveWins:: ; b906
 	ds $2
 
-sPresentConsecutiveWinsBackup:: ; ba49
+sPresentConsecutiveWinsBackup:: ; b908
 	ds $2
 
-sChallengeMachineOpponents:: ; ba4b
+sChallengeMachineOpponents:: ; b90a
 	ds NUM_CHALLENGE_MACHINE_OPPONENTS
 
 ; 0: not dueled
 ; 1: won
 ; 2: lost
-sChallengeMachineDuelResults:: ; ba50
+sChallengeMachineDuelResults:: ; b90f
 	ds NUM_CHALLENGE_MACHINE_OPPONENTS
 
 ; the current opponent number, 0-4
-sChallengeMachineOpponentNumber:: ; ba55
+sChallengeMachineOpponentNumber:: ; b914
 	ds $1
 
-sMaximumConsecutiveWins:: ; ba56
+sMaximumConsecutiveWins:: ; b915
 	ds $2
 
-sChallengeMachineRecordHolderName:: ; ba58
+sChallengeMachineRecordHolderName:: ; b917
 	ds NAME_BUFFER_LENGTH
 
 ; TRUE if just set new consecutive win record
-sConsecutiveWinRecordIncreased:: ; ba68
+sConsecutiveWinRecordIncreased:: ; b927
 	ds $1
 
-sChallengeMachineEnd:: ; ba69
+sChallengeMachineEnd:: ; b928
 
-	ds $97
+; the decks that the player carries
+sBuiltDecks:: ; b928
+sDeck1:: deck_struct sDeck1 ; b928
+sDeck2:: deck_struct sDeck2 ; b984
+sDeck3:: deck_struct sDeck3 ; b9e0
+sDeck4:: deck_struct sDeck4 ; ba3c
+sBuiltDecksEnd:: ; ba98
+
+	ds $68
 
 ; keeps track of last 16 player's names that
 ; this save file has done Card Pop! with
@@ -354,16 +361,15 @@ NEXTU
 
 ; buffer used to store the deck configuration
 ; from the Auto Deck Machines
-; intentionally uses the same address as sSavedDecks
-; since TryBuildDeckMachineDeck uses the same
-; address in SRAM whether it's an auto deck or a saved deck
-; the difference is whether SRAM0 or SRAM1 are loaded
+; TryBuildDeckMachineDeck gets the pointers to either these decks
+; or sSavedDecks from wMachineDeckPtrs. the difference is
+; whether SRAM0 or SRAM1 are loaded
 sAutoDecks::
 sAutoDeck1::  deck_struct sAutoDeck1  ; a350
-sAutoDeck2::  deck_struct sAutoDeck2  ; a3a4
-sAutoDeck3::  deck_struct sAutoDeck3  ; a3f8
-sAutoDeck4::  deck_struct sAutoDeck4  ; a44c
-sAutoDeck5::  deck_struct sAutoDeck5  ; a4a0
+sAutoDeck2::  deck_struct sAutoDeck2  ; a3ac
+sAutoDeck3::  deck_struct sAutoDeck3  ; a408
+sAutoDeck4::  deck_struct sAutoDeck4  ; a464
+sAutoDeck5::  deck_struct sAutoDeck5  ; a4c0
 
 ENDU
 
@@ -374,14 +380,15 @@ SECTION "SRAM2", SRAM
 sBackupGeneralSaveData:: ; b800
 	ds $bb
 
-	ds $43
+	ds $41
 
-; byte 1 = total number of cards collected
-; byte 2 = total number of cards to collect
+; word 1 = total number of cards collected
+; word 2 = total number of cards to collect
 ;  (doesn't count Phantom cards unless they
 ;   have been collected already)
-sAlbumProgress:: ; b8fe
-	ds $2
+; same address as sAlbumProgress
+sBackupAlbumProgress:: ; b8fc
+	ds $4
 
 	ds $300
 
@@ -404,3 +411,8 @@ sDuelBuffer2:: ; a800
 
 sDuelBuffer3:: ; ac00
 	ds $400
+
+; copy of wSpriteAnimBuffer, wSpriteVRAMBuffer and wSpriteVRAMBufferSize
+; see Func_12ba7
+sSpriteAnimBufferBackup:: ; b000
+	ds $100 + $40 + $1

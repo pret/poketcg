@@ -284,9 +284,7 @@ PrintDamageText:
 	cp ATK_ANIM_HEALING_WIND_PLAY_AREA
 	jr z, .skip
 
-	ld a, [wTempNonTurnDuelistCardID]
-	ld e, a
-	ld d, $00
+	ld_de_var wTempNonTurnDuelistCardID
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, 18
 	call CopyCardNameAndLevel

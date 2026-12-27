@@ -1,263 +1,269 @@
 ; TODO: Make card data structures more compact and rearrange the fields for
 ; convenience once the meaning of all fields is figured out.
 
+; address and bank of the data of a card, which can be in any bank
+MACRO card_pointer
+	dw \1
+	db BANK(\1)
+ENDM
+
 CardPointers::
-	table_width 2
-	dw NULL
-	dw GrassEnergyCard
-	dw FireEnergyCard
-	dw WaterEnergyCard
-	dw LightningEnergyCard
-	dw FightingEnergyCard
-	dw PsychicEnergyCard
-	dw DoubleColorlessEnergyCard
-	dw TreeckoCard
-	dw GrovyleCard
-	dw SceptileLv64Card
-	dw SceptileLv67Card
-	dw WurmpleCard
-	dw SilcoonCard
-	dw BeautiflyCard
-	dw SeedotCard
-	dw NuzleafCard
-	dw ShiftryCard
-	dw EkansCard
-	dw ArbokCard
-	dw NidoranFCard
-	dw NidorinaCard
-	dw NidoqueenCard
-	dw NidoranMCard
-	dw NidorinoCard
-	dw NidokingCard
-	dw ZubatCard
-	dw GolbatCard
-	dw OddishCard
-	dw GloomCard
-	dw VileplumeCard
-	dw ShroomishCard
-	dw BreloomCard
-	dw VenonatCard
-	dw VenomothCard
-	dw BellsproutCard
-	dw WeepinbellCard
-	dw VictreebelCard
-	dw GrimerCard
-	dw MukCard
-	dw ExeggcuteCard
-	dw ExeggutorCard
-	dw KoffingCard
-	dw WeezingCard
-	dw VolbeatCard
-	dw IllumiseCard
-	dw ScytherCard
-	dw SeviperCard
-	dw TorchicCard
-	dw CombuskenCard
-	dw BlazikenCard
-	dw VulpixCard
-	dw NinetalesLv32Card
-	dw NinetalesLv35Card
-	dw GrowlitheCard
-	dw ArcanineLv34Card
-	dw ArcanineLv45Card
-	dw NumelCard
-	dw CameruptCard
-	dw MagmarLv24Card
-	dw MagmarLv31Card
-	dw FlareonLv22Card
-	dw FlareonLv28Card
-	dw MoltresLv35Card
-	dw MoltresLv37Card
-	dw MudkipCard
-	dw MarshtompCard
-	dw SwampertCard
-	dw PsyduckCard
-	dw GolduckCard
-	dw LotadCard
-	dw LombreCard
-	dw LudicoloCard
-	dw TentacoolCard
-	dw TentacruelCard
-	dw WingullCard
-	dw PelipperCard
-	dw ShellderCard
-	dw CloysterCard
-	dw KrabbyCard
-	dw KinglerCard
-	dw WailmerCard
-	dw WailordCard
-	dw GoldeenCard
-	dw SeakingCard
-	dw StaryuCard
-	dw StarmieCard
-	dw MagikarpCard
-	dw GyaradosCard
-	dw LaprasCard
-	dw VaporeonLv29Card
-	dw VaporeonLv42Card
-	dw OmanyteCard
-	dw OmastarCard
-	dw ArticunoLv35Card
-	dw ArticunoLv37Card
-	dw PikachuLv12Card
-	dw PikachuLv14Card
-	dw PikachuLv16Card
-	dw PikachuAltLv16Card
-	dw FlyingPikachuCard
-	dw SurfingPikachuLv13Card
-	dw SurfingPikachuAltLv13Card
-	dw RaichuLv40Card
-	dw RaichuLv45Card
-	dw ElectrikeLv13Card
-	dw ElectrikeLv15Card
-	dw ManectricLv28Card
-	dw ManectricLv35Card
-	dw VoltorbCard
-	dw ElectrodeLv35Card
-	dw ElectrodeLv42Card
-	dw ElectabuzzLv20Card
-	dw ElectabuzzLv35Card
-	dw JolteonLv24Card
-	dw JolteonLv29Card
-	dw ZapdosLv40Card
-	dw ZapdosLv64Card
-	dw ZapdosLv68Card
-	dw PhanpyCard
-	dw DonphanCard
-	dw DiglettCard
-	dw DugtrioCard
-	dw MakuhitaCard
-	dw HariyamaCard
-	dw MachopCard
-	dw MachokeCard
-	dw MachampCard
-	dw AronCard
-	dw LaironCard
-	dw AggronCard
-	dw OnixCard
-	dw CuboneCard
-	dw MarowakLv26Card
-	dw MarowakLv32Card
-	dw HitmonleeCard
-	dw HitmonchanCard
-	dw RhyhornCard
-	dw RhydonCard
-	dw KabutoCard
-	dw KabutopsCard
-	dw AerodactylCard
-	dw RaltsCard
-	dw KirliaCard
-	dw GardevoirCard
-	dw DuskullLv9Card
-	dw DuskullLv18Card
-	dw DusclopsCard
-	dw GastlyLv8Card
-	dw GastlyLv17Card
-	dw HaunterLv17Card
-	dw HaunterLv22Card
-	dw GengarCard
-	dw DrowzeeCard
-	dw HypnoCard
-	dw MrMimeCard
-	dw JynxCard
-	dw MewtwoLv53Card
-	dw MewtwoLv60Card
-	dw MewtwoAltLV60Card
-	dw MewLv8Card
-	dw MewLv15Card
-	dw MewLv23Card
-	dw SlakothCard
-	dw VigorothCard
-	dw NosepassCard
-	dw SlakingCard
-	dw RattataCard
-	dw RaticateCard
-	dw PoochyenaCard
-	dw MightyenaCard
-	dw ZigzagoonCard
-	dw LinooneCard
-	dw JigglypuffLv12Card
-	dw JigglypuffLv13Card
-	dw JigglypuffLv14Card
-	dw WigglytuffCard
-	dw SkittyLv14Card
-	dw SkittyLv15Card
-	dw DelcattyCard
-	dw FarfetchdCard
-	dw TaillowCard
-	dw SwellowCard
-	dw LickitungCard
-	dw ChanseyCard
-	dw KangaskhanCard
-	dw ZangooseCard
-	dw DittoCard
-	dw EeveeCard
-	dw PorygonCard
-	dw SnorlaxCard
-	dw DratiniCard
-	dw DragonairCard
-	dw DragoniteLv41Card
-	dw DragoniteLv45Card
-	dw ProfessorOakCard
-	dw ImposterProfessorOakCard
-	dw BillCard
-	dw MrFujiCard
-	dw LassCard
-	dw ImakuniCard
-	dw PokemonTraderCard
-	dw PokemonBreederCard
-	dw ClefairyDollCard
-	dw MysteriousFossilCard
-	dw EnergyRetrievalCard
-	dw SuperEnergyRetrievalCard
-	dw EnergySearchCard
-	dw EnergyRemovalCard
-	dw SuperEnergyRemovalCard
-	dw SwitchCard
-	dw PokemonCenterCard
-	dw PokeBallCard
-	dw ScoopUpCard
-	dw ComputerSearchCard
-	dw PokedexCard
-	dw PlusPowerCard
-	dw DefenderCard
-	dw ItemFinderCard
-	dw GustOfWindCard
-	dw DevolutionSprayCard
-	dw PotionCard
-	dw SuperPotionCard
-	dw FullHealCard
-	dw ReviveCard
-	dw MaintenanceCard
-	dw PokemonFluteCard
-	dw GamblerCard
-	dw RecycleCard
-	dw ScytherLv17Card
-	dw GrowlitheLv12Card
-	dw LaprasLv27Card
-	dw VoltorbLv16Card
-	dw OnixLv25Card
-	dw DrowzeeLv18Card
-	dw EeveeLv15Card
-	dw SnorlaxLv35Card
-	dw FieldMedicCard
-	dw CarePackageCard
-	dw LuckyCoinsCard
-	dw FreshStartCard
-	dw MetalEnergyCard
-	dw DarknessEnergyCard
-	dw ChanseyExCard
-	dw ElectabuzzExCard
-	dw HitmonchanExCard
-	dw LaprasExCard
-	dw MewtwoExCard
-	dw ScytherExCard
-	dw SneaselExCard
-	dw AggronExCard
-	dw GardevoirExCard
-	dw RaichuExCard
-	dw MagmarExCard
-	dw NULL
+	table_width CARD_POINTER_SIZE
+	dwb NULL, 0
+	card_pointer GrassEnergyCard
+	card_pointer FireEnergyCard
+	card_pointer WaterEnergyCard
+	card_pointer LightningEnergyCard
+	card_pointer FightingEnergyCard
+	card_pointer PsychicEnergyCard
+	card_pointer DoubleColorlessEnergyCard
+	card_pointer TreeckoCard
+	card_pointer GrovyleCard
+	card_pointer SceptileLv64Card
+	card_pointer SceptileLv67Card
+	card_pointer WurmpleCard
+	card_pointer SilcoonCard
+	card_pointer BeautiflyCard
+	card_pointer SeedotCard
+	card_pointer NuzleafCard
+	card_pointer ShiftryCard
+	card_pointer EkansCard
+	card_pointer ArbokCard
+	card_pointer NidoranFCard
+	card_pointer NidorinaCard
+	card_pointer NidoqueenCard
+	card_pointer NidoranMCard
+	card_pointer NidorinoCard
+	card_pointer NidokingCard
+	card_pointer ZubatCard
+	card_pointer GolbatCard
+	card_pointer OddishCard
+	card_pointer GloomCard
+	card_pointer VileplumeCard
+	card_pointer ShroomishCard
+	card_pointer BreloomCard
+	card_pointer VenonatCard
+	card_pointer VenomothCard
+	card_pointer BellsproutCard
+	card_pointer WeepinbellCard
+	card_pointer VictreebelCard
+	card_pointer GrimerCard
+	card_pointer MukCard
+	card_pointer ExeggcuteCard
+	card_pointer ExeggutorCard
+	card_pointer KoffingCard
+	card_pointer WeezingCard
+	card_pointer VolbeatCard
+	card_pointer IllumiseCard
+	card_pointer ScytherCard
+	card_pointer SeviperCard
+	card_pointer TorchicCard
+	card_pointer CombuskenCard
+	card_pointer BlazikenCard
+	card_pointer VulpixCard
+	card_pointer NinetalesLv32Card
+	card_pointer NinetalesLv35Card
+	card_pointer GrowlitheCard
+	card_pointer ArcanineLv34Card
+	card_pointer ArcanineLv45Card
+	card_pointer NumelCard
+	card_pointer CameruptCard
+	card_pointer MagmarLv24Card
+	card_pointer MagmarLv31Card
+	card_pointer FlareonLv22Card
+	card_pointer FlareonLv28Card
+	card_pointer MoltresLv35Card
+	card_pointer MoltresLv37Card
+	card_pointer MudkipCard
+	card_pointer MarshtompCard
+	card_pointer SwampertCard
+	card_pointer PsyduckCard
+	card_pointer GolduckCard
+	card_pointer LotadCard
+	card_pointer LombreCard
+	card_pointer LudicoloCard
+	card_pointer TentacoolCard
+	card_pointer TentacruelCard
+	card_pointer WingullCard
+	card_pointer PelipperCard
+	card_pointer ShellderCard
+	card_pointer CloysterCard
+	card_pointer KrabbyCard
+	card_pointer KinglerCard
+	card_pointer WailmerCard
+	card_pointer WailordCard
+	card_pointer GoldeenCard
+	card_pointer SeakingCard
+	card_pointer StaryuCard
+	card_pointer StarmieCard
+	card_pointer MagikarpCard
+	card_pointer GyaradosCard
+	card_pointer LaprasCard
+	card_pointer VaporeonLv29Card
+	card_pointer VaporeonLv42Card
+	card_pointer OmanyteCard
+	card_pointer OmastarCard
+	card_pointer ArticunoLv35Card
+	card_pointer ArticunoLv37Card
+	card_pointer PikachuLv12Card
+	card_pointer PikachuLv14Card
+	card_pointer PikachuLv16Card
+	card_pointer PikachuAltLv16Card
+	card_pointer FlyingPikachuCard
+	card_pointer SurfingPikachuLv13Card
+	card_pointer SurfingPikachuAltLv13Card
+	card_pointer RaichuLv40Card
+	card_pointer RaichuLv45Card
+	card_pointer ElectrikeLv13Card
+	card_pointer ElectrikeLv15Card
+	card_pointer ManectricLv28Card
+	card_pointer ManectricLv35Card
+	card_pointer VoltorbCard
+	card_pointer ElectrodeLv35Card
+	card_pointer ElectrodeLv42Card
+	card_pointer ElectabuzzLv20Card
+	card_pointer ElectabuzzLv35Card
+	card_pointer JolteonLv24Card
+	card_pointer JolteonLv29Card
+	card_pointer ZapdosLv40Card
+	card_pointer ZapdosLv64Card
+	card_pointer ZapdosLv68Card
+	card_pointer PhanpyCard
+	card_pointer DonphanCard
+	card_pointer DiglettCard
+	card_pointer DugtrioCard
+	card_pointer MakuhitaCard
+	card_pointer HariyamaCard
+	card_pointer MachopCard
+	card_pointer MachokeCard
+	card_pointer MachampCard
+	card_pointer AronCard
+	card_pointer LaironCard
+	card_pointer AggronCard
+	card_pointer OnixCard
+	card_pointer CuboneCard
+	card_pointer MarowakLv26Card
+	card_pointer MarowakLv32Card
+	card_pointer HitmonleeCard
+	card_pointer HitmonchanCard
+	card_pointer RhyhornCard
+	card_pointer RhydonCard
+	card_pointer KabutoCard
+	card_pointer KabutopsCard
+	card_pointer AerodactylCard
+	card_pointer RaltsCard
+	card_pointer KirliaCard
+	card_pointer GardevoirCard
+	card_pointer DuskullLv9Card
+	card_pointer DuskullLv18Card
+	card_pointer DusclopsCard
+	card_pointer GastlyLv8Card
+	card_pointer GastlyLv17Card
+	card_pointer HaunterLv17Card
+	card_pointer HaunterLv22Card
+	card_pointer GengarCard
+	card_pointer DrowzeeCard
+	card_pointer HypnoCard
+	card_pointer MrMimeCard
+	card_pointer JynxCard
+	card_pointer MewtwoLv53Card
+	card_pointer MewtwoLv60Card
+	card_pointer MewtwoAltLV60Card
+	card_pointer MewLv8Card
+	card_pointer MewLv15Card
+	card_pointer MewLv23Card
+	card_pointer SlakothCard
+	card_pointer VigorothCard
+	card_pointer NosepassCard
+	card_pointer SlakingCard
+	card_pointer RattataCard
+	card_pointer RaticateCard
+	card_pointer PoochyenaCard
+	card_pointer MightyenaCard
+	card_pointer ZigzagoonCard
+	card_pointer LinooneCard
+	card_pointer JigglypuffLv12Card
+	card_pointer JigglypuffLv13Card
+	card_pointer JigglypuffLv14Card
+	card_pointer WigglytuffCard
+	card_pointer SkittyLv14Card
+	card_pointer SkittyLv15Card
+	card_pointer DelcattyCard
+	card_pointer FarfetchdCard
+	card_pointer TaillowCard
+	card_pointer SwellowCard
+	card_pointer LickitungCard
+	card_pointer ChanseyCard
+	card_pointer KangaskhanCard
+	card_pointer ZangooseCard
+	card_pointer DittoCard
+	card_pointer EeveeCard
+	card_pointer PorygonCard
+	card_pointer SnorlaxCard
+	card_pointer DratiniCard
+	card_pointer DragonairCard
+	card_pointer DragoniteLv41Card
+	card_pointer DragoniteLv45Card
+	card_pointer ProfessorOakCard
+	card_pointer ImposterProfessorOakCard
+	card_pointer BillCard
+	card_pointer MrFujiCard
+	card_pointer LassCard
+	card_pointer ImakuniCard
+	card_pointer PokemonTraderCard
+	card_pointer PokemonBreederCard
+	card_pointer ClefairyDollCard
+	card_pointer MysteriousFossilCard
+	card_pointer EnergyRetrievalCard
+	card_pointer SuperEnergyRetrievalCard
+	card_pointer EnergySearchCard
+	card_pointer EnergyRemovalCard
+	card_pointer SuperEnergyRemovalCard
+	card_pointer SwitchCard
+	card_pointer PokemonCenterCard
+	card_pointer PokeBallCard
+	card_pointer ScoopUpCard
+	card_pointer ComputerSearchCard
+	card_pointer PokedexCard
+	card_pointer PlusPowerCard
+	card_pointer DefenderCard
+	card_pointer ItemFinderCard
+	card_pointer GustOfWindCard
+	card_pointer DevolutionSprayCard
+	card_pointer PotionCard
+	card_pointer SuperPotionCard
+	card_pointer FullHealCard
+	card_pointer ReviveCard
+	card_pointer MaintenanceCard
+	card_pointer PokemonFluteCard
+	card_pointer GamblerCard
+	card_pointer RecycleCard
+	card_pointer ScytherLv17Card
+	card_pointer GrowlitheLv12Card
+	card_pointer LaprasLv27Card
+	card_pointer VoltorbLv16Card
+	card_pointer OnixLv25Card
+	card_pointer DrowzeeLv18Card
+	card_pointer EeveeLv15Card
+	card_pointer SnorlaxLv35Card
+	card_pointer FieldMedicCard
+	card_pointer CarePackageCard
+	card_pointer LuckyCoinsCard
+	card_pointer FreshStartCard
+	card_pointer MetalEnergyCard
+	card_pointer DarknessEnergyCard
+	card_pointer ChanseyExCard
+	card_pointer ElectabuzzExCard
+	card_pointer HitmonchanExCard
+	card_pointer LaprasExCard
+	card_pointer MewtwoExCard
+	card_pointer ScytherExCard
+	card_pointer SneaselExCard
+	card_pointer AggronExCard
+	card_pointer GardevoirExCard
+	card_pointer RaichuExCard
+	card_pointer MagmarExCard
+	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 
 TreeckoCard:
@@ -266,7 +272,7 @@ TreeckoCard:
 	tx TreeckoName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
-	db TREECKO
+	dw TREECKO
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -317,7 +323,7 @@ GrovyleCard:
 	tx GrovyleName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	db GROVYLE
+	dw GROVYLE
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx TreeckoName ; pre-evo name
@@ -368,7 +374,7 @@ SceptileLv64Card:
 	tx SceptileName ; name
 	db STAR ; rarity
 	db PROMOTIONAL | GB ; sets
-	db SCEPTILE_LV64
+	dw SCEPTILE_LV64
 	db 120 ; hp
 	db STAGE2 ; stage
 	tx GrovyleName ; pre-evo name
@@ -419,7 +425,7 @@ SceptileLv67Card:
 	tx SceptileName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db SCEPTILE_LV67
+	dw SCEPTILE_LV67
 	db 100 ; hp
 	db STAGE2 ; stage
 	tx GrovyleName ; pre-evo name
@@ -470,7 +476,7 @@ WurmpleCard:
 	tx WurmpleName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
-	db WURMPLE
+	dw WURMPLE
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -521,7 +527,7 @@ SilcoonCard:
 	tx SilcoonName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
-	db SILCOON
+	dw SILCOON
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx WurmpleName ; pre-evo name
@@ -572,7 +578,7 @@ BeautiflyCard:
 	tx BeautiflyName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | JUNGLE ; sets
-	db BEAUTIFLY
+	dw BEAUTIFLY
 	db 80 ; hp
 	db STAGE2 ; stage
 	tx SilcoonName ; pre-evo name
@@ -623,7 +629,7 @@ SeedotCard:
 	tx SeedotName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
-	db SEEDOT
+	dw SEEDOT
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -674,7 +680,7 @@ NuzleafCard:
 	tx NuzleafName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	db NUZLEAF
+	dw NUZLEAF
 	db 80 ; hp
 	db STAGE1 ; stage
 	tx SeedotName ; pre-evo name
@@ -725,7 +731,7 @@ ShiftryCard:
 	tx ShiftryName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db SHIFTRY
+	dw SHIFTRY
 	db 120 ; hp
 	db STAGE2 ; stage
 	tx NuzleafName ; pre-evo name
@@ -776,7 +782,7 @@ EkansCard:
 	tx EkansName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db EKANS
+	dw EKANS
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -827,7 +833,7 @@ ArbokCard:
 	tx ArbokName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db ARBOK
+	dw ARBOK
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx EkansName ; pre-evo name
@@ -878,7 +884,7 @@ NidoranFCard:
 	tx NidoranFName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db NIDORANF
+	dw NIDORANF
 	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -929,7 +935,7 @@ NidorinaCard:
 	tx NidorinaName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db NIDORINA
+	dw NIDORINA
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx NidoranFName ; pre-evo name
@@ -980,7 +986,7 @@ NidoqueenCard:
 	tx NidoqueenName ; name
 	db STAR ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db NIDOQUEEN
+	dw NIDOQUEEN
 	db 90 ; hp
 	db STAGE2 ; stage
 	tx NidorinaName ; pre-evo name
@@ -1031,7 +1037,7 @@ NidoranMCard:
 	tx NidoranMName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db NIDORANM
+	dw NIDORANM
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -1082,7 +1088,7 @@ NidorinoCard:
 	tx NidorinoName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db NIDORINO
+	dw NIDORINO
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx NidoranMName ; pre-evo name
@@ -1133,7 +1139,7 @@ NidokingCard:
 	tx NidokingName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db NIDOKING
+	dw NIDOKING
 	db 90 ; hp
 	db STAGE2 ; stage
 	tx NidorinoName ; pre-evo name
@@ -1184,7 +1190,7 @@ ZubatCard:
 	tx ZubatName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db ZUBAT
+	dw ZUBAT
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -1235,7 +1241,7 @@ GolbatCard:
 	tx GolbatName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db GOLBAT
+	dw GOLBAT
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx ZubatName ; pre-evo name
@@ -1286,7 +1292,7 @@ OddishCard:
 	tx OddishName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db ODDISH
+	dw ODDISH
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -1337,7 +1343,7 @@ GloomCard:
 	tx GloomName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db GLOOM
+	dw GLOOM
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx OddishName ; pre-evo name
@@ -1388,7 +1394,7 @@ VileplumeCard:
 	tx VileplumeName ; name
 	db STAR ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db VILEPLUME
+	dw VILEPLUME
 	db 80 ; hp
 	db STAGE2 ; stage
 	tx GloomName ; pre-evo name
@@ -1439,7 +1445,7 @@ ShroomishCard:
 	tx ShroomishName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db SHROOMISH
+	dw SHROOMISH
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -1490,7 +1496,7 @@ BreloomCard:
 	tx BreloomName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db BRELOOM
+	dw BRELOOM
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx ShroomishName ; pre-evo name
@@ -1541,7 +1547,7 @@ VenonatCard:
 	tx VenonatName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | JUNGLE ; sets
-	db VENONAT
+	dw VENONAT
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -1592,7 +1598,7 @@ VenomothCard:
 	tx VenomothName ; name
 	db STAR ; rarity
 	db LABORATORY | JUNGLE ; sets
-	db VENOMOTH
+	dw VENOMOTH
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx VenonatName ; pre-evo name
@@ -1643,7 +1649,7 @@ BellsproutCard:
 	tx BellsproutName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | JUNGLE ; sets
-	db BELLSPROUT
+	dw BELLSPROUT
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -1694,7 +1700,7 @@ WeepinbellCard:
 	tx WeepinbellName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | JUNGLE ; sets
-	db WEEPINBELL
+	dw WEEPINBELL
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx BellsproutName ; pre-evo name
@@ -1745,7 +1751,7 @@ VictreebelCard:
 	tx VictreebelName ; name
 	db STAR ; rarity
 	db EVOLUTION | JUNGLE ; sets
-	db VICTREEBEL
+	dw VICTREEBEL
 	db 80 ; hp
 	db STAGE2 ; stage
 	tx WeepinbellName ; pre-evo name
@@ -1796,7 +1802,7 @@ GrimerCard:
 	tx GrimerName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db GRIMER
+	dw GRIMER
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -1847,7 +1853,7 @@ MukCard:
 	tx MukName ; name
 	db STAR ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db MUK
+	dw MUK
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx GrimerName ; pre-evo name
@@ -1898,7 +1904,7 @@ ExeggcuteCard:
 	tx ExeggcuteName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db EXEGGCUTE
+	dw EXEGGCUTE
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -1949,7 +1955,7 @@ ExeggutorCard:
 	tx ExeggutorName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db EXEGGUTOR
+	dw EXEGGUTOR
 	db 80 ; hp
 	db STAGE1 ; stage
 	tx ExeggcuteName ; pre-evo name
@@ -2000,7 +2006,7 @@ KoffingCard:
 	tx KoffingName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | NONE ; sets
-	db KOFFING
+	dw KOFFING
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -2051,7 +2057,7 @@ WeezingCard:
 	tx WeezingName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db WEEZING
+	dw WEEZING
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx KoffingName ; pre-evo name
@@ -2102,7 +2108,7 @@ VolbeatCard:
 	tx VolbeatName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | NONE ; sets
-	db VOLBEAT
+	dw VOLBEAT
 	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -2153,7 +2159,7 @@ IllumiseCard:
 	tx IllumiseName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | GB ; sets
-	db ILLUMISE
+	dw ILLUMISE
 	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -2204,7 +2210,7 @@ ScytherCard:
 	tx ScytherName ; name
 	db STAR ; rarity
 	db COLOSSEUM | JUNGLE ; sets
-	db SCYTHER
+	dw SCYTHER
 	db 70 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -2255,7 +2261,7 @@ SeviperCard:
 	tx SeviperName ; name
 	db STAR ; rarity
 	db COLOSSEUM | JUNGLE ; sets
-	db SEVIPER
+	dw SEVIPER
 	db 80 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -2306,7 +2312,7 @@ TorchicCard:
 	tx TorchicName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db TORCHIC
+	dw TORCHIC
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -2357,7 +2363,7 @@ CombuskenCard:
 	tx CombuskenName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db COMBUSKEN
+	dw COMBUSKEN
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx TorchicName ; pre-evo name
@@ -2408,7 +2414,7 @@ BlazikenCard:
 	tx BlazikenName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db BLAZIKEN
+	dw BLAZIKEN
 	db 100 ; hp
 	db STAGE2 ; stage
 	tx CombuskenName ; pre-evo name
@@ -2459,7 +2465,7 @@ VulpixCard:
 	tx VulpixName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | NONE ; sets
-	db VULPIX
+	dw VULPIX
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -2510,7 +2516,7 @@ NinetalesLv32Card:
 	tx NinetalesName ; name
 	db STAR ; rarity
 	db MYSTERY | NONE ; sets
-	db NINETALES_LV32
+	dw NINETALES_LV32
 	db 80 ; hp
 	db STAGE1 ; stage
 	tx VulpixName ; pre-evo name
@@ -2561,7 +2567,7 @@ NinetalesLv35Card:
 	tx NinetalesName ; name
 	db STAR ; rarity
 	db LABORATORY | GB ; sets
-	db NINETALES_LV35
+	dw NINETALES_LV35
 	db 80 ; hp
 	db STAGE1 ; stage
 	tx VulpixName ; pre-evo name
@@ -2612,7 +2618,7 @@ GrowlitheCard:
 	tx GrowlitheName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db GROWLITHE
+	dw GROWLITHE
 	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -2663,7 +2669,7 @@ ArcanineLv34Card:
 	tx ArcanineName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db ARCANINE_LV34
+	dw ARCANINE_LV34
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx GrowlitheName ; pre-evo name
@@ -2714,7 +2720,7 @@ ArcanineLv45Card:
 	tx ArcanineName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db ARCANINE_LV45
+	dw ARCANINE_LV45
 	db 100 ; hp
 	db STAGE1 ; stage
 	tx GrowlitheName ; pre-evo name
@@ -2765,7 +2771,7 @@ NumelCard:
 	tx NumelName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db NUMEL
+	dw NUMEL
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -2816,7 +2822,7 @@ CameruptCard:
 	tx CameruptName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | JUNGLE ; sets
-	db CAMERUPT
+	dw CAMERUPT
 	db 90 ; hp
 	db STAGE1 ; stage
 	tx NumelName ; pre-evo name
@@ -2867,7 +2873,7 @@ MagmarLv24Card:
 	tx MagmarName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db MAGMAR_LV24
+	dw MAGMAR_LV24
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -2918,7 +2924,7 @@ MagmarLv31Card:
 	tx MagmarName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db MAGMAR_LV31
+	dw MAGMAR_LV31
 	db 70 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -2969,7 +2975,7 @@ FlareonLv22Card:
 	tx FlareonName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | GB ; sets
-	db FLAREON_LV22
+	dw FLAREON_LV22
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx EeveeName ; pre-evo name
@@ -3020,7 +3026,7 @@ FlareonLv28Card:
 	tx FlareonName ; name
 	db STAR ; rarity
 	db EVOLUTION | JUNGLE ; sets
-	db FLAREON_LV28
+	dw FLAREON_LV28
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx EeveeName ; pre-evo name
@@ -3071,7 +3077,7 @@ MoltresLv35Card:
 	tx MoltresName ; name
 	db STAR ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db MOLTRES_LV35
+	dw MOLTRES_LV35
 	db 70 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -3122,7 +3128,7 @@ MoltresLv37Card:
 	tx MoltresName ; name
 	db STAR ; rarity
 	db PROMOTIONAL | GB ; sets
-	db MOLTRES_LV37
+	dw MOLTRES_LV37
 	db 100 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -3173,7 +3179,7 @@ MudkipCard:
 	tx MudkipName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
-	db MUDKIP
+	dw MUDKIP
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -3224,7 +3230,7 @@ MarshtompCard:
 	tx MarshtompName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	db MARSHTOMP
+	dw MARSHTOMP
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx MudkipName ; pre-evo name
@@ -3275,7 +3281,7 @@ SwampertCard:
 	tx SwampertName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db SWAMPERT
+	dw SWAMPERT
 	db 110 ; hp
 	db STAGE2 ; stage
 	tx MarshtompName ; pre-evo name
@@ -3326,7 +3332,7 @@ PsyduckCard:
 	tx PsyduckName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db PSYDUCK
+	dw PSYDUCK
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -3377,7 +3383,7 @@ GolduckCard:
 	tx GolduckName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db GOLDUCK
+	dw GOLDUCK
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx PsyduckName ; pre-evo name
@@ -3428,7 +3434,7 @@ LotadCard:
 	tx LotadName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | NONE ; sets
-	db LOTAD
+	dw LOTAD
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -3479,7 +3485,7 @@ LombreCard:
 	tx LombreName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | NONE ; sets
-	db LOMBRE
+	dw LOMBRE
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx LotadName ; pre-evo name
@@ -3530,7 +3536,7 @@ LudicoloCard:
 	tx LudicoloName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	db LUDICOLO
+	dw LUDICOLO
 	db 90 ; hp
 	db STAGE2 ; stage
 	tx LombreName ; pre-evo name
@@ -3581,7 +3587,7 @@ TentacoolCard:
 	tx TentacoolName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db TENTACOOL
+	dw TENTACOOL
 	db 30 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -3632,7 +3638,7 @@ TentacruelCard:
 	tx TentacruelName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db TENTACRUEL
+	dw TENTACRUEL
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx TentacoolName ; pre-evo name
@@ -3683,7 +3689,7 @@ WingullCard:
 	tx WingullName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db WINGULL
+	dw WINGULL
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -3734,7 +3740,7 @@ PelipperCard:
 	tx PelipperName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db PELIPPER
+	dw PELIPPER
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx WingullName ; pre-evo name
@@ -3785,7 +3791,7 @@ ShellderCard:
 	tx ShellderName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db SHELLDER
+	dw SHELLDER
 	db 30 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -3836,7 +3842,7 @@ CloysterCard:
 	tx CloysterName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db CLOYSTER
+	dw CLOYSTER
 	db 50 ; hp
 	db STAGE1 ; stage
 	tx ShellderName ; pre-evo name
@@ -3887,7 +3893,7 @@ KrabbyCard:
 	tx KrabbyName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | FOSSIL ; sets
-	db KRABBY
+	dw KRABBY
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -3938,7 +3944,7 @@ KinglerCard:
 	tx KinglerName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | FOSSIL ; sets
-	db KINGLER
+	dw KINGLER
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx KrabbyName ; pre-evo name
@@ -3989,7 +3995,7 @@ WailmerCard:
 	tx WailmerName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db WAILMER
+	dw WAILMER
 	db 80 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -4040,7 +4046,7 @@ WailordCard:
 	tx WailordName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db WAILORD
+	dw WAILORD
 	db 120 ; hp
 	db STAGE1 ; stage
 	tx WailmerName ; pre-evo name
@@ -4091,7 +4097,7 @@ GoldeenCard:
 	tx GoldeenName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | JUNGLE ; sets
-	db GOLDEEN
+	dw GOLDEEN
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -4142,7 +4148,7 @@ SeakingCard:
 	tx SeakingName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | JUNGLE ; sets
-	db SEAKING
+	dw SEAKING
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx GoldeenName ; pre-evo name
@@ -4193,7 +4199,7 @@ StaryuCard:
 	tx StaryuName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db STARYU
+	dw STARYU
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -4244,7 +4250,7 @@ StarmieCard:
 	tx StarmieName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
-	db STARMIE
+	dw STARMIE
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx StaryuName ; pre-evo name
@@ -4295,7 +4301,7 @@ MagikarpCard:
 	tx MagikarpName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db MAGIKARP
+	dw MAGIKARP
 	db 30 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -4346,7 +4352,7 @@ GyaradosCard:
 	tx GyaradosName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db GYARADOS
+	dw GYARADOS
 	db 100 ; hp
 	db STAGE1 ; stage
 	tx MagikarpName ; pre-evo name
@@ -4397,7 +4403,7 @@ LaprasCard:
 	tx LaprasName ; name
 	db STAR ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db LAPRAS
+	dw LAPRAS
 	db 80 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -4448,7 +4454,7 @@ VaporeonLv29Card:
 	tx VaporeonName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | GB ; sets
-	db VAPOREON_LV29
+	dw VAPOREON_LV29
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx EeveeName ; pre-evo name
@@ -4499,7 +4505,7 @@ VaporeonLv42Card:
 	tx VaporeonName ; name
 	db STAR ; rarity
 	db EVOLUTION | JUNGLE ; sets
-	db VAPOREON_LV42
+	dw VAPOREON_LV42
 	db 80 ; hp
 	db STAGE1 ; stage
 	tx EeveeName ; pre-evo name
@@ -4550,7 +4556,7 @@ OmanyteCard:
 	tx OmanyteName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db OMANYTE
+	dw OMANYTE
 	db 40 ; hp
 	db STAGE1 ; stage
 	tx MysteriousFossilName ; pre-evo name
@@ -4601,7 +4607,7 @@ OmastarCard:
 	tx OmastarName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db OMASTAR
+	dw OMASTAR
 	db 70 ; hp
 	db STAGE2 ; stage
 	tx OmanyteName ; pre-evo name
@@ -4652,7 +4658,7 @@ ArticunoLv35Card:
 	tx ArticunoName ; name
 	db STAR ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db ARTICUNO_LV35
+	dw ARTICUNO_LV35
 	db 70 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -4703,7 +4709,7 @@ ArticunoLv37Card:
 	tx ArticunoName ; name
 	db STAR ; rarity
 	db PROMOTIONAL | GB ; sets
-	db ARTICUNO_LV37
+	dw ARTICUNO_LV37
 	db 100 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -4754,7 +4760,7 @@ PikachuLv12Card:
 	tx PikachuName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db PIKACHU_LV12
+	dw PIKACHU_LV12
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -4805,7 +4811,7 @@ PikachuLv14Card:
 	tx PikachuName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db PIKACHU_LV14
+	dw PIKACHU_LV14
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -4856,7 +4862,7 @@ PikachuLv16Card:
 	tx PikachuName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db PIKACHU_LV16
+	dw PIKACHU_LV16
 	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -4907,7 +4913,7 @@ PikachuAltLv16Card:
 	tx PikachuName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db PIKACHU_ALT_LV16
+	dw PIKACHU_ALT_LV16
 	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -4958,7 +4964,7 @@ FlyingPikachuCard:
 	tx FlyingPikachuName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db FLYING_PIKACHU
+	dw FLYING_PIKACHU
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -5009,7 +5015,7 @@ SurfingPikachuLv13Card:
 	tx SurfingPikachuName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db SURFING_PIKACHU_LV13
+	dw SURFING_PIKACHU_LV13
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -5060,7 +5066,7 @@ SurfingPikachuAltLv13Card:
 	tx SurfingPikachuName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db SURFING_PIKACHU_ALT_LV13
+	dw SURFING_PIKACHU_ALT_LV13
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -5111,7 +5117,7 @@ RaichuLv40Card:
 	tx RaichuName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db RAICHU_LV40
+	dw RAICHU_LV40
 	db 80 ; hp
 	db STAGE1 ; stage
 	tx PikachuName ; pre-evo name
@@ -5162,7 +5168,7 @@ RaichuLv45Card:
 	tx RaichuName ; name
 	db STAR ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db RAICHU_LV45
+	dw RAICHU_LV45
 	db 90 ; hp
 	db STAGE1 ; stage
 	tx PikachuName ; pre-evo name
@@ -5213,7 +5219,7 @@ ElectrikeLv13Card:
 	tx ElectrikeName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db ELECTRIKE_LV13
+	dw ELECTRIKE_LV13
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -5264,7 +5270,7 @@ ElectrikeLv15Card:
 	tx ElectrikeName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | GB ; sets
-	db ELECTRIKE_LV15
+	dw ELECTRIKE_LV15
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -5315,7 +5321,7 @@ ManectricLv28Card:
 	tx ManectricName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db MANECTRIC_LV28
+	dw MANECTRIC_LV28
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx ElectrikeName ; pre-evo name
@@ -5366,7 +5372,7 @@ ManectricLv35Card:
 	tx ManectricName ; name
 	db STAR ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db MANECTRIC_LV35
+	dw MANECTRIC_LV35
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx ElectrikeName ; pre-evo name
@@ -5417,7 +5423,7 @@ VoltorbCard:
 	tx VoltorbName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | NONE ; sets
-	db VOLTORB
+	dw VOLTORB
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -5468,7 +5474,7 @@ ElectrodeLv35Card:
 	tx ElectrodeName ; name
 	db STAR ; rarity
 	db LABORATORY | GB ; sets
-	db ELECTRODE_LV35
+	dw ELECTRODE_LV35
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx VoltorbName ; pre-evo name
@@ -5519,7 +5525,7 @@ ElectrodeLv42Card:
 	tx ElectrodeName ; name
 	db STAR ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db ELECTRODE_LV42
+	dw ELECTRODE_LV42
 	db 90 ; hp
 	db STAGE1 ; stage
 	tx VoltorbName ; pre-evo name
@@ -5570,7 +5576,7 @@ ElectabuzzLv20Card:
 	tx ElectabuzzName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db ELECTABUZZ_LV20
+	dw ELECTABUZZ_LV20
 	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -5621,7 +5627,7 @@ ElectabuzzLv35Card:
 	tx ElectabuzzName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db ELECTABUZZ_LV35
+	dw ELECTABUZZ_LV35
 	db 70 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -5672,7 +5678,7 @@ JolteonLv24Card:
 	tx JolteonName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | GB ; sets
-	db JOLTEON_LV24
+	dw JOLTEON_LV24
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx EeveeName ; pre-evo name
@@ -5723,7 +5729,7 @@ JolteonLv29Card:
 	tx JolteonName ; name
 	db STAR ; rarity
 	db EVOLUTION | JUNGLE ; sets
-	db JOLTEON_LV29
+	dw JOLTEON_LV29
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx EeveeName ; pre-evo name
@@ -5774,7 +5780,7 @@ ZapdosLv40Card:
 	tx ZapdosName ; name
 	db STAR ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db ZAPDOS_LV40
+	dw ZAPDOS_LV40
 	db 80 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -5825,7 +5831,7 @@ ZapdosLv64Card:
 	tx ZapdosName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db ZAPDOS_LV64
+	dw ZAPDOS_LV64
 	db 90 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -5876,7 +5882,7 @@ ZapdosLv68Card:
 	tx ZapdosName ; name
 	db STAR ; rarity
 	db PROMOTIONAL | GB ; sets
-	db ZAPDOS_LV68
+	dw ZAPDOS_LV68
 	db 100 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -5927,7 +5933,7 @@ PhanpyCard:
 	tx PhanpyName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
-	db PHANPY
+	dw PHANPY
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -5978,7 +5984,7 @@ DonphanCard:
 	tx DonphanName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | FOSSIL ; sets
-	db DONPHAN
+	dw DONPHAN
 	db 80 ; hp
 	db STAGE1 ; stage
 	tx PhanpyName ; pre-evo name
@@ -6029,7 +6035,7 @@ DiglettCard:
 	tx DiglettName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db DIGLETT
+	dw DIGLETT
 	db 30 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -6080,7 +6086,7 @@ DugtrioCard:
 	tx DugtrioName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db DUGTRIO
+	dw DUGTRIO
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx DiglettName ; pre-evo name
@@ -6131,7 +6137,7 @@ MakuhitaCard:
 	tx MakuhitaName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db MAKUHITA
+	dw MAKUHITA
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -6182,7 +6188,7 @@ HariyamaCard:
 	tx HariyamaName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db HARIYAMA
+	dw HARIYAMA
 	db 80 ; hp
 	db STAGE1 ; stage
 	tx MakuhitaName ; pre-evo name
@@ -6233,7 +6239,7 @@ MachopCard:
 	tx MachopName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db MACHOP
+	dw MACHOP
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -6284,7 +6290,7 @@ MachokeCard:
 	tx MachokeName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	db MACHOKE
+	dw MACHOKE
 	db 80 ; hp
 	db STAGE1 ; stage
 	tx MachopName ; pre-evo name
@@ -6335,7 +6341,7 @@ MachampCard:
 	tx MachampName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db MACHAMP
+	dw MACHAMP
 	db 100 ; hp
 	db STAGE2 ; stage
 	tx MachokeName ; pre-evo name
@@ -6386,7 +6392,7 @@ AronCard:
 	tx AronName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | FOSSIL ; sets
-	db ARON
+	dw ARON
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -6437,7 +6443,7 @@ LaironCard:
 	tx LaironName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | FOSSIL ; sets
-	db LAIRON
+	dw LAIRON
 	db 80 ; hp
 	db STAGE1 ; stage
 	tx AronName ; pre-evo name
@@ -6488,7 +6494,7 @@ AggronCard:
 	tx AggronName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | FOSSIL ; sets
-	db AGGRON
+	dw AGGRON
 	db 110 ; hp
 	db STAGE2 ; stage
 	tx LaironName ; pre-evo name
@@ -6539,7 +6545,7 @@ OnixCard:
 	tx OnixName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | NONE ; sets
-	db ONIX
+	dw ONIX
 	db 90 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -6590,7 +6596,7 @@ CuboneCard:
 	tx CuboneName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | JUNGLE ; sets
-	db CUBONE
+	dw CUBONE
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -6641,7 +6647,7 @@ MarowakLv26Card:
 	tx MarowakName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | JUNGLE ; sets
-	db MAROWAK_LV26
+	dw MAROWAK_LV26
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx CuboneName ; pre-evo name
@@ -6692,7 +6698,7 @@ MarowakLv32Card:
 	tx MarowakName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | GB ; sets
-	db MAROWAK_LV32
+	dw MAROWAK_LV32
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx CuboneName ; pre-evo name
@@ -6743,7 +6749,7 @@ HitmonleeCard:
 	tx HitmonleeName ; name
 	db STAR ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db HITMONLEE
+	dw HITMONLEE
 	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -6794,7 +6800,7 @@ HitmonchanCard:
 	tx HitmonchanName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db HITMONCHAN
+	dw HITMONCHAN
 	db 70 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -6845,7 +6851,7 @@ RhyhornCard:
 	tx RhyhornName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db RHYHORN
+	dw RHYHORN
 	db 70 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -6896,7 +6902,7 @@ RhydonCard:
 	tx RhydonName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db RHYDON
+	dw RHYDON
 	db 100 ; hp
 	db STAGE1 ; stage
 	tx RhyhornName ; pre-evo name
@@ -6947,7 +6953,7 @@ KabutoCard:
 	tx KabutoName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db KABUTO
+	dw KABUTO
 	db 30 ; hp
 	db STAGE1 ; stage
 	tx MysteriousFossilName ; pre-evo name
@@ -6998,7 +7004,7 @@ KabutopsCard:
 	tx KabutopsName ; name
 	db STAR ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db KABUTOPS
+	dw KABUTOPS
 	db 60 ; hp
 	db STAGE2 ; stage
 	tx KabutoName ; pre-evo name
@@ -7049,7 +7055,7 @@ AerodactylCard:
 	tx AerodactylName ; name
 	db STAR ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db AERODACTYL
+	dw AERODACTYL
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx MysteriousFossilName ; pre-evo name
@@ -7100,7 +7106,7 @@ RaltsCard:
 	tx RaltsName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db RALTS
+	dw RALTS
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -7151,7 +7157,7 @@ KirliaCard:
 	tx KirliaName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db KIRLIA
+	dw KIRLIA
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx RaltsName ; pre-evo name
@@ -7202,7 +7208,7 @@ GardevoirCard:
 	tx GardevoirName ; name
 	db STAR ; rarity
 	db MYSTERY | NONE ; sets
-	db GARDEVOIR
+	dw GARDEVOIR
 	db 100 ; hp
 	db STAGE2 ; stage
 	tx KirliaName ; pre-evo name
@@ -7253,7 +7259,7 @@ DuskullLv9Card:
 	tx DuskullName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db DUSKULL_LV9
+	dw DUSKULL_LV9
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -7304,7 +7310,7 @@ DuskullLv18Card:
 	tx DuskullName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db DUSKULL_LV18
+	dw DUSKULL_LV18
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -7355,7 +7361,7 @@ DusclopsCard:
 	tx DusclopsName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db DUSCLOPS
+	dw DUSCLOPS
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx DuskullName ; pre-evo name
@@ -7406,7 +7412,7 @@ GastlyLv8Card:
 	tx GastlyName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
-	db GASTLY_LV8
+	dw GASTLY_LV8
 	db 30 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -7457,7 +7463,7 @@ GastlyLv17Card:
 	tx GastlyName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db GASTLY_LV17
+	dw GASTLY_LV17
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -7508,7 +7514,7 @@ HaunterLv17Card:
 	tx HaunterName ; name
 	db STAR ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db HAUNTER_LV17
+	dw HAUNTER_LV17
 	db 50 ; hp
 	db STAGE1 ; stage
 	tx GastlyName ; pre-evo name
@@ -7559,7 +7565,7 @@ HaunterLv22Card:
 	tx HaunterName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	db HAUNTER_LV22
+	dw HAUNTER_LV22
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx GastlyName ; pre-evo name
@@ -7610,7 +7616,7 @@ GengarCard:
 	tx GengarName ; name
 	db STAR ; rarity
 	db EVOLUTION | FOSSIL ; sets
-	db GENGAR
+	dw GENGAR
 	db 80 ; hp
 	db STAGE2 ; stage
 	tx HaunterName ; pre-evo name
@@ -7661,7 +7667,7 @@ DrowzeeCard:
 	tx DrowzeeName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | NONE ; sets
-	db DROWZEE
+	dw DROWZEE
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -7712,7 +7718,7 @@ HypnoCard:
 	tx HypnoName ; name
 	db STAR ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db HYPNO
+	dw HYPNO
 	db 90 ; hp
 	db STAGE1 ; stage
 	tx DrowzeeName ; pre-evo name
@@ -7763,7 +7769,7 @@ MrMimeCard:
 	tx MrMimeName ; name
 	db STAR ; rarity
 	db LABORATORY | JUNGLE ; sets
-	db MR_MIME
+	dw MR_MIME
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -7814,7 +7820,7 @@ JynxCard:
 	tx JynxName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	db JYNX
+	dw JYNX
 	db 70 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -7865,7 +7871,7 @@ MewtwoLv53Card:
 	tx MewtwoName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	db MEWTWO_LV53
+	dw MEWTWO_LV53
 	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -7916,7 +7922,7 @@ MewtwoLv60Card:
 	tx MewtwoName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db MEWTWO_LV60
+	dw MEWTWO_LV60
 	db 70 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -7967,7 +7973,7 @@ MewtwoAltLV60Card:
 	tx MewtwoName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db MEWTWO_ALT_LV60
+	dw MEWTWO_ALT_LV60
 	db 70 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8018,7 +8024,7 @@ MewLv8Card:
 	tx MewName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db MEW_LV8
+	dw MEW_LV8
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8069,7 +8075,7 @@ MewLv15Card:
 	tx MewName ; name
 	db STAR ; rarity
 	db PROMOTIONAL | GB ; sets
-	db MEW_LV15
+	dw MEW_LV15
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8120,7 +8126,7 @@ MewLv23Card:
 	tx MewName ; name
 	db STAR ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db MEW_LV23
+	dw MEW_LV23
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8171,7 +8177,7 @@ SlakothCard:
 	tx SlakothName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
-	db SLAKOTH
+	dw SLAKOTH
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8222,7 +8228,7 @@ VigorothCard:
 	tx VigorothName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db VIGOROTH
+	dw VIGOROTH
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx SlakothName ; pre-evo name
@@ -8273,7 +8279,7 @@ NosepassCard:
 	tx NosepassName ; name
 	db STAR ; rarity
 	db LABORATORY | GB ; sets
-	db NOSEPASS
+	dw NOSEPASS
 	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8324,7 +8330,7 @@ SlakingCard:
 	tx SlakingName ; name
 	db STAR ; rarity
 	db EVOLUTION | JUNGLE ; sets
-	db SLAKING
+	dw SLAKING
 	db 120 ; hp
 	db STAGE2 ; stage
 	tx VigorothName ; pre-evo name
@@ -8375,7 +8381,7 @@ RattataCard:
 	tx RattataName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db RATTATA
+	dw RATTATA
 	db 30 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8426,7 +8432,7 @@ RaticateCard:
 	tx RaticateName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db RATICATE
+	dw RATICATE
 	db 60 ; hp
 	db STAGE1 ; stage
 	tx RattataName ; pre-evo name
@@ -8477,7 +8483,7 @@ PoochyenaCard:
 	tx PoochyenaName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | JUNGLE ; sets
-	db POOCHYENA
+	dw POOCHYENA
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8528,7 +8534,7 @@ MightyenaCard:
 	tx MightyenaName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | JUNGLE ; sets
-	db MIGHTYENA
+	dw MIGHTYENA
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx PoochyenaName ; pre-evo name
@@ -8579,7 +8585,7 @@ ZigzagoonCard:
 	tx ZigzagoonName ; name
 	db STAR ; rarity
 	db MYSTERY | NONE ; sets
-	db ZIGZAGOON
+	dw ZIGZAGOON
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8630,7 +8636,7 @@ LinooneCard:
 	tx LinooneName ; name
 	db STAR ; rarity
 	db LABORATORY | JUNGLE ; sets
-	db LINOONE
+	dw LINOONE
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx ZigzagoonName ; pre-evo name
@@ -8681,7 +8687,7 @@ JigglypuffLv12Card:
 	tx JigglypuffName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db JIGGLYPUFF_LV12
+	dw JIGGLYPUFF_LV12
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8732,7 +8738,7 @@ JigglypuffLv13Card:
 	tx JigglypuffName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | GB ; sets
-	db JIGGLYPUFF_LV13
+	dw JIGGLYPUFF_LV13
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8783,7 +8789,7 @@ JigglypuffLv14Card:
 	tx JigglypuffName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | JUNGLE ; sets
-	db JIGGLYPUFF_LV14
+	dw JIGGLYPUFF_LV14
 	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8834,7 +8840,7 @@ WigglytuffCard:
 	tx WigglytuffName ; name
 	db STAR ; rarity
 	db COLOSSEUM | JUNGLE ; sets
-	db WIGGLYTUFF
+	dw WIGGLYTUFF
 	db 80 ; hp
 	db STAGE1 ; stage
 	tx JigglypuffName ; pre-evo name
@@ -8885,7 +8891,7 @@ SkittyLv14Card:
 	tx SkittyName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | GB ; sets
-	db SKITTY_LV14
+	dw SKITTY_LV14
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8936,7 +8942,7 @@ SkittyLv15Card:
 	tx SkittyName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db SKITTY_LV15
+	dw SKITTY_LV15
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -8987,7 +8993,7 @@ DelcattyCard:
 	tx DelcattyName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db DELCATTY
+	dw DELCATTY
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx SkittyName ; pre-evo name
@@ -9038,7 +9044,7 @@ FarfetchdCard:
 	tx FarfetchdName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | NONE ; sets
-	db FARFETCHD
+	dw FARFETCHD
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -9089,7 +9095,7 @@ TaillowCard:
 	tx TaillowName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | NONE ; sets
-	db TAILLOW
+	dw TAILLOW
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -9140,7 +9146,7 @@ SwellowCard:
 	tx SwellowName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | JUNGLE ; sets
-	db SWELLOW
+	dw SWELLOW
 	db 70 ; hp
 	db STAGE1 ; stage
 	tx TaillowName ; pre-evo name
@@ -9191,7 +9197,7 @@ LickitungCard:
 	tx LickitungName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db LICKITUNG
+	dw LICKITUNG
 	db 90 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -9242,7 +9248,7 @@ ChanseyCard:
 	tx ChanseyName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db CHANSEY
+	dw CHANSEY
 	db 120 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -9293,7 +9299,7 @@ KangaskhanCard:
 	tx KangaskhanName ; name
 	db STAR ; rarity
 	db COLOSSEUM | JUNGLE ; sets
-	db KANGASKHAN
+	dw KANGASKHAN
 	db 90 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -9344,7 +9350,7 @@ ZangooseCard:
 	tx ZangooseName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | JUNGLE ; sets
-	db ZANGOOSE
+	dw ZANGOOSE
 	db 70 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -9395,7 +9401,7 @@ DittoCard:
 	tx DittoName ; name
 	db STAR ; rarity
 	db LABORATORY | GB ; sets
-	db DITTO
+	dw DITTO
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -9446,7 +9452,7 @@ EeveeCard:
 	tx EeveeName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | JUNGLE ; sets
-	db EEVEE
+	dw EEVEE
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -9497,7 +9503,7 @@ PorygonCard:
 	tx PorygonName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | NONE ; sets
-	db PORYGON
+	dw PORYGON
 	db 30 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -9548,7 +9554,7 @@ SnorlaxCard:
 	tx SnorlaxName ; name
 	db STAR ; rarity
 	db COLOSSEUM | JUNGLE ; sets
-	db SNORLAX
+	dw SNORLAX
 	db 90 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -9599,7 +9605,7 @@ DratiniCard:
 	tx DratiniName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | NONE ; sets
-	db DRATINI
+	dw DRATINI
 	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -9650,7 +9656,7 @@ DragonairCard:
 	tx DragonairName ; name
 	db STAR ; rarity
 	db MYSTERY | NONE ; sets
-	db DRAGONAIR
+	dw DRAGONAIR
 	db 80 ; hp
 	db STAGE1 ; stage
 	tx DratiniName ; pre-evo name
@@ -9701,7 +9707,7 @@ DragoniteLv41Card:
 	tx DragoniteName ; name
 	db STAR ; rarity
 	db PROMOTIONAL | GB ; sets
-	db DRAGONITE_LV41
+	dw DRAGONITE_LV41
 	db 100 ; hp
 	db STAGE2 ; stage
 	tx DragonairName ; pre-evo name
@@ -9752,7 +9758,7 @@ DragoniteLv45Card:
 	tx DragoniteName ; name
 	db STAR ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db DRAGONITE_LV45
+	dw DRAGONITE_LV45
 	db 100 ; hp
 	db STAGE2 ; stage
 	tx DragonairName ; pre-evo name
@@ -9803,7 +9809,7 @@ GrassEnergyCard:
 	tx GrassEnergyName ; name
 	db CIRCLE ; rarity
 	db ENERGY | NONE ; sets
-	db GRASS_ENERGY
+	dw GRASS_ENERGY
 	dw GrassEnergyEffectCommands ; effect commands
 	tx GrassEnergyDescription ; description
 	dw NONE ; description (cont)
@@ -9814,7 +9820,7 @@ FireEnergyCard:
 	tx FireEnergyName ; name
 	db CIRCLE ; rarity
 	db ENERGY | NONE ; sets
-	db FIRE_ENERGY
+	dw FIRE_ENERGY
 	dw FireEnergyEffectCommands ; effect commands
 	tx FireEnergyDescription ; description
 	dw NONE ; description (cont)
@@ -9825,7 +9831,7 @@ WaterEnergyCard:
 	tx WaterEnergyName ; name
 	db CIRCLE ; rarity
 	db ENERGY | NONE ; sets
-	db WATER_ENERGY
+	dw WATER_ENERGY
 	dw WaterEnergyEffectCommands ; effect commands
 	tx WaterEnergyDescription ; description
 	dw NONE ; description (cont)
@@ -9836,7 +9842,7 @@ LightningEnergyCard:
 	tx LightningEnergyName ; name
 	db CIRCLE ; rarity
 	db ENERGY | NONE ; sets
-	db LIGHTNING_ENERGY
+	dw LIGHTNING_ENERGY
 	dw LightningEnergyEffectCommands ; effect commands
 	tx LightningEnergyDescription ; description
 	dw NONE ; description (cont)
@@ -9847,7 +9853,7 @@ FightingEnergyCard:
 	tx FightingEnergyName ; name
 	db CIRCLE ; rarity
 	db ENERGY | NONE ; sets
-	db FIGHTING_ENERGY
+	dw FIGHTING_ENERGY
 	dw FightingEnergyEffectCommands ; effect commands
 	tx FightingEnergyDescription ; description
 	dw NONE ; description (cont)
@@ -9858,7 +9864,7 @@ PsychicEnergyCard:
 	tx PsychicEnergyName ; name
 	db CIRCLE ; rarity
 	db ENERGY | NONE ; sets
-	db PSYCHIC_ENERGY
+	dw PSYCHIC_ENERGY
 	dw PsychicEnergyEffectCommands ; effect commands
 	tx PsychicEnergyDescription ; description
 	dw NONE ; description (cont)
@@ -9869,7 +9875,7 @@ DoubleColorlessEnergyCard:
 	tx DoubleColorlessEnergyName ; name
 	db DIAMOND ; rarity
 	db ENERGY | NONE ; sets
-	db DOUBLE_COLORLESS_ENERGY
+	dw DOUBLE_COLORLESS_ENERGY
 	dw DoubleColorlessEnergyEffectCommands ; effect commands
 	tx DoubleColorlessEnergyDescription ; description
 	dw NONE ; description (cont)
@@ -9880,7 +9886,7 @@ ProfessorOakCard:
 	tx ProfessorOakName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db PROFESSOR_OAK
+	dw PROFESSOR_OAK
 	dw ProfessorOakEffectCommands ; effect commands
 	tx ProfessorOakDescription ; description
 	dw NONE ; description (cont)
@@ -9891,7 +9897,7 @@ ImposterProfessorOakCard:
 	tx ImposterProfessorOakName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	db IMPOSTER_PROFESSOR_OAK
+	dw IMPOSTER_PROFESSOR_OAK
 	dw ImposterProfessorOakEffectCommands ; effect commands
 	tx ImposterProfessorOakDescription ; description
 	dw NONE ; description (cont)
@@ -9902,7 +9908,7 @@ BillCard:
 	tx BillName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db BILL
+	dw BILL
 	dw BillEffectCommands ; effect commands
 	tx BillDescription ; description
 	dw NONE ; description (cont)
@@ -9913,7 +9919,7 @@ MrFujiCard:
 	tx MrFujiName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db MR_FUJI
+	dw MR_FUJI
 	dw MrFujiEffectCommands ; effect commands
 	tx MrFujiDescription ; description
 	dw NONE ; description (cont)
@@ -9924,7 +9930,7 @@ LassCard:
 	tx LassName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	db LASS
+	dw LASS
 	dw LassEffectCommands ; effect commands
 	tx LassDescription ; description
 	dw NONE ; description (cont)
@@ -9935,7 +9941,7 @@ ImakuniCard:
 	tx ImakuniName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db IMAKUNI_CARD
+	dw IMAKUNI_CARD
 	dw ImakuniEffectCommands ; effect commands
 	tx ImakuniDescription ; description
 	dw NONE ; description (cont)
@@ -9946,7 +9952,7 @@ PokemonTraderCard:
 	tx PokemonTraderName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db POKEMON_TRADER
+	dw POKEMON_TRADER
 	dw PokemonTraderEffectCommands ; effect commands
 	tx PokemonTraderDescription ; description
 	dw NONE ; description (cont)
@@ -9957,7 +9963,7 @@ PokemonBreederCard:
 	tx PokemonBreederName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db POKEMON_BREEDER
+	dw POKEMON_BREEDER
 	dw PokemonBreederEffectCommands ; effect commands
 	tx PokemonBreederDescription ; description
 	dw NONE ; description (cont)
@@ -9968,7 +9974,7 @@ ClefairyDollCard:
 	tx ClefairyDollName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db CLEFAIRY_DOLL
+	dw CLEFAIRY_DOLL
 	dw ClefairyDollEffectCommands ; effect commands
 	tx ClefairyDollDescription ; description
 	tx ClefairyDollDescriptionCont ; description (cont)
@@ -9979,7 +9985,7 @@ MysteriousFossilCard:
 	tx MysteriousFossilName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | FOSSIL ; sets
-	db MYSTERIOUS_FOSSIL
+	dw MYSTERIOUS_FOSSIL
 	dw MysteriousFossilEffectCommands ; effect commands
 	tx MysteriousFossilDescription ; description
 	tx MysteriousFossilDescriptionCont ; description (cont)
@@ -9990,7 +9996,7 @@ EnergyRetrievalCard:
 	tx EnergyRetrievalName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	db ENERGY_RETRIEVAL
+	dw ENERGY_RETRIEVAL
 	dw EnergyRetrievalEffectCommands ; effect commands
 	tx EnergyRetrievalDescription ; description
 	dw NONE ; description (cont)
@@ -10001,7 +10007,7 @@ SuperEnergyRetrievalCard:
 	tx SuperEnergyRetrievalName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	db SUPER_ENERGY_RETRIEVAL
+	dw SUPER_ENERGY_RETRIEVAL
 	dw SuperEnergyRetrievalEffectCommands ; effect commands
 	tx SuperEnergyRetrievalDescription ; description
 	dw NONE ; description (cont)
@@ -10012,7 +10018,7 @@ EnergySearchCard:
 	tx EnergySearchName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | FOSSIL ; sets
-	db ENERGY_SEARCH
+	dw ENERGY_SEARCH
 	dw EnergySearchEffectCommands ; effect commands
 	tx EnergySearchDescription ; description
 	dw NONE ; description (cont)
@@ -10023,7 +10029,7 @@ EnergyRemovalCard:
 	tx EnergyRemovalName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | NONE ; sets
-	db ENERGY_REMOVAL
+	dw ENERGY_REMOVAL
 	dw EnergyRemovalEffectCommands ; effect commands
 	tx EnergyRemovalDescription ; description
 	dw NONE ; description (cont)
@@ -10034,7 +10040,7 @@ SuperEnergyRemovalCard:
 	tx SuperEnergyRemovalName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	db SUPER_ENERGY_REMOVAL
+	dw SUPER_ENERGY_REMOVAL
 	dw SuperEnergyRemovalEffectCommands ; effect commands
 	tx SuperEnergyRemovalDescription ; description
 	dw NONE ; description (cont)
@@ -10045,7 +10051,7 @@ SwitchCard:
 	tx SwitchName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db SWITCH
+	dw SWITCH
 	dw SwitchEffectCommands ; effect commands
 	tx SwitchDescription ; description
 	dw NONE ; description (cont)
@@ -10056,7 +10062,7 @@ PokemonCenterCard:
 	tx PokemonCenterName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | NONE ; sets
-	db POKEMON_CENTER
+	dw POKEMON_CENTER
 	dw PokemonCenterEffectCommands ; effect commands
 	tx PokemonCenterDescription ; description
 	dw NONE ; description (cont)
@@ -10067,7 +10073,7 @@ PokeBallCard:
 	tx PokeBallName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | JUNGLE ; sets
-	db POKE_BALL
+	dw POKE_BALL
 	dw PokeBallEffectCommands ; effect commands
 	tx PokeBallDescription ; description
 	dw NONE ; description (cont)
@@ -10078,7 +10084,7 @@ ScoopUpCard:
 	tx ScoopUpName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db SCOOP_UP
+	dw SCOOP_UP
 	dw ScoopUpEffectCommands ; effect commands
 	tx ScoopUpDescription ; description
 	dw NONE ; description (cont)
@@ -10089,7 +10095,7 @@ ComputerSearchCard:
 	tx ComputerSearchName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db COMPUTER_SEARCH
+	dw COMPUTER_SEARCH
 	dw ComputerSearchEffectCommands ; effect commands
 	tx ComputerSearchDescription ; description
 	dw NONE ; description (cont)
@@ -10100,7 +10106,7 @@ PokedexCard:
 	tx PokedexName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | NONE ; sets
-	db POKEDEX
+	dw POKEDEX
 	dw PokedexEffectCommands ; effect commands
 	tx PokedexDescription ; description
 	dw NONE ; description (cont)
@@ -10111,7 +10117,7 @@ PlusPowerCard:
 	tx PlusPowerName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db PLUSPOWER
+	dw PLUSPOWER
 	dw PlusPowerEffectCommands ; effect commands
 	tx PlusPowerDescription ; description
 	dw NONE ; description (cont)
@@ -10122,7 +10128,7 @@ DefenderCard:
 	tx DefenderName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db DEFENDER
+	dw DEFENDER
 	dw DefenderEffectCommands ; effect commands
 	tx DefenderDescription ; description
 	dw NONE ; description (cont)
@@ -10133,7 +10139,7 @@ ItemFinderCard:
 	tx ItemFinderName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db ITEM_FINDER
+	dw ITEM_FINDER
 	dw ItemFinderEffectCommands ; effect commands
 	tx ItemFinderDescription ; description
 	dw NONE ; description (cont)
@@ -10144,7 +10150,7 @@ GustOfWindCard:
 	tx GustOfWindName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
-	db GUST_OF_WIND
+	dw GUST_OF_WIND
 	dw GustOfWindEffectCommands ; effect commands
 	tx GustOfWindDescription ; description
 	dw NONE ; description (cont)
@@ -10155,7 +10161,7 @@ DevolutionSprayCard:
 	tx DevolutionSprayName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	db DEVOLUTION_SPRAY
+	dw DEVOLUTION_SPRAY
 	dw DevolutionSprayEffectCommands ; effect commands
 	tx DevolutionSprayDescription ; description
 	tx DevolutionSprayDescriptionCont ; description (cont)
@@ -10166,7 +10172,7 @@ PotionCard:
 	tx PotionName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	db POTION
+	dw POTION
 	dw PotionEffectCommands ; effect commands
 	tx PotionDescription ; description
 	dw NONE ; description (cont)
@@ -10177,7 +10183,7 @@ SuperPotionCard:
 	tx SuperPotionName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	db SUPER_POTION
+	dw SUPER_POTION
 	dw SuperPotionEffectCommands ; effect commands
 	tx SuperPotionDescription ; description
 	dw NONE ; description (cont)
@@ -10188,7 +10194,7 @@ FullHealCard:
 	tx FullHealName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db FULL_HEAL
+	dw FULL_HEAL
 	dw FullHealEffectCommands ; effect commands
 	tx FullHealDescription ; description
 	dw NONE ; description (cont)
@@ -10199,7 +10205,7 @@ ReviveCard:
 	tx ReviveName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	db REVIVE
+	dw REVIVE
 	dw ReviveEffectCommands ; effect commands
 	tx ReviveDescription ; description
 	dw NONE ; description (cont)
@@ -10210,7 +10216,7 @@ MaintenanceCard:
 	tx MaintenanceName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | NONE ; sets
-	db MAINTENANCE
+	dw MAINTENANCE
 	dw MaintenanceEffectCommands ; effect commands
 	tx MaintenanceDescription ; description
 	dw NONE ; description (cont)
@@ -10221,7 +10227,7 @@ PokemonFluteCard:
 	tx PokemonFluteName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	db POKEMON_FLUTE
+	dw POKEMON_FLUTE
 	dw PokemonFluteEffectCommands ; effect commands
 	tx PokemonFluteDescription ; description
 	dw NONE ; description (cont)
@@ -10232,7 +10238,7 @@ GamblerCard:
 	tx GamblerName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db GAMBLER
+	dw GAMBLER
 	dw GamblerEffectCommands ; effect commands
 	tx GamblerDescription ; description
 	dw NONE ; description (cont)
@@ -10243,7 +10249,7 @@ RecycleCard:
 	tx RecycleName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | FOSSIL ; sets
-	db RECYCLE
+	dw RECYCLE
 	dw RecycleEffectCommands ; effect commands
 	tx RecycleDescription ; description
 	dw NONE ; description (cont)
@@ -10257,7 +10263,7 @@ ScytherLv17Card:
 	tx ScytherName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	db SCYTHER_LV17
+	dw SCYTHER_LV17
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10309,7 +10315,7 @@ GrowlitheLv12Card:
 	tx GrowlitheName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | NONE ; sets
-	db GROWLITHE_LV12
+	dw GROWLITHE_LV12
 	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10361,7 +10367,7 @@ LaprasLv27Card:
 	tx LaprasName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	db LAPRAS_LV27
+	dw LAPRAS_LV27
 	db 80 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10413,7 +10419,7 @@ VoltorbLv16Card:
 	tx VoltorbName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | NONE ; sets
-	db VOLTORB_LV16
+	dw VOLTORB_LV16
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10465,7 +10471,7 @@ OnixLv25Card:
 	tx OnixName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	db ONIX_LV25
+	dw ONIX_LV25
 	db 90 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10517,7 +10523,7 @@ DrowzeeLv18Card:
 	tx DrowzeeName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
-	db DROWZEE_LV18
+	dw DROWZEE_LV18
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10569,7 +10575,7 @@ EeveeLv15Card:
 	tx EeveeName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | NONE ; sets
-	db EEVEE_LV15
+	dw EEVEE_LV15
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10621,7 +10627,7 @@ SnorlaxLv35Card:
 	tx SnorlaxName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	db SNORLAX_LV35
+	dw SNORLAX_LV35
 	db 100 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10672,7 +10678,7 @@ FieldMedicCard:
 	tx FieldMedicName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	db FIELD_MEDIC
+	dw FIELD_MEDIC
 	dw FieldMedicEffectCommands ; effect commands
 	tx FieldMedicDescription ; description
 	dw NONE ; description (cont)
@@ -10683,7 +10689,7 @@ CarePackageCard:
 	tx CarePackageName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | NONE ; sets
-	db CARE_PACKAGE
+	dw CARE_PACKAGE
 	dw CarePackageEffectCommands ; effect commands
 	tx CarePackageDescription ; description
 	dw NONE ; description (cont)
@@ -10694,7 +10700,7 @@ LuckyCoinsCard:
 	tx LuckyCoinsName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | NONE ; sets
-	db LUCKY_COINS
+	dw LUCKY_COINS
 	dw LuckyCoinsEffectCommands ; effect commands
 	tx LuckyCoinsDescription ; description
 	dw NONE ; description (cont)
@@ -10705,7 +10711,7 @@ FreshStartCard:
 	tx FreshStartName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | NONE ; sets
-	db FRESH_START
+	dw FRESH_START
 	dw FreshStartEffectCommands ; effect commands
 	tx FreshStartDescription ; description
 	dw NONE ; description (cont)
@@ -10716,7 +10722,7 @@ MetalEnergyCard:
 	tx MetalEnergyName ; name
 	db CIRCLE ; rarity
 	db ENERGY | NONE ; sets
-	db METAL_ENERGY
+	dw METAL_ENERGY
 	dw MetalEnergyEffectCommands ; effect commands
 	tx MetalEnergyDescription ; description
 	dw NONE ; description (cont)
@@ -10727,7 +10733,7 @@ DarknessEnergyCard:
 	tx DarknessEnergyName ; name
 	db CIRCLE ; rarity
 	db ENERGY | NONE ; sets
-	db DARKNESS_ENERGY
+	dw DARKNESS_ENERGY
 	dw DarknessEnergyEffectCommands ; effect commands
 	tx DarknessEnergyDescription ; description
 	dw NONE ; description (cont)
@@ -10738,7 +10744,7 @@ ChanseyExCard:
 	tx ChanseyExName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db CHANSEY_EX
+	dw CHANSEY_EX
 	db 120 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10789,7 +10795,7 @@ ElectabuzzExCard:
 	tx ElectabuzzExName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db ELECTABUZZ_EX
+	dw ELECTABUZZ_EX
 	db 90 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10840,7 +10846,7 @@ HitmonchanExCard:
 	tx HitmonchanExName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db HITMONCHAN_EX
+	dw HITMONCHAN_EX
 	db 90 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10891,7 +10897,7 @@ LaprasExCard:
 	tx LaprasExName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db LAPRAS_EX
+	dw LAPRAS_EX
 	db 110 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10942,7 +10948,7 @@ MewtwoExCard:
 	tx MewtwoExName ; name
 	db STAR ; rarity
 	db MYSTERY | NONE ; sets
-	db MEWTWO_EX
+	dw MEWTWO_EX
 	db 100 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -10993,7 +10999,7 @@ ScytherExCard:
 	tx ScytherExName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db SCYTHER_EX
+	dw SCYTHER_EX
 	db 80 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -11044,7 +11050,7 @@ SneaselExCard:
 	tx SneaselExName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	db SNEASEL_EX
+	dw SNEASEL_EX
 	db 80 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
@@ -11095,7 +11101,7 @@ AggronExCard:
 	tx AggronExName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
-	db AGGRON_EX
+	dw AGGRON_EX
 	db 150 ; hp
 	db STAGE2 ; stage
 	tx LaironName ; pre-evo name
@@ -11146,7 +11152,7 @@ GardevoirExCard:
 	tx GardevoirExName ; name
 	db STAR ; rarity
 	db MYSTERY | NONE ; sets
-	db GARDEVOIR_EX
+	dw GARDEVOIR_EX
 	db 150 ; hp
 	db STAGE2 ; stage
 	tx KirliaName ; pre-evo name
@@ -11197,7 +11203,7 @@ RaichuExCard:
 	tx RaichuExName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	db RAICHU_EX
+	dw RAICHU_EX
 	db 100 ; hp
 	db STAGE1 ; stage
 	tx PikachuName ; pre-evo name
@@ -11248,7 +11254,7 @@ MagmarExCard:
 	tx MagmarExName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	db MAGMAR_EX
+	dw MAGMAR_EX
 	db 90 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name

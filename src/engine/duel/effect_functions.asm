@@ -52,20 +52,20 @@ QueueStatusCondition:
 	ld hl, wWhoseTurn
 	cp [hl]
 	jr nz, .can_induce_status
-	ld a, [wTempNonTurnDuelistCardID]
-	cp CLEFAIRY_DOLL
+	ld_de_var_hl wTempNonTurnDuelistCardID
+	cp16_small CLEFAIRY_DOLL
 	jr z, .cant_induce_status
-	cp MYSTERIOUS_FOSSIL
+	cp16_small MYSTERIOUS_FOSSIL
 	jr z, .cant_induce_status
 	; Zangoose's Poison Resistance prevents it from being Poisoned...
-	cp ZANGOOSE
+	cp16_small ZANGOOSE
 	jr nz, .not_zangoose
 	bit POISONED_F, c
 	jr z, .can_induce_status
 	jr .check_power
 .not_zangoose
 	; Snorlax's Thick Skinned prevents it from being statused...
-	cp SNORLAX
+	cp16_small SNORLAX
 	jr nz, .can_induce_status
 .check_power
 	call SwapTurn
@@ -692,24 +692,25 @@ CheckIfDeckIsEmpty:
 ; if none were found, asks the Player whether to look
 ; in the Deck anyway, and returns carry if No is selected.
 ; uses SEARCHEFFECT_* as input which determines what to search for:
-;	SEARCHEFFECT_CARD_ID = search for card ID in e
+;	SEARCHEFFECT_CARD_ID = search for card ID in de
 ;	SEARCHEFFECT_NIDORAN = search for either NidoranM or NidoranF
 ;	SEARCHEFFECT_BASIC_FIGHTING = search for any Basic Fighting Pokemon
 ;	SEARCHEFFECT_BASIC_ENERGY = search for any Basic Energy
 ;	SEARCHEFFECT_POKEMON = search for any Pokemon card
 ; input:
-;	d = SEARCHEFFECT_* constant
-;	e = (optional) card ID to search for in deck
+;	a = SEARCHEFFECT_* constant
+;	de = (optional) card ID to search for in deck
 ;	hl = text to print if Deck has card(s)
 ; output:
 ;	carry set if refused to look at deck
 LookForCardsInDeck:
 	push hl
 	push bc
+	ld b, a
 	ld a, [wDuelTempList]
 	cp $ff
 	jr z, .none_in_deck
-	ld a, d
+	ld a, b
 	ld hl, .search_table
 	call JumpToFunctionInTable
 	jr c, .none_in_deck
@@ -741,18 +742,15 @@ LookForCardsInDeck:
 	ret
 
 ; returns carry if no card with
-; same card ID as e is found in Deck
+; same card ID as de is found in Deck
 .SearchDeckForCardID
 	ld hl, wDuelTempList
 .loop_deck_e
 	ld a, [hli]
 	cp $ff
 	jr z, .set_carry
-	push de
-	call GetCardIDFromDeckIndex
-	ld a, e
-	pop de
-	cp e
+	call GetCardIDFromDeckIndex_bc
+	call CompareDEtoBC
 	jr nz, .loop_deck_e
 	or a
 	ret
@@ -765,10 +763,9 @@ LookForCardsInDeck:
 	cp $ff
 	jr z, .set_carry
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp NIDORANF
+	cp16_small NIDORANF
 	jr z, .found_nidoran
-	cp NIDORANM
+	cp16_small NIDORANM
 	jr nz, .loop_deck_nidoran
 .found_nidoran
 	or a
@@ -1023,7 +1020,10 @@ DuelistSelectForcedSwitch:
 	ld e, a
 	ld a, [wPlayerAttackingCardIndex]
 	ld d, a
-	ld a, [wPlayerAttackingCardID]
+	ld hl, wPlayerAttackingCardID
+	ld c, [hl]
+	inc hl
+	ld b, [hl]
 	call CopyAttackDataAndDamage_FromCardID
 	call UpdateArenaCardIDsAndClearTwoTurnDuelVars
 	ret
@@ -1603,8 +1603,8 @@ VenonatLeechLifeEffect:
 
 ; During your next turn, double damage
 SwordsDanceEffect:
-	ld a, [wTempTurnDuelistCardID]
-	cp SCYTHER
+	ld_de_var_hl wTempTurnDuelistCardID
+	cp16_small SCYTHER
 	ret nz
 	ld a, SUBSTATUS1_NEXT_TURN_DOUBLE_DAMAGE
 	call ApplySubstatus1ToAttackingCard
@@ -1664,7 +1664,8 @@ Sprout_PlayerSelectEffect:
 	call CreateDeckCardList
 	ldtx hl, ChooseAnOddishFromDeckText
 	ldtx bc, OddishText
-	lb de, SEARCHEFFECT_CARD_ID, ODDISH
+	ld a, SEARCHEFFECT_CARD_ID
+	ld de, ODDISH
 	call LookForCardsInDeck
 	ret c
 
@@ -1678,8 +1679,7 @@ Sprout_PlayerSelectEffect:
 	bank1call DisplayCardList
 	jr c, .pressed_b
 	call GetCardIDFromDeckIndex
-	ld bc, ODDISH
-	call CompareDEtoBC
+	cp16_small ODDISH
 	jr nz, .play_sfx
 
 ; Oddish was selected
@@ -1704,8 +1704,7 @@ Sprout_PlayerSelectEffect:
 	jr nz, .next
 	ld a, l
 	call GetCardIDFromDeckIndex
-	ld bc, ODDISH
-	call CompareDEtoBC
+	cp16_small ODDISH
 	jr z, .play_sfx ; found Oddish, go back to top loop
 .next
 	inc l
@@ -1728,8 +1727,7 @@ Sprout_AISelectEffect:
 	cp $ff
 	ret z ; no Oddish
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp ODDISH
+	cp16_small ODDISH
 	jr nz, .loop_deck
 	ret ; Oddish found
 
@@ -1879,11 +1877,7 @@ BoyfriendsEffect:
 	jr z, .done
 	; is this card Nidoking?
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp NIDOKING
-	jr nz, .next
-	ld a, d
-	cp $00 ; why check d? Card IDs are only 1 byte long
+	cp16_small NIDOKING
 	jr nz, .next
 	inc c
 .next
@@ -1929,7 +1923,7 @@ NidoranFCallForFamily_PlayerSelectEffect:
 	call CreateDeckCardList
 	ldtx hl, ChooseNidoranFromDeckText
 	ldtx bc, NidoranMNidoranFText
-	lb de, SEARCHEFFECT_NIDORAN, $00
+	ld a, SEARCHEFFECT_NIDORAN
 	call LookForCardsInDeck
 	ret c
 
@@ -1943,11 +1937,9 @@ NidoranFCallForFamily_PlayerSelectEffect:
 	bank1call DisplayCardList
 	jr c, .pressed_b
 	call GetCardIDFromDeckIndex
-	ld bc, NIDORANF
-	call CompareDEtoBC
+	cp16_small NIDORANF
 	jr z, .selected_nidoran
-	ld bc, NIDORANM
-	call CompareDEtoBC
+	cp16_small NIDORANM
 	jr nz, .loop ; .play_sfx would be more appropriate here
 
 .selected_nidoran
@@ -1972,8 +1964,7 @@ NidoranFCallForFamily_PlayerSelectEffect:
 	jr nz, .next
 	ld a, l
 	call GetCardIDFromDeckIndex
-	ld bc, NIDORANF
-	call CompareDEtoBC
+	cp16_small NIDORANF
 	jr z, .play_sfx ; found, go back to top loop
 	ld bc, NIDORANM
 	jr z, .play_sfx ; found, go back to top loop
@@ -1998,10 +1989,9 @@ NidoranFCallForFamily_AISelectEffect:
 	cp $ff
 	ret z ; none found
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp NIDORANF
+	cp16_small NIDORANF
 	jr z, .found
-	cp NIDORANM
+	cp16_small NIDORANM
 	jr nz, .loop_deck
 .found
 	ret
@@ -2297,7 +2287,8 @@ BellsproutCallForFamily_PlayerSelectEffect:
 	call CreateDeckCardList
 	ldtx hl, ChooseABellsproutFromDeckText
 	ldtx bc, BellsproutText
-	lb de, SEARCHEFFECT_CARD_ID, BELLSPROUT
+	ld a, SEARCHEFFECT_CARD_ID
+	ld de, BELLSPROUT
 	call LookForCardsInDeck
 	ret c
 
@@ -2311,8 +2302,7 @@ BellsproutCallForFamily_PlayerSelectEffect:
 	bank1call DisplayCardList
 	jr c, .pressed_b
 	call GetCardIDFromDeckIndex
-	ld bc, BELLSPROUT
-	call CompareDEtoBC
+	cp16_small BELLSPROUT
 	jr nz, .play_sfx
 
 ; Bellsprout was selected
@@ -2337,8 +2327,7 @@ BellsproutCallForFamily_PlayerSelectEffect:
 	jr nz, .next
 	ld a, l
 	call GetCardIDFromDeckIndex
-	ld bc, BELLSPROUT
-	call CompareDEtoBC
+	cp16_small BELLSPROUT
 	jr z, .play_sfx ; found Bellsprout, go back to top loop
 .next
 	inc l
@@ -2361,8 +2350,7 @@ BellsproutCallForFamily_AISelectEffect:
 	cp $ff
 	ret z ; no Bellsprout
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp BELLSPROUT
+	cp16_small BELLSPROUT
 	jr nz, .loop_deck
 	ret ; Bellsprout found
 
@@ -2710,7 +2698,8 @@ KrabbyCallForFamily_PlayerSelectEffect:
 	call CreateDeckCardList
 	ldtx hl, ChooseAKrabbyFromDeckText
 	ldtx bc, KrabbyText
-	lb de, SEARCHEFFECT_CARD_ID, KRABBY
+	ld a, SEARCHEFFECT_CARD_ID
+	ld de, KRABBY
 	call LookForCardsInDeck
 	ret c
 
@@ -2724,8 +2713,7 @@ KrabbyCallForFamily_PlayerSelectEffect:
 	bank1call DisplayCardList
 	jr c, .pressed_b
 	call GetCardIDFromDeckIndex
-	ld bc, KRABBY
-	call CompareDEtoBC
+	cp16_small KRABBY
 	jr nz, .play_sfx
 
 ; Krabby was selected
@@ -2750,8 +2738,7 @@ KrabbyCallForFamily_PlayerSelectEffect:
 	jr nz, .next
 	ld a, l
 	call GetCardIDFromDeckIndex
-	ld bc, KRABBY
-	call CompareDEtoBC
+	cp16_small KRABBY
 	jr z, .play_sfx ; found Krabby, go back to top loop
 .next
 	inc l
@@ -2774,8 +2761,7 @@ KrabbyCallForFamily_AISelectEffect:
 	cp $ff
 	ret z ; no Krabby
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp KRABBY
+	cp16_small KRABBY
 	jr nz, .loop_deck
 	ret ; Krabby found
 
@@ -3238,8 +3224,8 @@ IceBreath_RandomPokemonDamageEffect:
 	ret
 
 FocusEnergyEffect:
-	ld a, [wTempTurnDuelistCardID]
-	cp VAPOREON_LV29
+	ld_de_var_hl wTempTurnDuelistCardID
+	cp16_small VAPOREON_LV29
 	ret nz ; return if no VaporeonLv29
 	ld a, SUBSTATUS1_NEXT_TURN_DOUBLE_DAMAGE
 	call ApplySubstatus1ToAttackingCard
@@ -4755,8 +4741,7 @@ DevolutionBeam_DevolveEffect:
 	call LoadCardDataToBuffer1_FromDeckIndex
 
 ; check if card is affected
-	ld a, [wLoadedCard1ID]
-	ld [wTempNonTurnDuelistCardID], a
+	ld_var_var wTempNonTurnDuelistCardID, wLoadedCard1ID
 	ld de, $0
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	or a
@@ -5162,7 +5147,7 @@ MarowakCallForFamily_PlayerSelectEffect:
 	call CreateDeckCardList
 	ldtx hl, ChooseBasicFightingPokemonFromDeckText
 	ldtx bc, FightingPokemonDeckText
-	lb de, SEARCHEFFECT_BASIC_FIGHTING, $00
+	ld a, SEARCHEFFECT_BASIC_FIGHTING
 	call LookForCardsInDeck
 	ret c
 
@@ -6157,7 +6142,7 @@ EnergySpike_PlayerSelectEffect:
 	call CreateDeckCardList
 	ldtx hl, Choose1BasicEnergyCardFromDeckText
 	ldtx bc, BasicEnergyText
-	lb de, SEARCHEFFECT_BASIC_ENERGY, 0
+	ld a, SEARCHEFFECT_BASIC_ENERGY
 	call LookForCardsInDeck
 	ret c
 
@@ -7253,8 +7238,10 @@ MorphEffect:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	ldh [hTempCardIndex_ff98], a
-	call _GetCardIDFromDeckIndex
+	call GetPointerToCardIDInDeck
 	ld [hl], e
+	inc hl
+	ld [hl], d
 
 ; overwrite HP to new card's maximum HP
 	ld e, PLAY_AREA_ARENA
@@ -7269,9 +7256,7 @@ MorphEffect:
 	call ClearAllStatusConditions
 
 ; load both card's names for printing text
-	ld a, [wTempTurnDuelistCardID]
-	ld e, a
-	ld d, $00
+	ld_de_var_hl wTempTurnDuelistCardID
 	call LoadCardDataToBuffer2_FromCardID
 	ld hl, wLoadedCard2Name
 	ld de, wTxRam2
@@ -7316,8 +7301,8 @@ MorphEffect:
 	ld a, [wLoadedCard2Stage]
 	or a
 	jr nz, .loop_deck ; skip non-Basic cards
-	ld a, [wLoadedCard2ID]
-	cp DITTO
+	ld_de_var wLoadedCard2ID
+	cp16_small DITTO
 	jr z, .loop_deck ; skip other Ditto cards
 	ldh a, [hTempCardIndex_ff98]
 	or a
@@ -7533,16 +7518,16 @@ ImakuniEffect:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld a, [wLoadedCard1ID]
+	ld_de_var_hl wLoadedCard1ID
 
 ; cannot confuse Clefairy Doll and Mysterious Fossil
-	cp CLEFAIRY_DOLL
+	cp16_small CLEFAIRY_DOLL
 	jr z, .failed
-	cp MYSTERIOUS_FOSSIL
+	cp16_small MYSTERIOUS_FOSSIL
 	jr z, .failed
 
 ; cannot confuse Snorlax if its Pkmn Power is active
-	cp SNORLAX
+	cp16_small SNORLAX
 	jr nz, .success
 	xor a ; PLAY_AREA_ARENA
 	call CheckIsIncapableOfUsingPkmnPower
@@ -7699,7 +7684,7 @@ EnergySearch_PlayerSelection:
 	ldh [hTemp_ffa0], a
 	call CreateDeckCardList
 	ldtx hl, Choose1BasicEnergyCardFromDeckText
-	lb de, SEARCHEFFECT_BASIC_ENERGY, 0
+	ld a, SEARCHEFFECT_BASIC_ENERGY
 	ldtx bc, BasicEnergyText
 	call LookForCardsInDeck
 	ret c ; skip showing deck
@@ -9096,7 +9081,7 @@ PokeBall_PlayerSelection:
 	call CreateDeckCardList
 	ldtx hl, ChooseBasicOrEvolutionPokemonCardFromDeckText
 	ldtx bc, EvolutionCardText
-	lb de, SEARCHEFFECT_POKEMON, 0
+	ld a, SEARCHEFFECT_POKEMON
 	call LookForCardsInDeck
 	jr c, .no_pkmn ; return if Player chose not to check deck
 
@@ -9904,7 +9889,8 @@ Fireworks_DiscardEffect:
 	ldh a, [hTemp_ffa0]
 	or a
 	ret nz ; heads
-	lb bc, CARD_LOCATION_ARENA, FIRE_ENERGY
+	ld b, CARD_LOCATION_ARENA
+	ld de, FIRE_ENERGY
 	call FindCardInLocation
 	ret c
 	jp PutCardInDiscardPile
@@ -9968,7 +9954,7 @@ EnergyBurst_MultiplierEffect:
 ; on both sides of a link duel, so no data has to be exchanged.
 ; input:
 ;	b = CARD_LOCATION_* to search
-;	c = card ID
+;	de = card ID
 ; output:
 ;	a = deck index of the card
 ;	carry set if not found
@@ -9980,9 +9966,10 @@ FindCardInLocation:
 	cp b
 	jr nz, .next
 	ld a, l
-	call GetCardIDFromDeckIndex
-	ld a, e
-	cp c
+	push bc
+	call GetCardIDFromDeckIndex_bc
+	call CompareDEtoBC
+	pop bc
 	ld a, l
 	ret z
 .next
@@ -10028,7 +10015,8 @@ AttachEnergyWithPower:
 WaterCall_Check:
 	call OncePerTurnPower_Check
 	ret c
-	lb bc, CARD_LOCATION_HAND, WATER_ENERGY
+	ld b, CARD_LOCATION_HAND
+	ld de, WATER_ENERGY
 	call FindCardInLocation
 	ldtx hl, NoWaterEnergyInHandText
 	ret
@@ -10036,7 +10024,8 @@ WaterCall_Check:
 WaterCall_AttachEffect:
 	xor a ; PLAY_AREA_ARENA
 	ldh [hPlayAreaEffectTarget], a
-	lb bc, CARD_LOCATION_HAND, WATER_ENERGY
+	ld b, CARD_LOCATION_HAND
+	ld de, WATER_ENERGY
 	call FindCardInLocation
 	ret c
 	jr AttachEnergyWithPower
@@ -10044,7 +10033,8 @@ WaterCall_AttachEffect:
 Firestarter_Check:
 	call OncePerTurnPower_Check
 	ret c
-	lb bc, CARD_LOCATION_DISCARD_PILE, FIRE_ENERGY
+	ld b, CARD_LOCATION_DISCARD_PILE
+	ld de, FIRE_ENERGY
 	call FindCardInLocation
 	ldtx hl, NoFireEnergyInDiscardPileText
 	ret c
@@ -10065,7 +10055,8 @@ Firestarter_PlayerSelectEffect:
 	ret
 
 Firestarter_AttachEffect:
-	lb bc, CARD_LOCATION_DISCARD_PILE, FIRE_ENERGY
+	ld b, CARD_LOCATION_DISCARD_PILE
+	ld de, FIRE_ENERGY
 	call FindCardInLocation
 	ret c
 	call MoveDiscardPileCardToHand
@@ -10075,7 +10066,8 @@ Firestarter_AttachEffect:
 PsyShadow_Check:
 	call OncePerTurnPower_Check
 	ret c
-	lb bc, CARD_LOCATION_DECK, PSYCHIC_ENERGY
+	ld b, CARD_LOCATION_DECK
+	ld de, PSYCHIC_ENERGY
 	call FindCardInLocation
 	ldtx hl, NoPsychicEnergyInDeckText
 	ret
@@ -10100,7 +10092,8 @@ PsyShadow_PlayerSelectEffect:
 	jr .loop_input
 
 PsyShadow_AttachEffect:
-	lb bc, CARD_LOCATION_DECK, PSYCHIC_ENERGY
+	ld b, CARD_LOCATION_DECK
+	ld de, PSYCHIC_ENERGY
 	call FindCardInLocation
 	ret c
 	call SearchCardInDeckAndAddToHand
@@ -10118,10 +10111,12 @@ PsyShadow_AttachEffect:
 ; ---- Hoenn cards, second batch ----
 
 SignsOfEvolution_DeckCheck:
-	lb bc, CARD_LOCATION_DECK, SILCOON
+	ld b, CARD_LOCATION_DECK
+	ld de, SILCOON
 	call FindCardInLocation
 	ret nc
-	lb bc, CARD_LOCATION_DECK, BEAUTIFLY
+	ld b, CARD_LOCATION_DECK
+	ld de, BEAUTIFLY
 	call FindCardInLocation
 	ldtx hl, NoEvolutionCardsInDeckText
 	ret
@@ -10131,12 +10126,14 @@ SignsOfEvolution_AddToHandEffect:
 	ldh [hTempList], a
 	ldh [hTempList + 1], a
 	ldh [hTempList + 2], a
-	lb bc, CARD_LOCATION_DECK, SILCOON
+	ld b, CARD_LOCATION_DECK
+	ld de, SILCOON
 	call FindCardInLocation
 	jr c, .beautifly
 	ldh [hTempList], a
 	ldh [hTempList + 1], a ; overwritten if Beautifly is found too
-	lb bc, CARD_LOCATION_DECK, BEAUTIFLY
+	ld b, CARD_LOCATION_DECK
+	ld de, BEAUTIFLY
 	call FindCardInLocation
 	jr nc, .found_second
 	ld a, $ff
@@ -10144,7 +10141,8 @@ SignsOfEvolution_AddToHandEffect:
 	ldh [hTempList + 1], a
 	jr .show_cards
 .beautifly
-	lb bc, CARD_LOCATION_DECK, BEAUTIFLY
+	ld b, CARD_LOCATION_DECK
+	ld de, BEAUTIFLY
 	call FindCardInLocation
 	jr c, .show_cards
 	ldh [hTempList], a
@@ -10806,13 +10804,15 @@ PelipperWaterGunEffect:
 	jp ApplyExtraWaterEnergyDamageBonus
 
 Charge_CheckDiscardPile:
-	lb bc, CARD_LOCATION_DISCARD_PILE, LIGHTNING_ENERGY
+	ld b, CARD_LOCATION_DISCARD_PILE
+	ld de, LIGHTNING_ENERGY
 	call FindCardInLocation
 	ldtx hl, NoLightningEnergyInDiscardPileText
 	ret
 
 Charge_AttachEffect:
-	lb bc, CARD_LOCATION_DISCARD_PILE, LIGHTNING_ENERGY
+	ld b, CARD_LOCATION_DISCARD_PILE
+	ld de, LIGHTNING_ENERGY
 	call FindCardInLocation
 	ret c
 	push af
@@ -10910,7 +10910,8 @@ AttractCurrent_PlayerSelectEffect:
 AttractCurrent_AISelectEffect:
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ffa1], a
-	lb bc, CARD_LOCATION_DECK, LIGHTNING_ENERGY
+	ld b, CARD_LOCATION_DECK
+	ld de, LIGHTNING_ENERGY
 	call FindCardInLocation
 	jr nc, .found
 	ld a, $ff
@@ -10992,8 +10993,7 @@ TargetSlash_DamageBoostEffect:
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
 	call SwapTurn
-	ld a, e
-	cp SEVIPER
+	cp16_small SEVIPER
 	ret nz
 	ld a, 30
 	jp AddToDamage
@@ -11013,10 +11013,8 @@ SuperSlash_DamageBoostEffect:
 ; Seviper's Extra Poison: the Defending Pokemon is now Asleep and Poisoned,
 ; but only if it's a Pokemon-ex
 ExtraPoison_StatusEffect:
-	ld a, [wTempNonTurnDuelistCardID]
-	cp FIRST_POKEMON_EX
-	ret c
-	cp LAST_POKEMON_EX + 1
+	ld_de_var wTempNonTurnDuelistCardID
+	bank1call IsPokemonExCardID
 	ret nc
 	call PoisonEffect
 	jp SleepEffect
@@ -11046,7 +11044,8 @@ DeadlyPoison_AISelectEffect:
 ; output:
 ;	[hTemp_ffa0] = attached Grass Energy, or $ff and carry if there's none
 DeadlyPoison_FindEnergy:
-	lb bc, CARD_LOCATION_ARENA, GRASS_ENERGY
+	ld b, CARD_LOCATION_ARENA
+	ld de, GRASS_ENERGY
 	call FindCardInLocation
 	jr nc, .found
 	ld a, $ff

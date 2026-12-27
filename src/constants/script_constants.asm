@@ -279,6 +279,7 @@ DEF NO_MOVE  EQU %10000000 ; For rotations without movement
 DEF DIRECTION_MASK EQU $ff ^ NO_MOVE
 
 DEF VARIABLE_CARD	EQU 0 ; use the card located in wCardReceived instead of using the script's argument
+DEF LEGENDARY_CARDS	EQU $ffff ; show the 4 legendary cards (only for show_card_received_screen)
 
 ; medal flags set in EVENT_MEDAL_FLAGS
 	const_def

@@ -32,27 +32,27 @@ AIActionTable_StrangePsyshock:
 	ret
 
 .list_arena
-	db KANGASKHAN
-	db CHANSEY
-	db SNORLAX
-	db MR_MIME
-	db RALTS
-	db $00
+	dw KANGASKHAN
+	dw CHANSEY
+	dw SNORLAX
+	dw MR_MIME
+	dw RALTS
+	dw NULL
 
 .list_bench
-	db RALTS
-	db MR_MIME
-	db KANGASKHAN
-	db SNORLAX
-	db CHANSEY
-	db $00
+	dw RALTS
+	dw MR_MIME
+	dw KANGASKHAN
+	dw SNORLAX
+	dw CHANSEY
+	dw NULL
 
 .list_retreat
 	ai_retreat RALTS,       -3
 	ai_retreat SNORLAX,    -3
 	ai_retreat KANGASKHAN, -1
 	ai_retreat CHANSEY,    -1
-	db $00
+	dw NULL
 
 .list_energy
 	ai_energy RALTS,       3, +1
@@ -62,14 +62,14 @@ AIActionTable_StrangePsyshock:
 	ai_energy CHANSEY,    2, -2
 	ai_energy KANGASKHAN, 4, -2
 	ai_energy SNORLAX,    0, -8
-	db $00
+	dw NULL
 
 .list_prize
-	db GAMBLER
-	db MR_MIME
-	db GARDEVOIR
-	db SWITCH
-	db $00
+	dw GAMBLER
+	dw MR_MIME
+	dw GARDEVOIR
+	dw SWITCH
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize

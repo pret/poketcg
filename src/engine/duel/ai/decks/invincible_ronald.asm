@@ -32,26 +32,26 @@ AIActionTable_InvincibleRonald:
 	ret
 
 .list_arena
-	db KANGASKHAN
-	db MAGMAR_LV31
-	db CHANSEY
-	db ARON
-	db SCYTHER
-	db GRIMER
-	db $00
+	dw KANGASKHAN
+	dw MAGMAR_LV31
+	dw CHANSEY
+	dw ARON
+	dw SCYTHER
+	dw GRIMER
+	dw NULL
 
 .list_bench
-	db GRIMER
-	db SCYTHER
-	db ARON
-	db CHANSEY
-	db MAGMAR_LV31
-	db KANGASKHAN
-	db $00
+	dw GRIMER
+	dw SCYTHER
+	dw ARON
+	dw CHANSEY
+	dw MAGMAR_LV31
+	dw KANGASKHAN
+	dw NULL
 
 .list_retreat
 	ai_retreat GRIMER, -1
-	db $00
+	dw NULL
 
 .list_energy
 	ai_energy GRIMER,         1, -1
@@ -62,11 +62,11 @@ AIActionTable_InvincibleRonald:
 	ai_energy LAIRON,       4, +0
 	ai_energy CHANSEY,        4, +0
 	ai_energy KANGASKHAN,     4, -1
-	db $00
+	dw NULL
 
 .list_prize
-	db GAMBLER
-	db $00
+	dw GAMBLER
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize

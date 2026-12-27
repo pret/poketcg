@@ -66,7 +66,7 @@ SetSamsStartingPlayArea:
 	cp $ff
 	ret z
 	call LoadCardDataToBuffer1_FromDeckIndex
-	cp MACHOP
+	cp16_var wLoadedCard1ID, MACHOP
 	jr nz, .loop_hand
 	ldh a, [hTempCardIndex_ff98]
 	call PutHandPokemonCardInPlayArea
@@ -77,12 +77,12 @@ SetSamsStartingPlayArea:
 ; outputs in a Play Area location of Raticate or Rattata
 ; in the Bench. If neither is found, just output PLAY_AREA_BENCH_1.
 GetPlayAreaLocationOfRaticateOrRattata:
-	ld a, RATICATE
+	ld de, RATICATE
 	ld b, PLAY_AREA_BENCH_1
 	call LookForCardIDInPlayArea_Bank5
 	cp $ff
 	jr nz, .found
-	ld a, RATTATA
+	ld de, RATTATA
 	ld b, PLAY_AREA_BENCH_1
 	call LookForCardIDInPlayArea_Bank5
 	cp $ff
@@ -124,56 +124,56 @@ AIPerformScriptedTurn:
 	dw .turn_7
 
 .turn_1
-	ld d, MACHOP
-	ld e, FIGHTING_ENERGY
+	ld bc, MACHOP
+	ld de, FIGHTING_ENERGY
 	call AIAttachEnergyInHandToCardInPlayArea
 	ret
 
 .turn_2
-	ld a, RATTATA
+	ld de, RATTATA
 	call LookForCardIDInHandList_Bank5
 	ldh [hTemp_ffa0], a
 	ld a, OPPACTION_PLAY_BASIC_PKMN
 	bank1call AIMakeDecision
-	ld d, RATTATA
-	ld e, FIGHTING_ENERGY
+	ld bc, RATTATA
+	ld de, FIGHTING_ENERGY
 	call AIAttachEnergyInHandToCardInPlayArea
 	ret
 
 .turn_3
-	ld a, RATTATA
+	ld de, RATTATA
 	ld b, PLAY_AREA_ARENA
 	call LookForCardIDInPlayArea_Bank5
 	ldh [hTempPlayAreaLocation_ffa1], a
-	ld a, RATICATE
+	ld de, RATICATE
 	call LookForCardIDInHandList_Bank5
 	ldh [hTemp_ffa0], a
 	ld a, OPPACTION_EVOLVE_PKMN
 	bank1call AIMakeDecision
-	ld d, RATICATE
-	ld e, LIGHTNING_ENERGY
+	ld bc, RATICATE
+	ld de, LIGHTNING_ENERGY
 	call AIAttachEnergyInHandToCardInPlayArea
 	ret
 
 .turn_4
-	ld d, RATICATE
-	ld e, LIGHTNING_ENERGY
+	ld bc, RATICATE
+	ld de, LIGHTNING_ENERGY
 	call AIAttachEnergyInHandToCardInPlayArea
 	ret
 
 .turn_5
-	ld a, MACHOP
+	ld de, MACHOP
 	call LookForCardIDInHandList_Bank5
 	ldh [hTemp_ffa0], a
 	ld a, OPPACTION_PLAY_BASIC_PKMN
 	bank1call AIMakeDecision
-	ld d, MACHOP
-	ld e, FIGHTING_ENERGY
+	ld bc, MACHOP
+	ld de, FIGHTING_ENERGY
 	call AIAttachEnergyInHandToCardInBench
 
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-	cp MACHOP ; wrong
+	cp LOW(MACHOP) ; wrong, this compares a deck index
 	ld a, PLAY_AREA_BENCH_1
 	jr nz, .retreat
 	inc a ; PLAY_AREA_BENCH_2
@@ -183,13 +183,13 @@ AIPerformScriptedTurn:
 	ret
 
 .turn_6
-	ld d, MACHOP
-	ld e, FIGHTING_ENERGY
+	ld bc, MACHOP
+	ld de, FIGHTING_ENERGY
 	call AIAttachEnergyInHandToCardInPlayArea
 	ret
 
 .turn_7
-	ld d, MACHOP
-	ld e, FIGHTING_ENERGY
+	ld bc, MACHOP
+	ld de, FIGHTING_ENERGY
 	call AIAttachEnergyInHandToCardInPlayArea
 	ret

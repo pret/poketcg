@@ -80,9 +80,8 @@ ShowPrinterConnectionErrorScene:
 	ret
 
 ; main card printer function
+; de = card ID
 _RequestToPrintCard:
-	ld e, a
-	ld d, $0
 	call LoadCardDataToBuffer1_FromCardID
 	call SetSpriteAnimationsAsVBlankFunction
 	ld a, SCENE_GAMEBOY_PRINTER_TRANSMITTING
@@ -546,25 +545,29 @@ _PrintDeckConfiguration:
 
 	ld hl, wCurDeckCards
 .loop_cards
-	ld a, [hl]
-	or a
-	jr z, .asm_1a1d6
+	ld a, [hli]
 	ld e, a
-	ld d, $00
+	ld a, [hli]
+	ld d, a
+	or e
+	jr z, .asm_1a1d6
 	call LoadCardDataToBuffer1_FromCardID
 
 	; find out this card's count
-	ld a, [hli]
-	ld b, a
 	ld c, 1
 .loop_card_count
-	cp [hl]
+	ld a, [hli]
+	cp e
+	jr nz, .got_card_count
+	ld a, [hl]
+	cp d
 	jr nz, .got_card_count
 	inc hl
 	inc c
 	jr .loop_card_count
 
 .got_card_count
+	dec hl
 	ld a, c
 	ld [wPrinterCardCount], a
 	call LoadCardInfoForPrinter
@@ -720,18 +723,19 @@ _PrintCardList:
 	ld hl, wPrinterTotalCardCount
 	ld [hli], a
 	ld [hl], a
-	ld [wPrinterNumCardTypes], a
+	ld [wPrinterNumCardTypes + 0], a
+	ld [wPrinterNumCardTypes + 1], a
 	ld a, 5
 	ld [wPrinterHorizontalOffset], a
 
-	ld e, GRASS_ENERGY
+	ld de, GRASS_ENERGY
 .loop_cards
 	push de
-	ld d, $00
 	call LoadCardDataToBuffer1_FromCardID
 	jr c, .done_card_loop
-	ld d, HIGH(wTempCardCollection)
-	ld a, [de] ; card ID count in collection
+	ld hl, wTempCardCollection
+	add hl, de
+	ld a, [hl] ; card ID count in collection
 	ld [wPrinterCardCount], a
 	call .LoadCardTypeEntry
 	jr c, .printer_error_pop_de
@@ -782,6 +786,10 @@ _PrintCardList:
 
 	ld hl, wPrinterNumCardTypes
 	inc [hl]
+	jr nz, .no_carry
+	inc hl
+	inc [hl]
+.no_carry
 	ld hl, wce98
 	inc [hl]
 	call LoadCardInfoForPrinter
@@ -789,7 +797,7 @@ _PrintCardList:
 	jr c, .printer_error_pop_de
 .next_card
 	pop de
-	inc e
+	inc de
 	jr .loop_cards
 
 .printer_error_pop_de
@@ -825,9 +833,10 @@ _PrintCardList:
 	ld a, [wPrintOnlyStarRarity]
 	or a
 	jr nz, .done
-	ld a, [wPrinterNumCardTypes]
+	ld a, [wPrinterNumCardTypes + 0]
 	ld c, a
-	ld b, 0
+	ld a, [wPrinterNumCardTypes + 1]
+	ld b, a
 	ldtx hl, TypesOfCardsText
 	call .PrintTextWithNumber
 	jr c, .printer_error

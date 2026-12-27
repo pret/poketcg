@@ -1,7 +1,11 @@
 DEF NONE EQU $0
 
+; value of sSaveDataVersion. older save data has 0, and card IDs of 1 byte
+DEF SAVE_DATA_VERSION            EQU 2
+DEF SAVE_DATA_VERSION_CONVERTING EQU $fe
+
 ; sCardCollection constants
-DEF CARD_COLLECTION_SIZE EQU $100 ; cards
+DEF CARD_COLLECTION_SIZE EQU $200 ; cards, one byte per card ID
 DEF MAX_AMOUNT_OF_CARD   EQU 99
 DEF CARD_NOT_OWNED_F     EQU 7
 DEF CARD_NOT_OWNED       EQU 1 << CARD_NOT_OWNED_F
@@ -12,10 +16,20 @@ DEF NUM_DECKS                EQU 4
 DEF DECK_NAME_SIZE           EQU 24
 DEF DECK_NAME_SIZE_WO_SUFFIX EQU 21 ; name part before "deck"
 DEF DECK_SIZE                EQU 60
-DEF DECK_STRUCT_SIZE         EQU DECK_NAME_SIZE + DECK_SIZE
+; in the save data, the card IDs of a deck are packed in 9 bits each:
+; DECK_SIZE low bytes, then one bit per card (from bit 0 up) with bit 8 of its ID
+DEF DECK_HIGH_BITS_SIZE      EQU (DECK_SIZE + 7) / 8
+DEF PACKED_DECK_SIZE         EQU DECK_SIZE + DECK_HIGH_BITS_SIZE
+DEF DECK_STRUCT_SIZE         EQU DECK_NAME_SIZE + PACKED_DECK_SIZE
+; most cards that fit in the card lists of the menus (a card type or a card set)
+DEF MAX_CARDS_IN_CARD_LIST   EQU 160
+DEF NUM_ENERGY_CARDS_IN_ALBUM EQU 10 ; at most, and phantom cards. they are added after the other cards of a set
 DEF DECK_CONFIG_BUFFER_SIZE  EQU 80
 DEF MAX_NUM_SAME_NAME_CARDS  EQU 4
 DEF MAX_UNNAMED_DECK_NUM     EQU 999
+
+; each entry of CardPointers has an address and a bank
+DEF CARD_POINTER_SIZE EQU 3
 
 ; card data offsets (data/cards.asm and card_data_struct)
 
@@ -25,21 +39,21 @@ DEF CARD_DATA_GFX                   EQU $01
 DEF CARD_DATA_NAME                  EQU $03
 DEF CARD_DATA_RARITY                EQU $05
 DEF CARD_DATA_SET                   EQU $06
-DEF CARD_DATA_ID                    EQU $07
-DEF CARD_DATA_EFFECT_COMMANDS       EQU $08 ; !TYPE_PKMN
-DEF CARD_DATA_HP                    EQU $08 ; TYPE_PKMN
-DEF CARD_DATA_STAGE                 EQU $09 ; TYPE_PKMN
-DEF CARD_DATA_NONPKMN_DESCRIPTION   EQU $0a ; !TYPE_PKMN
-DEF CARD_DATA_PREEVO_NAME           EQU $0a ; TYPE_PKMN
+DEF CARD_DATA_ID                    EQU $07 ; 2 bytes
+DEF CARD_DATA_EFFECT_COMMANDS       EQU $09 ; !TYPE_PKMN
+DEF CARD_DATA_HP                    EQU $09 ; TYPE_PKMN
+DEF CARD_DATA_STAGE                 EQU $0a ; TYPE_PKMN
+DEF CARD_DATA_NONPKMN_DESCRIPTION   EQU $0b ; !TYPE_PKMN
+DEF CARD_DATA_PREEVO_NAME           EQU $0b ; TYPE_PKMN
 
-DEF TRN_CARD_DATA_LENGTH    EQU $0e
-DEF ENERGY_CARD_DATA_LENGTH EQU $0e
+DEF TRN_CARD_DATA_LENGTH    EQU $0f
+DEF ENERGY_CARD_DATA_LENGTH EQU $0f
 
 ; one nybble per type, so 5 bytes for the 9 types (the last nybble is unused)
 DEF ENERGY_COST_LENGTH EQU 5
 
 ; TYPE_PKMN card only
-DEF CARD_DATA_ATTACK1                 EQU $0c
+DEF CARD_DATA_ATTACK1                 EQU $0d
 DEF CARD_DATA_ATTACK1_ENERGY_COST     EQU CARD_DATA_ATTACK1
 DEF CARD_DATA_ATTACK1_NAME            EQU CARD_DATA_ATTACK1_ENERGY_COST + ENERGY_COST_LENGTH
 DEF CARD_DATA_ATTACK1_DESCRIPTION     EQU CARD_DATA_ATTACK1_NAME + 2

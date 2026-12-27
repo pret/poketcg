@@ -32,26 +32,26 @@ AIActionTable_LegendaryArticuno:
 	ret
 
 .list_arena
-	db CHANSEY
-	db LAPRAS
-	db DITTO
-	db WINGULL
-	db ARTICUNO_LV35
-	db ARTICUNO_LV37
-	db $00
+	dw CHANSEY
+	dw LAPRAS
+	dw DITTO
+	dw WINGULL
+	dw ARTICUNO_LV35
+	dw ARTICUNO_LV37
+	dw NULL
 
 .list_bench
-	db ARTICUNO_LV35
-	db WINGULL
-	db LAPRAS
-	db CHANSEY
-	db DITTO
-	db $00
+	dw ARTICUNO_LV35
+	dw WINGULL
+	dw LAPRAS
+	dw CHANSEY
+	dw DITTO
+	dw NULL
 
 .list_retreat
 	ai_retreat WINGULL,  -3
 	ai_retreat DITTO, -3
-	db $00
+	dw NULL
 
 .list_energy
 	ai_energy WINGULL,          3, +1
@@ -61,12 +61,12 @@ AIActionTable_LegendaryArticuno:
 	ai_energy ARTICUNO_LV37, 3, +0
 	ai_energy CHANSEY,       0, -8
 	ai_energy DITTO,         3, +0
-	db $00
+	dw NULL
 
 .list_prize
-	db GAMBLER
-	db ARTICUNO_LV37
-	db $00
+	dw GAMBLER
+	dw ARTICUNO_LV37
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize
@@ -95,13 +95,13 @@ ScoreLegendaryArticunoCards:
 ; otherwise, check if Articuno or Pelipper
 ; have more than half HP and can use second attack
 ; and if so, the next Pokémon to check is Lapras
-	ld a, LAPRAS
+	ld de, LAPRAS
 	call CheckForBenchIDAtHalfHPAndCanUseSecondAttack
 	jr c, .articuno
-	ld a, ARTICUNO_LV35
+	ld de, ARTICUNO_LV35
 	call CheckForBenchIDAtHalfHPAndCanUseSecondAttack
 	jr c, .lapras
-	ld a, PELIPPER
+	ld de, PELIPPER
 	call CheckForBenchIDAtHalfHPAndCanUseSecondAttack
 	jr c, .lapras
 	jr .articuno
@@ -112,7 +112,7 @@ ScoreLegendaryArticunoCards:
 ; attached energy count, which skips calling the routine
 ; if this count is >= 3
 .lapras
-	ld a, LAPRAS
+	ld de, LAPRAS
 	ld b, PLAY_AREA_BENCH_1
 	call LookForCardIDInPlayArea_Bank5
 	jr nc, .articuno
@@ -120,34 +120,34 @@ ScoreLegendaryArticunoCards:
 	call CountNumberOfEnergyCardsAttached
 	cp 3
 	jr nc, .articuno
-	ld a, LAPRAS
+	ld de, LAPRAS
 	call RaiseAIScoreToAllMatchingIDsInBench
 	ret
 
 .articuno
-	ld a, ARTICUNO_LV35
+	ld de, ARTICUNO_LV35
 	ld b, PLAY_AREA_BENCH_1
 	call LookForCardIDInPlayArea_Bank5
 	jr nc, .pelipper
-	ld a, ARTICUNO_LV35
+	ld de, ARTICUNO_LV35
 	call RaiseAIScoreToAllMatchingIDsInBench
 	ret
 
 .pelipper
-	ld a, PELIPPER
+	ld de, PELIPPER
 	ld b, PLAY_AREA_BENCH_1
 	call LookForCardIDInPlayArea_Bank5
 	jr nc, .wingull
-	ld a, PELIPPER
+	ld de, PELIPPER
 	call RaiseAIScoreToAllMatchingIDsInBench
 	ret
 
 .wingull
-	ld a, WINGULL
+	ld de, WINGULL
 	ld b, PLAY_AREA_BENCH_1
 	call LookForCardIDInPlayArea_Bank5
 	ret nc
-	ld a, WINGULL
+	ld de, WINGULL
 	call RaiseAIScoreToAllMatchingIDsInBench
 	ret
 

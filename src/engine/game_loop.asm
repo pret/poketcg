@@ -6,6 +6,7 @@ GameLoop::
 	call ResetSerial
 	call EnableInt_VBlank
 	call EnableInt_Timer
+	farcall ConvertOldSaveData
 	call EnableSRAM
 	ld a, [sTextSpeed]
 	ld [wTextSpeed], a

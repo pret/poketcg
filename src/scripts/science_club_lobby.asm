@@ -72,8 +72,10 @@ Script_Specs2:
 	ld b, 0
 	ld hl, Data_ebe7
 	add hl, bc
-	ld e, [hl]
-	ld d, 0
+	add hl, bc
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
 	call GetCardName
 	ld hl, wTxRam2
 	ld a, e
@@ -86,10 +88,10 @@ Script_Specs2:
 	print_text_quit_fully Text074d
 
 Data_ebe7:
-	db PORYGON
-	db DITTO
-	db MUK
-	db WEEZING
+	dw PORYGON
+	dw DITTO
+	dw MUK
+	dw WEEZING
 
 NPCMovement_ebeb:
 	db WEST | NO_MOVE

@@ -82,14 +82,22 @@ HandleDamageReductionExceptSubstatus2::
 	ld a, [wLoadedAttackCategory]
 	cp POKEMON_POWER
 	ret z
-	ld a, [wTempNonTurnDuelistCardID]
-	cp MR_MIME
-	jr z, .invisible_wall
-	cp KABUTO
-	jr z, .kabuto_armor
-	cp ILLUMISE
-	jr z, .glowing_screen
+	push de
+	ld_de_var wTempNonTurnDuelistCardID
+	ld hl, .invisible_wall
+	cp16_small MR_MIME
+	jr z, .got_power
+	ld hl, .kabuto_armor
+	cp16_small KABUTO
+	jr z, .got_power
+	ld hl, .glowing_screen
+	cp16_small ILLUMISE
+	jr z, .got_power
+	pop de
 	ret
+.got_power
+	pop de
+	jp hl
 
 ; -30 against attacks from Fighting and Darkness Pokemon while a Volbeat is in play
 .glowing_screen
@@ -101,8 +109,10 @@ HandleDamageReductionExceptSubstatus2::
 	cp DARKNESS
 	ret nz
 .glowing_screen_type
-	ld a, VOLBEAT
+	push de
+	ld de, VOLBEAT
 	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	pop de
 	ret nc
 	ld hl, -30
 	add hl, de
@@ -175,8 +185,7 @@ HandleDamageReductionOrNoDamageFromPkmnPowerEffects::
 	ld a, [wLoadedAttackCategory]
 	cp POKEMON_POWER
 	ret z
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	ret c
 	ld a, [wTempPlayAreaLocation_cceb]
 	or a
@@ -201,11 +210,12 @@ HandleStrikesBack_AgainstDamagingAttack::
 	ld a, [wIsDamageToSelf]
 	or a
 	ret nz
-	ld a, [wTempNonTurnDuelistCardID] ; ID of defending Pokemon
-	cp MACHAMP
+	push de
+	ld_de_var wTempNonTurnDuelistCardID ; ID of defending Pokemon
+	cp16_small MACHAMP
+	pop de
 	ret nz
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	ret c
 	ld a, [wLoadedAttackCategory] ; category of attack used
 	cp POKEMON_POWER
@@ -229,8 +239,7 @@ HandleStrikesBack_AgainstDamagingAttack::
 	push hl
 	ld de, 10
 	call SubtractHP
-	ld a, [wLoadedCard2ID]
-	ld [wTempNonTurnDuelistCardID], a
+	ld_var_var wTempNonTurnDuelistCardID, wLoadedCard2ID
 	ld hl, 10
 	call LoadTxRam3
 	ld hl, wLoadedCard2Name
@@ -260,10 +269,9 @@ HandleNShieldAndTransparency::
 	add e
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp MEW_LV8
+	cp16_small MEW_LV8
 	jr z, .nshield
-	cp HAUNTER_LV17
+	cp16_small HAUNTER_LV17
 	jr z, .transparency
 .done
 	pop de
@@ -406,8 +414,8 @@ HandleNoDamageOrEffectSubstatus::
 	ccf
 	ret nc
 .pkmn_power
-	ld a, [wTempNonTurnDuelistCardID]
-	cp MEW_LV8
+	ld_de_var wTempNonTurnDuelistCardID
+	cp16_small MEW_LV8
 	jr z, .neutralizing_shield
 	or a
 	ret
@@ -421,9 +429,7 @@ HandleNoDamageOrEffectSubstatus::
 	or a
 	ret nz
 	; prevent damage if attacked by a non-basic Pokemon
-	ld a, [wTempTurnDuelistCardID]
-	ld e, a
-	ld d, $0
+	ld_de_var wTempTurnDuelistCardID
 	call LoadCardDataToBuffer2_FromCardID
 	ld a, [wLoadedCard2Stage]
 	or a
@@ -436,8 +442,8 @@ HandleNoDamageOrEffectSubstatus::
 ; there is a 50% chance that any damage or effect is prevented
 ; return carry if damage is prevented
 HandleTransparency::
-	ld a, [wTempNonTurnDuelistCardID]
-	cp HAUNTER_LV17
+	ld_de_var wTempNonTurnDuelistCardID
+	cp16_small HAUNTER_LV17
 	jr z, .transparency
 .done
 	or a
@@ -497,12 +503,13 @@ NoDamageOrEffectTextIDTable::
 
 ; return carry if turn holder has Omanyte and its Clairvoyance Pkmn Power is active
 IsClairvoyanceActive::
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	ccf
 	ret nc
-	ld a, OMANYTE
+	push de
+	ld de, OMANYTE
 	call CountTurnDuelistPokemonWithActivePkmnPower
+	pop de
 	ret
 
 ; returns carry if turn holder's arena card is paralyzed, asleep, confused,
@@ -524,23 +531,29 @@ CheckIsIncapableOfUsingPkmnPower::
 	scf
 	jr nz, .done ; return carry
 .check_toxic_gas
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	ldtx hl, UnableDueToToxicGasText
 .done
+	ret
+
+; return carry if any duelist has Muk and its Toxic Gas Pkmn Power is active
+; preserves all registers except a
+IsToxicGasActive::
+	push de
+	ld de, MUK
+	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	pop de
 	ret
 
 ; return, in a, the amount of times that the Pokemon card with a given ID is found in the
 ; play area of both duelists. Also return carry if the Pokemon card is at least found once.
 ; if the arena Pokemon is asleep, confused, or paralyzed (Pkmn Power-incapable), it doesn't count.
-; input: a = Pokemon card ID to search
+; input: de = Pokemon card ID to search
 CountPokemonWithActivePkmnPowerInBothPlayAreas::
 	push bc
-	ld [wTempPokemonID_ce7c], a
 	call CountTurnDuelistPokemonWithActivePkmnPower
 	ld c, a
 	call SwapTurn
-	ld a, [wTempPokemonID_ce7c]
 	call CountTurnDuelistPokemonWithActivePkmnPower
 	call SwapTurn
 	add c
@@ -555,20 +568,18 @@ CountPokemonWithActivePkmnPowerInBothPlayAreas::
 ; return, in a, the amount of times that the Pokemon card with a given ID is found in the
 ; turn holder's play area. Also return carry if the Pokemon card is at least found once.
 ; if the arena Pokemon is asleep, confused, or paralyzed (Pkmn Power-incapable), it doesn't count.
-; input: a = Pokemon card ID to search
+; input: de = Pokemon card ID to search
 CountTurnDuelistPokemonWithActivePkmnPower::
 	push hl
 	push de
 	push bc
-	ld [wTempPokemonID_ce7c], a
+	ld_var_de wTempPokemonID_ce7c
 	ld c, $0
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	cp -1
 	jr z, .check_bench
-	call GetCardIDFromDeckIndex
-	ld a, [wTempPokemonID_ce7c]
-	cp e
+	call .CheckCardID
 	jr nz, .check_bench
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
@@ -582,9 +593,7 @@ CountTurnDuelistPokemonWithActivePkmnPower::
 	ld a, [hli]
 	cp -1
 	jr z, .done
-	call GetCardIDFromDeckIndex
-	ld a, [wTempPokemonID_ce7c]
-	cp e
+	call .CheckCardID
 	jr nz, .skip
 	inc c
 .skip
@@ -602,19 +611,32 @@ CountTurnDuelistPokemonWithActivePkmnPower::
 	pop hl
 	ret
 
+; return z if the card with the deck index in a has the ID that is being searched
+.CheckCardID
+	call GetCardIDFromDeckIndex
+	ld a, [wTempPokemonID_ce7c + 0]
+	cp e
+	ret nz
+	ld a, [wTempPokemonID_ce7c + 1]
+	cp d
+	ret
+
 ; return, in a, the retreat cost of the card in wLoadedCard1
 GetLoadedCard1RetreatCost::
-	ld a, [wLoadedCard1ID]
-	cp VOLBEAT
+	push de
+	ld_de_var wLoadedCard1ID
+	cp16_small VOLBEAT
+	pop de
 	jr nz, .normal
 	; Volbeat's Uplifting Glow: no Retreat Cost while an Illumise is in play
 	ld a, [wLoadedCard1RetreatCost]
 	push af
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	jr c, .pop_normal
-	ld a, ILLUMISE
+	push de
+	ld de, ILLUMISE
 	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	pop de
 	jr nc, .pop_normal
 	pop af
 	xor a
@@ -654,11 +676,12 @@ CheckCantUseTrainerDueToEffect::
 
 ; return carry if any duelist has Aerodactyl and its Prehistoric Power Pkmn Power is active
 IsPrehistoricPowerActive::
-	ld a, AERODACTYL
+	push de
+	ld de, AERODACTYL
 	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	pop de
 	ret nc
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	ldtx hl, UnableToEvolveDueToPrehistoricPowerText
 	ccf
 	ret
@@ -764,8 +787,8 @@ HandleDestinyBondSubstatus::
 ; attacking Pokemon (turn holder's arena Pokemon) takes 10 damage.
 ; used to bounce back an attack of the RESIDUAL category
 HandleStrikesBack_AgainstResidualAttack::
-	ld a, [wTempNonTurnDuelistCardID]
-	cp MACHAMP
+	ld_de_var wTempNonTurnDuelistCardID
+	cp16_small MACHAMP
 	jr z, .strikes_back
 	ret
 .strikes_back
@@ -787,9 +810,7 @@ HandleStrikesBack_AgainstResidualAttack::
 ApplyStrikesBack_AgainstResidualAttack::
 	push hl
 	call LoadTxRam3
-	ld a, [wTempTurnDuelistCardID]
-	ld e, a
-	ld d, $0
+	ld_de_var wTempTurnDuelistCardID
 	call LoadCardDataToBuffer2_FromCardID
 	ld hl, wLoadedCard2Name
 	ld a, [hli]
@@ -819,8 +840,7 @@ ApplyStrikesBack_AgainstResidualAttack::
 ; clear the changed type of all arena and bench Pokemon
 ClearChangedTypesIfMuk::
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp MUK
+	cp16_small MUK
 	ret nz
 	call SwapTurn
 	call .zero_changed_types
@@ -845,8 +865,7 @@ CheckLazyPower::
 	call GetCardIDFromDeckIndex
 	call SwapTurn
 	ldtx hl, UnableDueToLazyText
-	ld a, e
-	cp SLAKING
+	cp16_small SLAKING
 	scf
 	ret z
 	or a

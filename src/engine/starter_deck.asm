@@ -28,29 +28,38 @@ _AddStarterDeck:
 ; wPlayerDeck = main starter deck
 ; wOpponentDeck = extra cards
 	call EnableSRAM
-	ld h, HIGH(sCardCollection)
 	ld de, wPlayerDeck
 	ld c, DECK_SIZE
 .loop_main_cards
-	ld a, [de]
-	inc de
-	ld l, a
+	call .GetNextCardInCollection
 	res CARD_NOT_OWNED_F, [hl]
 	dec c
 	jr nz, .loop_main_cards
 
-	ld h, HIGH(sCardCollection)
 	ld de, wOpponentDeck
 	ld c, 30 ; number of extra cards
 .loop_extra_cards
-	ld a, [de]
-	inc de
-	ld l, a
+	call .GetNextCardInCollection
 	res CARD_NOT_OWNED_F, [hl]
 	inc [hl]
 	dec c
 	jr nz, .loop_extra_cards
 	call DisableSRAM
+	ret
+
+; output:
+;	hl = entry in sCardCollection of the card ID at de
+;	de += 2
+.GetNextCardInCollection
+	ld hl, sCardCollection
+	ld a, [de]
+	inc de
+	add l
+	ld l, a
+	ld a, [de]
+	inc de
+	adc h
+	ld h, a
 	ret
 
 .StarterCardIDs
@@ -69,13 +78,11 @@ InitSaveData:
 	ldh [hWhoseTurn], a
 	ld hl, sCardAndDeckSaveData
 	ld bc, sCardAndDeckSaveDataEnd - sCardAndDeckSaveData
-.loop_clear
 	xor a
-	ld [hli], a
-	dec bc
-	ld a, c
-	or b
-	jr nz, .loop_clear
+	call FillMemoryWithA
+	ld hl, sBuiltDecks
+	ld bc, sBuiltDecksEnd - sBuiltDecks
+	call FillMemoryWithA
 
 ; add the starter decks
 	ld a, TORCHIC_AND_FRIENDS_DECK
@@ -91,11 +98,9 @@ InitSaveData:
 ; marks all cards in Collection to not owned
 	call EnableSRAM
 	ld hl, sCardCollection
+	ld bc, CARD_COLLECTION_SIZE
 	ld a, CARD_NOT_OWNED
-.loop_collection
-	ld [hl], a
-	inc l
-	jr nz, .loop_collection
+	call FillMemoryWithA
 
 	ld hl, sCurrentDuel
 	xor a
@@ -121,6 +126,8 @@ InitSaveData:
 	ld [wTextSpeed], a
 
 ; miscellaneous data
+	ld a, SAVE_DATA_VERSION
+	ld [sSaveDataVersion], a
 	xor a
 	ld [sAnimationsDisabled], a
 	inc a ; TRUE
@@ -158,14 +165,10 @@ CopyDeckNameAndCards:
 	push hl
 	ld de, DECK_NAME_SIZE
 	add hl, de
-	ld de, wPlayerDeck
-	ld c, DECK_SIZE
-.loop_write_cards
-	ld a, [de]
-	inc de
-	ld [hli], a
-	dec c
-	jr nz, .loop_write_cards
+	ld e, l
+	ld d, h
+	ld hl, wPlayerDeck
+	farcall PackDeck
 	call DisableSRAM
 	or a
 .done

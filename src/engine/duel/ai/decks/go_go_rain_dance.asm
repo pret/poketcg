@@ -32,24 +32,24 @@ AIActionTable_GoGoRainDance:
 	ret
 
 .list_arena
-	db LAPRAS
-	db WAILMER
-	db GOLDEEN
-	db MUDKIP
-	db $00
+	dw LAPRAS
+	dw WAILMER
+	dw GOLDEEN
+	dw MUDKIP
+	dw NULL
 
 .list_bench
-	db MUDKIP
-	db WAILMER
-	db GOLDEEN
-	db LAPRAS
-	db $00
+	dw MUDKIP
+	dw WAILMER
+	dw GOLDEEN
+	dw LAPRAS
+	dw NULL
 
 .list_retreat
 	ai_retreat MUDKIP,  -3
 	ai_retreat MARSHTOMP, -2
 	ai_retreat WAILMER,    -1
-	db $00
+	dw NULL
 
 .list_energy
 	ai_energy MUDKIP,  2, +0
@@ -60,14 +60,14 @@ AIActionTable_GoGoRainDance:
 	ai_energy WAILMER,    2, +0
 	ai_energy WAILORD,    3, +0
 	ai_energy LAPRAS,    3, +0
-	db $00
+	dw NULL
 
 .list_prize
-	db GAMBLER
-	db ENERGY_RETRIEVAL
-	db SUPER_ENERGY_RETRIEVAL
-	db SWAMPERT
-	db $00
+	dw GAMBLER
+	dw ENERGY_RETRIEVAL
+	dw SUPER_ENERGY_RETRIEVAL
+	dw SWAMPERT
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize

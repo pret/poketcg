@@ -1,19 +1,21 @@
 ; load data of card with text id of name at de to wLoadedCard1
 LoadCardDataToBuffer1_FromName::
-	ld hl, CardPointers + 2 ; skip first NULL pointer
-	ld a, BANK(CardPointers)
-	call BankpushROM2
+	ldh a, [hBankROM]
+	push af
+	ld hl, CardPointers + CARD_POINTER_SIZE ; skip first NULL pointer
 .find_card_loop
-	ld a, [hli]
-	or [hl]
-	jr z, .done
-	push hl
-	ld a, [hld]
-	ld l, [hl]
-	ld h, a
 	ld a, BANK(CardPointers)
-	call BankpushROM2
-	ld bc, CARD_DATA_NAME
+	call BankswitchROM
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
+	jr z, .done
+	ld a, [hli]
+	push hl
+	call BankswitchROM
+	ld hl, CARD_DATA_NAME
 	add hl, bc
 	ld a, [hli]
 	cp e
@@ -22,29 +24,23 @@ LoadCardDataToBuffer1_FromName::
 	cp d
 .no_match
 	pop hl
-	pop hl
-	inc hl
 	jr nz, .find_card_loop
-	dec hl
-	ld a, [hld]
-	ld l, [hl]
-	ld h, a
-	ld a, BANK(CardPointers)
-	call BankpushROM2
+	ld l, c
+	ld h, b
 	ld de, wLoadedCard1
 	call CopyCardDataToBuffer
-	pop hl
 .done
-	call BankpopROM
+	pop af
+	call BankswitchROM
 	ret
 
-; load data of card with id at e to wLoadedCard2
+; load data of card with id at de to wLoadedCard2
 LoadCardDataToBuffer2_FromCardID::
 	push hl
 	ld hl, wLoadedCard2
 	jr LoadCardDataToHL_FromCardID
 
-; load data of card with id at e to wLoadedCard1
+; load data of card with id at de to wLoadedCard1
 LoadCardDataToBuffer1_FromCardID::
 	push hl
 	ld hl, wLoadedCard1
@@ -57,7 +53,6 @@ LoadCardDataToHL_FromCardID::
 	call GetCardPointer
 	pop de
 	jr c, .done
-	ld a, BANK(CardPointers)
 	call BankpushROM2
 	call CopyCardDataToBuffer
 	call BankpopROM
@@ -68,12 +63,11 @@ LoadCardDataToHL_FromCardID::
 	pop hl
 	ret
 
-; return in a the type (TYPE_* constant) of the card with id at e
+; return in a the type (TYPE_* constant) of the card with id at de
 GetCardType::
 	push hl
 	call GetCardPointer
 	jr c, .done
-	ld a, BANK(CardPointers)
 	call BankpushROM2
 	ld l, [hl]
 	call BankpopROM
@@ -83,12 +77,11 @@ GetCardType::
 	pop hl
 	ret
 
-; return in de the 2-byte text id of the name of the card with id at e
+; return in de the 2-byte text id of the name of the card with id at de
 GetCardName::
 	push hl
 	call GetCardPointer
 	jr c, .done
-	ld a, BANK(CardPointers)
 	call BankpushROM2
 	ld de, CARD_DATA_NAME
 	add hl, de
@@ -101,15 +94,12 @@ GetCardName::
 	pop hl
 	ret
 
-; from the card id in a, returns type into a, rarity into b, and set into c
+; from the card id in de, returns type into a, rarity into b, and set into c
 GetCardTypeRarityAndSet::
 	push hl
 	push de
-	ld d, 0
-	ld e, a
 	call GetCardPointer
 	jr c, .done
-	ld a, BANK(CardPointers)
 	call BankpushROM2
 	ld e, [hl] ; CARD_DATA_TYPE
 	ld bc, CARD_DATA_RARITY
@@ -125,30 +115,35 @@ GetCardTypeRarityAndSet::
 	pop hl
 	ret
 
-; return at hl the pointer to the data of the card with id at e
-; return carry if e was out of bounds, so no pointer was returned
+; return at a:hl the pointer to the data of the card with id at de
+; return carry if de was 0 or out of bounds, so no pointer was returned
 GetCardPointer::
+	ld a, d
+	or e
+	scf
+	ret z
 	push de
 	push bc
-	ld l, e
-	ld h, $0
-	add hl, hl
-	ld bc, CardPointers
-	add hl, bc
-	ld a, h
-	cp HIGH(CardPointers + 2 + (2 * NUM_CARDS))
-	jr nz, .nz
-	ld a, l
-	cp LOW(CardPointers + 2 + (2 * NUM_CARDS))
-.nz
+	cp16 NUM_CARDS + 1
 	ccf
 	jr c, .out_of_bounds
+	ld l, e
+	ld h, d
+	add hl, hl
+	add hl, de ; CARD_POINTER_SIZE = 3
+	ld bc, CardPointers
+	add hl, bc
 	ld a, BANK(CardPointers)
 	call BankpushROM2
 	ld a, [hli]
-	ld h, [hl]
-	ld l, a
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	ld c, [hl]
 	call BankpopROM
+	ld l, e
+	ld h, d
+	ld a, c
 	or a
 .out_of_bounds
 	pop bc

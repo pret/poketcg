@@ -23,26 +23,19 @@ SaveDuelStateToSRAM::
 	call BankswitchSRAM
 ; save wDuelTurns, non-turn holder's arena card ID, turn holder's arena card ID
 	push hl
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempTurnDuelistCardID], a
-	call SwapTurn
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempNonTurnDuelistCardID], a
-	call SwapTurn
+	call LoadArenaCardIDs
 	pop hl
 	push hl
 	call EnableSRAM
 	ld a, [wDuelTurns]
 	ld [hli], a
-	ld a, [wTempNonTurnDuelistCardID]
+	ld a, [wTempNonTurnDuelistCardID + 0]
 	ld [hli], a
-	ld a, [wTempTurnDuelistCardID]
+	ld a, [wTempNonTurnDuelistCardID + 1]
+	ld [hli], a
+	ld a, [wTempTurnDuelistCardID + 0]
+	ld [hli], a
+	ld a, [wTempTurnDuelistCardID + 1]
 	ld [hli], a
 	pop hl
 ; save duel data to sDuelBufferN + $10
@@ -66,24 +59,32 @@ CopyDeckData::
 .copy_deck_data
 	; start by putting a terminator at the end of the deck
 	push hl
-	ld bc, DECK_SIZE - 1
+	ld bc, 2 * (DECK_SIZE - 1)
 	add hl, bc
-	ld [hl], $0
+	xor a
+	ld [hli], a
+	ld [hl], a
 	pop hl
 	push hl
 .next_card
 	ld a, [de]
 	inc de
-	ld b, a
 	or a
 	jr z, .done
+	push af
 	ld a, [de]
 	inc de
 	ld c, a
+	ld a, [de]
+	inc de
+	ld b, a
+	pop af
 .card_quantity_loop
 	ld [hl], c
 	inc hl
-	dec b
+	ld [hl], b
+	inc hl
+	dec a
 	jr nz, .card_quantity_loop
 	jr .next_card
 .done
@@ -94,10 +95,10 @@ CopyDeckData::
 	ld a, [de]
 	ld [hl], a
 	pop hl
-	ld bc, DECK_SIZE - 1
+	ld bc, 2 * (DECK_SIZE - 1)
 	add hl, bc
-	ld a, [hl]
-	or a
+	ld a, [hli]
+	or [hl]
 	ret nz
 	debug_nop
 	scf
@@ -600,7 +601,7 @@ SortCardsInListByID::
 	ld a, c
 	ldh [hTempCardID_ff9b], a
 	ld a, b
-	ldh [hTempCardID_ff9b + 1], a ; 0
+	ldh [hTempCardID_ff9b + 1], a
 	; hl = [hTempListPtr_ff99] + 1
 	inc hl
 	jr .check_list_end
@@ -659,11 +660,11 @@ SortCardsInListByID_CheckForListTerminator::
 ; returns, in register bc, the id of the card with the deck index specified in register a
 ; preserves hl
 GetCardIDFromDeckIndex_bc::
-	push hl
-	call _GetCardIDFromDeckIndex
-	ld c, a
-	ld b, $0
-	pop hl
+	push de
+	call GetCardIDFromDeckIndex
+	ld c, e
+	ld b, d
+	pop de
 	ret
 
 ; return [wDuelTempList + a] in a and in hTempCardIndex_ff98
@@ -701,11 +702,30 @@ GetCardInDuelTempList::
 GetCardIDFromDeckIndex::
 	push af
 	push hl
-	call _GetCardIDFromDeckIndex
-	ld e, a
-	ld d, $0
+	call GetPointerToCardIDInDeck
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
 	pop hl
 	pop af
+	ret
+
+; returns, in register hl, the pointer to the card ID (in wPlayerDeck or wOpponentDeck)
+; of the turn holder's card with the deck index (0-59) specified by register a.
+; preserves de and bc
+GetPointerToCardIDInDeck::
+	push de
+	ld e, a
+	ld d, $0
+	ld hl, wPlayerDeck
+	ldh a, [hWhoseTurn]
+	cp PLAYER_TURN
+	jr z, .got_deck
+	ld hl, wOpponentDeck
+.got_deck
+	add hl, de
+	add hl, de
+	pop de
 	ret
 
 ; remove card c from wDuelTempList (it contains a $ff-terminated list of deck indexes)
@@ -758,22 +778,6 @@ CountCardsInDuelTempList::
 	pop hl
 	ret
 
-; returns, in register a, the id of the card with the deck index (0-59) specified in register a
-_GetCardIDFromDeckIndex::
-	push de
-	ld e, a
-	ld d, $0
-	ld hl, wPlayerDeck
-	ldh a, [hWhoseTurn]
-	cp PLAYER_TURN
-	jr z, .load_card_from_deck
-	ld hl, wOpponentDeck
-.load_card_from_deck
-	add hl, de
-	ld a, [hl]
-	pop de
-	ret
-
 ; load data of card with deck index a (0-59) to wLoadedCard1
 LoadCardDataToBuffer1_FromDeckIndex::
 	push hl
@@ -785,7 +789,6 @@ LoadCardDataToBuffer1_FromDeckIndex::
 	pop af
 	ld hl, wLoadedCard1
 	bank1call ConvertSpecialTrainerCardToPokemon
-	ld a, e
 	pop bc
 	pop de
 	pop hl
@@ -802,7 +805,6 @@ LoadCardDataToBuffer2_FromDeckIndex::
 	pop af
 	ld hl, wLoadedCard2
 	bank1call ConvertSpecialTrainerCardToPokemon
-	ld a, e
 	pop bc
 	pop de
 	pop hl
@@ -1283,8 +1285,8 @@ GetPlayAreaCardAttachedEnergies::
 	pop hl
 	ret
 
-; returns in a how many times card e can be found in location b
-; e = card id to search
+; returns in a how many times card de can be found in location b
+; de = card id to search
 ; b = location to consider (CARD_LOCATION_*)
 ; h = PLAYER_TURN or OPPONENT_TURN
 CountCardIDInLocation::
@@ -1296,10 +1298,10 @@ CountCardIDInLocation::
 	cp b
 	jr nz, .unmatching_card_location_or_ID
 	ld a, l
-	push hl
-	call _GetCardIDFromDeckIndex
-	cp e
-	pop hl
+	push bc
+	call GetCardIDFromDeckIndex_bc
+	call CompareDEtoBC
+	pop bc
 	jr nz, .unmatching_card_location_or_ID
 	inc c
 .unmatching_card_location_or_ID
@@ -1346,8 +1348,7 @@ ProcessPlayedPokemonCard::
 	ldh a, [hTempCardIndex_ff98]
 	ldh [hTempCardIndex_ff9f], a
 	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempTurnDuelistCardID], a
+	ld_var_de wTempTurnDuelistCardID
 	ld a, [wLoadedAttackCategory]
 	cp POKEMON_POWER
 	ret nz
@@ -1362,8 +1363,8 @@ ProcessPlayedPokemonCard::
 	ldtx hl, HavePokemonPowerText
 	call DrawWideTextBox_WaitForInput
 	call ExchangeRNG
-	ld a, [wLoadedCard1ID]
-	cp MUK
+	ld_de_var wLoadedCard1ID
+	cp16_small MUK
 	jr z, .use_pokemon_power
 	ld a, PLAY_AREA_BENCH_1 ; don't check status
 	call CheckIsIncapableOfUsingPkmnPower
@@ -1406,21 +1407,19 @@ ProcessPlayedPokemonCard::
 	call TryExecuteEffectCommandFunction
 	ret
 
-; copies, given a card identified by register a (card ID):
+; copies, given a card identified by register bc (card ID):
 ; - e into wSelectedAttack and d into hTempCardIndex_ff9f
 ; - Attack1 (if e == 0) or Attack2 (if e == 1) data into wLoadedAttack
 ; - Also from that attack, its Damage field into wDamage
 ; finally, clears wNoDamageOrEffect and wDealtDamage
 CopyAttackDataAndDamage_FromCardID::
 	push de
-	push af
 	ld a, e
 	ld [wSelectedAttack], a
 	ld a, d
 	ldh [hTempCardIndex_ff9f], a
-	pop af
-	ld e, a
-	ld d, $00
+	ld e, c
+	ld d, b
 	call LoadCardDataToBuffer1_FromCardID
 	pop de
 	jr CopyAttackDataAndDamage
@@ -1439,8 +1438,7 @@ CopyAttackDataAndDamage_FromDeckIndex::
 ;	fallthrough
 
 CopyAttackDataAndDamage::
-	ld a, [wLoadedCard1ID]
-	ld [wTempCardID_ccc2], a
+	ld_var_var wTempCardID_ccc2, wLoadedCard1ID
 	ld a, e
 	call GetLoadedCard1AttackSlot
 	ld de, wLoadedAttack
@@ -1462,6 +1460,20 @@ CopyAttackDataAndDamage::
 	ld [hl], a
 	ret
 
+; loads the ID of the turn holder's arena card in wTempTurnDuelistCardID,
+; and the ID of the non-turn holder's arena card in wTempNonTurnDuelistCardID
+LoadArenaCardIDs::
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld_var_de wTempTurnDuelistCardID
+	call SwapTurn
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld_var_de wTempNonTurnDuelistCardID
+	jp SwapTurn
+
 ; inits hTempCardIndex_ff9f and wTempTurnDuelistCardID to the turn holder's arena card,
 ; wTempNonTurnDuelistCardID to the non-turn holder's arena card, and zeroes other temp
 ; variables that only last between each two-player turn.
@@ -1470,16 +1482,7 @@ UpdateArenaCardIDsAndClearTwoTurnDuelVars::
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	ldh [hTempCardIndex_ff9f], a
-	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempTurnDuelistCardID], a
-	call SwapTurn
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempNonTurnDuelistCardID], a
-	call SwapTurn
+	call LoadArenaCardIDs
 	xor a
 	ld [wSentAttackDataToLinkOpponent], a
 	ld [wStatusConditionQueueIndex], a
@@ -1497,8 +1500,7 @@ UseAttackOrPokemonPower::
 	ld [wPlayerAttackingAttackIndex], a
 	ldh a, [hTempCardIndex_ff9f]
 	ld [wPlayerAttackingCardIndex], a
-	ld a, [wTempCardID_ccc2]
-	ld [wPlayerAttackingCardID], a
+	ld_var_var wPlayerAttackingCardID, wTempCardID_ccc2
 	ld a, [wLoadedAttackCategory]
 	cp POKEMON_POWER
 	jp z, UsePokemonPower
@@ -1591,12 +1593,12 @@ Func_17ed::
 ;	fallthrough
 
 HandleAfterDamageEffects::
-	ld a, [wTempNonTurnDuelistCardID]
-	push af
+	ld_de_var wTempNonTurnDuelistCardID
+	push de
 	ld a, EFFECTCMDTYPE_AFTER_DAMAGE
 	call TryExecuteEffectCommandFunction
-	pop af
-	ld [wTempNonTurnDuelistCardID], a
+	pop de
+	ld_var_de wTempNonTurnDuelistCardID
 	call HandleStrikesBack_AgainstResidualAttack
 	bank1call ApplyStatusConditionQueue
 	call Func_1bb4
@@ -1821,10 +1823,9 @@ DealConfusionDamageToSelf::
 	xor a
 	ld [wNoDamageOrEffect], a
 	bank1call ResetAttackAnimationIsPlaying
-	ld a, [wTempNonTurnDuelistCardID]
-	push af
-	ld a, [wTempTurnDuelistCardID]
-	ld [wTempNonTurnDuelistCardID], a
+	ld_de_var wTempNonTurnDuelistCardID
+	push de
+	ld_var_var wTempNonTurnDuelistCardID, wTempTurnDuelistCardID
 	bank1call ApplyDamageModifiers_DamageToSelf ; this is at bank 0
 	ld a, [wDamageEffectiveness]
 	ld c, a
@@ -1833,8 +1834,8 @@ DealConfusionDamageToSelf::
 	call GetTurnDuelistVariable
 	bank1call PlayAttackAnimation_DealAttackDamageSimple
 	call PrintKnockedOutIfHLZero
-	pop af
-	ld [wTempNonTurnDuelistCardID], a
+	pop de
+	ld_var_de wTempNonTurnDuelistCardID
 	pop af
 	ld [wNoDamageOrEffect], a
 	ret
@@ -2039,17 +2040,19 @@ PrintPlayAreaCardKnockedOutIfNoHP::
 	call GetTurnDuelistVariable
 	or a
 	ret nz ; return if arena card has non-0 HP
-	ld a, [wTempNonTurnDuelistCardID]
-	push af
+	ld hl, wTempNonTurnDuelistCardID
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	push hl
 	ld a, e
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld a, [wLoadedCard1ID]
-	ld [wTempNonTurnDuelistCardID], a
+	ld_var_var wTempNonTurnDuelistCardID, wLoadedCard1ID
 	call PrintKnockedOut
-	pop af
-	ld [wTempNonTurnDuelistCardID], a
+	pop de
+	ld_var_de wTempNonTurnDuelistCardID
 	scf
 	ret
 
@@ -2062,8 +2065,7 @@ PrintKnockedOutIfHLZero::
 ; print in a text box that the Pokemon card at wTempNonTurnDuelistCardID
 ; was knocked out and wait 40 frames
 PrintKnockedOut::
-	ld a, [wTempNonTurnDuelistCardID]
-	ld e, a
+	ld_de_var wTempNonTurnDuelistCardID
 	call LoadCardDataToBuffer1_FromCardID
 	ld hl, wLoadedCard1Name
 	ld a, [hli]
@@ -2113,8 +2115,7 @@ DealDamageToPlayAreaPokemon::
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempNonTurnDuelistCardID], a
+	ld_var_de wTempNonTurnDuelistCardID
 	pop de
 	ld a, [wTempPlayAreaLocation_cceb]
 	or a ; cp PLAY_AREA_ARENA
@@ -2284,9 +2285,9 @@ MoveCardToDiscardPileIfInPlayArea::
 	call GetCardIDFromDeckIndex
 	ld a, c
 	cp e
-	jr nz, .skip ; jump if not the card id provided in c
+	jr nz, .skip ; jump if not the card id provided in bc
 	ld a, b
-	cp d ; card IDs are 8-bit so d is always 0
+	cp d
 	jr nz, .skip
 	ld a, l
 	push bc

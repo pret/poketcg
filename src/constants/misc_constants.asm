@@ -77,3 +77,8 @@ DEF RNGVARS_RNG_1       RB ; 0
 DEF RNGVARS_RNG_2       RB ; 1
 DEF RNGVARS_RNG_COUNTER RB ; 2
 DEF RNGVARS_SIZE EQU _RS ; 3
+
+; sent to the other game in IR communications and link duels. games with
+; other values can't be played with. it was $4b when card IDs were 1 byte
+DEF IR_PARAMS_VERSION EQU $4c
+DEF LINK_DUEL_VERSION EQU $4c

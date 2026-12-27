@@ -20,12 +20,11 @@ HandleAIEnergyTrans:
 	dec a
 	ret z ; return if no Bench cards
 
-	ld a, SCEPTILE_LV67
+	ld de, SCEPTILE_LV67
 	call CountTurnDuelistPokemonWithActivePkmnPower
 	ret nc ; return if no SceptileLv67 found in own Play Area
 
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	ret c ; return if Muk found in any Play Area
 
 	ld a, [wce06]
@@ -61,8 +60,7 @@ HandleAIEnergyTrans:
 	call GetTurnDuelistVariable
 	ldh [hTempCardIndex_ff9f], a
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp SCEPTILE_LV67
+	cp16 SCEPTILE_LV67
 	jr z, .use_pkmn_power
 
 	ld a, b
@@ -103,9 +101,8 @@ HandleAIEnergyTrans:
 	ld a, e
 	push de
 	call GetCardIDFromDeckIndex
-	ld a, e
+	cp16 GRASS_ENERGY
 	pop de
-	cp GRASS_ENERGY
 	jr nz, .next_card
 
 	; store the deck index of energy card
@@ -150,8 +147,7 @@ HandleAIEnergyTrans:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp EXEGGUTOR
+	cp16 EXEGGUTOR
 	jr z, .is_exeggutor
 
 	xor a ; PLAY_AREA_ARENA
@@ -171,8 +167,7 @@ HandleAIEnergyTrans:
 	ld a, b
 	or a
 	jr z, .attack_false
-	ld a, e
-	cp GRASS_ENERGY
+	cp16 GRASS_ENERGY
 	jr nz, .attack_false
 	ld c, b
 	jr .count_if_enough
@@ -219,9 +214,8 @@ HandleAIEnergyTrans:
 	ld a, e
 	push de
 	call GetCardIDFromDeckIndex
-	ld a, e
+	cp16 GRASS_ENERGY
 	pop de
-	cp GRASS_ENERGY
 	jr nz, .count_next
 	inc d
 .count_next
@@ -304,8 +298,7 @@ AIEnergyTransTransferEnergyToBench:
 	ldh [hTempCardIndex_ff9f], a
 	ld [wAISceptileLv67DeckIndex], a
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp SCEPTILE_LV67
+	cp16 SCEPTILE_LV67
 	jr z, .use_pkmn_power
 
 	ld a, b
@@ -352,9 +345,8 @@ AIEnergyTransTransferEnergyToBench:
 	ld a, e
 	push de
 	call GetCardIDFromDeckIndex
-	ld a, e
+	cp16 GRASS_ENERGY
 	pop de
-	cp GRASS_ENERGY
 	jr nz, .next_card
 
 	; store the deck index of energy card
@@ -416,8 +408,7 @@ HandleAIPkmnPowers:
 	ccf
 	ret nc ; return no carry if Slaking prevents it
 
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	ccf
 	ret nc ; return no carry if Muk is in play
 
@@ -432,7 +423,7 @@ HandleAIPkmnPowers:
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
 	and CNF_SLP_PRZ
-	jr nz, .next_2
+	jp nz, .next_2
 
 .loop_play_area
 	xor a
@@ -465,25 +456,25 @@ HandleAIPkmnPowers:
 	push bc
 
 ; heal
-	cp VILEPLUME
+	cp16 VILEPLUME
 	jr nz, .shift
 	call HandleAIHeal
 	jr .next_slot
 
 .shift
-	cp VENOMOTH
+	cp16 VENOMOTH
 	jr nz, .energy_draw
 	call HandleAIShift
 	jr .next_slot
 
 .energy_draw
-	cp DELCATTY
+	cp16 DELCATTY
 	jr nz, .curse
 	call HandleAIEnergyDraw
 	jr .next_slot
 
 .curse
-	cp GENGAR
+	cp16 GENGAR
 	jr nz, .energy_powers
 	call z, HandleAICurse
 	jr c, .done
@@ -505,14 +496,14 @@ HandleAIPkmnPowers:
 	inc c
 	ld a, c
 	cp b
-	jr nz, .loop_play_area
+	jp nz, .loop_play_area
 	ret
 
 .done
 	pop bc
 	ret
 
-; output: a = the card ID whose AI handler fits the Power in wLoadedAttack,
+; output: de = the card ID whose AI handler fits the Power in wLoadedAttack,
 ; found by its effect commands, or else the ID of the card using it ([wce08])
 GetAIPkmnPowerOwnerID:
 	ld a, [wLoadedAttackEffectCommands]
@@ -533,32 +524,34 @@ GetAIPkmnPowerOwnerID:
 	ld a, b
 	cp d
 	jr nz, .no
-	ld a, [hl]
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
 	ret
 .no
+	inc hl
 	inc hl
 	jr .loop
 .card_id
 	ld a, [wce08]
 	call GetCardIDFromDeckIndex
-	ld a, e
 	ret
 
 .PowerOwners
 	dw VileplumeHealEffectCommands
-	db VILEPLUME
+	dw VILEPLUME
 	dw VenomothShiftEffectCommands
-	db VENOMOTH
+	dw VENOMOTH
 	dw DelcattyEnergyDrawEffectCommands
-	db DELCATTY
+	dw DELCATTY
 	dw GengarCurseEffectCommands
-	db GENGAR
+	dw GENGAR
 	dw SwampertWaterCallEffectCommands
-	db SWAMPERT
+	dw SWAMPERT
 	dw GardevoirPsyShadowEffectCommands
-	db GARDEVOIR
+	dw GARDEVOIR
 	dw BlazikenFirestarterEffectCommands
-	db BLAZIKEN
+	dw BLAZIKEN
 	dw NULL
 
 ; checks whether AI uses Heal on Pokemon in Play Area.
@@ -855,8 +848,7 @@ HandleAICowardice:
 	call CheckLazyPower
 	ret c
 
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	ret c ; return if there's Muk in play
 
 	farcall AIChooseRandomlyNotToDoAction
@@ -879,9 +871,8 @@ HandleAICowardice:
 	call GetTurnDuelistVariable
 	ld [wce08], a
 	call GetCardIDFromDeckIndex
-	ld a, e
 	push bc
-	cp TENTACOOL
+	cp16 TENTACOOL
 	call z, .CheckWhetherToUseCowardice
 	pop bc
 	jr nc, .next
@@ -943,18 +934,19 @@ HandleAICowardice:
 ; AI logic for the powers that attach an extra Energy card:
 ; Swampert's Water Call, Blaziken's Firestarter and Gardevoir's Psy Shadow.
 ; input:
-;	a = card ID
+;	de = card ID
 ;	c = Play Area location (PLAY_AREA_*) of the Pokemon using the power
 HandleAIEnergyPowers:
-	ld e, PLAY_AREA_ARENA
-	cp SWAMPERT
-	jr z, .use_power ; always goes to the Arena card
+	cp16 SWAMPERT
+	jr z, .arena_card ; always goes to the Arena card
+	cp16 BLAZIKEN
+	jr z, .blaziken
+	cp16 GARDEVOIR
+	ret nz
 	lb de, PSYCHIC, 60 ; keep a safe amount of HP, since it takes 20 damage
 	ld b, PLAY_AREA_ARENA
-	cp GARDEVOIR
-	jr z, .loop_targets
-	cp BLAZIKEN
-	ret nz
+	jr .loop_targets
+.blaziken
 	lb de, FIRE, 10
 	ld b, PLAY_AREA_BENCH_1
 
@@ -986,6 +978,8 @@ HandleAIEnergyPowers:
 	inc b
 	jr .loop_targets
 
+.arena_card
+	ld b, PLAY_AREA_ARENA
 .found_target
 	ld e, b
 .use_power

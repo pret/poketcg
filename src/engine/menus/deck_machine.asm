@@ -2,15 +2,17 @@
 ; in the card confirmation list shown
 ; when cards are missing for some deck configuration
 ; hl = deck name
-; de = deck cards
+; de = deck cards (packed)
 HandleDeckMissingCardsList:
 ; read deck name from hl and cards from de
-	push de
-	ld de, wCurDeckName
-	call CopyListFromHLToDEInSRAM
-	pop de
+	push hl
 	ld hl, wCurDeckCards
 	call CopyDeckFromSRAM
+	pop hl
+; the cards are already in wCurDeckCards
+.got_cards
+	ld de, wCurDeckName
+	call CopyListFromHLToDEInSRAM
 
 	ld a, NUM_FILTERS
 	ld hl, wCardFilterCounts
@@ -201,7 +203,7 @@ GiftCenter_SendCard:
 .asm_af6b
 	ld hl, wCurDeckCards
 	ld de, wDuelTempList
-	call CopyListFromHLToDE
+	call CopyCardListFromHLToDE
 	xor a
 	ld [wNameBuffer], a
 	bank1call SendCard
@@ -223,7 +225,8 @@ GiftCenter_SendCard:
 
 GiftCenter_ReceiveCard:
 	xor a
-	ld [wDuelTempList], a
+	ld [wDuelTempList + 0], a
+	ld [wDuelTempList + 1], a
 	ld [wNameBuffer], a
 	bank1call ReceiveCard
 	ret c
@@ -339,13 +342,28 @@ ShowReceivedCardsList:
 	jp PrintCardSelectionList
 
 Func_b088:
-	ld a, CARD_COLLECTION_SIZE - 1
+	ld a, CARD_NOT_OWNED
 	ld hl, wTempCardCollection
-	call ClearMemory_Bank2
+	ld bc, CARD_COLLECTION_SIZE
+	call FillMemoryWithA
 	ld de, wDuelTempList
-	call .Func_b0b2
-	ld a, $ff
-	call .Func_b0c0
+.loop
+	ld hl, wTempCardCollection
+	ld a, [de]
+	inc de
+	ld c, a
+	ld a, [de]
+	inc de
+	ld b, a
+	or c
+	jr z, .done
+	add hl, bc
+	res CARD_NOT_OWNED_F, [hl]
+	inc [hl]
+	jr .loop
+.done
+	ld a, $ff ; all card types
+	call CreateFilteredCardList
 	ld a, $05
 	ld [wNumVisibleCardListEntries], a
 	lb de, 2, 3
@@ -356,97 +374,6 @@ Func_b088:
 	ld a, SYM_BOX_RIGHT
 	ld [wCursorAlternateTile], a
 	call PrintCardSelectionList
-	ret
-
-.Func_b0b2
-	ld bc, wTempCardCollection
-.loop
-	ld a, [de]
-	inc de
-	or a
-	ret z
-	ld h, $00
-	ld l, a
-	add hl, bc
-	inc [hl]
-	jr .loop
-
-.Func_b0c0
-	push af
-	push bc
-	push de
-	push hl
-	push af
-	ld a, DECK_SIZE
-	ld hl, wOwnedCardsCountList
-	call ClearMemory_Bank2
-	ld a, DECK_SIZE
-	ld hl, wFilteredCardList
-	call ClearMemory_Bank2
-	pop af
-	ld hl, $0
-	ld de, $0
-	ld b, a
-.asm_b0dd
-	inc e
-	call GetCardType
-	jr c, .asm_b119
-	ld c, a
-	ld a, b
-	cp $ff
-	jr z, .asm_b0fc
-	and FILTER_ENERGY
-	cp FILTER_ENERGY
-	jr z, .asm_b0f5
-	ld a, c
-	call MatchCardTypeFilter
-	jr nz, .asm_b0dd
-	jr .asm_b0fc
-.asm_b0f5
-	ld a, c
-	and TYPE_ENERGY
-	cp TYPE_ENERGY
-	jr nz, .asm_b0dd
-.asm_b0fc
-	push bc
-	push hl
-	ld bc, wFilteredCardList
-	add hl, bc
-	ld [hl], e
-	ld hl, wTempCardCollection
-	add hl, de
-	ld a, [hl]
-	and $7f
-	pop hl
-	or a
-	jr z, .asm_b116
-	push hl
-	ld bc, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], a
-	pop hl
-	inc l
-.asm_b116
-	pop bc
-	jr .asm_b0dd
-
-.asm_b119
-	ld a, l
-	ld [wNumEntriesInCurFilter], a
-	xor a
-	ld c, l
-	ld b, h
-	ld hl, wFilteredCardList
-	add hl, bc
-	ld [hl], a
-	ld a, $ff
-	ld hl, wOwnedCardsCountList
-	add hl, bc
-	ld [hl], a
-	pop hl
-	pop de
-	pop bc
-	pop af
 	ret
 
 PrintCardToSendText:
@@ -688,11 +615,10 @@ HandleDeckMachineSelection:
 	ld d, h
 	ld e, l
 	call EnableSRAM
-	ld a, [hl]
+	call IsPackedDeckEmpty
 	call DisableSRAM
 	pop hl
-	or a
-	jr z, .start
+	jr c, .start
 
 ; show deck confirmation screen with deck cards
 ; and return carry set
@@ -782,12 +708,8 @@ CheckIfSelectedDeckMachineEntryIsEmpty:
 	ld bc, DECK_NAME_SIZE
 	add hl, bc
 	call EnableSRAM
-	ld a, [hl]
-	call DisableSRAM
-	or a
-	ret nz ; is valid
-	scf
-	ret ; is empty
+	call IsPackedDeckEmpty ; carry if it's empty
+	jp DisableSRAM
 
 ClearScreenAndDrawDeckMachineScreen:
 	call Set_OBJ_8x8
@@ -1036,34 +958,8 @@ PrintDeckMachineEntry:
 	add hl, bc
 
 	call EnableSRAM
-	ld de, wTempCardCollection
-	lb bc, 0, 0
-.loop
-	inc b
-	ld a, DECK_SIZE
-	cp b
-	jr c, .done
-	ld a, [hli]
-	push hl
-	ld l, a
-	ld h, $00
-	add hl, de
-	ld a, [hl]
-	and CARD_COUNT_MASK
-	or a
-	jr z, .none
-	dec a
-	ld [hl], a
-	pop hl
-	jr .loop
-.none
-	inc c
-	pop hl
-	jr .loop
-.done
-	ld a, c
-	call DisableSRAM
-	ret
+	farcall CountMissingCardsOfPackedDeck
+	jp DisableSRAM
 
 ; counts how many decks in sSavedDecks are not empty
 ; stores value in wNumSavedDecks
@@ -1286,77 +1182,28 @@ SafelySwitchToTempSRAMBank:
 
 ; returns carry if wTempCardCollection does not
 ; have enough cards to build deck pointed by hl
-; hl = pointer to cards of deck to check
+; hl = pointer to cards of deck to check (packed)
 CheckIfHasEnoughCardsToBuildDeck:
 	call EnableSRAM
-	ld de, wTempCardCollection
-	ld b, 0
-.loop
-	inc b
-	ld a, DECK_SIZE
-	cp b
-	jr c, .no_carry
-	ld a, [hli]
-	push hl
-	ld l, a
-	ld h, $00
-	add hl, de
-	ld a, [hl]
-	or a
-	jr z, .set_carry
-	cp CARD_NOT_OWNED
-	jr z, .set_carry
-	dec a
-	ld [hl], a
-	pop hl
-	jr .loop
-
-.set_carry
-	pop hl
-	call DisableSRAM
-	scf
-	ret
-
-.no_carry
-	call DisableSRAM
-	or a
-	ret
+	farcall CountMissingCardsOfPackedDeck
+	jp DisableSRAM
 
 ; outputs in a the first slot that is empty to build a deck
 ; if no empty slot is found, return carry
 FindFirstEmptyDeckSlot:
 	ld hl, sDeck1Cards
-	ld a, [hl]
-	or a
-	jr nz, .check_deck_2
-	xor a
-	ret
-
-.check_deck_2
-	ld hl, sDeck2Cards
-	ld a, [hl]
-	or a
-	jr nz, .check_deck_3
-	ld a, 1
-	ret
-
-.check_deck_3
-	ld hl, sDeck3Cards
-	ld a, [hl]
-	or a
-	jr nz, .check_deck_4
-	ld a, 2
-	ret
-
-.check_deck_4
-	ld hl, sDeck4Cards
-	ld a, [hl]
-	or a
-	jr nz, .set_carry
-	ld a, 3
-	ret
-
-.set_carry
+	ld c, 0
+.loop_decks
+	call IsPackedDeckEmpty
+	ccf
+	ld a, c
+	ret nc ; empty
+	ld de, sDeck2Cards - sDeck1Cards
+	add hl, de
+	inc c
+	ld a, c
+	cp NUM_DECKS
+	jr nz, .loop_decks
 	scf
 	ret
 
@@ -1566,8 +1413,10 @@ TryBuildDeckMachineDeck:
 
 	; remove the needed cards from collection
 	ld hl, wDeckToBuild + DECK_NAME_SIZE
+	ld bc, sCardCollection
 	call SafelySwitchToSRAM0
-	call DecrementDeckCardsInCollection
+	ld a, -1
+	farcall AddPackedDeckToCounts
 
 	; copy the deck cards from the buffer
 	; to the deck slot that was chosen
@@ -1688,12 +1537,9 @@ TryBuildDeckMachineDeck:
 	ld hl, DECK_NAME_SIZE
 	add hl, de
 	ld de, wCurDeckCards
-	ld b, DECK_SIZE
 	call EnableSRAM
-	call CopyNBytesFromHLToDE
+	farcall UnpackDeck
 	call DisableSRAM
-	xor a ; terminator byte for deck
-	ld [wCurDeckCards + DECK_SIZE], a
 	call SortCurDeckCardsByID
 	call CreateCurDeckUniqueCardList
 
@@ -1707,36 +1553,47 @@ TryBuildDeckMachineDeck:
 ; creates list in wFilteredCardList with
 ; cards that are missing to build this deck
 	ld hl, wUniqueDeckCardList
-	ld de, wFilteredCardList
+	ld bc, wFilteredCardList
 .loop_deck_configuration
 	ld a, [hli]
-	or a
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
 	jr z, .finish_missing_card_list
-	ld b, a
 	push bc
-	push de
 	push hl
-	ld hl, wCurDeckCards
 	call .CheckIfCardIsMissing
 	pop hl
-	pop de
 	pop bc
 	jr nc, .loop_deck_configuration
 	; this card is missing
 	; store in wFilteredCardList this card ID
 	; a number of times equal to the amount still needed
-	ld c, a
-	ld a, b
+	push hl
+	ld l, a
 .loop_number_missing
-	ld [de], a
-	inc de
-	dec c
+	ld a, e
+	ld [bc], a
+	inc bc
+	ld a, d
+	ld [bc], a
+	inc bc
+	dec l
 	jr nz, .loop_number_missing
+	pop hl
 	jr .loop_deck_configuration
 
 .finish_missing_card_list
-	xor a ; terminator byte
-	ld [de], a
+	xor a ; terminator bytes
+	ld [bc], a
+	inc bc
+	ld [bc], a
+
+; and show that list instead of the whole deck
+	ld hl, wFilteredCardList
+	ld de, wCurDeckCards
+	call CopyCardListFromHLToDE
 
 	ldtx bc, TheseCardsAreNeededToBuildThisDeckText
 	ld hl, wCardConfirmationText
@@ -1748,72 +1605,25 @@ TryBuildDeckMachineDeck:
 	call GetSelectedSavedDeckPtr
 	ld h, d
 	ld l, e
-	ld de, wFilteredCardList
-	call HandleDeckMissingCardsList
+	call HandleDeckMissingCardsList.got_cards
 	jp .set_carry_and_return
 
-; checks if player has enough cards with ID given in register a
-; in the collection to build the deck and, if not, returns
-; carry set and outputs in a the difference
-; a = card ID
-; hl = deck cards
+; checks if player has enough cards with ID given in register de
+; in the collection to build the deck in wCurDeckCards and, if not,
+; returns carry set and outputs in a the difference
+; de = card ID
 .CheckIfCardIsMissing
-	call .GetCardCountFromDeck
+	call GetCountOfCardInCurDeck
+	ld b, a ; card count in deck
 	ld hl, wTempCardCollection
-	push de
-	call .GetCardCountFromCollection
-	ld a, e
-	pop de
-
-	; d = card count in deck
-	; a = card count in collection
-	cp d
-	jr c, .not_enough
-	or a
-	ret
-
-.not_enough
-; needs more cards than player owns in collection
-; return carry set and the number of cards needed
-	ld e, a
-	ld a, d
-	sub e
-	scf
-	ret z
-
-; returns in d the card count of card ID given in register a
-; that is found in the card list in hl
-; a = card ID
-; hl = deck cards
-.GetCardCountFromDeck
-	push af
-	ld e, a
-	ld d, 0
-.loop_deck_cards
-	ld a, [hli]
-	or a
-	jr z, .done_deck_cards
-	cp e
-	jr nz, .loop_deck_cards
-	inc d
-	jr .loop_deck_cards
-.done_deck_cards
-	pop af
-	ret
-
-; returns in e the card count of card ID given in register a
-; that is found in the card collection
-; a = card ID
-; hl = card collection
-.GetCardCountFromCollection
-	push af
-	ld e, a
-	ld d, $0
 	add hl, de
 	ld a, [hl]
-	and CARD_COUNT_MASK
-	ld e, a
-	pop af
+	and CARD_COUNT_MASK ; card count in collection
+	sub b
+	ret nc ; enough
+	cpl
+	inc a
+	scf
 	ret
 
 PrinterMenu_DeckConfiguration:
@@ -1853,12 +1663,9 @@ PrinterMenu_DeckConfiguration:
 	ld hl, DECK_NAME_SIZE
 	add hl, de
 	ld de, wCurDeckCards
-	ld b, DECK_SIZE
 	call EnableSRAM
-	call CopyNBytesFromHLToDE
+	farcall UnpackDeck
 	call DisableSRAM
-	xor a ; terminator byte for deck
-	ld [wCurDeckCards + DECK_SIZE], a
 	call SortCurDeckCardsByID
 	ld a, [wSelectedDeckMachineEntry]
 	bank1call PrintDeckConfiguration
@@ -1941,11 +1748,10 @@ HandleAutoDeckMenu:
 	add hl, bc
 	ld d, h
 	ld e, l
-	ld a, [hl]
+	call IsPackedDeckEmpty
 	pop hl
 	call SafelySwitchToSRAM0
-	or a
-	jr z, .wait_input ; invalid deck
+	jr c, .wait_input ; invalid deck
 
 	; show confirmation list
 	ld a, MENU_CONFIRM
@@ -2048,11 +1854,10 @@ HandleAutoDeckMenu:
 	add hl, bc
 	ld d, h
 	ld e, l
-	ld a, [hl]
+	call IsPackedDeckEmpty
 	pop hl
 	call SafelySwitchToSRAM0
-	or a
-	jp z, .wait_input ; invalid deck
+	jp c, .wait_input ; invalid deck
 
 	; show confirmation list
 	ld a, MENU_CONFIRM

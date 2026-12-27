@@ -104,6 +104,14 @@ Energy Search and so on).
 - The computer's own damage estimate doesn't count its Darkness Energy bonus yet (it does count the
   player's, and Metal Energy on both sides).
 
+**2-byte card IDs:** a card's number used to be a single byte, which left almost no room for more cards.
+It's now 2 bytes, with room for 511 cards. All existing cards keep their numbers, and nothing changes in play.
+- **Old saves are converted** the first time you start the game: the collection, built decks, all 60
+  saved decks and the diary carry over. A duel saved in the middle is dropped, so finish it first.
+  Keep a copy of the save if you may want to go back: older versions can't read a converted one.
+- Link duels, Card Pop! and the Gift Center only work between games that both have 2-byte card IDs.
+- See [docs/ADDING_CARDS.md](docs/ADDING_CARDS.md#card-ids-in-code) for how to use card IDs in code.
+
 ## Speed-up
 
 This branch includes everything from the `speedup` branch, for less waiting:

@@ -4,7 +4,7 @@ MACRO card_data_struct
 \1Name::          ds 2
 \1Rarity::        ds 1
 \1Set::           ds 1
-\1ID::            ds 1
+\1ID::            ds 2
 \1EffectCommands:: ; ds 2
 \1HP::            ds 1
 \1Stage::         ds 1
@@ -98,7 +98,7 @@ ENDM
 
 MACRO deck_struct
 \1Name::  ds DECK_NAME_SIZE
-\1Cards:: ds DECK_SIZE
+\1Cards:: ds PACKED_DECK_SIZE
 ENDM
 
 MACRO duel_vars

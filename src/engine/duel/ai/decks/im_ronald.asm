@@ -32,25 +32,25 @@ AIActionTable_ImRonald:
 	ret
 
 .list_arena
-	db LAPRAS
-	db WINGULL
-	db TORCHIC
-	db CUBONE
-	db MUDKIP
-	db GROWLITHE
-	db $00
+	dw LAPRAS
+	dw WINGULL
+	dw TORCHIC
+	dw CUBONE
+	dw MUDKIP
+	dw GROWLITHE
+	dw NULL
 
 .list_bench
-	db TORCHIC
-	db MUDKIP
-	db WINGULL
-	db CUBONE
-	db GROWLITHE
-	db LAPRAS
-	db $00
+	dw TORCHIC
+	dw MUDKIP
+	dw WINGULL
+	dw CUBONE
+	dw GROWLITHE
+	dw LAPRAS
+	dw NULL
 
 .list_retreat
-	db $00
+	dw NULL
 
 .list_energy
 	ai_energy TORCHIC,     3, +0
@@ -64,11 +64,11 @@ AIActionTable_ImRonald:
 	ai_energy LAPRAS,         3, +0
 	ai_energy CUBONE,         3, +0
 	ai_energy MAROWAK_LV26,   3, +0
-	db $00
+	dw NULL
 
 .list_prize
-	db LAPRAS
-	db $00
+	dw LAPRAS
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize

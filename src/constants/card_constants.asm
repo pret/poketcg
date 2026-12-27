@@ -257,3 +257,6 @@ DEF FIRST_POKEMON_EX EQU const_value
 	const MAGMAR_EX                     ; $fd
 DEF LAST_POKEMON_EX EQU const_value - 1
 DEF NUM_CARDS EQU const_value - 1
+
+; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)
+	assert NUM_CARDS < CARD_COLLECTION_SIZE, "too many cards"

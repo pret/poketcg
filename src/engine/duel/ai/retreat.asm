@@ -181,9 +181,8 @@ AIDecideWhetherToRetreat:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
+	cp16 PORYGON
 	pop de
-	cp PORYGON
 	jr nz, .check_weakness_3
 
 ; handle Porygon
@@ -284,10 +283,9 @@ AIDecideWhetherToRetreat:
 	call SwapTurn
 	call GetCardIDFromDeckIndex
 	call SwapTurn
-	ld a, e
-	cp MR_MIME
+	cp16 MR_MIME
 	jr z, .mr_mime_or_hitmonlee
-	cp HITMONLEE
+	cp16 HITMONLEE
 	jr nz, .check_retreat_cost
 
 ; check bench if there's any Pokémon
@@ -367,12 +365,11 @@ AIDecideWhetherToRetreat:
 	push de
 	push hl
 	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2ID]
 	pop hl
 	pop de
-	cp MYSTERIOUS_FOSSIL
+	cp16_var wLoadedCard2ID, MYSTERIOUS_FOSSIL
 	jr z, .loop_ko_2
-	cp CLEFAIRY_DOLL
+	cp16_var wLoadedCard2ID, CLEFAIRY_DOLL
 	jr z, .loop_ko_2
 	ld a, e
 	ldh [hTempPlayAreaLocation_ff9d], a
@@ -391,10 +388,9 @@ AIDecideWhetherToRetreat:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp MYSTERIOUS_FOSSIL
+	cp16 MYSTERIOUS_FOSSIL
 	jr z, .mysterious_fossil_or_clefairy_doll
-	cp CLEFAIRY_DOLL
+	cp16 CLEFAIRY_DOLL
 	jr z, .mysterious_fossil_or_clefairy_doll
 
 ; if wAIScore is at least 131, set carry
@@ -565,7 +561,7 @@ AIDecideBenchPokemonToSwitchTo:
 	call SwapTurn
 	call LoadCardDataToBuffer2_FromDeckIndex
 	call SwapTurn
-	cp MR_MIME
+	cp16_var wLoadedCard2ID, MR_MIME
 	jr nz, .check_defending_weak
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
 	call EstimateDamage_VersusDefendingCard
@@ -664,7 +660,7 @@ AIDecideBenchPokemonToSwitchTo:
 	or a
 	jr nz, .add_hp_score
 	ld [wAIScore], a
-	jr .store_score
+	jp .store_score
 
 ; AI score += floor(HP/40)
 .add_hp_score
@@ -681,9 +677,9 @@ AIDecideBenchPokemonToSwitchTo:
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
-	cp MR_MIME
+	cp16_var wLoadedCard1ID, MR_MIME
 	jr z, .raise_score
-	cp MEW_LV8
+	cp16_var wLoadedCard1ID, MEW_LV8
 	jr nz, .check_if_has_bench_utility
 	ld a, DUELVARS_ARENA_CARD
 	call GetNonTurnDuelistVariable
@@ -708,17 +704,15 @@ AIDecideBenchPokemonToSwitchTo:
 ; if card is Mysterious Fossil or Clefairy Doll,
 ; lower AI score
 .mysterious_fossil_or_clefairy_doll
-	ld a, [wLoadedCard1ID]
-	cp MYSTERIOUS_FOSSIL
+	cp16_var wLoadedCard1ID, MYSTERIOUS_FOSSIL
 	jr z, .lower_score_2
-	cp CLEFAIRY_DOLL
+	cp16_var wLoadedCard1ID, CLEFAIRY_DOLL
 	jr nz, .ai_score_bonus
 .lower_score_2
 	ld a, 10
 	call AIDiscourage
 
 .ai_score_bonus
-	ld b, a
 	ld a, [wAICardListRetreatBonus + 1]
 	or a
 	jr z, .store_score
@@ -726,11 +720,15 @@ AIDecideBenchPokemonToSwitchTo:
 	ld a, [wAICardListRetreatBonus + 0]
 	ld l, a
 
+	ld_de_var wLoadedCard1ID
 .loop_ids
 	ld a, [hli]
-	or a
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
 	jr z, .store_score ; list is over
-	cp b
+	call CompareDEtoBC
 	jr nz, .next_id
 	ld a, [hl]
 	cp $80
@@ -825,10 +823,9 @@ AITryToRetreat:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	cp MYSTERIOUS_FOSSIL
+	cp16 MYSTERIOUS_FOSSIL
 	jp z, .mysterious_fossil_or_clefairy_doll
-	cp CLEFAIRY_DOLL
+	cp16 CLEFAIRY_DOLL
 	jp z, .mysterious_fossil_or_clefairy_doll
 
 ; if card is Asleep or Paralyzed, set carry and exit
@@ -885,8 +882,7 @@ AITryToRetreat:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempCardID], a
+	ld_var_de wTempCardID
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, [wLoadedCard1Type]
 	or TYPE_ENERGY
@@ -908,9 +904,8 @@ AITryToRetreat:
 	ld [de], a
 	push de
 	call GetCardIDFromDeckIndex
-	ld a, e
+	cp16 DOUBLE_COLORLESS_ENERGY
 	pop de
-	cp DOUBLE_COLORLESS_ENERGY
 	jr nz, .loop_2
 	ld a, [de]
 	call RemoveCardFromDuelTempList
@@ -959,9 +954,8 @@ AITryToRetreat:
 	inc de
 	push de
 	call GetCardIDFromDeckIndex
-	ld a, e
+	cp16 DOUBLE_COLORLESS_ENERGY
 	pop de
-	cp DOUBLE_COLORLESS_ENERGY
 	jr nz, .not_double_colorless
 	dec c
 	jr z, .end_retreat_list

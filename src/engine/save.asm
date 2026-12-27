@@ -68,24 +68,46 @@ SaveGeneralSaveDataFromDE:
 	ret
 
 ; writes in de total num of cards collected
-; and in (de + 1) total num of cards to collect
+; and in (de + 2) total num of cards to collect
 ; also updates wTotalNumCardsCollected and wTotalNumCardsToCollect
 UpdateAlbumProgress:
 	push hl
 	push de
+	push bc
 	push de
 	call GetCardAlbumProgress
 	call EnableSRAM
 	pop hl
-	ld a, d
-	ld [wTotalNumCardsCollected], a
-	ld [hli], a
 	ld a, e
-	ld [wTotalNumCardsToCollect], a
+	ld [wTotalNumCardsCollected + 0], a
+	ld [hli], a
+	ld a, d
+	ld [wTotalNumCardsCollected + 1], a
+	ld [hli], a
+	ld a, c
+	ld [wTotalNumCardsToCollect + 0], a
+	ld [hli], a
+	ld a, b
+	ld [wTotalNumCardsToCollect + 1], a
 	ld [hl], a
 	call DisableSRAM
+	pop bc
 	pop de
 	pop hl
+	ret
+
+; updates the album progress and the backup
+; after the save data was converted from an older format
+UpdateConvertedSaveData::
+	call WriteBackupCardAndDeckSaveData
+	ld de, sAlbumProgress
+	call UpdateAlbumProgress
+	ld a, BANK(sBackupAlbumProgress)
+	call BankswitchSRAM
+	ld de, sBackupAlbumProgress
+	call UpdateAlbumProgress
+	xor a ; BANK("SRAM0")
+	call BankswitchSRAM
 	ret
 
 ; save values that are listed in WRAMToSRAMMapper
@@ -188,7 +210,7 @@ ValidateBackupGeneralSaveData:
 	call BankswitchSRAM
 	ld de, sBackupGeneralSaveData
 	call ValidateGeneralSaveDataFromDE
-	ld de, sAlbumProgress
+	ld de, sBackupAlbumProgress
 	call LoadAlbumProgressFromSRAM
 	pop af
 	call BankswitchSRAM
@@ -346,10 +368,16 @@ ValidateGeneralSaveDataFromDE:
 LoadAlbumProgressFromSRAM:
 	push de
 	ld a, [de]
-	ld [wTotalNumCardsCollected], a
 	inc de
+	ld [wTotalNumCardsCollected + 0], a
 	ld a, [de]
-	ld [wTotalNumCardsToCollect], a
+	inc de
+	ld [wTotalNumCardsCollected + 1], a
+	ld a, [de]
+	inc de
+	ld [wTotalNumCardsToCollect + 0], a
+	ld a, [de]
+	ld [wTotalNumCardsToCollect + 1], a
 	pop de
 	ret
 
@@ -526,28 +554,33 @@ _SaveGame::
 	call SaveAndBackupData
 	ret
 
+; de = card ID
 _AddCardToCollectionAndUpdateAlbumProgress::
-	ld [wCardToAddToCollection], a
 	push hl
 	push bc
 	push de
+	ld a, e
+	ld [wCardToAddToCollection + 0], a
+	ld a, d
+	ld [wCardToAddToCollection + 1], a
 	ldh a, [hBankSRAM]
 	push af
-	ld a, BANK(sAlbumProgress)
+	ld a, BANK(sBackupAlbumProgress)
 	call BankswitchSRAM
-	ld a, [wCardToAddToCollection]
 	call AddCardToCollection
-	ld de, sAlbumProgress
+	ld de, sBackupAlbumProgress
 	call UpdateAlbumProgress
 	pop af
 	call BankswitchSRAM
 	call DisableSRAM ; unnecessary
 
-; unintentional? runs the same write operation
-; on the same address but on the current SRAM bank
-	ld a, [wCardToAddToCollection]
+; runs the same write operation on the current SRAM bank
+	ld a, [wCardToAddToCollection + 0]
+	ld e, a
+	ld a, [wCardToAddToCollection + 1]
+	ld d, a
 	call AddCardToCollection
-	ld de, $b8fe
+	ld de, sAlbumProgress
 	call UpdateAlbumProgress
 	pop de
 	pop bc
@@ -556,7 +589,10 @@ _AddCardToCollectionAndUpdateAlbumProgress::
 
 WriteBackupCardAndDeckSaveData:
 	ld bc, sCardAndDeckSaveDataEnd - sCardAndDeckSaveData
-	ld hl, sCardCollection
+	ld hl, sCardAndDeckSaveData
+	call WriteDataToBackup
+	ld bc, sBuiltDecksEnd - sBuiltDecks
+	ld hl, sBuiltDecks
 	jr WriteDataToBackup
 
 WriteBackupGeneralSaveData:
@@ -589,7 +625,10 @@ WriteDataToBackup:
 
 LoadBackupCardAndDeckSaveData:
 	ld bc, sCardAndDeckSaveDataEnd - sCardAndDeckSaveData
-	ld hl, sCardCollection
+	ld hl, sCardAndDeckSaveData
+	call LoadDataFromBackup
+	ld bc, sBuiltDecksEnd - sBuiltDecks
+	ld hl, sBuiltDecks
 	jr LoadDataFromBackup
 
 LoadBackupGeneralSaveData:

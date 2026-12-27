@@ -65,7 +65,6 @@ ROMX $06
 	"Booster Pack Menu"
 	"Unused Save Validation"
 	"Input Name"
-	"Auto Deck Machines"
 ROMX $07
 	"Bank 7"
 	"Duel Animations"
@@ -181,6 +180,9 @@ ROMX $3f
 	"Audio 3"
 ROMX $40
 	"Extra Attacks"
+ROMX $41
+	"Card IDs"
+	"Auto Deck Machines"
 WRAM0
 	"WRAM"
 	"WRAM Duels 1"

@@ -32,22 +32,22 @@ AIActionTable_RockCrusher:
 	ret
 
 .list_arena
-	db RHYHORN
-	db ONIX
-	db ARON
-	db DIGLETT
-	db $00
+	dw RHYHORN
+	dw ONIX
+	dw ARON
+	dw DIGLETT
+	dw NULL
 
 .list_bench
-	db DIGLETT
-	db ARON
-	db RHYHORN
-	db ONIX
-	db $00
+	dw DIGLETT
+	dw ARON
+	dw RHYHORN
+	dw ONIX
+	dw NULL
 
 .list_retreat
 	ai_retreat DIGLETT, -1
-	db $00
+	dw NULL
 
 .list_energy
 	ai_energy DIGLETT,  3, +1
@@ -57,12 +57,12 @@ AIActionTable_RockCrusher:
 	ai_energy AGGRON,    5, +0
 	ai_energy ONIX,     2, -1
 	ai_energy RHYHORN,  3, +0
-	db $00
+	dw NULL
 
 .list_prize
-	db ENERGY_REMOVAL
-	db RHYHORN
-	db $00
+	dw ENERGY_REMOVAL
+	dw RHYHORN
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize

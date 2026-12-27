@@ -108,16 +108,14 @@ CalculateDamage_VersusDefendingPokemon:
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2ID]
-	ld [wTempTurnDuelistCardID], a
+	ld_var_var wTempTurnDuelistCardID, wLoadedCard2ID
 
 	; load player's arena card data
 	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2ID]
-	ld [wTempNonTurnDuelistCardID], a
+	ld_var_var wTempNonTurnDuelistCardID, wLoadedCard2ID
 	call SwapTurn
 
 	push de
@@ -332,8 +330,7 @@ CalculateDamage_FromDefendingPokemon:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2ID]
-	ld [wTempTurnDuelistCardID], a
+	ld_var_var wTempTurnDuelistCardID, wLoadedCard2ID
 	call SwapTurn
 
 	; load opponent's card data
@@ -341,8 +338,7 @@ CalculateDamage_FromDefendingPokemon:
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2ID]
-	ld [wTempNonTurnDuelistCardID], a
+	ld_var_var wTempNonTurnDuelistCardID, wLoadedCard2ID
 
 	call SwapTurn
 	call HandleDoubleDamageSubstatus

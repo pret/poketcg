@@ -75,3 +75,61 @@ ENDM
 MACRO? ldgbpal
 	ld \1, (\2 << 0) | (\3 << 2) | (\4 << 4) | (\5 << 6)
 ENDM
+
+; compares de with \1 (usually a card ID). sets the same flags as cp would
+MACRO? cp16
+	ld a, d
+	cp HIGH(\1)
+	jr nz, :+
+	ld a, e
+	cp LOW(\1)
+:
+ENDM
+
+; same as cp16 and also modifies a, but takes 3 bytes instead of 8. slower
+MACRO? cp16_small
+	rst $10
+	dw \1
+ENDM
+
+; compares the 2-byte variable \1 with \2 (usually a card ID). only sets the z flag
+MACRO? cp16_var
+	ld a, [\1]
+	cp LOW(\2)
+	jr nz, :+
+	ld a, [\1 + 1]
+	cp HIGH(\2)
+:
+ENDM
+
+; loads the 2-byte variable \1 in de
+MACRO? ld_de_var
+	ld a, [\1]
+	ld e, a
+	ld a, [\1 + 1]
+	ld d, a
+ENDM
+
+; same as ld_de_var, but 2 bytes smaller. it uses hl instead of a
+MACRO? ld_de_var_hl ; variable
+	ld hl, \1
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+ENDM
+
+; loads de in the 2-byte variable \1
+MACRO? ld_var_de
+	ld a, e
+	ld [\1], a
+	ld a, d
+	ld [\1 + 1], a
+ENDM
+
+; copies the 2-byte variable \2 to the 2-byte variable \1
+MACRO? ld_var_var
+	ld a, [\2]
+	ld [\1], a
+	ld a, [\2 + 1]
+	ld [\1 + 1], a
+ENDM

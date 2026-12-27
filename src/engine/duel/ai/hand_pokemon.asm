@@ -327,8 +327,7 @@ AIDecideEvolution:
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld a, [wLoadedCard1ID]
-	cp MYSTERIOUS_FOSSIL
+	cp16_var wLoadedCard1ID, MYSTERIOUS_FOSSIL
 	jr z, .mysterious_fossil
 	ld a, [wLoadedCard1AIInfo]
 	; bug, should mask out HAS_EVOLUTION flag first
@@ -347,14 +346,13 @@ AIDecideEvolution:
 	ld a, [wOpponentDeckID]
 	cp PIKACHU_DECK_ID
 	jr nz, .check_score
-	ld a, [wLoadedCard1ID]
-	cp PIKACHU_LV12
+	cp16_var wLoadedCard1ID, PIKACHU_LV12
 	jr z, .pikachu
-	cp PIKACHU_LV14
+	cp16_var wLoadedCard1ID, PIKACHU_LV14
 	jr z, .pikachu
-	cp PIKACHU_LV16
+	cp16_var wLoadedCard1ID, PIKACHU_LV16
 	jr z, .pikachu
-	cp PIKACHU_ALT_LV16
+	cp16_var wLoadedCard1ID, PIKACHU_ALT_LV16
 	jr nz, .check_score
 .pikachu
 	ld a, 3
@@ -401,12 +399,11 @@ AIDecideSpecialEvolutions:
 	ret
 
 .legendary_dragonite
-	ld a, [wLoadedCard2ID]
-	cp COMBUSKEN
+	cp16_var wLoadedCard2ID, COMBUSKEN
 	jr z, .charmeleon
-	cp MAGIKARP
+	cp16_var wLoadedCard2ID, MAGIKARP
 	jr z, .magikarp
-	cp DRAGONAIR
+	cp16_var wLoadedCard2ID, DRAGONAIR
 	jr z, .dragonair
 	ret
 
@@ -447,8 +444,7 @@ AIDecideSpecialEvolutions:
 	ret
 
 .invincible_ronald
-	ld a, [wLoadedCard2ID]
-	cp GRIMER
+	cp16_var wLoadedCard2ID, GRIMER
 	jr z, .grimer
 	ret
 
@@ -462,8 +458,7 @@ AIDecideSpecialEvolutions:
 	ret
 
 .legendary_ronald
-	ld a, [wLoadedCard2ID]
-	cp DRAGONAIR
+	cp16_var wLoadedCard2ID, DRAGONAIR
 	jr z, .dragonair
 	ret
 
@@ -501,8 +496,7 @@ AIDecideSpecialEvolutions:
 
 ; if there's no Muk, raise score
 .check_muk
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	jr c, .lower_score
 	ld a, 10
 	call AIEncourage
@@ -539,12 +533,11 @@ AIDecidePlayLegendaryBirds:
 
 ; check if card applies
 .begin
-	ld a, [wLoadedCard1ID]
-	cp ARTICUNO_LV37
+	cp16_var wLoadedCard1ID, ARTICUNO_LV37
 	jr z, .articuno
-	cp MOLTRES_LV37
+	cp16_var wLoadedCard1ID, MOLTRES_LV37
 	jr z, .moltres
-	cp ZAPDOS_LV68
+	cp16_var wLoadedCard1ID, ZAPDOS_LV68
 	jr z, .zapdos
 	ret
 
@@ -590,8 +583,7 @@ AIDecidePlayLegendaryBirds:
 
 .check_muk_and_snorlax
 	; checks for Muk in both Play Areas
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	jr c, .subtract
 	; checks if player's active card is Snorlax
 	ld a, DUELVARS_ARENA_CARD
@@ -599,8 +591,7 @@ AIDecidePlayLegendaryBirds:
 	call SwapTurn
 	call GetCardIDFromDeckIndex
 	call SwapTurn
-	ld a, e
-	cp SNORLAX
+	cp16 SNORLAX
 	jr z, .subtract
 
 ; add
@@ -622,7 +613,6 @@ AIDecidePlayLegendaryBirds:
 
 .zapdos
 	; checks for Muk in both Play Areas
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	jr c, .subtract
 	ret

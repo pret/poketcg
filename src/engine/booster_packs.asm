@@ -65,7 +65,7 @@ GetCurrentRarityAmount:
 	ret
 
 ; loop through all existing cards to see which ones belong to the current set and rarity,
-; and add them to wBoosterViableCardList. Also fill wBoosterAmountOfCardTypeTable with
+; and add them to wBoosterViableCardList (up to 127 cards). Also fill wBoosterAmountOfCardTypeTable with
 ; the amount of available cards of each type, for the current set and rarity.
 ; Skip any card already drawn in the current pack.
 FindCardsInSetAndRarity:
@@ -76,14 +76,13 @@ FindCardsInSetAndRarity:
 	ld [hli], a
 	dec c
 	jr nz, .delete_type_table_loop
-	xor a
-	ld hl, wBoosterViableCardList
-	ld [hl], a
+	ld hl, wBoosterViableCardList + 1
+	ld a, $ff ; end of list
+	ld [hld], a
 	ld de, 1 ; GRASS_ENERGY
 .check_card_viable_loop
 	push de
-	ld a, e
-	ld [wBoosterCurrentCard], a
+	ld_var_de wBoosterCurrentCard
 	call CheckCardAlreadyDrawn
 	jr c, .finished_with_current_card
 	call CheckCardInSetAndRarity
@@ -98,24 +97,29 @@ FindCardsInSetAndRarity:
 	add hl, bc
 	inc [hl]
 	pop hl
-	ld a, [wBoosterCurrentCard]
+	; each entry is 2 bytes: the low byte of the card ID,
+	; and BOOSTER_CARD_TYPE_* * 2 + the high byte of the card ID
+	ld a, [wBoosterCurrentCard + 0]
 	ld [hli], a
 	pop af
+	ld c, a
+	ld a, [wBoosterCurrentCard + 1]
+	add c
+	add c
 	ld [hli], a
-	xor a
-	ld [hl], a
+	inc hl
+	ld a, $ff ; end of list
+	ld [hld], a
 .finished_with_current_card
 	pop de
-	inc e
-	ld a, e
-	cp NUM_CARDS + 1
+	inc de
+	cp16 NUM_CARDS + 1
 	jr c, .check_card_viable_loop
 	ret
 
-; return nc if card e belongs to the current set and rarity
+; return nc if card de belongs to the current set and rarity
 CheckCardInSetAndRarity:
 	push bc
-	ld a, e
 	call GetCardTypeRarityAndSet
 	ld [wBoosterCurrentCardType], a
 	ld a, b
@@ -256,7 +260,7 @@ DetermineBoosterCardType:
 
 ; generate a random number between 0 and the amount of cards matching the current type.
 ; use that number to determine the card to draw from the booster pack.
-; return the card in a.
+; return the card in [wBoosterCurrentCard].
 DetermineBoosterCard:
 	ld a, [wBoosterJustDrawnCardType]
 	ld c, a
@@ -269,11 +273,17 @@ DetermineBoosterCard:
 	ld hl, wBoosterViableCardList
 .find_matching_card_loop
 	ld a, [hli]
-	or a
+	ld [wBoosterCurrentCard + 0], a
+	ld a, [hl]
+	cp $ff
 	jr z, .no_valid_card_found
-	ld [wBoosterCurrentCard], a
+	and 1
+	ld [wBoosterCurrentCard + 1], a
+	ld a, [hl]
+	srl a
+	ld b, a
 	ld a, [wBoosterJustDrawnCardType]
-	cp [hl]
+	cp b
 	jr nz, .card_incorrect_type
 	ld a, [wTempBoosterChances]
 	or a
@@ -322,23 +332,22 @@ UpdateBoosterCardTypesChanceByte:
 GenerateBoosterEnergies:
 	ld hl, wBoosterData_EnergyFunctionPointer + 1
 	ld a, [hld]
-	or a
-	jr z, .no_function_pointer
+	cp HIGH(STARTOF(ROMX))
+	jr c, .no_function_pointer
 	ld l, [hl]
 	ld h, a
 	jp hl
 .no_function_pointer
-	ld a, [hl]
-	or a
+	; it's a card ID instead
+	ld d, a
+	ld e, [hl]
+	or e
 	ret z ; return if no hardcoded energy either
-	push af
-	call AddBoosterEnergyToDrawnEnergies
-	pop af
-	ret
+	jr AddBoosterEnergyToDrawnEnergies
 
-; add the (energy) card at a to wBoosterTempNonEnergiesDrawn and wTempCardCollection
+; add the (energy) card at de to wBoosterTempNonEnergiesDrawn and wTempCardCollection
 AddBoosterEnergyToDrawnEnergies:
-	ld [wBoosterCurrentCard], a
+	ld_var_de wBoosterCurrentCard
 	call AddBoosterCardToDrawnEnergies
 	ret
 
@@ -346,13 +355,18 @@ AddBoosterEnergyToDrawnEnergies:
 GenerateRandomEnergy:
 	ld a, NUM_COLORED_TYPES
 	call Random
-	inc a
-	cp DOUBLE_COLORLESS_ENERGY
+	ld hl, GRASS_ENERGY
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld e, l
+	ld d, h
+	cp DOUBLE_COLORLESS_ENERGY - GRASS_ENERGY ; 1-byte ID ok
 	jr c, AddBoosterEnergyToDrawnEnergies
 	; the IDs of Metal and Darkness Energy don't follow the others
-	ld a, METAL_ENERGY
+	ld de, METAL_ENERGY
 	jr z, AddBoosterEnergyToDrawnEnergies
-	ld a, DARKNESS_ENERGY
+	ld de, DARKNESS_ENERGY
 	jr AddBoosterEnergyToDrawnEnergies
 
 ; generates a booster with 10 random energies
@@ -389,12 +403,15 @@ GenerateTwoTypesEnergyBooster:
 .add_energy_to_booster_loop
 	push hl
 	push bc
-	ld a, [hl]
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
 	call AddBoosterEnergyToDrawnEnergies
 	pop bc
 	pop hl
 	dec c
 	jr nz, .add_energy_to_booster_loop
+	inc hl
 	inc hl
 	dec b
 	jr nz, .add_two_energies_to_booster_loop
@@ -408,13 +425,13 @@ ZeroBoosterRarityData:
 	ret
 
 EnergyBoosterLightningFireData:
-	db LIGHTNING_ENERGY, FIRE_ENERGY
+	dw LIGHTNING_ENERGY, FIRE_ENERGY
 
 EnergyBoosterWaterFightingData:
-	db WATER_ENERGY, FIGHTING_ENERGY
+	dw WATER_ENERGY, FIGHTING_ENERGY
 
 EnergyBoosterGrassPsychicData:
-	db GRASS_ENERGY, PSYCHIC_ENERGY
+	dw GRASS_ENERGY, PSYCHIC_ENERGY
 
 ; add the (energy) card at [wBoosterCurrentCard] to wBoosterTempNonEnergiesDrawn and wTempCardCollection
 AddBoosterCardToDrawnEnergies:
@@ -437,12 +454,17 @@ AddBoosterCardToDrawnNonEnergies:
 ; put the card at [wBoosterCurrentCard] at the end of the booster card list at hl
 AppendCurrentCardToHL:
 	ld a, [hli]
-	or a
+	or [hl]
+	inc hl
 	jr nz, AppendCurrentCardToHL
 	dec hl
-	ld a, [wBoosterCurrentCard]
+	dec hl
+	ld a, [wBoosterCurrentCard + 0]
+	ld [hli], a
+	ld a, [wBoosterCurrentCard + 1]
 	ld [hli], a
 	xor a
+	ld [hli], a
 	ld [hl], a
 	ret
 
@@ -452,9 +474,12 @@ PutEnergiesAndNonEnergiesTogether:
 	ld hl, wBoosterTempEnergiesDrawn
 .loop_through_extra_cards
 	ld a, [hli]
-	or a
+	ld [wBoosterCurrentCard + 0], a
+	ld b, a
+	ld a, [hli]
+	ld [wBoosterCurrentCard + 1], a
+	or b
 	jr z, .end_of_cards
-	ld [wBoosterCurrentCard], a
 	push hl
 	ld hl, wBoosterTempNonEnergiesDrawn
 	call AppendCurrentCardToHL
@@ -470,7 +495,10 @@ AddBoosterCardsToCollection:
 	ld hl, wBoosterCardsDrawn
 .add_cards_loop
 	ld a, [hli]
-	or a
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
 	jr z, .no_cards_left
 	call AddCardToCollection
 	jr .add_cards_loop
@@ -481,19 +509,24 @@ AddBoosterCardsToCollection:
 ; add the card at [wBoosterCurrentCard] to wTempCardCollection
 AddBoosterCardToTempCardCollection:
 	push hl
-	ld h, HIGH(wTempCardCollection)
-	ld a, [wBoosterCurrentCard]
-	ld l, a
+	call GetCurrentCardInTempCardCollection
 	inc [hl]
 	pop hl
+	ret
+
+; return hl = wTempCardCollection + [wBoosterCurrentCard]
+GetCurrentCardInTempCardCollection:
+	ld a, [wBoosterCurrentCard + 0]
+	ld l, a
+	ld a, [wBoosterCurrentCard + 1]
+	add HIGH(wTempCardCollection)
+	ld h, a
 	ret
 
 ; check if the card at [wBoosterCurrentCard] has already been added to wTempCardCollection
 CheckCardAlreadyDrawn:
 	push hl
-	ld h, HIGH(wTempCardCollection)
-	ld a, [wBoosterCurrentCard]
-	ld l, a
+	call GetCurrentCardInTempCardCollection
 	ld a, [hl]
 	pop hl
 	cp $01
@@ -511,10 +544,11 @@ InitBoosterData:
 	ld [hli], a
 	dec c
 	jr nz, .clear_player_deck_loop
-	ld c, $00 ; $100
+	ld c, LOW(CARD_COLLECTION_SIZE / 2)
 	ld hl, wTempCardCollection
 	xor a
 .clear_temp_card_collection_loop
+	ld [hli], a
 	ld [hli], a
 	dec c
 	jr nz, .clear_temp_card_collection_loop

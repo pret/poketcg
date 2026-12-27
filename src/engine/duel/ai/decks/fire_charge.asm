@@ -32,28 +32,28 @@ AIActionTable_FireCharge:
 	ret
 
 .list_arena
-	db JIGGLYPUFF_LV14
-	db CHANSEY
-	db ZANGOOSE
-	db MAGMAR_LV24
-	db JIGGLYPUFF_LV12
-	db GROWLITHE
-	db $00
+	dw JIGGLYPUFF_LV14
+	dw CHANSEY
+	dw ZANGOOSE
+	dw MAGMAR_LV24
+	dw JIGGLYPUFF_LV12
+	dw GROWLITHE
+	dw NULL
 
 .list_bench
-	db JIGGLYPUFF_LV14
-	db CHANSEY
-	db GROWLITHE
-	db MAGMAR_LV24
-	db JIGGLYPUFF_LV12
-	db ZANGOOSE
-	db $00
+	dw JIGGLYPUFF_LV14
+	dw CHANSEY
+	dw GROWLITHE
+	dw MAGMAR_LV24
+	dw JIGGLYPUFF_LV12
+	dw ZANGOOSE
+	dw NULL
 
 .list_retreat
 	ai_retreat JIGGLYPUFF_LV12, -1
 	ai_retreat CHANSEY,         -1
 	ai_retreat GROWLITHE,       -1
-	db $00
+	dw NULL
 
 .list_energy
 	ai_energy GROWLITHE,       3, +0
@@ -64,11 +64,11 @@ AIActionTable_FireCharge:
 	ai_energy WIGGLYTUFF,      3, +0
 	ai_energy CHANSEY,         4, +0
 	ai_energy ZANGOOSE,          3, +0
-	db $00
+	dw NULL
 
 .list_prize
-	db GAMBLER
-	db $00
+	dw GAMBLER
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize

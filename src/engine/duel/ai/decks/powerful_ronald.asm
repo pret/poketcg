@@ -32,36 +32,36 @@ AIActionTable_PowerfulRonald:
 	ret
 
 .list_arena
-	db KANGASKHAN
-	db ELECTABUZZ_LV35
-	db HITMONCHAN
-	db MR_MIME
-	db LICKITUNG
-	db HITMONLEE
-	db ZANGOOSE
-	db JYNX
-	db MEWTWO_LV53
-	db TAILLOW
-	db $00
+	dw KANGASKHAN
+	dw ELECTABUZZ_LV35
+	dw HITMONCHAN
+	dw MR_MIME
+	dw LICKITUNG
+	dw HITMONLEE
+	dw ZANGOOSE
+	dw JYNX
+	dw MEWTWO_LV53
+	dw TAILLOW
+	dw NULL
 
 .list_bench
-	db KANGASKHAN
-	db HITMONLEE
-	db HITMONCHAN
-	db ZANGOOSE
-	db TAILLOW
-	db JYNX
-	db MEWTWO_LV53
-	db ELECTABUZZ_LV35
-	db MR_MIME
-	db LICKITUNG
-	db $00
+	dw KANGASKHAN
+	dw HITMONLEE
+	dw HITMONCHAN
+	dw ZANGOOSE
+	dw TAILLOW
+	dw JYNX
+	dw MEWTWO_LV53
+	dw ELECTABUZZ_LV35
+	dw MR_MIME
+	dw LICKITUNG
+	dw NULL
 
 .list_retreat
 	ai_retreat KANGASKHAN, -1
 	ai_retreat TAILLOW,      -1
 	ai_retreat SWELLOW,     -1
-	db $00
+	dw NULL
 
 .list_energy
 	ai_energy ELECTABUZZ_LV35, 2, +1
@@ -75,12 +75,12 @@ AIActionTable_PowerfulRonald:
 	ai_energy LICKITUNG,       2, +0
 	ai_energy KANGASKHAN,      4, -1
 	ai_energy ZANGOOSE,          3, +0
-	db $00
+	dw NULL
 
 .list_prize
-	db GAMBLER
-	db ENERGY_REMOVAL
-	db $00
+	dw GAMBLER
+	dw ENERGY_REMOVAL
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize

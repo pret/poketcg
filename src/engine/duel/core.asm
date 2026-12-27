@@ -2055,10 +2055,9 @@ ShuffleDeckAndDrawSevenCards:
 ; return nc if the card at wLoadedCard1 is a basic Pokemon card
 ; MYSTERIOUS_FOSSIL and CLEFAIRY_DOLL do count as basic Pokemon cards
 IsLoadedCard1BasicPokemon:
-	ld a, [wLoadedCard1ID]
-	cp MYSTERIOUS_FOSSIL
+	cp16_var wLoadedCard1ID, MYSTERIOUS_FOSSIL
 	jr z, .basic
-	cp CLEFAIRY_DOLL
+	cp16_var wLoadedCard1ID, CLEFAIRY_DOLL
 	jr z, .basic
 ;	fallthrough
 
@@ -2656,8 +2655,7 @@ PracticeDuel_DrawSevenCards:
 	jp PrintPracticeDuelDrMasonInstructions
 
 PracticeDuel_PlayGoldeen:
-	ld a, [wLoadedCard1ID]
-	cp GOLDEEN
+	cp16_var wLoadedCard1ID, GOLDEEN
 	ret z
 	ldtx hl, ChooseGoldeenPracticeDuelText
 	ldtx de, DrMasonText ; unnecessary
@@ -2929,14 +2927,12 @@ PracticeDuelTurnVerificationPointerTable:
 	dw PracticeDuelVerify_Turn7Or8
 
 PracticeDuelVerify_Turn1:
-	ld a, [wTempCardID_ccc2]
-	cp GOLDEEN
+	cp16_var wTempCardID_ccc2, GOLDEEN
 	jp nz, ReturnWrongAction
 	ret
 
 PracticeDuelVerify_Turn2:
-	ld a, [wTempCardID_ccc2]
-	cp SEAKING
+	cp16_var wTempCardID_ccc2, SEAKING
 	jp nz, ReturnWrongAction
 	ld a, [wSelectedAttack]
 	cp SECOND_ATTACK
@@ -2945,13 +2941,12 @@ PracticeDuelVerify_Turn2:
 	call GetPlayAreaCardAttachedEnergies
 	ld a, [wAttachedEnergies + PSYCHIC]
 	or a
-	jr z, ReturnWrongAction
+	jp z, ReturnWrongAction
 	ret
 
 PracticeDuelVerify_Turn3:
-	ld a, [wTempCardID_ccc2]
-	cp SEAKING
-	jr nz, ReturnWrongAction
+	cp16_var wTempCardID_ccc2, SEAKING
+	jp nz, ReturnWrongAction
 	ld e, PLAY_AREA_BENCH_1
 	call GetPlayAreaCardAttachedEnergies
 	ld a, [wAttachedEnergies + WATER]
@@ -2968,8 +2963,7 @@ PracticeDuelVerify_Turn4:
 	ld a, [wAttachedEnergies + WATER]
 	or a
 	jr z, ReturnWrongAction
-	ld a, [wTempCardID_ccc2]
-	cp SEAKING
+	cp16_var wTempCardID_ccc2, SEAKING
 	jr nz, ReturnWrongAction
 	ld a, [wSelectedAttack]
 	cp SECOND_ATTACK
@@ -2982,8 +2976,7 @@ PracticeDuelVerify_Turn5:
 	ld a, [wAttachedEnergies + WATER]
 	cp 2
 	jr nz, ReturnWrongAction
-	ld a, [wTempCardID_ccc2]
-	cp STARYU
+	cp16_var wTempCardID_ccc2, STARYU
 	jr nz, ReturnWrongAction
 	ret
 
@@ -2996,14 +2989,12 @@ PracticeDuelVerify_Turn6:
 	ld a, [wPlayerArenaCardHP]
 	cp 40
 	jr nz, ReturnWrongAction
-	ld a, [wTempCardID_ccc2]
-	cp STARYU
+	cp16_var wTempCardID_ccc2, STARYU
 	jr nz, ReturnWrongAction
 	ret
 
 PracticeDuelVerify_Turn7Or8:
-	ld a, [wTempCardID_ccc2]
-	cp STARMIE
+	cp16_var wTempCardID_ccc2, STARMIE
 	jr nz, ReturnWrongAction
 	ld a, [wSelectedAttack]
 	cp SECOND_ATTACK
@@ -6117,9 +6108,7 @@ DisplayOpponentUsedAttackScreen:
 	call EmptyScreen
 	call LoadDuelCardSymbolTiles
 	call LoadDuelFaceDownCardTiles
-	ld a, [wTempCardID_ccc2]
-	ld e, a
-	ld d, $00
+	ld_de_var wTempCardID_ccc2
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, CARDPAGE_POKEMON_OVERVIEW
 	ld [wCardPageNumber], a
@@ -6164,7 +6153,7 @@ PrintUsedTrainerCardDescription:
 
 ; save data of the current duel to sCurrentDuel
 ; header (4 bytes): valid flag (TRUE), 2-byte checksum, [wDuelType]
-; main (826 bytes): defined in DuelDataToSave
+; main (827 bytes): defined in DuelDataToSave
 SaveDuelData::
 	farcall StubbedUnusedSaveDataValidation
 	ld de, sCurrentDuel
@@ -6172,7 +6161,7 @@ SaveDuelData::
 
 ; save data of the current duel to de (in SRAM)
 ; header (4 bytes): valid flag (TRUE), 2-byte checksum, [wDuelType]
-; main (826 bytes): defined in DuelDataToSave
+; main (827 bytes): defined in DuelDataToSave
 SaveDuelDataToDE::
 	call EnableSRAM
 	push de
@@ -6288,7 +6277,7 @@ ENDR
 	call DisableSRAM
 	ret
 
-; 826 bytes
+; 827 bytes
 DuelDataToSave:
 ;	dw address, number of bytes to copy
 	dw wPlayerDuelVariables,   wOpponentDuelVariables - wPlayerDuelVariables
@@ -6376,13 +6365,7 @@ LoadPlayerDeck:
 	ld de, sDeck1Cards
 	add hl, de
 	ld de, wPlayerDeck
-	ld c, DECK_SIZE
-.copy_cards_loop
-	ld a, [hli]
-	ld [de], a
-	inc de
-	dec c
-	jr nz, .copy_cards_loop
+	farcall UnpackDeck
 	call DisableSRAM
 	ret
 
@@ -6964,8 +6947,7 @@ OppAction_UseMetronomeAttack:
 	ld [wPlayerAttackingCardIndex], a
 	ld a, [wSelectedAttack]
 	ld [wPlayerAttackingAttackIndex], a
-	ld a, [wTempCardID_ccc2]
-	ld [wPlayerAttackingCardID], a
+	ld_var_var wPlayerAttackingCardID, wTempCardID_ccc2
 	call UpdateArenaCardIDsAndClearTwoTurnDuelVars
 	pop bc
 	ld a, c
@@ -7039,8 +7021,7 @@ HandleBetweenTurnsEvents:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempNonTurnDuelistCardID], a
+	ld_var_de wTempNonTurnDuelistCardID
 	ld l, DUELVARS_ARENA_CARD_STATUS
 	ld a, [hl]
 	or a
@@ -7072,8 +7053,7 @@ HandleBetweenTurnsEvents:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
-	ld [wTempNonTurnDuelistCardID], a
+	ld_var_de wTempNonTurnDuelistCardID
 	ld l, DUELVARS_ARENA_CARD_STATUS
 	ld a, [hl]
 	or a
@@ -7198,8 +7178,7 @@ PlayBetweenTurnsAnimation:
 ; prints the name of the card at wTempNonTurnDuelistCardID in a text box
 PrintCardNameFromCardIDInTextBox:
 	push hl
-	ld a, [wTempNonTurnDuelistCardID]
-	ld e, a
+	ld_de_var wTempNonTurnDuelistCardID
 	call LoadCardDataToBuffer1_FromCardID
 	ld hl, wLoadedCard1Name
 	ld a, [hli]
@@ -7220,8 +7199,7 @@ HandleBurnDamage:
 	bit BURNED_F, [hl]
 	ret z ; not burned
 	push hl
-	ld a, [wTempNonTurnDuelistCardID]
-	ld e, a
+	ld_de_var wTempNonTurnDuelistCardID
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, 18
 	call CopyCardNameAndLevel
@@ -7248,8 +7226,7 @@ HandleSleepCheck:
 	ret nz ; quit if not asleep
 
 	push hl
-	ld a, [wTempNonTurnDuelistCardID]
-	ld e, a
+	ld_de_var wTempNonTurnDuelistCardID
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, 18
 	call CopyCardNameAndLevel
@@ -7351,18 +7328,9 @@ ConvertSpecialTrainerCardToPokemon::
 	and CARD_LOCATION_PLAY_AREA
 	pop hl
 	ret z ; return if the card is not in the arena or bench
-	ld a, e
-	cp MYSTERIOUS_FOSSIL
-	jr nz, .check_for_clefairy_doll
-	ld a, d
-	cp $00 ; MYSTERIOUS_FOSSIL >> 8
+	cp16 MYSTERIOUS_FOSSIL
 	jr z, .start_ram_data_overwrite
-	ret
-.check_for_clefairy_doll
-	cp CLEFAIRY_DOLL
-	ret nz
-	ld a, d
-	cp $00 ; CLEFAIRY_DOLL >> 8
+	cp16 CLEFAIRY_DOLL
 	ret nz
 .start_ram_data_overwrite
 	push de
@@ -8611,8 +8579,7 @@ PlayAttackAnimation::
 	ld [wDamageAnimPlayAreaLocation], a
 	ld a, [wWhoseTurn]
 	ld [wDamageAnimPlayAreaSide], a
-	ld a, [wTempNonTurnDuelistCardID]
-	ld [wDamageAnimCardID], a
+	ld_var_var wDamageAnimCardID, wTempNonTurnDuelistCardID
 	ld hl, wDamageAnimAmount
 	ld [hl], e
 	inc hl
@@ -8641,47 +8608,47 @@ PlayAttackAnimation::
 RequestToPrintCards_SelectStartCard:
 	call EmptyScreen
 	call EnableLCD
-	ld a, GRASS_ENERGY
-	ld [wPrinterStartCardID], a
+	ld de, GRASS_ENERGY
 .wait_input
+	ld_var_de wPrinterStartCardID
 	call DoFrame
 	ldh a, [hDPadHeld]
 	ld b, a
-	ld a, [wPrinterStartCardID]
+	ld_de_var wPrinterStartCardID
 ; left
 	bit B_PAD_LEFT, b
 	jr z, .right
-	dec a ; previous card
+	dec de ; previous card
 .right
 	bit B_PAD_RIGHT, b
 	jr z, .up
-	inc a ; next card
+	inc de ; next card
 .up
+	ld hl, 10
 	bit B_PAD_UP, b
-	jr z, .down
-	add 10
-.down
+	jr nz, .add
+	ld hl, -10
 	bit B_PAD_DOWN, b
 	jr z, .got_card_id
-	sub 10
-
+.add
+	add hl, de
+	ld e, l
+	ld d, h
 .got_card_id
-	ld [wPrinterStartCardID], a
+	push de
+	ld a, e
 	lb bc, 5, 5
 	bank1call WriteOneByteNumberInTxSymbol_PadSpace
+	pop de
 	ldh a, [hKeysPressed]
 	and PAD_START
 	jr z, .wait_input
 
 ; request to print until end of card index
-	ld a, [wPrinterStartCardID]
-	ld e, a
-	ld d, 0
 .loop_cards
 	call LoadCardDataToBuffer1_FromCardID
 	ret c ; reached out of bounds
 	push de
-	ld a, e
 	call RequestToPrintCard
 	pop de
 	inc de
@@ -8726,8 +8693,7 @@ DecideLinkDuelVariables:
 ; input/output:
 ;	de = damage
 ApplyHardCocoon::
-	ld a, [wTempNonTurnDuelistCardID]
-	cp SILCOON
+	cp16_var wTempNonTurnDuelistCardID, SILCOON
 	ret nz
 	ld a, [wLoadedAttackCategory]
 	and RESIDUAL
@@ -8735,8 +8701,7 @@ ApplyHardCocoon::
 	ld a, e
 	or d
 	ret z
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	ret c
 	push de
 	call SwapTurn
@@ -8796,8 +8761,7 @@ LoadDarknessIconTiles::
 
 ; remove 1 damage counter from every Ludicolo in play
 HandleRainDish:
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call IsToxicGasActive
 	ret c
 	call .heal
 	call SwapTurn
@@ -8815,9 +8779,8 @@ HandleRainDish:
 	add e
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	ld a, e
+	cp16 LUDICOLO
 	pop de
-	cp LUDICOLO
 	jr nz, .next
 	ld a, DUELVARS_ARENA_CARD_HP
 	add e
@@ -8943,13 +8906,12 @@ ApplyMetalEnergy::
 
 ; ---- Pokemon-ex
 
-; returns carry if card ID e is a Pokemon-ex
+; returns carry if card ID de is a Pokemon-ex
 IsPokemonExCardID::
-	ld a, e
-	cp FIRST_POKEMON_EX
+	cp16 FIRST_POKEMON_EX
 	ccf
 	ret nc
-	cp LAST_POKEMON_EX + 1
+	cp16 LAST_POKEMON_EX + 1
 	ret
 
 ; Chansey ex's Healing Egg: removes up to 2 damage counters from each of

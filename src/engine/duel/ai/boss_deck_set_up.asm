@@ -150,9 +150,12 @@ SetUpBossStartingHandAndDeck:
 	call GetCardIDFromDeckIndex
 .loop_id_list
 	ld a, [hli]
-	cp a ; bug, should be 'or a'
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	cp a ; bug, should be 'or c'
 	jr z, .false
-	cp e
+	call CompareDEtoBC
 	jr nz, .loop_id_list
 
 ; true

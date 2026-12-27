@@ -448,9 +448,12 @@ Func_12ba7:
 	push hl
 	push bc
 	push de
-	call EnableSRAM
+	ldh a, [hBankSRAM]
+	push af
+	ld a, BANK(sSpriteAnimBufferBackup)
+	call BankswitchSRAM
 	ld hl, wSpriteAnimBuffer
-	ld de, sGeneralSaveDataEnd
+	ld de, sSpriteAnimBufferBackup
 	ld bc, $100
 	call CopyDataHLtoDE
 	ld hl, wSpriteVRAMBuffer
@@ -458,6 +461,8 @@ Func_12ba7:
 	call CopyDataHLtoDE
 	ld a, [wSpriteVRAMBufferSize]
 	ld [de], a
+	pop af
+	call BankswitchSRAM
 	call DisableSRAM
 	pop de
 	pop bc
@@ -468,8 +473,11 @@ Func_12bcd:
 	push hl
 	push bc
 	push de
-	call EnableSRAM
-	ld hl, sGeneralSaveDataEnd
+	ldh a, [hBankSRAM]
+	push af
+	ld a, BANK(sSpriteAnimBufferBackup)
+	call BankswitchSRAM
+	ld hl, sSpriteAnimBufferBackup
 	ld de, wSpriteAnimBuffer
 	ld bc, $100
 	call CopyDataHLtoDE
@@ -478,6 +486,8 @@ Func_12bcd:
 	call CopyDataHLtoDE
 	ld a, [hl]
 	ld [wSpriteVRAMBufferSize], a
+	pop af
+	call BankswitchSRAM
 	call DisableSRAM
 	pop de
 	pop bc

@@ -32,23 +32,23 @@ AIActionTable_FlowerPower:
 	ret
 
 .list_arena
-	db ODDISH
-	db EXEGGCUTE
-	db TREECKO
-	db $00
+	dw ODDISH
+	dw EXEGGCUTE
+	dw TREECKO
+	dw NULL
 
 .list_bench
-	db TREECKO
-	db EXEGGCUTE
-	db ODDISH
-	db $00
+	dw TREECKO
+	dw EXEGGCUTE
+	dw ODDISH
+	dw NULL
 
 .list_retreat
 	ai_retreat GLOOM,     -2
 	ai_retreat VILEPLUME, -2
 	ai_retreat TREECKO, -2
 	ai_retreat GROVYLE,   -2
-	db $00
+	dw NULL
 
 .list_energy
 	ai_energy TREECKO,      3, +0
@@ -59,11 +59,11 @@ AIActionTable_FlowerPower:
 	ai_energy VILEPLUME,      3, -1
 	ai_energy EXEGGCUTE,      3, +0
 	ai_energy EXEGGUTOR,     22, +0
-	db $00
+	dw NULL
 
 .list_prize
-	db SCEPTILE_LV67
-	db $00
+	dw SCEPTILE_LV67
+	dw NULL
 
 .store_list_pointers
 	store_list_pointer wAICardListAvoidPrize, .list_prize
