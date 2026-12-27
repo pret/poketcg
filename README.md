@@ -163,6 +163,17 @@ can use Water Call, Firestarter, Psy Shadow and Energy Draw. They don't use Swel
 **The art is a placeholder** (a type symbol, with one dot per evolution stage). To replace it, save a
 64x48, 4-color indexed PNG over the file of the same name in `src/gfx/cards/`.
 
+To use the printed cards' art in your own copy, run this before `make`:
+
+```
+pip install requests beautifulsoup4 pillow numpy
+python tools/card_art/swap_card_art.py
+```
+
+It downloads each card listed in `tools/card_art/card_art.csv`, clips the art and converts it. The art isn't
+ours to share, so keep it on your computer: **don't commit or push it**, because pushes to the hack branches
+publish the patchers. `git checkout -- src/gfx/cards` puts the placeholders back.
+
 Differences from the printed cards:
 
 - Effects that let a player pick a type (Conversion and Shift) only offer the original six.

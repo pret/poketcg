@@ -32,3 +32,6 @@
 # *disasm.py output file
 *disasm_output.asm
 *.bps
+
+# downloaded card art (never commit)
+/tools/card_art/art-cache/
