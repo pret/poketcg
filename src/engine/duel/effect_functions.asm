@@ -2596,6 +2596,7 @@ Fossil_BenchCheck:
 Fossil_PlaceInPlayAreaEffect:
 	ldh a, [hTempCardIndex_ff9f]
 	call PutHandPokemonCardInPlayArea
+	farcall HandleMagmaHideout
 	ret
 
 ; return carry if Arena card has no status to heal.

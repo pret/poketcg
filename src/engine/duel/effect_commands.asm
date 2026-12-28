@@ -2326,3 +2326,75 @@ MagmaMightyenaCallForHelpEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, CallForHelp_Check
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, CallForHelpEffect
 	db  $00
+
+TeamAquaSchemerEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, TeamSchemer_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AquaSchemerEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TeamSchemer_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TeamSchemer_AISelection
+	db  $00
+
+TeamAquaBeltEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, AquaBelt_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, AquaBelt_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	db  $00
+
+TeamAquaTechnicalMachine01EffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, AquaTechnicalMachine_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, AquaTechnicalMachine_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, TechnicalMachine_AISelection
+	db  $00
+
+TeamAquaHideoutEffectCommands:
+	db  $00
+
+TeamMagmaSchemerEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, TeamSchemer_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MagmaSchemerEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TeamSchemer_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TeamSchemer_AISelection
+	db  $00
+
+TeamMagmaBeltEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, MagmaBelt_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, MagmaBelt_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	db  $00
+
+TeamMagmaTechnicalMachine01EffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, MagmaTechnicalMachine_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, MagmaTechnicalMachine_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, TechnicalMachine_AISelection
+	db  $00
+
+TeamMagmaHideoutEffectCommands:
+	db  $00
+
+ArchieEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckDeckAndBenchSpace
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, Archie_PutOnBenchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Archie_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Archie_AISelection
+	db  $00
+
+TeamAquaBallEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TeamAquaBall_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TeamAquaBall_AISelection
+	db  $00
+
+MiracleEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MiraclePowder_StatusEffect
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, SpecialConditionMenu
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Miracle_AISelection
+	db  $00
+
+CrushingMagmaEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, CrushingMagma_ReturnEffect
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, CrushingMagma_PlayerSelection
+	dbw EFFECTCMDTYPE_AI_SELECTION, GolduckHyperBeam_AISelectEffect
+	db  $00

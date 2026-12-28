@@ -9,8 +9,10 @@ ancienttechnicalmachinerock,Ancient Technical Machine [Rock],EX Hidden Legends,8
 anorith24,Anorith,EX Sandstorm,27,50,ex
 anorith26,Anorith,EX Sandstorm,28,50,ex
 apricornmaker,Apricorn Maker,Skyridge,121,50,ecard-trainer
+aquaenergy,Aqua Energy,EX Team Magma vs Team Aqua,86,50,ex-energy
 arbok,Arbok,EX Sandstorm,29,50,ex
 arcanine2,Arcanine,EX Sandstorm,15,50,ex
+archie,Archie,EX Team Magma vs Team Aqua,71,50,ex-trainer
 armaldo,Armaldo,EX Sandstorm,1,50,ex
 aron,Aron,EX Ruby & Sapphire,25,50,ex
 aronlv12,Aron,EX Sandstorm,56,50,ex
@@ -295,11 +297,15 @@ swampertlv46,Swampert,EX Ruby & Sapphire,23,50,ex
 swellow,Swellow,EX Ruby & Sapphire,46,50,ex
 switch,Switch,EX Ruby & Sapphire,92,50,ex-trainer
 taillow,Taillow,EX Ruby & Sapphire,72,50,ex
+teamaquaball,Team Aqua Ball,EX Team Magma vs Team Aqua,75,50,ex-trainer
+teamaquabelt,Team Aqua Belt,EX Team Magma vs Team Aqua,76,50,ex-trainer
 teamaquaconspirator,Team Aqua Conspirator,EX Team Magma vs Team Aqua,77,50,ex-trainer
+teamaquahideout,Team Aqua Hideout,EX Team Magma vs Team Aqua,78,50,ex-trainer
 teamaquascacnea,Team Aqua's Cacnea,EX Team Magma vs Team Aqua,24,50,ex
 teamaquascacturne,Team Aqua's Cacturne,EX Team Magma vs Team Aqua,1,50,ex
 teamaquascarvanhalv12,Team Aqua's Carvanha,EX Team Magma vs Team Aqua,47,50,ex
 teamaquascarvanhalv19,Team Aqua's Carvanha,EX Team Magma vs Team Aqua,25,50,ex
+teamaquaschemer,Team Aqua Schemer,EX Team Magma vs Team Aqua,69,50,ex-trainer
 teamaquaschinchou,Team Aqua's Chinchou,EX Team Magma vs Team Aqua,49,50,ex
 teamaquascorphishlv12,Team Aqua's Corphish,EX Team Magma vs Team Aqua,50,50,ex
 teamaquascorphishlv18,Team Aqua's Corphish,EX Team Magma vs Team Aqua,26,50,ex
@@ -323,13 +329,17 @@ teamaquassharpedolv42,Team Aqua's Sharpedo,EX Team Magma vs Team Aqua,5,50,ex
 teamaquasspheallv10,Team Aqua's Spheal,EX Team Magma vs Team Aqua,56,50,ex
 teamaquasspheallv16,Team Aqua's Spheal,EX Team Magma vs Team Aqua,57,50,ex
 teamaquaswalrein,Team Aqua's Walrein,EX Team Magma vs Team Aqua,6,50,ex
+teamaquatechnicalmachine01,Team Aqua Technical Machine 01,EX Team Magma vs Team Aqua,79,50,ex-trainer
 teammagmaball,Team Magma Ball,EX Team Magma vs Team Aqua,80,50,ex-trainer
+teammagmabelt,Team Magma Belt,EX Team Magma vs Team Aqua,81,50,ex-trainer
 teammagmaconspirator,Team Magma Conspirator,EX Team Magma vs Team Aqua,82,50,ex-trainer
+teammagmahideout,Team Magma Hideout,EX Team Magma vs Team Aqua,83,50,ex-trainer
 teammagmasaggron,Team Magma's Aggron,EX Team Magma vs Team Aqua,7,50,ex
 teammagmasaronlv13,Team Magma's Aron,EX Team Magma vs Team Aqua,58,50,ex
 teammagmasaronlv15,Team Magma's Aron,EX Team Magma vs Team Aqua,59,50,ex
 teammagmasbaltoy,Team Magma's Baltoy,EX Team Magma vs Team Aqua,32,50,ex
 teammagmascamerupt,Team Magma's Camerupt,EX Team Magma vs Team Aqua,19,50,ex
+teammagmaschemer,Team Magma Schemer,EX Team Magma vs Team Aqua,70,50,ex-trainer
 teammagmasclaydol,Team Magma's Claydol,EX Team Magma vs Team Aqua,8,50,ex
 teammagmasclaydollv34,Team Magma's Claydol,EX Team Magma vs Team Aqua,33,50,ex
 teammagmasgroudon,Team Magma's Groudon,EX Team Magma vs Team Aqua,9,50,ex
@@ -350,6 +360,7 @@ teammagmasrhyhornlv14,Team Magma's Rhyhorn,EX Team Magma vs Team Aqua,67,50,ex
 teammagmasrhyhornlv19,Team Magma's Rhyhorn,EX Team Magma vs Team Aqua,38,50,ex
 teammagmastorkoal,Team Magma's Torkoal,EX Team Magma vs Team Aqua,12,50,ex
 teammagmaszangoose,Team Magma's Zangoose,EX Team Magma vs Team Aqua,23,50,ex
+teammagmatechnicalmachine01,Team Magma Technical Machine 01,EX Team Magma vs Team Aqua,84,50,ex-trainer
 torchic,Torchic,EX Ruby & Sapphire,73,50,ex
 torchiclv12,Torchic,EX Ruby & Sapphire,74,50,ex
 townvolunteers,Town Volunteers,Aquapolis,136,50,ecard-trainer

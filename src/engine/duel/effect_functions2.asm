@@ -3396,6 +3396,7 @@ MagneticForce_AIEffect:
 MiraclePowder_AISelection:
 	call MiraclePowder_TossCoin
 	ret nc
+Miracle_AISelection:
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetNonTurnDuelistVariable
 	and CNF_SLP_PRZ
@@ -4039,6 +4040,7 @@ TeamMagmaBall_AISelection:
 	ld a, 1
 	call TossCoinATimes
 	call TeamMagmaBall_SetUp
+.choose
 	; look for an Evolution card first
 	push bc
 	ld hl, wDuelTempList
@@ -5192,6 +5194,7 @@ ApricornMaker_SetUp:
 	dw DUAL_BALL
 	dw FRIEND_BALL
 	dw TEAM_MAGMA_BALL
+	dw TEAM_AQUA_BALL
 	dw MASTER_BALL
 	dw FAST_BALL
 	dw 0 ; end
@@ -6405,3 +6408,138 @@ CallForHelp_AICheck::
 	call GetTurnDuelistVariable
 	cp DECK_SIZE - 10
 	ret
+
+; ---- wave 3, part 3: Trainers of Team Aqua and Team Magma
+
+; Schemers: discard a Pokemon to draw 3 cards, or 4 if it's from the same team
+TeamSchemer_SetUp:
+	call CreateHandCardList
+	card_choice PokemonFilter, ChoosePokemonToDiscardText, DuelistHandText, FALSE
+	ld c, 1
+	ret
+
+TeamSchemer_Check:
+	farcall CheckIfDeckIsEmpty
+	ret c
+	call CreateHandCardList
+	ldtx hl, NoPokemonInHandText
+	ret c
+	call TeamSchemer_SetUp
+	call AnyCardPassesFilter
+	ldtx hl, NoPokemonInHandText
+	ccf
+	ret
+
+TeamSchemer_PlayerSelection:
+	call TeamSchemer_SetUp
+	jp ChooseCards
+
+; an Evolution card that can't be used now, or else a Basic Pokemon if it has enough in play
+TeamSchemer_AISelection:
+	call TeamSchemer_SetUp
+	farcall MysteryZone_AIFindCard
+	jr c, .found
+	call TeamSchemer_SetUp
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp 4
+	ret c
+	ld hl, BasicPokemonFilter
+	call SetCardFilter
+	ld c, 1
+	jp AIChooseCards
+.found
+	push af
+	call TeamSchemer_SetUp
+	pop af
+	jp AddChosenCard
+
+AquaSchemerEffect:
+	ldh a, [hTempList]
+	call TeamAquaFilter
+	jr TeamSchemerEffect
+
+MagmaSchemerEffect:
+	ldh a, [hTempList]
+	call TeamMagmaFilter
+;	fallthrough
+
+; carry if the discarded Pokemon is from the same team
+TeamSchemerEffect:
+	ld c, 3
+	jr nc, .got_number
+	inc c
+.got_number
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	call RemoveCardFromHand
+	call PutCardInDiscardPile
+	ld a, c
+	farcall DrawNCardsEffect
+	ret
+
+; Archie: like Maxie, but from the deck
+Archie_SetUp:
+	call CreateDeckCardList
+	card_choice TeamAquaFilter, ChooseTeamAquaPokemonShortText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+
+Archie_PlayerSelection:
+	call Archie_SetUp
+	jp ChooseCards
+
+; an Evolution card if possible
+Archie_AISelection:
+	call Archie_SetUp
+	ld hl, .EvolvedFilter
+	call SetCardFilter
+	call AIChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	ret nz
+	ld hl, TeamAquaFilter
+	call SetCardFilter
+	ld c, 1
+	jp AIChooseCards
+
+.EvolvedFilter
+	call TeamAquaFilter
+	ret nc
+	ld a, [wLoadedCard2Stage]
+	cp STAGE1
+	ccf
+	ret
+
+; heads: any Team Aqua Pokemon, tails: a Basic one
+TeamAquaBall_SetUp:
+	push af
+	call CreateDeckCardList
+	card_choice TeamAquaFilter, ChooseTeamAquaPokemonShortText, DuelistDeckText, TRUE
+	pop af
+	or a
+	ld c, 1
+	ret nz
+	ld hl, .BasicFilter
+	jp SetCardFilter
+
+.BasicFilter
+	call BasicPokemonFilter
+	ret nc
+	ld hl, TeamAquaIDs
+	jp LoadedCard2IDFilter
+
+TeamAquaBall_PlayerSelection:
+	ldtx de, TeamAquaBallCoinText
+	ld a, 1
+	farcall Serial_TossCoinATimes
+	call TeamAquaBall_SetUp
+	jp ChooseCards
+
+TeamAquaBall_AISelection:
+	ldtx de, TeamAquaBallCoinText
+	ld a, 1
+	call TossCoinATimes
+	call TeamAquaBall_SetUp
+	jp TeamMagmaBall_AISelection.choose

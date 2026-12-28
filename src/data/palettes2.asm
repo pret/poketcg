@@ -975,3 +975,81 @@ DesertRuinsBoosterPal::
 	rgb  0,  0,  0
 	rgb  0,  0,  0
 	rgb  0,  0,  0
+
+TeamMagmaBoosterPal::
+	db 0
+	db 7
+
+	rgb 31, 29, 24
+	rgb 31, 16,  8
+	rgb 19,  4,  4
+	rgb  5,  0,  3
+
+	rgb 31, 31, 14
+	rgb 31, 20,  0
+	rgb 17,  4,  3
+	rgb  5,  0,  3
+
+	rgb 31, 30, 10
+	rgb 31, 16,  8
+	rgb 21,  3,  3
+	rgb  5,  0,  3
+
+	rgb 31, 29, 24
+	rgb 31, 16,  8
+	rgb 19,  4,  4
+	rgb  5,  0,  3
+
+	rgb 31, 29, 24
+	rgb 25,  4,  2
+	rgb 19,  4,  4
+	rgb  5,  0,  3
+
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+
+TeamAquaBoosterPal::
+	db 0
+	db 7
+
+	rgb 29, 31, 31
+	rgb 14, 20, 26
+	rgb  6,  9, 19
+	rgb  1,  1,  8
+
+	rgb 31, 31, 31
+	rgb  9, 22, 30
+	rgb  3, 10, 24
+	rgb  0,  1,  9
+
+	rgb 29, 31, 31
+	rgb 14, 20, 26
+	rgb  6,  9, 19
+	rgb  1,  1,  8
+
+	rgb 29, 31, 31
+	rgb 14, 20, 26
+	rgb  6,  9, 19
+	rgb  1,  1,  8
+
+	rgb 29, 31, 31
+	rgb  3, 11, 25
+	rgb  6,  9, 19
+	rgb  1,  1,  8
+
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0

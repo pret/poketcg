@@ -78,7 +78,7 @@ Script_Stephanie:
 Script_BeatStephanie:
 	start_script
 	print_npc_text Text0678
-	give_booster_packs BOOSTER_LABORATORY_PSYCHIC, BOOSTER_LABORATORY_PSYCHIC, NO_BOOSTER
+	give_booster_packs BOOSTER_LABORATORY_PSYCHIC, BOOSTER_TEAM_AQUA_NEUTRAL, NO_BOOSTER
 	print_npc_text Text0679
 	quit_script_fully
 

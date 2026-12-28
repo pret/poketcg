@@ -195,8 +195,18 @@ CreateCardSetListAndInitListCoords:
 .GetEntryPrefix
 	push af
 	cp CARD_SET_PROMOTIONAL
-	jr nz, .desert_ruins
+	jr nz, .team_aqua
 	ldfw de, "P"
+	jr .got_prefix
+.team_aqua
+	cp CARD_SET_TEAM_AQUA
+	jr nz, .team_magma
+	ldfw de, "Q"
+	jr .got_prefix
+.team_magma
+	cp CARD_SET_TEAM_MAGMA
+	jr nz, .desert_ruins
+	ldfw de, "M"
 	jr .got_prefix
 .desert_ruins
 	cp CARD_SET_DESERT_RUINS
@@ -259,7 +269,13 @@ PrintCardSetTitle:
 	ldtx hl, Item6DesertRuinsText
 	cp CARD_SET_DESERT_RUINS
 	jr z, .print
-	ldtx hl, Item7PromotionalCardText
+	ldtx hl, Item7TeamMagmaText
+	cp CARD_SET_TEAM_MAGMA
+	jr z, .print
+	ldtx hl, Item8TeamAquaText
+	cp CARD_SET_TEAM_AQUA
+	jr z, .print
+	ldtx hl, Item9PromotionalCardText
 .print
 	jp ProcessTextFromID
 
@@ -399,7 +415,7 @@ PrintCardSetListEntries:
 	cp16 DOUBLE_RAINBOW_ENERGY
 	ld a, NUM_COLOSSEUM_ENERGY_CARDS + NUM_MYSTERY_ENERGY_CARDS + 1
 	jp z, .energy_card
-	cp16 MAGMA_ENERGY + 1
+	cp16 MAGMA_ENERGY ; it has its number in the Team Magma set
 	ld a, e
 	jp c, .energy_card
 
@@ -863,6 +879,12 @@ CardAlbum:
 	inc e
 	jr .has_card_set_count
 .check_laboratory
+	ld e, NUM_CARDS_TEAM_MAGMA
+	cp CARD_SET_TEAM_MAGMA
+	jr z, .has_card_set_count
+	ld e, NUM_CARDS_TEAM_AQUA
+	cp CARD_SET_TEAM_AQUA
+	jr z, .has_card_set_count
 	ld e, NUM_CARDS_SKY_PILLAR
 	cp CARD_SET_SKY_PILLAR
 	jr z, .has_card_set_count
@@ -1052,5 +1074,7 @@ CardAlbum:
 	textitem 5,  6, Item4LaboratoryText
 	textitem 5,  7, Item5SkyPillarText
 	textitem 5,  8, Item6DesertRuinsText
-	textitem 5,  9, Item7PromotionalCardText
+	textitem 5,  9, Item7TeamMagmaText
+	textitem 5, 10, Item8TeamAquaText
+	textitem 5, 11, Item9PromotionalCardText
 	db $ff

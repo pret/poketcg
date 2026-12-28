@@ -416,7 +416,7 @@ TextOffsets::
 	textpointer Item2EvolutionText                                 ; 0x019c
 	textpointer Item3MysteryText                                   ; 0x019d
 	textpointer Item4LaboratoryText                                ; 0x019e
-	textpointer Item7PromotionalCardText                           ; 0x019f
+	textpointer Item9PromotionalCardText                           ; 0x019f
 	textpointer ViewWhichCardFileText                              ; 0x01a0
 	textpointer EmptyPromotionalCardText                           ; 0x01a1
 	textpointer SCardsText                                         ; 0x01a2
@@ -3710,3 +3710,44 @@ TextOffsets::
 	textpointer ChooseMagmaToSwitchInText                          ; 0x0e78
 	textpointer ChooseWaterToReturnText                            ; 0x0e79
 	textpointer NotEnoughHPForPowerText                            ; 0x0e7a
+	textpointer TeamAquaSchemerName                                ; 0x0e7b
+	textpointer TeamAquaSchemerDescription                         ; 0x0e7c
+	textpointer TeamMagmaSchemerName                               ; 0x0e7d
+	textpointer TeamMagmaSchemerDescription                        ; 0x0e7e
+	textpointer ArchieName                                         ; 0x0e7f
+	textpointer ArchieDescription                                  ; 0x0e80
+	textpointer TeamAquaBallName                                   ; 0x0e81
+	textpointer TeamAquaBallDescription                            ; 0x0e82
+	textpointer TeamAquaBeltName                                   ; 0x0e83
+	textpointer TeamAquaBeltDescription                            ; 0x0e84
+	textpointer TeamAquaHideoutName                                ; 0x0e85
+	textpointer TeamAquaHideoutDescription                         ; 0x0e86
+	textpointer TeamAquaTechnicalMachine01Name                     ; 0x0e87
+	textpointer TeamAquaTechnicalMachine01Description              ; 0x0e88
+	textpointer TeamMagmaBeltName                                  ; 0x0e89
+	textpointer TeamMagmaBeltDescription                           ; 0x0e8a
+	textpointer TeamMagmaHideoutName                               ; 0x0e8b
+	textpointer TeamMagmaHideoutDescription                        ; 0x0e8c
+	textpointer TeamMagmaTechnicalMachine01Name                    ; 0x0e8d
+	textpointer TeamMagmaTechnicalMachine01Description             ; 0x0e8e
+	textpointer AquaEnergyName                                     ; 0x0e8f
+	textpointer AquaEnergyDescription                              ; 0x0e90
+	textpointer MiracleName                                        ; 0x0e91
+	textpointer MiracleDescription                                 ; 0x0e92
+	textpointer CrushingMagmaName                                  ; 0x0e93
+	textpointer CrushingMagmaDescription                           ; 0x0e94
+	textpointer ChooseTeamAquaPokemonShortText                     ; 0x0e95
+	textpointer TeamAquaBallCoinText                               ; 0x0e96
+	textpointer ChoosePokemonToDiscardText                         ; 0x0e97
+	textpointer NoPokemonInHandText                                ; 0x0e98
+	textpointer NoTeamPokemonForItText                             ; 0x0e99
+	textpointer ChooseTeamPokemonForItText                         ; 0x0e9a
+	textpointer CantAttachToThatText                               ; 0x0e9b
+	textpointer OnlyToTeamAquaPokemonText                          ; 0x0e9c
+	textpointer TeamBeltText                                       ; 0x0e9d
+	textpointer ChooseEnergyForDeckText                            ; 0x0e9e
+	textpointer MagmaHideoutText                                   ; 0x0e9f
+	textpointer Item7TeamMagmaText                                 ; 0x0ea0
+	textpointer Item8TeamAquaText                                  ; 0x0ea1
+	textpointer TeamMagmaBoosterText                               ; 0x0ea2
+	textpointer TeamAquaBoosterText                                ; 0x0ea3

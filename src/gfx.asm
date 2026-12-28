@@ -1459,6 +1459,46 @@ DesertRuins2Gfx::
 	dw 86
 	INCBIN "gfx/booster_packs/desert_ruins2.2bpp", 0, 86 * TILE_SIZE
 
+TeamMagmaTilemap::
+	INCBIN "data/maps/tiles/dimensions/team_magma.dimensions"
+	dw NULL
+	db FALSE ; cgb mode
+	INCBIN "data/maps/tiles/gb/team_magma.bin.lz"
+
+TeamMagmaCGBTilemap::
+	INCBIN "data/maps/tiles/dimensions/team_magma.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/team_magma.bgmap.lz"
+
+TeamMagma1Gfx::
+	dw 96
+	INCBIN "gfx/booster_packs/team_magma1.2bpp"
+
+TeamMagma2Gfx::
+	dw 80
+	INCBIN "gfx/booster_packs/team_magma2.2bpp", 0, 80 * TILE_SIZE
+
+TeamAquaTilemap::
+	INCBIN "data/maps/tiles/dimensions/team_aqua.dimensions"
+	dw NULL
+	db FALSE ; cgb mode
+	INCBIN "data/maps/tiles/gb/team_aqua.bin.lz"
+
+TeamAquaCGBTilemap::
+	INCBIN "data/maps/tiles/dimensions/team_aqua.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/team_aqua.bgmap.lz"
+
+TeamAqua1Gfx::
+	dw 96
+	INCBIN "gfx/booster_packs/team_aqua1.2bpp"
+
+TeamAqua2Gfx::
+	dw 86
+	INCBIN "gfx/booster_packs/team_aqua2.2bpp", 0, 86 * TILE_SIZE
+
 SECTION "Card Gfx 1", ROMX
 
 CardGraphics::
@@ -1605,6 +1645,30 @@ TeamMagmasMightyenaLv38CardGfx::
 	INCBIN "gfx/cards/teammagmasmightyenalv38.2bpp"
 	INCBIN "gfx/cards/teammagmasmightyenalv38.pal"
 
+TeamAquaSchemerCardGfx::
+	INCBIN "gfx/cards/teamaquaschemer.2bpp"
+	INCBIN "gfx/cards/teamaquaschemer.pal"
+
+TeamMagmaSchemerCardGfx::
+	INCBIN "gfx/cards/teammagmaschemer.2bpp"
+	INCBIN "gfx/cards/teammagmaschemer.pal"
+
+ArchieCardGfx::
+	INCBIN "gfx/cards/archie.2bpp"
+	INCBIN "gfx/cards/archie.pal"
+
+TeamAquaBallCardGfx::
+	INCBIN "gfx/cards/teamaquaball.2bpp"
+	INCBIN "gfx/cards/teamaquaball.pal"
+
+TeamAquaBeltCardGfx::
+	INCBIN "gfx/cards/teamaquabelt.2bpp"
+	INCBIN "gfx/cards/teamaquabelt.pal"
+
+TeamAquaHideoutCardGfx::
+	INCBIN "gfx/cards/teamaquahideout.2bpp"
+	INCBIN "gfx/cards/teamaquahideout.pal"
+
 SECTION "Card Gfx 3", ROMX
 
 WeezingCardGfx::
@@ -1656,6 +1720,26 @@ FlareonLv28CardGfx::
 	INCBIN "gfx/cards/flareon2.pal"
 
 	ds $58
+
+TeamAquaTechnicalMachine01CardGfx::
+	INCBIN "gfx/cards/teamaquatechnicalmachine01.2bpp"
+	INCBIN "gfx/cards/teamaquatechnicalmachine01.pal"
+
+TeamMagmaBeltCardGfx::
+	INCBIN "gfx/cards/teammagmabelt.2bpp"
+	INCBIN "gfx/cards/teammagmabelt.pal"
+
+TeamMagmaHideoutCardGfx::
+	INCBIN "gfx/cards/teammagmahideout.2bpp"
+	INCBIN "gfx/cards/teammagmahideout.pal"
+
+TeamMagmaTechnicalMachine01CardGfx::
+	INCBIN "gfx/cards/teammagmatechnicalmachine01.2bpp"
+	INCBIN "gfx/cards/teammagmatechnicalmachine01.pal"
+
+AquaEnergyCardGfx::
+	INCBIN "gfx/cards/aquaenergy.2bpp"
+	INCBIN "gfx/cards/aquaenergy.pal"
 
 SECTION "Card Gfx 4", ROMX
 

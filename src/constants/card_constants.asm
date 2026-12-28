@@ -398,11 +398,22 @@
 	const TEAM_AQUAS_LANTURN            ; $18d
 	const TEAM_MAGMAS_CLAYDOL_LV34      ; $18e
 	const TEAM_MAGMAS_MIGHTYENA_LV38    ; $18f
+	const TEAM_AQUA_SCHEMER             ; $190
+	const TEAM_MAGMA_SCHEMER            ; $191
+	const ARCHIE                        ; $192
+	const TEAM_AQUA_BALL                ; $193
+	const TEAM_AQUA_BELT                ; $194
+	const TEAM_AQUA_HIDEOUT             ; $195
+	const TEAM_AQUA_TECHNICAL_MACHINE_01; $196
+	const TEAM_MAGMA_BELT               ; $197
+	const TEAM_MAGMA_HIDEOUT            ; $198
+	const TEAM_MAGMA_TECHNICAL_MACHINE_01; $199
+	const AQUA_ENERGY                   ; $19a
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery
 DEF NUM_COLOSSEUM_ENERGY_CARDS EQU RAINBOW_ENERGY - GRASS_ENERGY
-DEF NUM_MYSTERY_ENERGY_CARDS   EQU MAGMA_ENERGY + 1 - RAINBOW_ENERGY
+DEF NUM_MYSTERY_ENERGY_CARDS   EQU MAGMA_ENERGY - RAINBOW_ENERGY
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)
 	assert NUM_CARDS < CARD_COLLECTION_SIZE, "too many cards"

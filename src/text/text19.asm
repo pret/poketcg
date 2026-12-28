@@ -690,3 +690,226 @@ NotEnoughHPForPowerText:
 	text "It needs more than 20 HP left"
 	line "to use this."
 	done
+
+TeamAquaSchemerName:
+	text "Team Aqua Schemer"
+	done
+
+TeamAquaSchemerDescription:
+	text "Discard any 1 Pokémon from your"
+	line "hand. Then draw 3 cards. If you"
+	line "discarded a Pokémon with Team Aqua"
+	line "in its name, draw 4 cards instead."
+	done
+
+TeamMagmaSchemerName:
+	text "Team Magma Schemer"
+	done
+
+TeamMagmaSchemerDescription:
+	text "Discard any 1 Pokémon from your"
+	line "hand. Then draw 3 cards. If you"
+	line "discarded a Pokémon with Team Magma"
+	line "in its name, draw 4 cards instead."
+	done
+
+ArchieName:
+	text "Archie"
+	done
+
+ArchieDescription:
+	text "Search your deck for a Pokémon with"
+	line "Team Aqua in its name and put it"
+	line "onto your Bench, as if it were a"
+	line "Basic Pokémon. If it is a Stage 2"
+	line "Pokémon, put 2 damage counters on"
+	line "it. Shuffle your deck afterward."
+	done
+
+TeamAquaBallName:
+	text "Team Aqua Ball"
+	done
+
+TeamAquaBallDescription:
+	text "Flip a coin. If heads, search your"
+	line "deck for any Pokémon with Team Aqua"
+	line "in its name. If tails, search for a"
+	line "Basic one. Show it to your opponent"
+	line "and put it into your hand. Shuffle"
+	line "your deck afterward."
+	done
+
+TeamAquaBeltName:
+	text "Team Aqua Belt"
+	done
+
+TeamAquaBeltDescription:
+	text "Attach it to 1 of your Team Aqua"
+	line "Pokémon without a Pokémon Tool."
+	line "Between turns, if that Pokémon is"
+	line "Active, search your deck for a card"
+	line "that evolves from it, put it on"
+	line "that Pokémon and shuffle your deck."
+	line "Then discard this card."
+	done
+
+TeamAquaHideoutName:
+	text "Team Aqua Hideout"
+	done
+
+TeamAquaHideoutDescription:
+	text "Each Pokémon that doesn't have Team"
+	line "Aqua in its name pays Colorless"
+	line "more to retreat."
+	done
+
+TeamAquaTechnicalMachine01Name:
+	text "Team Aqua Tech. Machine 01"
+	done
+
+TeamAquaTechnicalMachine01Description:
+	text "Attach it to 1 of your Pokémon that"
+	line "has Team Aqua in its name. That"
+	line "Pokémon may use this card's attack,"
+	line "Miracle, instead of its own."
+	line "Discard it at the end of your turn."
+	done
+
+TeamMagmaBeltName:
+	text "Team Magma Belt"
+	done
+
+TeamMagmaBeltDescription:
+	text "Attach it to 1 of your Team Magma"
+	line "Pokémon without a Pokémon Tool."
+	line "Between turns, if that Pokémon is"
+	line "Active, search your deck for a card"
+	line "that evolves from it, put it on"
+	line "that Pokémon and shuffle your deck."
+	line "Then discard this card."
+	done
+
+TeamMagmaHideoutName:
+	text "Team Magma Hideout"
+	done
+
+TeamMagmaHideoutDescription:
+	text "Whenever any player plays a Basic"
+	line "Pokémon that doesn't have Team"
+	line "Magma in its name from his or her"
+	line "hand, that player puts 1 damage"
+	line "counter on that Pokémon."
+	done
+
+TeamMagmaTechnicalMachine01Name:
+	text "Team Magma Tech. Machine 01"
+	done
+
+TeamMagmaTechnicalMachine01Description:
+	text "Attach it to 1 of your Pokémon that"
+	line "has Team Magma in its name. That"
+	line "Pokémon may use this card's attack,"
+	line "Crushing Magma, instead of its own."
+	line "Discard it at the end of your turn."
+	done
+
+AquaEnergyName:
+	text "Aqua Energy"
+	done
+
+AquaEnergyDescription:
+	text "Provides 2 Energy, each of which is"
+	line "Water or Darkness. It can only be"
+	line "attached to a Pokémon with Team"
+	line "Aqua in its name. Discard Aqua"
+	line "Energy at the end of your turn."
+	done
+
+MiracleName:
+	text "Miracle"
+	done
+
+MiracleDescription:
+	text "Choose 1 Special Condition. The"
+	line "Defending Pokémon is now affected"
+	line "by that Special Condition."
+	done
+
+CrushingMagmaName:
+	text "Crushing Magma"
+	done
+
+CrushingMagmaDescription:
+	text "Choose an Energy card attached to"
+	line "the Defending Pokémon and put that"
+	line "card at the bottom of your"
+	line "opponent's deck."
+	done
+
+ChooseTeamAquaPokemonShortText:
+	text "Choose a Team"
+	line "Aqua Pokémon."
+	done
+
+TeamAquaBallCoinText:
+	text "Heads: any Team Aqua Pokémon."
+	line "Tails: a Basic one."
+	done
+
+ChoosePokemonToDiscardText:
+	text "Choose a Pokémon"
+	line "to discard."
+	done
+
+NoPokemonInHandText:
+	text "There are no Pokémon in your hand."
+	done
+
+NoTeamPokemonForItText:
+	text "No Pokémon can use it."
+	done
+
+ChooseTeamPokemonForItText:
+	text "Choose a Pokémon to attach it to."
+	done
+
+CantAttachToThatText:
+	text "It can't be attached to"
+	line "that Pokémon."
+	done
+
+OnlyToTeamAquaPokemonText:
+	text "Aqua Energy can only be attached to"
+	line "Team Aqua's Pokémon."
+	done
+
+TeamBeltText:
+	text "The Belt searches the deck for an"
+	line "Evolution card."
+	done
+
+ChooseEnergyForDeckText:
+	text "Choose an Energy card to put at the"
+	line "bottom of the opponent's deck."
+	done
+
+MagmaHideoutText:
+	text "Team Magma Hideout put"
+	line "1 damage counter on it."
+	done
+
+Item7TeamMagmaText:
+	text "7. Team Magma"
+	done
+
+Item8TeamAquaText:
+	text "8. Team Aqua"
+	done
+
+TeamMagmaBoosterText:
+	text "TEAM MAGMA"
+	done
+
+TeamAquaBoosterText:
+	text "TEAM AQUA"
+	done

@@ -109,5 +109,9 @@
 	const TILEMAP_SKY_PILLAR_CGB                   ; $6b
 	const TILEMAP_DESERT_RUINS                     ; $6c
 	const TILEMAP_DESERT_RUINS_CGB                 ; $6d
+	const TILEMAP_TEAM_MAGMA                       ; $6e
+	const TILEMAP_TEAM_MAGMA_CGB                   ; $6f
+	const TILEMAP_TEAM_AQUA                        ; $70
+	const TILEMAP_TEAM_AQUA_CGB                    ; $71
 
 DEF NUM_TILEMAPS EQU const_value

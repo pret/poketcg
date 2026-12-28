@@ -409,6 +409,17 @@ CardPointers::
 	card_pointer TeamAquasLanturnCard
 	card_pointer TeamMagmasClaydolLv34Card
 	card_pointer TeamMagmasMightyenaLv38Card
+	card_pointer TeamAquaSchemerCard
+	card_pointer TeamMagmaSchemerCard
+	card_pointer ArchieCard
+	card_pointer TeamAquaBallCard
+	card_pointer TeamAquaBeltCard
+	card_pointer TeamAquaHideoutCard
+	card_pointer TeamAquaTechnicalMachine01Card
+	card_pointer TeamMagmaBeltCard
+	card_pointer TeamMagmaHideoutCard
+	card_pointer TeamMagmaTechnicalMachine01Card
+	card_pointer AquaEnergyCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 
