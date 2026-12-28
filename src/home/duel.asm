@@ -2275,7 +2275,7 @@ GetPlayAreaCardRetreatCost::
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
 	call GetLoadedCard1RetreatCost
-	farcall ApplyHighPressureSystem
+	farcall ApplyRetreatCostEffects
 	ret
 
 ; move all turn holder's card with ID at de to the discard pile

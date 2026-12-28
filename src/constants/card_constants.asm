@@ -358,11 +358,62 @@
 	const REGICE_EX                     ; $165
 	const REGIROCK_EX                   ; $166
 	const VILEPLUME_EX                  ; $167
+	const TEAM_AQUAS_CRAWDAUNT_LV34     ; $168
+	const TEAM_AQUAS_MIGHTYENA_LV32     ; $169
+	const TEAM_AQUAS_SEALEO_LV32        ; $16a
+	const TEAM_AQUAS_SHARPEDO_LV36      ; $16b
+	const TEAM_AQUAS_CARVANHA_LV19      ; $16c
+	const TEAM_AQUAS_CORPHISH_LV18      ; $16d
+	const TEAM_AQUAS_MIGHTYENA_LV38     ; $16e
+	const TEAM_AQUAS_SEALEO_LV36        ; $16f
+	const TEAM_AQUAS_CARVANHA_LV12      ; $170
+	const TEAM_AQUAS_CHINCHOU           ; $171
+	const TEAM_AQUAS_CORPHISH_LV12      ; $172
+	const TEAM_AQUAS_POOCHYENA_LV11     ; $173
+	const TEAM_AQUAS_POOCHYENA_LV15     ; $174
+	const TEAM_AQUAS_SPHEAL_LV10        ; $175
+	const TEAM_AQUAS_SPHEAL_LV16        ; $176
+	const TEAM_MAGMAS_LAIRON_LV36       ; $177
+	const TEAM_MAGMAS_MIGHTYENA_LV32    ; $178
+	const TEAM_MAGMAS_RHYDON_LV36       ; $179
+	const TEAM_MAGMAS_HOUNDOOM_LV34     ; $17a
+	const TEAM_MAGMAS_HOUNDOUR_LV17     ; $17b
+	const TEAM_MAGMAS_LAIRON_LV30       ; $17c
+	const TEAM_MAGMAS_RHYHORN_LV19      ; $17d
+	const TEAM_MAGMAS_ARON_LV13         ; $17e
+	const TEAM_MAGMAS_ARON_LV15         ; $17f
+	const TEAM_MAGMAS_HOUNDOUR_LV13     ; $180
+	const TEAM_MAGMAS_POOCHYENA_LV11    ; $181
+	const TEAM_MAGMAS_POOCHYENA_LV15    ; $182
+	const TEAM_MAGMAS_RHYHORN_LV14      ; $183
+	const TEAM_AQUAS_CACTURNE           ; $184
+	const TEAM_AQUAS_CRAWDAUNT_LV40     ; $185
+	const TEAM_AQUAS_SHARPEDO_LV42      ; $186
+	const TEAM_AQUAS_WALREIN            ; $187
+	const TEAM_MAGMAS_AGGRON            ; $188
+	const TEAM_MAGMAS_HOUNDOOM_LV40     ; $189
+	const TEAM_MAGMAS_RHYDON_LV44       ; $18a
+	const TEAM_MAGMAS_TORKOAL           ; $18b
+	const TEAM_AQUAS_CACNEA             ; $18c
+	const TEAM_AQUAS_LANTURN            ; $18d
+	const TEAM_MAGMAS_CLAYDOL_LV34      ; $18e
+	const TEAM_MAGMAS_MIGHTYENA_LV38    ; $18f
+	const TEAM_AQUA_SCHEMER             ; $190
+	const TEAM_MAGMA_SCHEMER            ; $191
+	const ARCHIE                        ; $192
+	const TEAM_AQUA_BALL                ; $193
+	const TEAM_AQUA_BELT                ; $194
+	const TEAM_AQUA_HIDEOUT             ; $195
+	const TEAM_AQUA_TECHNICAL_MACHINE_01; $196
+	const TEAM_MAGMA_BELT               ; $197
+	const TEAM_MAGMA_HIDEOUT            ; $198
+	const TEAM_MAGMA_TECHNICAL_MACHINE_01; $199
+	const AQUA_ENERGY                   ; $19a
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery
 DEF NUM_COLOSSEUM_ENERGY_CARDS EQU RAINBOW_ENERGY - GRASS_ENERGY
-DEF NUM_MYSTERY_ENERGY_CARDS   EQU MAGMA_ENERGY + 1 - RAINBOW_ENERGY
+DEF NUM_MYSTERY_ENERGY_CARDS   EQU MAGMA_ENERGY - RAINBOW_ENERGY
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)
 	assert NUM_CARDS < CARD_COLLECTION_SIZE, "too many cards"

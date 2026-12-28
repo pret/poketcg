@@ -3396,6 +3396,7 @@ MagneticForce_AIEffect:
 MiraclePowder_AISelection:
 	call MiraclePowder_TossCoin
 	ret nc
+Miracle_AISelection:
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetNonTurnDuelistVariable
 	and CNF_SLP_PRZ
@@ -3433,6 +3434,27 @@ TeamAquaIDs:
 	dw TEAM_AQUAS_SEVIPER
 	dw TEAM_AQUAS_ELECTRIKE_LV12
 	dw TEAM_AQUAS_MANECTRIC_LV32
+	dw TEAM_AQUAS_CRAWDAUNT_LV34
+	dw TEAM_AQUAS_MIGHTYENA_LV32
+	dw TEAM_AQUAS_SEALEO_LV32
+	dw TEAM_AQUAS_SHARPEDO_LV36
+	dw TEAM_AQUAS_CARVANHA_LV19
+	dw TEAM_AQUAS_CORPHISH_LV18
+	dw TEAM_AQUAS_MIGHTYENA_LV38
+	dw TEAM_AQUAS_SEALEO_LV36
+	dw TEAM_AQUAS_CARVANHA_LV12
+	dw TEAM_AQUAS_CHINCHOU
+	dw TEAM_AQUAS_CORPHISH_LV12
+	dw TEAM_AQUAS_POOCHYENA_LV11
+	dw TEAM_AQUAS_POOCHYENA_LV15
+	dw TEAM_AQUAS_SPHEAL_LV10
+	dw TEAM_AQUAS_SPHEAL_LV16
+	dw TEAM_AQUAS_CACTURNE
+	dw TEAM_AQUAS_CRAWDAUNT_LV40
+	dw TEAM_AQUAS_SHARPEDO_LV42
+	dw TEAM_AQUAS_WALREIN
+	dw TEAM_AQUAS_CACNEA
+	dw TEAM_AQUAS_LANTURN
 	dw 0 ; end
 
 ; carry if the Pokemon at b is Team Aqua's and has a basic Energy card. preserves bc
@@ -3468,6 +3490,25 @@ TeamMagmaIDs:
 	dw TEAM_MAGMAS_CLAYDOL
 	dw TEAM_MAGMAS_NUMEL
 	dw TEAM_MAGMAS_CAMERUPT
+	dw TEAM_MAGMAS_LAIRON_LV36
+	dw TEAM_MAGMAS_MIGHTYENA_LV32
+	dw TEAM_MAGMAS_RHYDON_LV36
+	dw TEAM_MAGMAS_HOUNDOOM_LV34
+	dw TEAM_MAGMAS_HOUNDOUR_LV17
+	dw TEAM_MAGMAS_LAIRON_LV30
+	dw TEAM_MAGMAS_RHYHORN_LV19
+	dw TEAM_MAGMAS_ARON_LV13
+	dw TEAM_MAGMAS_ARON_LV15
+	dw TEAM_MAGMAS_HOUNDOUR_LV13
+	dw TEAM_MAGMAS_POOCHYENA_LV11
+	dw TEAM_MAGMAS_POOCHYENA_LV15
+	dw TEAM_MAGMAS_RHYHORN_LV14
+	dw TEAM_MAGMAS_AGGRON
+	dw TEAM_MAGMAS_HOUNDOOM_LV40
+	dw TEAM_MAGMAS_RHYDON_LV44
+	dw TEAM_MAGMAS_TORKOAL
+	dw TEAM_MAGMAS_CLAYDOL_LV34
+	dw TEAM_MAGMAS_MIGHTYENA_LV38
 	dw 0 ; end
 
 ; return carry if the turn holder's Pokemon at a (PLAY_AREA_*) has Team Magma in its name.
@@ -3999,6 +4040,7 @@ TeamMagmaBall_AISelection:
 	ld a, 1
 	call TossCoinATimes
 	call TeamMagmaBall_SetUp
+.choose
 	; look for an Evolution card first
 	push bc
 	ld hl, wDuelTempList
@@ -4257,6 +4299,7 @@ TriplePoison_AIEffect:
 ; the attacking Pokemon stays, and the opponent chooses the new Defending Pokemon
 Wail_Selection:
 	call RapidSpin_OpponentSelection
+Wail_NoSwitch: ; the attacker stays
 	ld a, $ff
 	ldh [hTemp_ffa0], a
 	or a
@@ -5151,6 +5194,7 @@ ApricornMaker_SetUp:
 	dw DUAL_BALL
 	dw FRIEND_BALL
 	dw TEAM_MAGMA_BALL
+	dw TEAM_AQUA_BALL
 	dw MASTER_BALL
 	dw FAST_BALL
 	dw 0 ; end
@@ -5599,6 +5643,8 @@ LavaFlow_AISelection:
 	ld a, DUELVARS_ARENA_CARD_HP
 	call GetNonTurnDuelistVariable
 	sub 40
+; input: a and the flags = its HP - the damage without discarding
+LavaFlow_AIChooseEnergy:
 	jr c, .none
 	jr z, .none
 	ld c, 0
@@ -6005,3 +6051,495 @@ WaterArrow20_AIEffect:
 WaterArrow20_AISelection:
 	ld c, 20
 	jp AIChooseTarget
+
+; ---- wave 3, part 1: Team Aqua and Team Magma
+
+TeamAquaFilter:
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld hl, TeamAquaIDs
+	jp LoadedCard2IDFilter
+
+AquaCall_SetUp:
+	call CreateDeckCardList
+	card_choice TeamAquaFilter, ChooseUpTo3AquaText, DuelistDeckText, TRUE
+	ld c, 3
+	ret
+
+AquaCall_PlayerSelection:
+	call AquaCall_SetUp
+	jp ChooseCards
+
+AquaCall_AISelection:
+	call AquaCall_SetUp
+	jp AIChooseCards
+
+TargetScorch_BurnEffect:
+	call SwapTurn
+	xor a ; PLAY_AREA_ARENA
+	call IsTeamAquaPokemon
+	call SwapTurn
+	ret nc
+	farcall BurnEffect
+	ret
+
+LandCrush_DiscardEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret nz ; heads
+	xor a ; PLAY_AREA_ARENA
+	call CreateArenaOrBenchEnergyCardList
+	ret c ; no Energy
+	ld de, .Player
+	ld hl, .Computer
+	call ChooseForPower
+	farcall DiscardChosenEnergyEffect
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	ret
+.Player
+	call .SetUp
+	jp ChooseCards
+.Computer
+	call .SetUp
+	jp AIChooseCards
+.SetUp
+	card_choice AnyCardFilter, ChooseEnergyToDiscardShortText, EnergyCardsText, FALSE
+	xor a ; PLAY_AREA_ARENA
+	call CreateArenaOrBenchEnergyCardList
+	ld c, 1
+	ret
+
+DigUnder_ArenaDamageEffect:
+	ld a, 10
+	farcall DamageIfArenaPokemonChosen
+	ret
+
+DigUnder_BenchDamageEffect:
+	ld de, 10
+	farcall DamageIfBenchedPokemonChosen
+	ret
+
+DigUnder_AIEffect:
+	ld a, 10
+	farcall SetDefiniteDamage
+	farcall SetDefiniteAIDamage
+	ret
+
+DigUnder_AISelection:
+	ld c, 10
+	jp AIChooseTarget
+
+; ---- wave 3, part 2: Team Aqua and Team Magma
+
+; carry if one of the opponent's Benched Pokemon is Team Magma's
+AquaReverse_HasTarget:
+	call SwapTurn
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+.loop
+	dec b
+	or a
+	jr z, .done ; nc
+	ld a, b
+	call IsTeamMagmaPokemon
+	jr nc, .loop
+.done
+	jp SwapTurn
+
+; output: [hTemp_ffa0] = PLAY_AREA_* of the Pokemon to switch in, or $ff
+AquaReverse_PlayerSelection:
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	call AquaReverse_HasTarget
+	jr nc, .no_target
+	ldtx hl, ChooseMagmaToSwitchInText
+	call DrawWideTextBox_WaitForInput
+	call SwapTurn
+	bank1call HasAlivePokemonInBench
+.select
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .done ; B was pressed: don't switch
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	call IsTeamMagmaPokemon
+	jr nc, .select
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTemp_ffa0], a
+.done
+	call SwapTurn
+.no_target
+	or a
+	ret
+
+AquaReverse_AISelection:
+	call LurePoison_AISelection
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	call SwapTurn
+	call IsTeamMagmaPokemon
+	call SwapTurn
+	ret c
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ret
+
+PowerBlow_AIEffect:
+	call PowerBlow_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+PowerBlow_DamageEffect:
+	farcall Grind_DamageEffect
+	ld a, 10
+	jp AddToDamage
+
+; list the basic Water Energy cards attached to all of the turn holder's Pokemon
+HydroReverse_SetUp:
+	ld de, wDuelTempList
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	bit CARD_LOCATION_PLAY_AREA_F, [hl]
+	jr z, .next
+	push de
+	ld a, l
+	call GetCardIDFromDeckIndex
+	cp16 WATER_ENERGY
+	pop de
+	jr nz, .next
+	ld a, l
+	ld [de], a
+	inc de
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	ld a, $ff
+	ld [de], a
+	card_choice AnyCardFilter, ChooseWaterToReturnText, EnergyCardsText, TRUE
+	ld c, 7 ; as many as fit in hTempList
+	ret
+
+HydroReverse_PlayerSelection:
+	call HydroReverse_SetUp
+	jp ChooseCards
+
+; return only as many as it takes to Knock Out the Defending Pokemon
+HydroReverse_AISelection:
+	call HydroReverse_SetUp
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	sub 50
+	jr c, .none
+	jr z, .none
+	ld c, 0
+.loop
+	inc c
+	sub 10
+	jr c, .got_number
+	jr nz, .loop
+.got_number
+	ld a, c
+	cp 7 + 1
+	jr nc, .none
+	ld hl, wDuelTempList
+	ld b, 0
+.loop_count
+	ld a, [hli]
+	inc b
+	cp $ff
+	jr nz, .loop_count
+	dec b
+	ld a, b
+	cp c
+	jr c, .none ; not enough
+	jp AIChooseCards
+.none
+	ld a, $ff
+	ldh [hTempList], a
+	ret
+
+HydroReverse_DamageBoostEffect:
+	ld hl, hTempList
+	ld c, 0
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	inc c
+	jr .loop
+.done
+	ld a, c
+	call ATimes10
+	jp AddToDamage
+
+HydroReverse_ReturnEffect:
+	ld hl, hTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	jp z, UpdateHPBonuses
+	push hl
+	call AddCardToHand
+	pop hl
+	jr .loop
+
+; the same as Lava Flow, with 50 damage
+LandStream_AISelection:
+	call LavaFlow_SetUp
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	sub 50
+	jp LavaFlow_AIChooseEnergy
+
+ShootDown_ConfusionEffect:
+	call SwapTurn
+	xor a ; PLAY_AREA_ARENA
+	call IsTeamAquaPokemon
+	call SwapTurn
+	ret nc
+	farcall ConfusionEffect
+	ret
+
+AuxiliaryLight_SetUp:
+	call CreateHandCardList
+	card_choice BasicEnergyFilter, ChooseEnergyToAttachText, DuelistHandText, FALSE
+	ld c, 1
+	ret
+
+AuxiliaryLight_Check:
+	farcall OncePerTurnPower_Check
+	ret c
+	ldh a, [hTemp_ffa0]
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	cp 20 + 1
+	ldtx hl, NotEnoughHPForPowerText
+	ret c
+	ldh a, [hTemp_ffa0]
+	push af
+	call AuxiliaryLight_SetUp ; overwrites [hTemp_ffa0]
+	call AnyCardPassesFilter
+	pop bc
+	ld a, b
+	ldh [hTemp_ffa0], a
+	ldtx hl, NoBasicEnergyInHandText
+	ccf ; carry if there's none
+	ret
+
+AuxiliaryLightEffect:
+	call SetPowerUsed
+	ldh a, [hTemp_ffa0]
+	push af
+	ld de, .Player
+	ld hl, .Computer
+	call ChooseForPower
+	pop af
+	ld e, a
+	push de
+	ldh a, [hTempList]
+	call PutHandCardInPlayArea
+	pop de
+	lb bc, 0, 2
+	call PutDamageCountersOnPokemon
+	farcall UpdateHPBonuses
+	jp FinishPower
+.Player
+	call AuxiliaryLight_SetUp
+	jp ChooseCards
+.Computer
+	call AuxiliaryLight_SetUp
+	jp AIChooseCards
+
+; carry if the Lanturn at c needs Energy and has enough HP
+AuxiliaryLight_AICheck::
+	ld a, c
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	cp 50
+	ccf
+	ret nc
+	ld e, c
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	cp 3
+	ret
+
+CallForHelp_Check:
+	farcall OncePerTurnPower_Check
+	ret c
+	ldh a, [hTemp_ffa0]
+	or a ; cp PLAY_AREA_ARENA
+	ldtx hl, CanOnlyBeUsedInTheArenaText
+	scf
+	ret nz
+	farcall CheckIfDeckIsEmpty
+	ret
+
+CallForHelpEffect:
+	call SetPowerUsed
+	ld de, .Player
+	ld hl, .Computer
+	call ChooseForPower
+	call AddChosenDeckCardsToHandEffect
+	jp FinishPower
+.Player
+	call .SetUp
+	jp ChooseCards
+.Computer
+	call .SetUp
+	jp AIChooseCards
+.SetUp
+	call CreateDeckCardList
+	card_choice TeamMagmaFilter, ChooseTeamMagmaPokemonShortText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+
+; carry unless its hand is full of cards or its deck is almost empty
+CallForHelp_AICheck::
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	cp 8
+	ret nc
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	cp DECK_SIZE - 10
+	ret
+
+; ---- wave 3, part 3: Trainers of Team Aqua and Team Magma
+
+; Schemers: discard a Pokemon to draw 3 cards, or 4 if it's from the same team
+TeamSchemer_SetUp:
+	call CreateHandCardList
+	card_choice PokemonFilter, ChoosePokemonToDiscardText, DuelistHandText, FALSE
+	ld c, 1
+	ret
+
+TeamSchemer_Check:
+	farcall CheckIfDeckIsEmpty
+	ret c
+	call CreateHandCardList
+	ldtx hl, NoPokemonInHandText
+	ret c
+	call TeamSchemer_SetUp
+	call AnyCardPassesFilter
+	ldtx hl, NoPokemonInHandText
+	ccf
+	ret
+
+TeamSchemer_PlayerSelection:
+	call TeamSchemer_SetUp
+	jp ChooseCards
+
+; an Evolution card that can't be used now, or else a Basic Pokemon if it has enough in play
+TeamSchemer_AISelection:
+	call TeamSchemer_SetUp
+	farcall MysteryZone_AIFindCard
+	jr c, .found
+	call TeamSchemer_SetUp
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp 4
+	ret c
+	ld hl, BasicPokemonFilter
+	call SetCardFilter
+	ld c, 1
+	jp AIChooseCards
+.found
+	push af
+	call TeamSchemer_SetUp
+	pop af
+	jp AddChosenCard
+
+AquaSchemerEffect:
+	ldh a, [hTempList]
+	call TeamAquaFilter
+	jr TeamSchemerEffect
+
+MagmaSchemerEffect:
+	ldh a, [hTempList]
+	call TeamMagmaFilter
+;	fallthrough
+
+; carry if the discarded Pokemon is from the same team
+TeamSchemerEffect:
+	ld c, 3
+	jr nc, .got_number
+	inc c
+.got_number
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	call RemoveCardFromHand
+	call PutCardInDiscardPile
+	ld a, c
+	farcall DrawNCardsEffect
+	ret
+
+; Archie: like Maxie, but from the deck
+Archie_SetUp:
+	call CreateDeckCardList
+	card_choice TeamAquaFilter, ChooseTeamAquaPokemonShortText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+
+Archie_PlayerSelection:
+	call Archie_SetUp
+	jp ChooseCards
+
+; an Evolution card if possible
+Archie_AISelection:
+	call Archie_SetUp
+	ld hl, .EvolvedFilter
+	call SetCardFilter
+	call AIChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	ret nz
+	ld hl, TeamAquaFilter
+	call SetCardFilter
+	ld c, 1
+	jp AIChooseCards
+
+.EvolvedFilter
+	call TeamAquaFilter
+	ret nc
+	ld a, [wLoadedCard2Stage]
+	cp STAGE1
+	ccf
+	ret
+
+; heads: any Team Aqua Pokemon, tails: a Basic one
+TeamAquaBall_SetUp:
+	push af
+	call CreateDeckCardList
+	card_choice TeamAquaFilter, ChooseTeamAquaPokemonShortText, DuelistDeckText, TRUE
+	pop af
+	or a
+	ld c, 1
+	ret nz
+	ld hl, .BasicFilter
+	jp SetCardFilter
+
+.BasicFilter
+	call BasicPokemonFilter
+	ret nc
+	ld hl, TeamAquaIDs
+	jp LoadedCard2IDFilter
+
+TeamAquaBall_PlayerSelection:
+	ldtx de, TeamAquaBallCoinText
+	ld a, 1
+	farcall Serial_TossCoinATimes
+	call TeamAquaBall_SetUp
+	jp ChooseCards
+
+TeamAquaBall_AISelection:
+	ldtx de, TeamAquaBallCoinText
+	ld a, 1
+	call TossCoinATimes
+	call TeamAquaBall_SetUp
+	jp TeamMagmaBall_AISelection.choose

@@ -90,5 +90,9 @@
 	const TILESET_SKY_PILLAR_2                ; $58
 	const TILESET_DESERT_RUINS_1              ; $59
 	const TILESET_DESERT_RUINS_2              ; $5a
+	const TILESET_TEAM_MAGMA_1                ; $5b
+	const TILESET_TEAM_MAGMA_2                ; $5c
+	const TILESET_TEAM_AQUA_1                 ; $5d
+	const TILESET_TEAM_AQUA_2                 ; $5e
 
 DEF NUM_TILESETS EQU const_value

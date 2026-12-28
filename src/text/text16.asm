@@ -703,8 +703,7 @@ ChooseSupporterText:
 	done
 
 DiscardDarknessEnergyToParalyzeText:
-	text "Discard a Darkness Energy to make"
-	line "it Paralyzed?"
+	text "Discard Darkness to Paralyze it?"
 	done
 
 UsedTheEffectOfText:

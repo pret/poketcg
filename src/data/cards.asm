@@ -369,6 +369,57 @@ CardPointers::
 	card_pointer RegiceExCard
 	card_pointer RegirockExCard
 	card_pointer VileplumeExCard
+	card_pointer TeamAquasCrawdauntLv34Card
+	card_pointer TeamAquasMightyenaLv32Card
+	card_pointer TeamAquasSealeoLv32Card
+	card_pointer TeamAquasSharpedoLv36Card
+	card_pointer TeamAquasCarvanhaLv19Card
+	card_pointer TeamAquasCorphishLv18Card
+	card_pointer TeamAquasMightyenaLv38Card
+	card_pointer TeamAquasSealeoLv36Card
+	card_pointer TeamAquasCarvanhaLv12Card
+	card_pointer TeamAquasChinchouCard
+	card_pointer TeamAquasCorphishLv12Card
+	card_pointer TeamAquasPoochyenaLv11Card
+	card_pointer TeamAquasPoochyenaLv15Card
+	card_pointer TeamAquasSphealLv10Card
+	card_pointer TeamAquasSphealLv16Card
+	card_pointer TeamMagmasLaironLv36Card
+	card_pointer TeamMagmasMightyenaLv32Card
+	card_pointer TeamMagmasRhydonLv36Card
+	card_pointer TeamMagmasHoundoomLv34Card
+	card_pointer TeamMagmasHoundourLv17Card
+	card_pointer TeamMagmasLaironLv30Card
+	card_pointer TeamMagmasRhyhornLv19Card
+	card_pointer TeamMagmasAronLv13Card
+	card_pointer TeamMagmasAronLv15Card
+	card_pointer TeamMagmasHoundourLv13Card
+	card_pointer TeamMagmasPoochyenaLv11Card
+	card_pointer TeamMagmasPoochyenaLv15Card
+	card_pointer TeamMagmasRhyhornLv14Card
+	card_pointer TeamAquasCacturneCard
+	card_pointer TeamAquasCrawdauntLv40Card
+	card_pointer TeamAquasSharpedoLv42Card
+	card_pointer TeamAquasWalreinCard
+	card_pointer TeamMagmasAggronCard
+	card_pointer TeamMagmasHoundoomLv40Card
+	card_pointer TeamMagmasRhydonLv44Card
+	card_pointer TeamMagmasTorkoalCard
+	card_pointer TeamAquasCacneaCard
+	card_pointer TeamAquasLanturnCard
+	card_pointer TeamMagmasClaydolLv34Card
+	card_pointer TeamMagmasMightyenaLv38Card
+	card_pointer TeamAquaSchemerCard
+	card_pointer TeamMagmaSchemerCard
+	card_pointer ArchieCard
+	card_pointer TeamAquaBallCard
+	card_pointer TeamAquaBeltCard
+	card_pointer TeamAquaHideoutCard
+	card_pointer TeamAquaTechnicalMachine01Card
+	card_pointer TeamMagmaBeltCard
+	card_pointer TeamMagmaHideoutCard
+	card_pointer TeamMagmaTechnicalMachine01Card
+	card_pointer AquaEnergyCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

@@ -656,7 +656,7 @@ UpdateSubstatusConditions_StartOfTurn::
 
 ; clears the SUBSTATUS2, Headache, and updates the double damage condition of the player ending his turn
 UpdateSubstatusConditions_EndOfTurn::
-	farcall ClearEclipses
+	farcall HandleEndOfTurn
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
 	call GetTurnDuelistVariable
 	res SUBSTATUS3_HEADACHE_F, [hl]

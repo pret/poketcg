@@ -1615,7 +1615,7 @@ CrobatTriplePoisonEffectCommands:
 WhismurWailEffectCommands:
 	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, RapidSpin_SwitchEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Wail_Selection
-	far_effect EFFECTCMDTYPE_AI_SELECTION, Wail_Selection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Wail_NoSwitch
 	far_effect EFFECTCMDTYPE_AI_SWITCH_DEFENDING_PKMN, RapidSpin_OpponentSelection
 	db  $00
 
@@ -2155,4 +2155,246 @@ RegirockExTonnageEffectCommands:
 
 VileplumeExSpecialFormulaEffectCommands:
 	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SpecialFormulaEffect
+	db  $00
+
+AquaCrawdauntPoisonReactionEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonReaction_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, PoisonReaction_AIEffect
+	db  $00
+
+AquaCrawdauntDoubleClawEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, DoubleClaw_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, DoubleClaw_AIEffect
+	db  $00
+
+AquaMightyenaMysticFangEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MysticFang_ConfusionEffect
+	db  $00
+
+AquaTranceEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, AquaTranceEffect
+	db  $00
+
+SlowActingPoisonEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SlowActingPoisonEffect
+	db  $00
+
+AquaSealeoSuperHypnoblastEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SuperHypnoblast_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, SuperHypnoblast_AIEffect
+	db  $00
+
+AquaCorphishDarkPoisonEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, DiscardBasicEnergy_Check1
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, DiscardBasicEnergy_PlayerSelect1
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonEffect
+	dbw EFFECTCMDTYPE_DISCARD_ENERGY, DiscardBasicEnergy_Discard1
+	dbw EFFECTCMDTYPE_AI_SELECTION, DiscardBasicEnergy_AISelect
+	db  $00
+
+AquaMightyenaAquaCallEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, AquaCall_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, AquaCall_AISelection
+	db  $00
+
+AquaSealeoKnockOverEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, KnockOver_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, KnockOver_DiscardEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, KnockOver_AISelection
+	db  $00
+
+MagmaMightyenaBiteOffEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, BiteOff_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, BiteOff_AIEffect
+	db  $00
+
+MagmaRhydonLandCrushEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, LandCrush_CoinEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, LandCrush_DiscardEffect
+	db  $00
+
+MagmaHoundoomTargetScorchEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, TargetScorch_BurnEffect
+	db  $00
+
+ConfusedIfDamagedEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, ConfusedIfDamagedEffect
+	db  $00
+
+MagmaRhyhornHornRushEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HornHazard_NoDamage50PercentEffect
+	far_effect3 EFFECTCMDTYPE_AI, HornRush_AIEffect
+	db  $00
+
+MagmaAronDigUnderEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, DigUnder_ArenaDamage
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, DigUnder_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, DigUnder_AISelection
+	far_effect3 EFFECTCMDTYPE_AI, DigUnder_AI
+	db  $00
+
+MagmaPoochyenaSnarlEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SnarlEffect
+	far_effect3 EFFECTCMDTYPE_AI, Snarl_AIEffect
+	db  $00
+
+AquaCrawdauntAquaReverseEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MetalHook_SwitchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, AquaReverse_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, AquaReverse_AISelection
+	db  $00
+
+AquaSharpedoAquaSlashEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, LoafAroundEffect
+	db  $00
+
+AquaWalreinPowerBlowEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, PowerBlow_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, PowerBlow_AIEffect
+	db  $00
+
+AquaWalreinHydroReverseEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, HydroReverse_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, HydroReverse_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, HydroReverse_ReturnEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, HydroReverse_AISelection
+	db  $00
+
+MagmaAggronCrushEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, Crush_MultiplierEffect
+	far_effect3 EFFECTCMDTYPE_AI, Crush_AIEffect
+	db  $00
+
+MagmaAggronLandStreamEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, LavaFlow_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, LavaFlow_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_DISCARD_ENERGY, DiscardChosenEnergyEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, LandStream_AISelection
+	db  $00
+
+MagmaHoundoomRoastingHeatEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, RoastingHeat_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, RoastingHeat_AIEffect
+	db  $00
+
+MagmaHoundoomMagmaSpurtEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MagmaSpurt_MultiplierEffect
+	far_effect3 EFFECTCMDTYPE_AI, MagmaSpurt_AIEffect
+	db  $00
+
+MagmaRhydonShootDownEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, ShootDown_ConfusionEffect
+	db  $00
+
+MagmaTorkoalMagmaBurnEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MagmaBurn_CoinEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, MagmaBurn_DiscardEffect
+	db  $00
+
+MagmaTorkoalHotAirEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, FlareonFlamethrower_CheckEnergy
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, FlareonFlamethrower_PlayerSelectEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, HotAir_SwitchEffect
+	dbw EFFECTCMDTYPE_DISCARD_ENERGY, FlareonFlamethrower_DiscardEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, RapidSpin_OpponentSelection
+	dbw EFFECTCMDTYPE_AI_SELECTION, FlareonFlamethrower_AISelectEffect
+	far_effect EFFECTCMDTYPE_AI_SWITCH_DEFENDING_PKMN, RapidSpin_OpponentSelection
+	db  $00
+
+AquaCacneaPinMissileEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, PinMissile_MultiplierEffect
+	far_effect3 EFFECTCMDTYPE_AI, PinMissile_AIEffect
+	db  $00
+
+AquaLanturnAuxiliaryLightEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, AuxiliaryLight_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AuxiliaryLightEffect
+	db  $00
+
+MagmaClaydolClayCurseEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, ClayCurse_DamageCountersEffect
+	db  $00
+
+MagmaClaydolClayPulseEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, ClayPulse_BenchDamageEffect
+	db  $00
+
+MagmaMightyenaCallForHelpEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, CallForHelp_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, CallForHelpEffect
+	db  $00
+
+TeamAquaSchemerEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, TeamSchemer_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AquaSchemerEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TeamSchemer_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TeamSchemer_AISelection
+	db  $00
+
+TeamAquaBeltEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, AquaBelt_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, AquaBelt_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	db  $00
+
+TeamAquaTechnicalMachine01EffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, AquaTechnicalMachine_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, AquaTechnicalMachine_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, TechnicalMachine_AISelection
+	db  $00
+
+TeamAquaHideoutEffectCommands:
+	db  $00
+
+TeamMagmaSchemerEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, TeamSchemer_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MagmaSchemerEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TeamSchemer_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TeamSchemer_AISelection
+	db  $00
+
+TeamMagmaBeltEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, MagmaBelt_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, MagmaBelt_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	db  $00
+
+TeamMagmaTechnicalMachine01EffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, MagmaTechnicalMachine_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, MagmaTechnicalMachine_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, TechnicalMachine_AISelection
+	db  $00
+
+TeamMagmaHideoutEffectCommands:
+	db  $00
+
+ArchieEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckDeckAndBenchSpace
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, Archie_PutOnBenchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Archie_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Archie_AISelection
+	db  $00
+
+TeamAquaBallEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TeamAquaBall_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TeamAquaBall_AISelection
+	db  $00
+
+MiracleEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MiraclePowder_StatusEffect
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, SpecialConditionMenu
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Miracle_AISelection
+	db  $00
+
+CrushingMagmaEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, CrushingMagma_ReturnEffect
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, CrushingMagma_PlayerSelection
+	dbw EFFECTCMDTYPE_AI_SELECTION, GolduckHyperBeam_AISelectEffect
 	db  $00

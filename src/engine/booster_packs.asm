@@ -380,6 +380,7 @@ GenerateRandomEnergy:
 	dw WARP_ENERGY
 	dw MAGMA_ENERGY
 	dw DOUBLE_RAINBOW_ENERGY
+	dw AQUA_ENERGY
 .EndEnergyIDs
 
 ; generates a booster with 10 random energies
@@ -637,6 +638,8 @@ BoosterDataJumptable:
 	dw BoosterPack_RandomEnergies
 	dw BoosterPack_SkyPillar
 	dw BoosterPack_DesertRuins
+	dw BoosterPack_TeamMagma
+	dw BoosterPack_TeamAqua
 	assert_table_length NUM_BOOSTERS
 
 ; load rarity amounts of the booster pack set at [wBoosterData_Set] to wBoosterData*Amount

@@ -8,6 +8,8 @@ BoosterSetRarityAmountsTable:
 	db 0, 6, 3, 1 ; LABORATORY
 	db 1, 5, 3, 1 ; SKY_PILLAR
 	db 1, 5, 3, 1 ; DESERT_RUINS
+	db 1, 5, 3, 1 ; TEAM_MAGMA
+	db 1, 5, 3, 1 ; TEAM_AQUA
 
 MACRO booster_set
 	db \1 >> 4
@@ -488,3 +490,35 @@ BoosterPack_DesertRuins::
 	db 20 ; Colorless Type Chance
 	db 24 ; Trainer Card Chance
 	db  0 ; Energy Card Chance
+
+; Team Magma's Pokemon, Trainers and Energy (Darkness counts as Colorless here)
+BoosterPack_TeamMagma::
+	booster_set MAGMA_SET ; booster pack set
+	dw GenerateRandomEnergy ; energy or energy generation function
+
+; Card Type Chances
+	db  0 ; Grass Type Chance
+	db 30 ; Fire Type Chance
+	db  0 ; Water Type Chance
+	db  0 ; Lightning Type Chance
+	db 42 ; Fighting Type Chance
+	db 14 ; Psychic Type Chance
+	db 24 ; Colorless Type Chance
+	db 26 ; Trainer Card Chance
+	db 10 ; Energy Card Chance
+
+; Team Aqua's Pokemon, Trainers and Energy (Darkness counts as Colorless here)
+BoosterPack_TeamAqua::
+	booster_set AQUA_SET ; booster pack set
+	dw GenerateRandomEnergy ; energy or energy generation function
+
+; Card Type Chances
+	db 14 ; Grass Type Chance
+	db  0 ; Fire Type Chance
+	db 48 ; Water Type Chance
+	db 22 ; Lightning Type Chance
+	db  0 ; Fighting Type Chance
+	db  0 ; Psychic Type Chance
+	db 20 ; Colorless Type Chance
+	db 26 ; Trainer Card Chance
+	db 10 ; Energy Card Chance

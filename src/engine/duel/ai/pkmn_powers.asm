@@ -552,6 +552,22 @@ HandleAIPkmnPowers:
 	jp .next_slot
 
 .not_salamence
+	cp16 TEAM_AQUAS_LANTURN
+	jr nz, .not_lanturn
+	push bc
+	farcall AuxiliaryLight_AICheck
+	pop bc
+	call c, HandleAIEnergyPowers.use_power
+	jp .next_slot
+.not_lanturn
+	cp16 TEAM_MAGMAS_MIGHTYENA_LV38
+	jr nz, .not_mightyena
+	push bc
+	farcall CallForHelp_AICheck
+	pop bc
+	call c, HandleAIEnergyPowers.use_power
+	jp .next_slot
+.not_mightyena
 	cp16 MAGNETON
 	jp z, .magnetic_field
 	cp16 TEAM_MAGMAS_CLAYDOL

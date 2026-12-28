@@ -118,7 +118,7 @@ Script_LostToRick:
 
 .ows_ecb6
 	print_npc_text Text0769
-	give_booster_packs BOOSTER_LABORATORY_GRASS, BOOSTER_LABORATORY_GRASS, NO_BOOSTER
+	give_booster_packs BOOSTER_LABORATORY_GRASS, BOOSTER_TEAM_AQUA_NEUTRAL, NO_BOOSTER
 	print_npc_text Text076a
 	quit_script_fully
 

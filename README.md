@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**359 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**410 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -286,9 +286,33 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 - **Wave 2 (part 3):** 19 Pokémon-ex: Golem, Latias, Latios, Magcargo, Cradily, Entei, Raikou, Metagross, Ninetales,
   Registeel, Wigglytuff, Ampharos, Dragonite, Kingdra, Groudon, Kyogre, Regice, Regirock and Vileplume ex. Ampharos ex's
   Conductivity counts only the normal Energy attachment for the turn, not Energy attached by an attack or a Poké-Power.
+- **Wave 3 (part 1):** 28 single-type Pokémon from EX Team Magma vs Team Aqua. Team Aqua's Crawdaunt, Mightyena, Sealeo,
+  Sharpedo and Chinchou lines, and Team Magma's Lairon, Mightyena, Rhydon and Houndoom lines.
+  - Aqua Trance and Slow-Acting Poison take effect at the end of the opponent's next turn, unless the Pokémon has left the
+    Active spot or evolved. A message says when they do.
+  - Dark Lift (Team Aqua's Carvanha): any Energy that provides Darkness counts, so Rainbow Energy does too.
   - Primal Vibes (Cradily ex): your opponent can't evolve their Active Pokémon from the hand. Evolving with a Trainer card or
     an attack still works.
   - Mist Ball (Latias ex) discards basic Energy first if there's a choice.
+- **Wave 3 (part 2):** 12 more: Team Aqua's Cacturne, Cacnea, Crawdaunt, Sharpedo, Walrein and Lanturn, and Team Magma's
+  Aggron, Houndoom, Rhydon, Torkoal, Claydol and Mightyena. Most of them have two types.
+  - Aqua Reverse (Team Aqua's Crawdaunt): choosing a Team Magma Pokémon to switch in is optional.
+  - Hydro Reverse (Team Aqua's Walrein): returns up to 7 Water Energy cards at once.
+  - Auxiliary Light (Team Aqua's Lanturn): it needs more than 20 HP left, so it can't Knock itself Out.
+  - Roar and Wail: when the opponent used them, you were asked twice which Pokémon to switch in. Now it's once.
+- **Wave 3 (part 3):** Team Aqua and Team Magma Schemer, Belt, Hideout and Technical Machine 01, plus Archie, Team Aqua Ball
+  and Aqua Energy.
+  - Belts: they work at the end of either player's turn, before Poison and Burn. If you choose no Evolution card, the Belt is
+    discarded anyway.
+  - Team Aqua Hideout: no Pokémon ever pays more than 5 to retreat, so Wailord ex still pays 5.
+  - Team Magma Hideout: Fossils played from the hand get the damage counter too.
+  - Aqua Energy counts for attacks that need Water or Darkness, like Magma Energy does for Fighting or Darkness.
+  - Technical Machines: opponents attached Ancient Technical Machine [Rock] too late in their turn and then attacked for
+    nothing. They use it properly now, and the two new ones as well.
+- **Team Magma and Team Aqua booster packs:** all the cards of the two teams come in them now, instead of Laboratory and
+  Mystery packs. The album has a page for each. Team Magma's Groudon is still a prize card. Some opponents in the Fire,
+  Fighting and Rock Clubs give Team Magma packs, and some in the Water, Lightning, Science, Grass and Psychic Clubs give Team
+  Aqua packs. Get Packs on a PC has both.
 
 - **Two new booster packs:** cards moved out of the four older sets, so each pack now has fewer to chase. Opponents in several
   clubs give one of them along with their usual pack.

@@ -638,6 +638,8 @@ PlayPokemonCard:
 	call LoadTxRam2
 	ldtx hl, PlacedOnTheBenchText
 	call DrawWideTextBox_WaitForInput
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	farcall HandleMagmaHideout
 	call ProcessPlayedPokemonCard
 	or a
 	ret
@@ -1390,6 +1392,7 @@ ENDM
 	special_energy BOOST_ENERGY,            0, 3
 	special_energy WARP_ENERGY,             0, 1
 	special_energy MAGMA_ENERGY,            0, 2 ; see CountMagmaEnergies
+	special_energy AQUA_ENERGY,             0, 2 ; same
 	dw 0 ; end
 
 ; input: de = ID of a card of type TYPE_ENERGY_DOUBLE_COLORLESS
@@ -1472,6 +1475,7 @@ AddAnyTypeEnergies::
 	ret
 
 ; Magma Energy was counted as Colorless: make it count as both Fighting and Darkness.
+; same for Aqua Energy, as both Water and Darkness.
 ; preserves bc and de
 CountMagmaEnergies:
 	push de
@@ -1481,15 +1485,26 @@ CountMagmaEnergies:
 	ldh a, [hWhoseTurn]
 	ld h, a
 	call CountCardIDInLocation
+	ld c, FIGHTING
+	or a
+	jr nz, .got_type
+	ld de, AQUA_ENERGY
+	call CountCardIDInLocation
+	ld c, WATER
+.got_type
 	add a
 	ld [wAttachedMagmaEnergies], a
 	ld [wMagmaEnergiesLeft], a
 	ld b, a
+	ld a, c
+	ld [wTeamEnergyType], a
 	ld hl, wAttachedEnergies + COLORLESS
 	ld a, [hl]
 	sub b
 	ld [hl], a
-	ld l, LOW(wAttachedEnergies + FIGHTING)
+	ld a, c
+	add LOW(wAttachedEnergies)
+	ld l, a
 	ld a, [hl]
 	add b
 	ld [hl], a
@@ -1554,12 +1569,14 @@ PayForEnergyOfType::
 	ld a, [hl]
 	sub c
 	ld c, a ; only that type
-	ld a, l
-	cp LOW(wAttachedEnergies + FIGHTING)
+	ld a, [wTeamEnergyType]
+	add LOW(wAttachedEnergies)
+	cp l
 	jr z, .magma_energy
+	ld a, l
 	cp LOW(wAttachedEnergies + DARKNESS)
 	jr nz, .got_type
-; pay with Magma Energy before the Energy that can be of any type
+; pay with Magma or Aqua Energy before the Energy that can be of any type
 .magma_energy
 	push hl
 	ld a, c
@@ -1632,10 +1649,15 @@ IsCardEnergyOfType::
 	cp TYPE_ENERGY_DOUBLE_COLORLESS
 	jr nz, .no
 	cp16 MAGMA_ENERGY
+	ld a, TYPE_ENERGY_FIGHTING
+	jr z, .team_energy
+	cp16 AQUA_ENERGY
 	jr nz, .not_magma
-	ld a, b
-	cp TYPE_ENERGY_FIGHTING
+	ld a, TYPE_ENERGY_WATER
+.team_energy
+	cp b
 	jr z, .yes
+	ld a, b
 	cp TYPE_ENERGY_DARKNESS
 	jr z, .yes
 	jr .no
@@ -5634,14 +5656,17 @@ PrintPlayAreaCardAttachedEnergies:
 	jr z, .got_amount
 	sub b ; Energy of any type has its own symbol
 	ld b, a
-	ld a, c
-	cp NUM_TYPES - FIGHTING
+	ld a, [wTeamEnergyType]
+	cpl
+	add NUM_TYPES + 1 ; NUM_TYPES - type
+	cp c
 	jr z, .magma_energy
+	ld a, c
 	cp NUM_TYPES - DARKNESS
 	ld a, b
 	jr nz, .got_amount
 .magma_energy
-; it's in both amounts: show 1 Fighting and 1 Darkness for each Magma Energy
+; it's in both amounts: show 1 Fighting (or Water, for Aqua Energy) and 1 Darkness for each
 	ld a, [wAttachedMagmaEnergies]
 	srl a
 	cpl
@@ -6762,6 +6787,8 @@ OppAction_PlayBasicPokemonCard:
 	ldh a, [hTemp_ffa0]
 	ldtx hl, PlacedOnTheBenchText
 	call DisplayCardDetailScreen
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	farcall HandleMagmaHideout
 	call ProcessPlayedPokemonCard
 	call DrawDuelMainScene
 	ret
@@ -7036,6 +7063,7 @@ HandleBetweenTurnsEvents:
 	jp HandleBerries
 
 .handle_events
+	farcall HandleTeamBelts
 	call HandleHealingPokeBodies
 	call HandleBerries
 	call HandleDesertRuins
@@ -7113,7 +7141,7 @@ HandleBetweenTurnsEvents:
 	call HandleBetweenTurnKnockOuts
 	ret
 
-; discard the turn holder's Boost Energy and Magma Energy, and the Strength Charm or Crystal Shard
+; discard the turn holder's Boost, Magma and Aqua Energy, and the Strength Charm or Crystal Shard
 ; of the Pokemon that attacked this turn
 DiscardCardsUsedThisTurn:
 	ldh a, [hWhoseTurn]
@@ -7121,6 +7149,8 @@ DiscardCardsUsedThisTurn:
 	ld de, BOOST_ENERGY
 	call MoveCardToDiscardPileIfInPlayArea
 	ld de, MAGMA_ENERGY
+	call MoveCardToDiscardPileIfInPlayArea
+	ld de, AQUA_ENERGY
 	call MoveCardToDiscardPileIfInPlayArea
 	farcall DiscardTechnicalMachines
 	ld hl, wUsedTool

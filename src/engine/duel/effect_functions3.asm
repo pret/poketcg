@@ -742,9 +742,35 @@ EnergySwitch_PlayerSelection:
 	or a
 	ret
 
+DEF MAX_RETREAT_COST EQU 5 ; room in hTempRetreatCostCards
+
+; a = Retreat Cost of the turn holder's Pokemon at [hTempPlayAreaLocation_ff9d], with everything
+; in play that changes it. Team Aqua Hideout: Pokemon without Team Aqua in their names pay 1 more
+ApplyRetreatCostEffects::
+	call ApplyHighPressureSystem
+	cp MAX_RETREAT_COST
+	ret nc
+	push de
+	push bc
+	ld c, a
+	push bc
+	bank1call GetStadiumCardID
+	pop bc
+	cp16 TEAM_AQUA_HIDEOUT
+	jr nz, .done
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	farcall IsTeamAquaPokemon
+	jr c, .done
+	inc c
+.done
+	ld a, c
+	pop bc
+	pop de
+	ret
+
 ; High Pressure System: Fire and Water Pokemon pay 1 less to retreat.
 ; a = Retreat Cost of the turn holder's Pokemon at [hTempPlayAreaLocation_ff9d]
-ApplyHighPressureSystem::
+ApplyHighPressureSystem:
 	or a
 	ret z
 	push hl
@@ -778,6 +804,8 @@ ApplyHighPressureSystem::
 ; Beldum's Levitate: carry if the Pokemon in wLoadedCard1 is that Beldum, with any Energy attached
 .IsLevitating
 	ld c, TYPE_ENERGY_FIRST_SPECIAL ; basic Energy
+	cp16_var wLoadedCard1ID, TEAM_AQUAS_CARVANHA_LV19
+	jr z, .dark_lift
 	cp16_var wLoadedCard1ID, VIBRAVA_LV35
 	jr z, .levitate
 	ld c, TYPE_TRAINER ; any Energy
@@ -810,6 +838,32 @@ ApplyHighPressureSystem::
 	cp DECK_SIZE
 	jr c, .loop_cards
 .not_levitating
+	or a
+	ret
+
+; Team Aqua's Carvanha's Dark Lift: the same with any Darkness Energy
+.dark_lift
+	call IsToxicGasActive
+	ccf
+	ret nc
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or CARD_LOCATION_PLAY_AREA
+	ld c, a
+	ld b, TYPE_ENERGY_DARKNESS
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop_darkness
+	ld a, [hl]
+	cp c
+	jr nz, .next_darkness
+	ld a, l
+	bank1call IsCardEnergyOfType
+	ret c
+.next_darkness
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop_darkness
 	or a
 	ret
 
@@ -859,6 +913,8 @@ CheckEnergyCantBeAttachedTo::
 	call GetCardIDFromDeckIndex
 	cp16 MAGMA_ENERGY
 	jr z, .magma_energy
+	cp16 AQUA_ENERGY
+	jr z, .aqua_energy
 	cp16 DOUBLE_RAINBOW_ENERGY
 	jr z, .double_rainbow
 	cp16 BOOST_ENERGY
@@ -894,6 +950,12 @@ CheckEnergyCantBeAttachedTo::
 	ld a, b
 	farcall IsTeamMagmaPokemon
 	ldtx hl, OnlyToTeamMagmaPokemonText
+	ccf
+	ret
+.aqua_energy
+	ld a, b
+	farcall IsTeamAquaPokemon
+	ldtx hl, OnlyToTeamAquaPokemonText
 	ccf
 	ret
 .can_attach
@@ -2209,6 +2271,15 @@ GetSecondType:
 	dwb METAGROSS, WR_PSYCHIC | WR_METAL
 	dwb TEAM_MAGMAS_GROUDON,  WR_FIGHTING | WR_DARKNESS
 	dwb TEAM_MAGMAS_CLAYDOL,  WR_PSYCHIC | WR_DARKNESS
+	dwb TEAM_AQUAS_CACTURNE, WR_GRASS | WR_DARKNESS
+	dwb TEAM_AQUAS_CACNEA, WR_GRASS | WR_DARKNESS
+	dwb TEAM_AQUAS_CRAWDAUNT_LV40, WR_WATER | WR_DARKNESS
+	dwb TEAM_AQUAS_SHARPEDO_LV42, WR_WATER | WR_DARKNESS
+	dwb TEAM_AQUAS_WALREIN, WR_WATER | WR_DARKNESS
+	dwb TEAM_MAGMAS_AGGRON, WR_FIGHTING | WR_DARKNESS
+	dwb TEAM_MAGMAS_RHYDON_LV44, WR_FIGHTING | WR_DARKNESS
+	dwb TEAM_MAGMAS_HOUNDOOM_LV40, WR_FIRE | WR_DARKNESS
+	dwb TEAM_MAGMAS_TORKOAL, WR_FIRE | WR_DARKNESS
 	dw 0 ; end
 
 ; +20 for each basic Energy that isn't needed to pay the cost (1 Colorless), up to 4
@@ -2420,6 +2491,10 @@ HealDance_HealEffect:
 MiraclePowder_PlayerSelection:
 	farcall MiraclePowder_TossCoin
 	ret nc
+;	fallthrough
+
+; choose a Special Condition. output: [hTemp_ffa0] = its number in the list
+SpecialConditionMenu:
 	call EmptyScreen
 	lb de, 0, 0
 	lb bc, 20, 12
@@ -3188,6 +3263,34 @@ TechnicalMachines:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	dw TEAM_AQUA_TECHNICAL_MACHINE_01
+	energy COLORLESS, 1 ; energies
+	tx MiracleName ; name
+	tx MiracleDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MiracleEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	dw TEAM_MAGMA_TECHNICAL_MACHINE_01
+	energy COLORLESS, 1 ; energies
+	tx CrushingMagmaName ; name
+	tx CrushingMagmaDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw CrushingMagmaEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_FLAME ; animation
 
 	assert_table_length NUM_TECHNICAL_MACHINES
 
@@ -4506,3 +4609,783 @@ GeneticMemory_AILoadAttack:
 	call GeneticMemory_LoadBestAttack
 	pop de
 	jp Copy_RestoreAttacker
+
+; ---- wave 3, part 1: Team Aqua and Team Magma
+
+; the turn holder's turn ends
+HandleEndOfTurn::
+	call .SlowConditions
+	jp ClearEclipses
+
+; Aqua Trance and Slow-Acting Poison take effect now
+.SlowConditions
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	cp -1
+	ret z
+	ld l, DUELVARS_ARENA_CARD_SUBSTATUS2
+	ld a, [hl]
+	cp SUBSTATUS2_AQUA_TRANCE
+	jr z, .aqua_trance
+	cp SUBSTATUS2_SLOW_POISON
+	ret nz
+	lb bc, CNF_SLP_PRZ | BURNED, POISONED
+	ld l, DUELVARS_ARENA_CARD_STATUS
+	ld a, [hl]
+	and POISONED
+	ret nz ; already Poisoned
+	ldtx de, SlowPoisonTriggerText
+	jr .got_condition
+.aqua_trance
+	lb bc, PSN_DBLPSN, ASLEEP
+	ldtx de, AquaTranceTriggerText
+.got_condition
+	push de
+	push bc
+	ld l, DUELVARS_ARENA_CARD
+	ld a, [hl]
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld a, [wLoadedCard2ID + 0]
+	ld e, a
+	ld a, [wLoadedCard2ID + 1]
+	ld d, a
+	call IsFossilCardID
+	jr z, .cant_affect
+	pop bc
+	push bc
+	cp16 ZANGOOSE
+	jr nz, .can_affect
+	bit POISONED_F, c
+	jr z, .can_affect
+	call IsToxicGasActive
+	jr nc, .cant_affect ; Poison Resistance
+.can_affect
+	pop bc
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	and b
+	or c
+	ld [hl], a
+	ld hl, wLoadedCard2Name
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call LoadTxRam2
+	bank1call RedrawTurnDuelistsMainSceneOrDuelHUD
+	pop hl
+	jp DrawWideTextBox_WaitForInput
+.cant_affect
+	pop bc
+	pop de
+	ret
+
+AquaTranceEffect:
+	ld a, SUBSTATUS2_AQUA_TRANCE
+	jr SlowConditionEffect
+SlowActingPoisonEffect:
+	ld a, SUBSTATUS2_SLOW_POISON
+SlowConditionEffect:
+	farcall ApplySubstatus2ToDefendingCard
+	ret
+
+PoisonReaction_AIEffect:
+	call PoisonReaction_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+PoisonReaction_DamageBoostEffect:
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	and POISONED
+	ret z
+Plus20Damage:
+	ld a, 20
+	farcall AddToDamage
+	ret
+
+SuperHypnoblast_AIEffect:
+	call SuperHypnoblast_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+SuperHypnoblast_DamageBoostEffect:
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	and CNF_SLP_PRZ
+	cp ASLEEP
+	ret nz
+	jr Plus20Damage
+
+DoubleClaw_AIEffect:
+	ld a, 50
+	lb de, 30, 70
+	farcall SetExpectedAIDamage
+	ret
+
+DoubleClaw_DamageBoostEffect:
+	ld hl, 20
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsPlusDamageText
+	ld a, 2
+	call TossCoinATimes
+	call ATimes10
+	add a
+	farcall AddToDamage
+	ret
+
+; carry if the Defending Pokemon is a Pokemon-ex
+IsDefendingPokemonEx:
+	call SwapTurn
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	farcall CheckPokemonExCardID
+	jp SwapTurn
+
+MysticFang_ConfusionEffect:
+	call IsDefendingPokemonEx
+	ret nc
+	farcall ConfusionEffect
+	ret
+
+BiteOff_AIEffect:
+	call BiteOff_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+BiteOff_DamageBoostEffect:
+	call IsDefendingPokemonEx
+	ret nc
+	ld a, 40
+	farcall AddToDamage
+	ret
+
+ConfusedIfDamagedEffect:
+	call SwapTurn
+	ld e, PLAY_AREA_ARENA
+	call GetCardDamageAndMaxHP
+	call SwapTurn
+	or a
+	ret z
+	farcall ConfusionEffect
+	ret
+
+; output: [hTemp_ffa0] = TRUE to discard the Stadium
+KnockOver_PlayerSelection:
+	xor a ; FALSE
+	ldh [hTemp_ffa0], a
+	ld a, [wStadium]
+	or a
+	ret z
+	ldtx hl, KnockOverText
+	call YesOrNoMenuWithText
+	ld a, FALSE
+	jr c, .got_choice ; No
+	inc a ; TRUE
+.got_choice
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+; the computer discards the other player's
+KnockOver_AISelection:
+	xor a ; FALSE
+	ldh [hTemp_ffa0], a
+	ld a, [wStadium]
+	or a
+	ret z
+	ldh a, [hWhoseTurn]
+	ld hl, wStadiumOwner
+	cp [hl]
+	ret z
+	ld a, TRUE
+	ldh [hTemp_ffa0], a
+	ret
+
+KnockOver_DiscardEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z
+	bank1call DiscardStadium
+	farcall UpdateHPBonuses
+	bank1call DrawDuelMainScene
+	ldtx hl, StadiumDiscardedText
+	jp DrawWideTextBox_WaitForInput
+
+LandCrush_CoinEffect:
+	ldtx de, IfTailsDiscardEnergyText
+	call TossCoin
+	ldh [hTemp_ffa0], a
+	ret
+
+HornRush_AIEffect:
+	ld a, 60 / 2
+	lb de, 0, 60
+	farcall SetExpectedAIDamage
+	ret
+
+DigUnder_AI:
+	farcall DigUnder_AIEffect
+	jr DigUnder_NoWeaknessResistance
+
+DigUnder_ArenaDamage:
+	farcall DigUnder_ArenaDamageEffect
+	ldh a, [hTemp_ffa0]
+	or a ; cp PLAY_AREA_ARENA
+	ret nz
+DigUnder_NoWeaknessResistance:
+	ld hl, wDamage + 1
+	set UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, [hl]
+	ret
+
+SnarlEffect:
+	ldtx de, SnarlCoinText
+	call TossCoin
+	jr c, .heads
+	farcall ParalysisEffect
+	ret
+.heads
+	ld a, 10
+	farcall SetDefiniteDamage
+	ret
+
+Snarl_AIEffect:
+	ld a, 5
+	lb de, 0, 10
+	farcall SetExpectedAIDamage
+	ret
+
+; ---- wave 3, part 2: Team Aqua and Team Magma
+
+Crush_AIEffect:
+	call Crush_CountCoins
+	ld c, a
+	call ATimes10
+	ld e, a ; 10 for each
+	add a
+	add e
+	ld e, a ; 30 for each
+	srl a
+	ld d, 0
+	farcall SetExpectedAIDamage
+	ret
+
+; output: a = Energy attached, up to 8 (that's enough to Knock Out any Pokemon)
+Crush_CountCoins:
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	cp 8
+	ret c
+	ld a, 8
+	ret
+
+Crush_MultiplierEffect:
+	ld hl, 30
+	call LoadTxRam3
+	call Crush_CountCoins
+	ldtx de, DamageCheckIfHeadsXDamageText
+	call TossCoinATimes
+	call ATimes10
+	ld e, a
+	add a
+	add e
+	farcall SetDefiniteDamage
+	ret
+
+PinMissile_AIEffect:
+	ld a, 20
+	lb de, 0, 40
+	farcall SetExpectedAIDamage
+	ret
+
+PinMissile_MultiplierEffect:
+	ld hl, 10
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsXDamageText
+	ld a, 4
+	call TossCoinATimes
+	call ATimes10
+	farcall SetDefiniteDamage
+	ret
+
+RoastingHeat_AIEffect:
+	call RoastingHeat_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+RoastingHeat_DamageBoostEffect:
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	and BURNED
+	ret z
+	jp Plus20Damage
+
+ClayCurse_DamageCountersEffect:
+	ld c, 2
+	jp Psymist_DamageCountersEffect.loop
+
+; the computer doesn't use it when its deck is almost empty
+MagmaSpurt_AIEffect:
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	cp DECK_SIZE - 12
+	ld a, 45
+	lb de, 0, 90
+	jr c, .got_damage
+	xor a
+	ld d, a
+	ld e, a
+.got_damage
+	farcall SetExpectedAIDamage
+	ret
+
+MagmaSpurt_MultiplierEffect:
+	lb bc, 5, 0
+.loop
+	push bc
+	call DrawCardFromDeck
+	jr c, .no_cards
+	push af
+	call PutCardInDiscardPile
+	pop af
+	push af
+	ldtx hl, WasDiscardedText
+	bank1call DisplayCardDetailScreen
+	pop af
+	call GetCardIDFromDeckIndex
+	cp16 FIRE_ENERGY
+	jr z, .energy
+	cp16 FIGHTING_ENERGY
+.energy
+	pop bc
+	jr nz, .next
+	inc c
+.next
+	dec b
+	jr nz, .loop
+	jr .done
+.no_cards
+	pop bc
+.done
+	ld a, c
+	call ATimes10
+	ld c, a
+	add a
+	add c
+	farcall SetDefiniteDamage
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	ret
+
+MagmaBurn_CoinEffect:
+	ldtx de, MagmaBurnCoinText
+	call TossCoin
+	ldh [hTemp_ffa0], a
+	ret
+
+MagmaBurn_DiscardEffect:
+	call SwapTurn
+	call DrawCardFromDeck
+	jr c, .no_cards
+	push af
+	call PutCardInDiscardPile
+	pop af
+	ldtx hl, WasDiscardedText
+	bank1call DisplayCardDetailScreen
+	xor a
+	ld [wDuelDisplayedScreen], a
+.no_cards
+	call SwapTurn
+	farcall Fireworks_DiscardEffect
+	ret
+
+; the Energy card was discarded already
+HotAir_SwitchEffect:
+	ld a, $ff ; Torkoal stays
+	ldh [hTemp_ffa0], a
+	jp RapidSpin_SwitchEffect
+
+ClayPulse_BenchDamageEffect:
+	call SwapTurn
+	xor a ; FALSE
+	ld [wIsDamageToSelf], a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld e, PLAY_AREA_BENCH_1
+.loop
+	ld a, e
+	cp c
+	jr nc, .done
+	push bc
+	push de
+	call GetCardDamageAndMaxHP
+	pop de
+	push de
+	or a
+	jr z, .next
+	ld b, e
+	ld de, 10
+	call DealDamageToPlayAreaPokemon_RegularAnim
+.next
+	pop de
+	pop bc
+	inc e
+	jr .loop
+.done
+	jp SwapTurn
+
+; ---- wave 3, part 3: Trainers of Team Aqua and Team Magma
+
+; the turn holder played a Basic Pokemon at a (PLAY_AREA_*) from the hand.
+; Team Magma Hideout puts 1 damage counter on it if it isn't Team Magma's
+HandleMagmaHideout::
+	ld b, a
+	push bc
+	bank1call GetStadiumCardID
+	pop bc
+	cp16 TEAM_MAGMA_HIDEOUT
+	ret nz
+	ld a, b
+	farcall IsTeamMagmaPokemon
+	ret c
+	ld a, b
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	cp 10 + 1
+	ret c ; none has so little HP
+	sub 10
+	ld [hl], a
+	ldtx hl, MagmaHideoutText
+	call DrawWideTextBox_WaitForInput
+	ret
+
+; carry if the turn holder's Pokemon at b (PLAY_AREA_*) is Team Aqua's (d = TRUE) or
+; Team Magma's (d = FALSE). preserves all but af
+IsPokemonOnTeam:
+	ld a, b
+	bit 0, d
+	jr nz, .aqua
+	farcall IsTeamMagmaPokemon
+	ret
+.aqua
+	farcall IsTeamAquaPokemon
+	ret
+
+; same, and if it's for a Belt (e = TRUE), it must not have a Pokemon Tool either
+CanHoldTeamCard:
+	call IsPokemonOnTeam
+	ret nc
+	bit 0, e
+	scf
+	ret z
+	push de
+	ld e, b
+	bank1call GetAttachedTool
+	pop de
+	ccf
+	ret
+
+AquaBelt_PlayAreaCheck:
+	lb de, TRUE, TRUE
+	jr TeamBelt_PlayAreaCheck
+
+MagmaBelt_PlayAreaCheck:
+	lb de, FALSE, TRUE
+;	fallthrough
+
+TeamBelt_PlayAreaCheck:
+	push de
+	call Tool_PlayAreaCheck
+	pop de
+	ret c
+	jr TeamCard_PlayAreaCheck
+
+AquaTechnicalMachine_PlayAreaCheck:
+	lb de, TRUE, FALSE
+	jr TeamCard_PlayAreaCheck
+
+MagmaTechnicalMachine_PlayAreaCheck:
+	lb de, FALSE, FALSE
+;	fallthrough
+
+; carry if there's no Pokemon that it can be attached to
+TeamCard_PlayAreaCheck:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+.loop
+	dec b
+	call CanHoldTeamCard
+	ccf
+	ret nc
+	ld a, b
+	or a
+	jr nz, .loop
+	ldtx hl, NoTeamPokemonForItText
+	scf
+	ret
+
+AquaBelt_PlayerSelection:
+	lb de, TRUE, TRUE
+	jr TeamCard_PlayerSelection
+
+MagmaBelt_PlayerSelection:
+	lb de, FALSE, TRUE
+	jr TeamCard_PlayerSelection
+
+AquaTechnicalMachine_PlayerSelection:
+	lb de, TRUE, FALSE
+	jr TeamCard_PlayerSelection
+
+MagmaTechnicalMachine_PlayerSelection:
+	lb de, FALSE, FALSE
+;	fallthrough
+
+TeamCard_PlayerSelection:
+	push de
+	ldtx hl, ChooseTeamPokemonForItText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	pop de
+	ret c
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTemp_ffa0], a
+	ld b, a
+	call CanHoldTeamCard
+	ccf
+	ret nc
+	push de
+	ldtx hl, CantAttachToThatText
+	call DrawWideTextBox_WaitForInput
+	jr .select
+
+; between turns: if either player's Active Pokemon has a Belt, evolve it with a card from
+; the deck, then discard the Belt
+HandleTeamBelts::
+	call .handle
+	call SwapTurn
+	call .handle
+	jp SwapTurn
+
+.handle
+	ld e, PLAY_AREA_ARENA
+	bank1call GetAttachedTool
+	ret nc
+	push af
+	call GetCardIDFromDeckIndex
+	cp16 TEAM_AQUA_BELT
+	jr z, .belt
+	cp16 TEAM_MAGMA_BELT
+	jr z, .belt
+.no_belt
+	pop af
+	ret
+.belt
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	or a
+	jr z, .no_belt ; Knocked Out
+	bank1call RedrawTurnDuelistsMainSceneOrDuelHUD
+	ldtx hl, TeamBeltText
+	call DrawWideTextBox_WaitForInput
+	farcall CheckWhoChooses
+	jr z, .link_opp
+	jr c, .computer
+	farcall WallysTraining_PlayerSelection
+	jr .send
+.computer
+	farcall WallysTraining_AISelection
+.send
+	farcall SendTempList
+	jr .got_card
+.link_opp
+	farcall RecvTempList
+.got_card
+	farcall WallysTraining_EvolveEffect
+	pop af
+	call PutCardInDiscardPile
+	farcall UpdateHPBonuses
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call RedrawTurnDuelistsMainSceneOrDuelHUD
+	ret
+
+; put a card of the turn holder that isn't in the deck (deck index a) at the bottom of it
+PutCardAtBottomOfDeck:
+	push af
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	dec [hl]
+	ld c, a
+	add DUELVARS_DECK_CARDS
+	ld l, a ; the card at the top
+	ld a, DECK_SIZE
+	sub c
+	ld c, a
+	jr z, .moved
+.loop
+	ld a, [hl]
+	dec l
+	ld [hli], a
+	inc l
+	dec c
+	jr nz, .loop
+.moved
+	dec l
+	pop af
+	ld [hl], a
+	ld l, a ; DUELVARS_CARD_LOCATIONS
+	ld [hl], CARD_LOCATION_DECK
+	ret
+
+; output: [hTemp_ffa0] = Energy card attached to the Defending Pokemon, or $ff if it has none
+CrushingMagma_PlayerSelection:
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	call SwapTurn
+	xor a ; PLAY_AREA_ARENA
+	call CreateArenaOrBenchEnergyCardList
+	jr c, .done
+	ldtx hl, ChooseEnergyForDeckText
+	call DrawWideTextBox_WaitForInput
+	xor a ; PLAY_AREA_ARENA
+	bank1call DisplayEnergyDiscardScreen
+.loop_input
+	bank1call HandleEnergyDiscardMenuInput
+	jr c, .loop_input ; must choose
+	ldh a, [hTempCardIndex_ff98]
+	ldh [hTemp_ffa0], a
+.done
+	jp SwapTurn
+
+; [hTemp_ffa0] = Energy card, or $ff
+CrushingMagma_ReturnEffect:
+	farcall HandleNoDamageOrEffect
+	ret c
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	call SwapTurn
+	call GetTurnDuelistVariable
+	cp CARD_LOCATION_ARENA
+	ld a, l
+	call z, PutCardAtBottomOfDeck
+	farcall UpdateHPBonuses
+	call SwapTurn
+	ret
+
+Archie_PutOnBenchEffect:
+	ldh a, [hTempList]
+	cp $ff
+	jr z, .shuffle
+	call SearchCardInDeckAndAddToHand
+	call AddCardToHand
+	ldh a, [hTempList]
+	call Maxie_PutOnBenchEffect.in_hand
+.shuffle
+	farcall ShuffleCardsInDeck
+	ret
+
+; ---- when the computer plays them
+
+AIShouldPlayAquaBelt::
+	ld d, TRUE
+	jr AIShouldPlayTeamBelt
+
+AIShouldPlayMagmaBelt::
+	ld d, FALSE
+;	fallthrough
+
+; carry with a = PLAY_AREA_ARENA if the Active Pokemon can hold it and the deck has its Evolution
+AIShouldPlayTeamBelt:
+	ld e, TRUE
+	ld b, PLAY_AREA_ARENA
+	call CanHoldTeamCard
+	ret nc
+	farcall WallysTraining_AISelection
+	ldh a, [hTempList]
+	cp $ff
+	ld a, PLAY_AREA_ARENA
+	ret z
+	scf
+	ret
+
+; carry if the Active Pokemon can hold it, has 1 or 2 Energy, and the Defending Pokemon isn't
+; Paralyzed (Team Aqua) or has Energy (Team Magma)
+AIShouldPlayAquaTechnicalMachine::
+	lb de, TRUE, FALSE
+	call AICanUseTeamTechnicalMachine
+	ret nc
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	and CNF_SLP_PRZ
+	cp PARALYZED
+	ret ; nc if it's Paralyzed, because that's the highest one
+
+AIShouldPlayMagmaTechnicalMachine::
+	lb de, FALSE, FALSE
+	call AICanUseTeamTechnicalMachine
+	ret nc
+	call SwapTurn
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	call SwapTurn
+	ld a, [wTotalAttachedEnergies]
+	cp 1
+	ccf
+	ret
+
+AICanUseTeamTechnicalMachine:
+	ld b, PLAY_AREA_ARENA
+	call CanHoldTeamCard
+	ret nc
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	or a
+	ret z ; nc
+	cp 2 + 1
+	ret
+
+; carry if it's not in play yet and the computer has at least 2 Pokemon of the team
+AIShouldPlayAquaHideout::
+	ld bc, TEAM_AQUA_HIDEOUT
+	ld a, TRUE
+	jr AIShouldPlayHideout
+
+AIShouldPlayMagmaHideout::
+	ld bc, TEAM_MAGMA_HIDEOUT
+	ld a, FALSE
+;	fallthrough
+
+AIShouldPlayHideout:
+	push af
+	push bc
+	bank1call GetStadiumCardID
+	pop bc
+	call CompareDEtoBC
+	pop bc ; b = team
+	ret z ; nc
+	ld d, b
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+	ld c, 0
+.loop
+	dec b
+	call IsPokemonOnTeam
+	jr nc, .next
+	inc c
+.next
+	ld a, b
+	or a
+	jr nz, .loop
+	ld a, c
+	cp 2
+	ccf
+	ret

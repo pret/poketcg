@@ -214,6 +214,8 @@ ROMX $4e
 	"Card Gfx 22"
 ROMX $4f
 	"Card Gfx 23"
+ROMX $50
+	"Card Gfx 24"
 ROMX $51
 	"Text 16"
 ROMX $52
@@ -222,6 +224,8 @@ ROMX $53
 	"Text 18"
 ROMX $60
 	"Effect Functions 3"
+ROMX $61
+	"Text 19"
 WRAM0
 	"WRAM"
 	"WRAM Duels 1"

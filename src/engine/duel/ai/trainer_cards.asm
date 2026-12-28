@@ -2332,6 +2332,42 @@ AIDecide_UsableStadium:
 
 ; if it can use Stone Generator now, that would do something, and its own attacks
 ; don't Knock Out the Defending Pokemon
+AIDecide_AquaTechnicalMachine:
+	farcall AIShouldPlayAquaTechnicalMachine
+	ret nc
+	jr AIDecide_TechnicalMachineRock.check_attacks
+
+AIDecide_MagmaTechnicalMachine:
+	farcall AIShouldPlayMagmaTechnicalMachine
+	ret nc
+	jr AIDecide_TechnicalMachineRock.check_attacks
+
+AIDecide_AquaBelt:
+	farcall AIShouldPlayAquaBelt
+	ret
+
+AIDecide_MagmaBelt:
+	farcall AIShouldPlayMagmaBelt
+	ret
+
+AIDecide_AquaHideout:
+	farcall AIShouldPlayAquaHideout
+	ret
+
+AIDecide_MagmaHideout:
+	farcall AIShouldPlayMagmaHideout
+	ret
+
+; with a small hand and a Pokemon in it that it can spare
+AIDecide_TeamSchemer:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	cp 6 + 1
+	ret nc
+	call AIDecide_Bill
+	ret nc
+	jp AIDecide_FriendBall
+
 AIDecide_TechnicalMachineRock:
 	xor a ; PLAY_AREA_ARENA
 	farcall CheckCantAttachTechnicalMachine
@@ -2340,6 +2376,7 @@ AIDecide_TechnicalMachineRock:
 	farcall CheckOpponentHasEvolvedPokemon
 	ccf
 	ret nc
+.check_attacks
 	call HandleCantAttackSubstatus
 	ccf
 	ret nc
