@@ -839,8 +839,18 @@ wAnyTypeEnergiesLeft::
 	ds $1
 
 ; how much of wTotalAttachedEnergies comes from Magma Energy, which can pay for Fighting or
-; Darkness. it's also included in both of their amounts in wAttachedEnergies
+; Darkness, or from Aqua Energy, which can pay for Water or Darkness. it's also included in both
+; of their amounts in wAttachedEnergies. a Pokemon can't have both, as it's only on one team
 wAttachedMagmaEnergies::
+	ds $1
+
+; FIGHTING if it's Magma Energy, WATER if it's Aqua Energy
+wTeamEnergyType::
+	ds $1
+
+; the basic Energy (low byte of its ID) of the type above, while the computer checks if it
+; should play that Energy
+wAITeamEnergyBasicID::
 	ds $1
 
 ; how much of wAttachedMagmaEnergies wasn't used yet to pay for an attack's cost

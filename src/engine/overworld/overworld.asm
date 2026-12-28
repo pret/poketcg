@@ -1283,7 +1283,7 @@ PCMenu_GetPacks:
 	ldh a, [hCurMenuItem]
 	cp e
 	ret nz ; B pressed
-	cp 6
+	cp 8
 	ret z ; Back
 	ld c, a
 	ld b, 0
@@ -1307,6 +1307,8 @@ PCMenu_GetPacks:
 	db BOOSTER_LABORATORY_NEUTRAL
 	db BOOSTER_SKY_PILLAR_NEUTRAL
 	db BOOSTER_DESERT_RUINS_NEUTRAL
+	db BOOSTER_TEAM_MAGMA_NEUTRAL
+	db BOOSTER_TEAM_AQUA_NEUTRAL
 
 ; test helper: asks first, then gives the player enough of every card to build any deck
 PCMenu_AllCards:

@@ -19,6 +19,8 @@ DEF NUM_BOOSTER_CARD_TYPES EQU const_value
 	const BOOSTER_LABORATORY ; $03
 	const BOOSTER_SKY_PILLAR   ; $04
 	const BOOSTER_DESERT_RUINS ; $05
+	const BOOSTER_TEAM_MAGMA   ; $06
+	const BOOSTER_TEAM_AQUA    ; $07
 
 	const_def
 	const BOOSTER_COLOSSEUM_NEUTRAL           ; $00
@@ -52,6 +54,8 @@ DEF NUM_BOOSTER_CARD_TYPES EQU const_value
 	const BOOSTER_ENERGY_RANDOM               ; $1c
 	const BOOSTER_SKY_PILLAR_NEUTRAL          ; $1d
 	const BOOSTER_DESERT_RUINS_NEUTRAL        ; $1e
+	const BOOSTER_TEAM_MAGMA_NEUTRAL          ; $1f
+	const BOOSTER_TEAM_AQUA_NEUTRAL           ; $20
 
 DEF NUM_BOOSTERS EQU const_value
 DEF NO_BOOSTER EQU $ff

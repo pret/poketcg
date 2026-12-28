@@ -117,4 +117,8 @@ Tilemaps:
 	tilemap SkyPillarCGBTilemap,               TILESET_SKY_PILLAR_2                ; TILEMAP_SKY_PILLAR_CGB
 	tilemap DesertRuinsTilemap,                TILESET_DESERT_RUINS_1              ; TILEMAP_DESERT_RUINS
 	tilemap DesertRuinsCGBTilemap,             TILESET_DESERT_RUINS_2              ; TILEMAP_DESERT_RUINS_CGB
+	tilemap TeamMagmaTilemap,                  TILESET_TEAM_MAGMA_1                ; TILEMAP_TEAM_MAGMA
+	tilemap TeamMagmaCGBTilemap,               TILESET_TEAM_MAGMA_2                ; TILEMAP_TEAM_MAGMA_CGB
+	tilemap TeamAquaTilemap,                   TILESET_TEAM_AQUA_1                 ; TILEMAP_TEAM_AQUA
+	tilemap TeamAquaCGBTilemap,                TILESET_TEAM_AQUA_2                 ; TILEMAP_TEAM_AQUA_CGB
 	assert_table_length NUM_TILEMAPS

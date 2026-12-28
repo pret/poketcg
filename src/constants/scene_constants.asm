@@ -29,5 +29,7 @@
 	const SCENE_COLOR_PALETTE                 ; $1b
 	const SCENE_SKY_PILLAR_BOOSTER            ; $1c
 	const SCENE_DESERT_RUINS_BOOSTER          ; $1d
+	const SCENE_TEAM_MAGMA_BOOSTER            ; $1e
+	const SCENE_TEAM_AQUA_BOOSTER             ; $1f
 
 DEF NUM_SCENES EQU const_value

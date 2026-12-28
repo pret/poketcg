@@ -30,6 +30,8 @@ ScenePointers:
 	dw Scene_ColorPalette
 	dw Scene_SkyPillarBooster
 	dw Scene_DesertRuinsBooster
+	dw Scene_TeamMagmaBooster
+	dw Scene_TeamAquaBooster
 	assert_table_length NUM_SCENES
 
 ; format:
@@ -113,6 +115,26 @@ Scene_DesertRuinsBooster:
 	dw NULL
 	db PALETTE_DEFAULT_DMG, PALETTE_DESERT_RUINS_BOOSTER_CGB, $01
 	db TILEMAP_DESERT_RUINS, TILEMAP_DESERT_RUINS_CGB, $80, $00
+	db SPRITE_BOOSTER_PACK_OAM
+	db PALETTE_BOOSTER_OAM, PALETTE_BOOSTER_OAM, $00
+	db $ff, SPRITE_ANIM_189, $00, $00
+	dw $00
+
+Scene_TeamMagmaBooster:
+	dw SGBData_EvolutionBooster
+	dw NULL
+	db PALETTE_DEFAULT_DMG, PALETTE_TEAM_MAGMA_BOOSTER_CGB, $01
+	db TILEMAP_TEAM_MAGMA, TILEMAP_TEAM_MAGMA_CGB, $80, $00
+	db SPRITE_BOOSTER_PACK_OAM
+	db PALETTE_BOOSTER_OAM, PALETTE_BOOSTER_OAM, $00
+	db $ff, SPRITE_ANIM_189, $00, $00
+	dw $00
+
+Scene_TeamAquaBooster:
+	dw SGBData_MysteryBooster
+	dw NULL
+	db PALETTE_DEFAULT_DMG, PALETTE_TEAM_AQUA_BOOSTER_CGB, $01
+	db TILEMAP_TEAM_AQUA, TILEMAP_TEAM_AQUA_CGB, $80, $00
 	db SPRITE_BOOSTER_PACK_OAM
 	db PALETTE_BOOSTER_OAM, PALETTE_BOOSTER_OAM, $00
 	db $ff, SPRITE_ANIM_189, $00, $00

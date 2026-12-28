@@ -926,6 +926,8 @@ AITryToPlayEnergyCard:
 	jr z, .skip_card
 	cp16 MAGMA_ENERGY
 	jr z, .skip_card
+	cp16 AQUA_ENERGY
+	jr z, .skip_card
 	cp16 DOUBLE_RAINBOW_ENERGY
 	jr nz, .not_double_rainbow
 	pop af
@@ -1019,19 +1021,28 @@ AITryToPlayBoostEnergy:
 .play
 	ld a, $ff
 	ldh [hWarpEnergyTarget], a
-	jr AIAttachEnergyToArenaPokemon
+	jp AIAttachEnergyToArenaPokemon
 
-; same for Magma Energy: the arena Pokemon must be Team Magma's, and need 2 more Energy
+; same for Magma Energy and Aqua Energy: the arena Pokemon must be on that team, and need 2 more Energy
 ; (or 1, if this is the only Energy card in hand) to use one of its attacks this turn
 AITryToPlayMagmaEnergy:
+	ld a, LOW(FIGHTING_ENERGY)
+	ld [wAITeamEnergyBasicID], a
 	ld de, MAGMA_ENERGY
-	call LookForCardIDInHand
-	jr c, AITryToPlayBoostEnergy.no_carry
-	ldh [hTemp_ffa0], a
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
 	farcall IsTeamMagmaPokemon
+	jr c, .right_team
+	ld a, LOW(WATER_ENERGY)
+	ld [wAITeamEnergyBasicID], a
+	ld de, AQUA_ENERGY
+	xor a ; PLAY_AREA_ARENA
+	farcall IsTeamAquaPokemon
 	ret nc
+.right_team
+	call LookForCardIDInHand
+	jr c, AITryToPlayBoostEnergy.no_carry
+	ldh [hTemp_ffa0], a
 	bank1call HandleCantAttackSubstatus
 	ccf
 	ret nc
@@ -1056,7 +1067,11 @@ AITryToPlayMagmaEnergy:
 	ld a, b
 	or a
 	jr z, .got_type
-	cp16 FIGHTING_ENERGY
+	ld a, d
+	or a
+	jr nz, .next_attack
+	ld a, [wAITeamEnergyBasicID]
+	cp e
 	jr z, .got_type
 	cp16 DARKNESS_ENERGY
 	jr nz, .next_attack

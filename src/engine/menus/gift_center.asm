@@ -15,7 +15,7 @@ PauseMenuParams:
 
 PCMenuParams:
 	db 10,  0 ; start menu coords
-	db 10, 10 ; start menu text box dimensions
+	db 10, 12 ; start menu text box (as tall as the pack menu, to cover it) dimensions
 
 	db 12, 2 ; text alignment for InitTextPrinting
 	tx PCMenuOptionsText
@@ -31,7 +31,7 @@ PCMenuParams:
 ; test helper: pick a set and receive one of its booster packs
 PCPackMenuParams:
 	db 10,  0 ; start menu coords
-	db 10, 10 ; start menu text box dimensions
+	db 10, 12 ; start menu text box dimensions
 
 	db 12, 2 ; text alignment for InitTextPrinting
 	tx PCPackMenuOptionsText
@@ -39,7 +39,7 @@ PCPackMenuParams:
 
 	db 11, 2 ; cursor x, cursor y
 	db 1 ; y displacement between items
-	db 7 ; number of items
+	db 9 ; number of items
 	db SYM_CURSOR_R ; cursor tile number
 	db SYM_SPACE ; tile behind cursor
 	dw NULL ; function pointer if non-0

@@ -63,5 +63,15 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, TRAVELING_SALESMAN,     AIDecide_FriendBall,                     AIPlay_WithSelection
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, MYSTERY_ZONE,           AIDecide_UsableStadium,                  AIPlay_Bill
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, ANCIENT_RUINS,          AIDecide_UsableStadium,                  AIPlay_Bill
-	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_14, ANCIENT_TECHNICAL_MACHINE_ROCK, AIDecide_TechnicalMachineRock,   AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, ANCIENT_TECHNICAL_MACHINE_ROCK, AIDecide_TechnicalMachineRock,   AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, TEAM_AQUA_BALL,         AIDecide_DualBall,                       AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_07, ARCHIE,                 AIDecide_FriendBall,                     AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, TEAM_AQUA_BELT,         AIDecide_AquaBelt,                       AIPlay_Tool
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, TEAM_AQUA_HIDEOUT,      AIDecide_AquaHideout,                    AIPlay_Bill
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, TEAM_AQUA_TECHNICAL_MACHINE_01, AIDecide_AquaTechnicalMachine,           AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, TEAM_AQUA_SCHEMER,      AIDecide_TeamSchemer,                    AIPlay_DrawWithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, TEAM_MAGMA_BELT,        AIDecide_MagmaBelt,                      AIPlay_Tool
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, TEAM_MAGMA_HIDEOUT,     AIDecide_MagmaHideout,                   AIPlay_Bill
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, TEAM_MAGMA_TECHNICAL_MACHINE_01, AIDecide_MagmaTechnicalMachine,          AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, TEAM_MAGMA_SCHEMER,     AIDecide_TeamSchemer,                    AIPlay_DrawWithSelection
 	db $ff
