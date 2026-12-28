@@ -2237,6 +2237,15 @@ GetSecondType:
 	dwb METAGROSS, WR_PSYCHIC | WR_METAL
 	dwb TEAM_MAGMAS_GROUDON,  WR_FIGHTING | WR_DARKNESS
 	dwb TEAM_MAGMAS_CLAYDOL,  WR_PSYCHIC | WR_DARKNESS
+	dwb TEAM_AQUAS_CACTURNE, WR_GRASS | WR_DARKNESS
+	dwb TEAM_AQUAS_CACNEA, WR_GRASS | WR_DARKNESS
+	dwb TEAM_AQUAS_CRAWDAUNT_LV40, WR_WATER | WR_DARKNESS
+	dwb TEAM_AQUAS_SHARPEDO_LV42, WR_WATER | WR_DARKNESS
+	dwb TEAM_AQUAS_WALREIN, WR_WATER | WR_DARKNESS
+	dwb TEAM_MAGMAS_AGGRON, WR_FIGHTING | WR_DARKNESS
+	dwb TEAM_MAGMAS_RHYDON_LV44, WR_FIGHTING | WR_DARKNESS
+	dwb TEAM_MAGMAS_HOUNDOOM_LV40, WR_FIRE | WR_DARKNESS
+	dwb TEAM_MAGMAS_TORKOAL, WR_FIRE | WR_DARKNESS
 	dw 0 ; end
 
 ; +20 for each basic Energy that isn't needed to pay the cost (1 Colorless), up to 4
@@ -4779,3 +4788,185 @@ Snarl_AIEffect:
 	lb de, 0, 10
 	farcall SetExpectedAIDamage
 	ret
+
+; ---- wave 3, part 2: Team Aqua and Team Magma
+
+Crush_AIEffect:
+	call Crush_CountCoins
+	ld c, a
+	call ATimes10
+	ld e, a ; 10 for each
+	add a
+	add e
+	ld e, a ; 30 for each
+	srl a
+	ld d, 0
+	farcall SetExpectedAIDamage
+	ret
+
+; output: a = Energy attached, up to 8 (that's enough to Knock Out any Pokemon)
+Crush_CountCoins:
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	cp 8
+	ret c
+	ld a, 8
+	ret
+
+Crush_MultiplierEffect:
+	ld hl, 30
+	call LoadTxRam3
+	call Crush_CountCoins
+	ldtx de, DamageCheckIfHeadsXDamageText
+	call TossCoinATimes
+	call ATimes10
+	ld e, a
+	add a
+	add e
+	farcall SetDefiniteDamage
+	ret
+
+PinMissile_AIEffect:
+	ld a, 20
+	lb de, 0, 40
+	farcall SetExpectedAIDamage
+	ret
+
+PinMissile_MultiplierEffect:
+	ld hl, 10
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsXDamageText
+	ld a, 4
+	call TossCoinATimes
+	call ATimes10
+	farcall SetDefiniteDamage
+	ret
+
+RoastingHeat_AIEffect:
+	call RoastingHeat_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+RoastingHeat_DamageBoostEffect:
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	and BURNED
+	ret z
+	jp Plus20Damage
+
+ClayCurse_DamageCountersEffect:
+	ld c, 2
+	jp Psymist_DamageCountersEffect.loop
+
+; the computer doesn't use it when its deck is almost empty
+MagmaSpurt_AIEffect:
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	cp DECK_SIZE - 12
+	ld a, 45
+	lb de, 0, 90
+	jr c, .got_damage
+	xor a
+	ld d, a
+	ld e, a
+.got_damage
+	farcall SetExpectedAIDamage
+	ret
+
+MagmaSpurt_MultiplierEffect:
+	lb bc, 5, 0
+.loop
+	push bc
+	call DrawCardFromDeck
+	jr c, .no_cards
+	push af
+	call PutCardInDiscardPile
+	pop af
+	push af
+	ldtx hl, WasDiscardedText
+	bank1call DisplayCardDetailScreen
+	pop af
+	call GetCardIDFromDeckIndex
+	cp16 FIRE_ENERGY
+	jr z, .energy
+	cp16 FIGHTING_ENERGY
+.energy
+	pop bc
+	jr nz, .next
+	inc c
+.next
+	dec b
+	jr nz, .loop
+	jr .done
+.no_cards
+	pop bc
+.done
+	ld a, c
+	call ATimes10
+	ld c, a
+	add a
+	add c
+	farcall SetDefiniteDamage
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	ret
+
+MagmaBurn_CoinEffect:
+	ldtx de, MagmaBurnCoinText
+	call TossCoin
+	ldh [hTemp_ffa0], a
+	ret
+
+MagmaBurn_DiscardEffect:
+	call SwapTurn
+	call DrawCardFromDeck
+	jr c, .no_cards
+	push af
+	call PutCardInDiscardPile
+	pop af
+	ldtx hl, WasDiscardedText
+	bank1call DisplayCardDetailScreen
+	xor a
+	ld [wDuelDisplayedScreen], a
+.no_cards
+	call SwapTurn
+	farcall Fireworks_DiscardEffect
+	ret
+
+; the Energy card was discarded already
+HotAir_SwitchEffect:
+	ld a, $ff ; Torkoal stays
+	ldh [hTemp_ffa0], a
+	jp RapidSpin_SwitchEffect
+
+ClayPulse_BenchDamageEffect:
+	call SwapTurn
+	xor a ; FALSE
+	ld [wIsDamageToSelf], a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld e, PLAY_AREA_BENCH_1
+.loop
+	ld a, e
+	cp c
+	jr nc, .done
+	push bc
+	push de
+	call GetCardDamageAndMaxHP
+	pop de
+	push de
+	or a
+	jr z, .next
+	ld b, e
+	ld de, 10
+	call DealDamageToPlayAreaPokemon_RegularAnim
+.next
+	pop de
+	pop bc
+	inc e
+	jr .loop
+.done
+	jp SwapTurn

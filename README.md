@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**387 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**399 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -295,6 +295,12 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Primal Vibes (Cradily ex): your opponent can't evolve their Active Pokémon from the hand. Evolving with a Trainer card or
     an attack still works.
   - Mist Ball (Latias ex) discards basic Energy first if there's a choice.
+- **Wave 3 (part 2):** 12 more: Team Aqua's Cacturne, Cacnea, Crawdaunt, Sharpedo, Walrein and Lanturn, and Team Magma's
+  Aggron, Houndoom, Rhydon, Torkoal, Claydol and Mightyena. Most of them have two types.
+  - Aqua Reverse (Team Aqua's Crawdaunt): choosing a Team Magma Pokémon to switch in is optional.
+  - Hydro Reverse (Team Aqua's Walrein): returns up to 7 Water Energy cards at once.
+  - Auxiliary Light (Team Aqua's Lanturn): it needs more than 20 HP left, so it can't Knock itself Out.
+  - Roar and Wail: when the opponent used them, you were asked twice which Pokémon to switch in. Now it's once.
 
 - **Two new booster packs:** cards moved out of the four older sets, so each pack now has fewer to chase. Opponents in several
   clubs give one of them along with their usual pack.

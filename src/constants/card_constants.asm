@@ -386,6 +386,18 @@
 	const TEAM_MAGMAS_POOCHYENA_LV11    ; $181
 	const TEAM_MAGMAS_POOCHYENA_LV15    ; $182
 	const TEAM_MAGMAS_RHYHORN_LV14      ; $183
+	const TEAM_AQUAS_CACTURNE           ; $184
+	const TEAM_AQUAS_CRAWDAUNT_LV40     ; $185
+	const TEAM_AQUAS_SHARPEDO_LV42      ; $186
+	const TEAM_AQUAS_WALREIN            ; $187
+	const TEAM_MAGMAS_AGGRON            ; $188
+	const TEAM_MAGMAS_HOUNDOOM_LV40     ; $189
+	const TEAM_MAGMAS_RHYDON_LV44       ; $18a
+	const TEAM_MAGMAS_TORKOAL           ; $18b
+	const TEAM_AQUAS_CACNEA             ; $18c
+	const TEAM_AQUAS_LANTURN            ; $18d
+	const TEAM_MAGMAS_CLAYDOL_LV34      ; $18e
+	const TEAM_MAGMAS_MIGHTYENA_LV38    ; $18f
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery

@@ -397,6 +397,18 @@ CardPointers::
 	card_pointer TeamMagmasPoochyenaLv11Card
 	card_pointer TeamMagmasPoochyenaLv15Card
 	card_pointer TeamMagmasRhyhornLv14Card
+	card_pointer TeamAquasCacturneCard
+	card_pointer TeamAquasCrawdauntLv40Card
+	card_pointer TeamAquasSharpedoLv42Card
+	card_pointer TeamAquasWalreinCard
+	card_pointer TeamMagmasAggronCard
+	card_pointer TeamMagmasHoundoomLv40Card
+	card_pointer TeamMagmasRhydonLv44Card
+	card_pointer TeamMagmasTorkoalCard
+	card_pointer TeamAquasCacneaCard
+	card_pointer TeamAquasLanturnCard
+	card_pointer TeamMagmasClaydolLv34Card
+	card_pointer TeamMagmasMightyenaLv38Card
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

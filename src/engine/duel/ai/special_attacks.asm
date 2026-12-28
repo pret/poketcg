@@ -78,6 +78,8 @@ HandleSpecialAIAttacks:
 	jp z, .EnergyRetrieval
 	cp16 SLUGMA
 	jp z, .LuringFlame
+	cp16 TEAM_MAGMAS_CLAYDOL_LV34
+	jp z, .ClayCurse
 	cp16 TEAM_AQUAS_MIGHTYENA_LV38
 	jp z, .AquaCall
 	cp16 TEAM_AQUAS_POOCHYENA_LV15
@@ -98,6 +100,10 @@ HandleSpecialAIAttacks:
 	cp 2
 	jr c, .zero_score
 	ld a, $83
+	ret
+
+.ClayCurse
+	ld a, $82
 	ret
 
 .Roar ; not as good as Luring Flame, because the opponent chooses

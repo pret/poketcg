@@ -434,3 +434,259 @@ ChooseEnergyToDiscardShortText:
 	text "Choose an Energy"
 	line "to discard."
 	done
+
+AquaSharpedosRageDescription:
+	text "Does 10 damage plus 10 more damage"
+	line "for each damage counter on Team"
+	line "Aqua's Sharpedo."
+	done
+
+AquaCacturnesDarkBindDescription:
+	text "You may discard a Darkness Energy"
+	line "card attached to Team Aqua's"
+	line "Cacturne. If you do, the Defending"
+	line "Pokémon is now Paralyzed."
+	done
+
+TeamAquasCacneaName:
+	text "Team Aqua's Cacnea"
+	done
+
+TeamAquasCacturneName:
+	text "Team Aqua's Cacturne"
+	done
+
+AquaReverseDescription:
+	text "Before doing damage, you may choose"
+	line "1 of your opponent's Benched"
+	line "Pokémon that has Team Magma in its"
+	line "name and switch it with the"
+	line "Defending Pokémon."
+	done
+
+AquaReverseName:
+	text "Aqua Reverse"
+	done
+
+DeepImpactName:
+	text "Deep Impact"
+	done
+
+AquaSlashDescription:
+	text "Team Aqua's Sharpedo can't attack"
+	line "during your next turn."
+	done
+
+AquaSlashName:
+	text "Aqua Slash"
+	done
+
+PowerBlowDescription:
+	text "Does 10 damage plus 10 more damage"
+	line "for each Energy attached to Team"
+	line "Aqua's Walrein."
+	done
+
+PowerBlowName:
+	text "Power Blow"
+	done
+
+HydroReverseDescription:
+	text "You may return any number of basic"
+	line "Water Energy cards attached to all"
+	line "of your Pokémon to your hand. If"
+	line "you do, this attack does 50 damage"
+	line "plus 10 more damage for each Energy"
+	line "you returned."
+	done
+
+HydroReverseName:
+	text "Hydro Reverse"
+	done
+
+TeamAquasWalreinName:
+	text "Team Aqua's Walrein"
+	done
+
+CrushDescription:
+	text "Flip a coin for each Energy"
+	line "attached to Team Magma's Aggron."
+	line "This attack does 30 damage times"
+	line "the number of heads."
+	done
+
+CrushName:
+	text "Crush"
+	done
+
+LandStreamDescription:
+	text "You may discard any number of basic"
+	line "Energy cards attached to Team"
+	line "Magma's Aggron. If you do, this"
+	line "attack does 50 damage plus 20 more"
+	line "damage for each basic Energy card"
+	line "you discarded."
+	done
+
+LandStreamName:
+	text "Land Stream"
+	done
+
+TeamMagmasAggronName:
+	text "Team Magma's Aggron"
+	done
+
+RoastingHeatDescription:
+	text "If the Defending Pokémon is Burned,"
+	line "this attack does 30 damage plus 20"
+	line "more damage."
+	done
+
+RoastingHeatName:
+	text "Roasting Heat"
+	done
+
+MagmaSpurtDescription:
+	text "Discard the top 5 cards from your"
+	line "deck. This attack does 30 damage"
+	line "times the number of Fire and"
+	line "Fighting basic Energy cards"
+	line "discarded in this way."
+	done
+
+MagmaSpurtName:
+	text "Magma Spurt"
+	done
+
+MagmaJabName:
+	text "Magma Jab"
+	done
+
+ShootDownDescription:
+	text "If the Defending Pokémon has Team"
+	line "Aqua in its name, the Defending"
+	line "Pokémon is now Confused."
+	done
+
+ShootDownName:
+	text "Shoot Down"
+	done
+
+MagmaBurnDescription:
+	text "Discard the top card from your"
+	line "opponent's deck, and flip a coin."
+	line "If tails, discard a Fire Energy"
+	line "attached to Team Magma's Torkoal."
+	done
+
+MagmaBurnName:
+	text "Magma Burn"
+	done
+
+HotAirDescription:
+	text "Discard a Fire Energy attached to"
+	line "Team Magma's Torkoal and your"
+	line "opponent switches the Defending"
+	line "Pokémon with 1 of his or her"
+	line "Benched Pokémon, if any."
+	done
+
+HotAirName:
+	text "Hot Air"
+	done
+
+CoalName:
+	text "Coal"
+	done
+
+TeamMagmasTorkoalDescription:
+	text "It burns coal inside its shell for"
+	line "energy. It blows out dark smoke"
+	line "when it's in danger."
+	done
+
+TeamMagmasTorkoalName:
+	text "Team Magma's Torkoal"
+	done
+
+PinMissileDescription:
+	text "Flip 4 coins. This attack does 10"
+	line "damage times the number of heads."
+	done
+
+PinMissileName:
+	text "Pin Missile"
+	done
+
+AuxiliaryLightDescription:
+	text "Once during your turn (before your"
+	line "attack), you may attach a basic"
+	line "Energy card from your hand to Team"
+	line "Aqua's Lanturn. Put 2 damage"
+	line "counters on it. This power can't be"
+	line "used if it's affected by a Special"
+	line "Condition."
+	done
+
+AuxiliaryLightName:
+	text "Auxiliary Light"
+	done
+
+TeamAquasLanturnName:
+	text "Team Aqua's Lanturn"
+	done
+
+ClayCurseDescription:
+	text "Put 2 damage counters on your"
+	line "opponent's Pokémon in any way you"
+	line "like."
+	done
+
+ClayCurseName:
+	text "Clay Curse"
+	done
+
+ClayPulseDescription:
+	text "Does 10 damage to each of your"
+	line "opponent's Benched Pokémon that has"
+	line "any damage counters on it. (Don't"
+	line "apply Weakness and Resistance for"
+	line "Benched Pokémon.)"
+	done
+
+ClayPulseName:
+	text "Clay Pulse"
+	done
+
+CallForHelpDescription:
+	text "Once during your turn, if this is"
+	line "your Active Pokémon, you may search"
+	line "your deck for a Team Magma Pokémon,"
+	line "show it, and put it into your hand."
+	line "Shuffle your deck afterward. Can't"
+	line "be used if it's affected by a"
+	line "Special Condition."
+	done
+
+CallforHelpName:
+	text "Call for Help"
+	done
+
+MagmaBurnCoinText:
+	text "If tails, discard a Fire Energy."
+	done
+
+ChooseMagmaToSwitchInText:
+	text "You may choose a Benched Pokémon"
+	line "with Team Magma to switch in."
+	done
+
+ChooseWaterToReturnText:
+	text "Choose Water"
+	line "to return."
+	done
+
+NotEnoughHPForPowerText:
+	text "It needs more than 20 HP left"
+	line "to use this."
+	done

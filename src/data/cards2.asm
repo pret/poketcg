@@ -11205,3 +11205,615 @@ TeamMagmasRhyhornLv14Card:
 	dw 254 * 10 ; weight
 	tx TeamMagmasRhyhornDescription ; description
 	db HAS_EVOLUTION ; AI info
+
+TeamAquasCacturneCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx TeamAquasCacturneCardGfx ; gfx
+	tx TeamAquasCacturneName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_AQUAS_CACTURNE
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx TeamAquasCacneaName ; pre-evo name
+
+	; attack 1
+	energy DARKNESS, 1 ; energies
+	tx DarkBindName ; name
+	tx AquaCacturnesDarkBindDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SableyeDarkBindEffectCommands ; effect commands
+	db INFLICT_PARALYSIS ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_DARK_GAS ; animation
+
+	; attack 2
+	energy GRASS, 1, COLORLESS, 2 ; energies
+	tx PoisonBarbName ; name
+	tx InflictPoisonDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw WurmplePoisonBarbEffectCommands ; effect commands
+	db INFLICT_POISON ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 2 ; retreat cost
+	db WR_FIRE ; weakness
+	db NONE ; resistance
+	tx ScarecrowName ; category
+	db 120 ; Pokedex number (Hoenn)
+	db 0
+	db 38 ; level
+	db 4, 3 ; length
+	dw 171 * 10 ; weight
+	tx CacturneDescription ; description
+	db 0 ; AI info
+
+TeamAquasCrawdauntLv40Card:
+	db TYPE_PKMN_WATER ; type
+	gfx TeamAquasCrawdauntLv40CardGfx ; gfx
+	tx TeamAquasCrawdauntName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_AQUAS_CRAWDAUNT_LV40
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx TeamAquasCorphishName ; pre-evo name
+
+	; attack 1
+	energy DARKNESS, 1, COLORLESS, 1 ; energies
+	tx AquaReverseName ; name
+	tx AquaReverseDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw AquaCrawdauntAquaReverseEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WHIRLPOOL ; animation
+
+	; attack 2
+	energy WATER, 2, COLORLESS, 1 ; energies
+	tx DeepImpactName ; name
+	tx LandSonicDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ConfusedIfDamagedEffectCommands ; effect commands
+	db INFLICT_CONFUSION ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx RogueName ; category
+	db 130 ; Pokedex number (Hoenn)
+	db 0
+	db 40 ; level
+	db 3, 7 ; length
+	dw 72 * 10 ; weight
+	tx TeamAquasCrawdauntDescription ; description
+	db 0 ; AI info
+
+TeamAquasSharpedoLv42Card:
+	db TYPE_PKMN_WATER ; type
+	gfx TeamAquasSharpedoLv42CardGfx ; gfx
+	tx TeamAquasSharpedoName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_AQUAS_SHARPEDO_LV42
+	db 70 ; hp
+	db STAGE1 ; stage
+	tx TeamAquasCarvanhaName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 2 ; energies
+	tx RageName ; name
+	tx AquaSharpedosRageDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_PLUS ; category
+	dw VigorothRageEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db BOOST_IF_TAKEN_DAMAGE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy WATER, 2, COLORLESS, 1 ; energies
+	tx AquaSlashName ; name
+	tx AquaSlashDescription ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw AquaSharpedoAquaSlashEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_MULTIPLE_SLASH ; animation
+
+	db 0 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx BrutalName ; category
+	db 98 ; Pokedex number (Hoenn)
+	db 0
+	db 42 ; level
+	db 5, 11 ; length
+	dw 196 * 10 ; weight
+	tx SharpedoDescription ; description
+	db 0 ; AI info
+
+TeamAquasWalreinCard:
+	db TYPE_PKMN_WATER ; type
+	gfx TeamAquasWalreinCardGfx ; gfx
+	tx TeamAquasWalreinName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_AQUAS_WALREIN
+	db 120 ; hp
+	db STAGE2 ; stage
+	tx TeamAquasSealeoName ; pre-evo name
+
+	; attack 1
+	energy WATER, 1 ; energies
+	tx PowerBlowName ; name
+	tx PowerBlowDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_PLUS ; category
+	dw AquaWalreinPowerBlowEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	; attack 2
+	energy WATER, 2, COLORLESS, 2 ; energies
+	tx HydroReverseName ; name
+	tx HydroReverseDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_PLUS ; category
+	dw AquaWalreinHydroReverseEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HYDRO_PUMP ; animation
+
+	db 2 ; retreat cost
+	db WR_FIGHTING | WR_METAL ; weakness
+	db NONE ; resistance
+	tx IceBreakName ; category
+	db 173 ; Pokedex number (Hoenn)
+	db 0
+	db 54 ; level
+	db 4, 7 ; length
+	dw 332 * 10 ; weight
+	tx WalreinDescription ; description
+	db 0 ; AI info
+
+TeamMagmasAggronCard:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx TeamMagmasAggronCardGfx ; gfx
+	tx TeamMagmasAggronName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_MAGMAS_AGGRON
+	db 120 ; hp
+	db STAGE2 ; stage
+	tx TeamMagmasLaironName ; pre-evo name
+
+	; attack 1
+	energy FIGHTING, 1 ; energies
+	tx CrushName ; name
+	tx CrushDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_X ; category
+	dw MagmaAggronCrushEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	; attack 2
+	energy FIGHTING, 2, COLORLESS, 2 ; energies
+	tx LandStreamName ; name
+	tx LandStreamDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_PLUS ; category
+	dw MagmaAggronLandStreamEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SELFDESTRUCT ; animation
+
+	db 2 ; retreat cost
+	db WR_GRASS | WR_WATER ; weakness
+	db NONE ; resistance
+	tx IronArmorName ; category
+	db 72 ; Pokedex number (Hoenn)
+	db 0
+	db 56 ; level
+	db 6, 11 ; length
+	dw 794 * 10 ; weight
+	tx AggronDescription ; description
+	db 0 ; AI info
+
+TeamMagmasHoundoomLv40Card:
+	db TYPE_PKMN_FIRE ; type
+	gfx TeamMagmasHoundoomLv40CardGfx ; gfx
+	tx TeamMagmasHoundoomName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_MAGMAS_HOUNDOOM_LV40
+	db 70 ; hp
+	db STAGE1 ; stage
+	tx TeamMagmasHoundourName ; pre-evo name
+
+	; attack 1
+	energy FIRE, 1, COLORLESS, 1 ; energies
+	tx RoastingHeatName ; name
+	tx RoastingHeatDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_PLUS ; category
+	dw MagmaHoundoomRoastingHeatEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_FLAME ; animation
+
+	; attack 2
+	energy FIRE, 1, COLORLESS, 2 ; energies
+	tx MagmaSpurtName ; name
+	tx MagmaSpurtDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_X ; category
+	dw MagmaHoundoomMagmaSpurtEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_FLAME ; animation
+
+	db 1 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx DarkName ; category
+	db 229 ; Pokedex number (National)
+	db 0
+	db 40 ; level
+	db 4, 7 ; length
+	dw 77 * 10 ; weight
+	tx TeamMagmasHoundoomDescription ; description
+	db 0 ; AI info
+
+TeamMagmasRhydonLv44Card:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx TeamMagmasRhydonLv44CardGfx ; gfx
+	tx TeamMagmasRhydonName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_MAGMAS_RHYDON_LV44
+	db 90 ; hp
+	db STAGE1 ; stage
+	tx TeamMagmasRhyhornName ; pre-evo name
+
+	; attack 1
+	energy DARKNESS, 1, COLORLESS, 1 ; energies
+	tx MagmaJabName ; name
+	tx AquaSonicDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw HitmonchanExSkyUppercutEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy FIGHTING, 2, COLORLESS, 1 ; energies
+	tx ShootDownName ; name
+	tx ShootDownDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MagmaRhydonShootDownEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_STONE_BARRAGE ; animation
+
+	db 2 ; retreat cost
+	db WR_GRASS ; weakness
+	db NONE ; resistance
+	tx DrillName ; category
+	db 170 ; Pokedex number (Hoenn)
+	db 0
+	db 44 ; level
+	db 6, 3 ; length
+	dw 265 * 10 ; weight
+	tx TeamMagmasRhydonDescription ; description
+	db 0 ; AI info
+
+TeamMagmasTorkoalCard:
+	db TYPE_PKMN_FIRE ; type
+	gfx TeamMagmasTorkoalCardGfx ; gfx
+	tx TeamMagmasTorkoalName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_MAGMAS_TORKOAL
+	db 80 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy FIRE, 1 ; energies
+	tx MagmaBurnName ; name
+	tx MagmaBurnDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MagmaTorkoalMagmaBurnEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SMALL_FLAME ; animation
+
+	; attack 2
+	energy FIRE, 1, COLORLESS, 1 ; energies
+	tx HotAirName ; name
+	tx HotAirDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MagmaTorkoalHotAirEffectCommands ; effect commands
+	db NONE ; flags 1
+	db DISCARD_ENERGY ; flags 2
+	db NONE ; flags 3
+	db 1
+	db ATK_ANIM_BIG_FLAME ; animation
+
+	db 2 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx CoalName ; category
+	db 105 ; Pokedex number (Hoenn)
+	db 0
+	db 34 ; level
+	db 1, 8 ; length
+	dw 177 * 10 ; weight
+	tx TeamMagmasTorkoalDescription ; description
+	db 0 ; AI info
+
+TeamAquasCacneaCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx TeamAquasCacneaCardGfx ; gfx
+	tx TeamAquasCacneaName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_AQUAS_CACNEA
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx ParalyzingGazeName ; name
+	tx MayInflictParalysisDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MewPsyshockEffectCommands ; effect commands
+	db INFLICT_PARALYSIS ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx PinMissileName ; name
+	tx PinMissileDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw AquaCacneaPinMissileEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIRE ; weakness
+	db NONE ; resistance
+	tx CactusName ; category
+	db 119 ; Pokedex number (Hoenn)
+	db 0
+	db 17 ; level
+	db 1, 4 ; length
+	dw 113 * 10 ; weight
+	tx CacneaDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+TeamAquasLanturnCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx TeamAquasLanturnCardGfx ; gfx
+	tx TeamAquasLanturnName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_AQUAS_LANTURN
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx TeamAquasChinchouName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx AuxiliaryLightName ; name
+	tx AuxiliaryLightDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw AquaLanturnAuxiliaryLightEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy LIGHTNING, 1, COLORLESS, 2 ; energies
+	tx LightningBallName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERBOLT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_METAL ; resistance
+	tx LightName ; category
+	db 182 ; Pokedex number (Hoenn)
+	db 0
+	db 33 ; level
+	db 3, 11 ; length
+	dw 50 * 10 ; weight
+	tx LanturnDescription ; description
+	db 0 ; AI info
+
+TeamMagmasClaydolLv34Card:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx TeamMagmasClaydolLv34CardGfx ; gfx
+	tx TeamMagmasClaydolName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_MAGMAS_CLAYDOL_LV34
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx TeamMagmasBaltoyName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 2 ; energies
+	tx ClayCurseName ; name
+	tx ClayCurseDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MagmaClaydolClayCurseEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy FIGHTING, 2, COLORLESS, 1 ; energies
+	tx ClayPulseName ; name
+	tx ClayPulseDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MagmaClaydolClayPulseEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SELFDESTRUCT ; animation
+
+	db 1 ; retreat cost
+	db WR_GRASS ; weakness
+	db NONE ; resistance
+	tx ClayDollName ; category
+	db 132 ; Pokedex number (Hoenn)
+	db 0
+	db 34 ; level
+	db 4, 11 ; length
+	dw 238 * 10 ; weight
+	tx TeamMagmasClaydolDescription ; description
+	db 0 ; AI info
+
+TeamMagmasMightyenaLv38Card:
+	db TYPE_PKMN_DARKNESS ; type
+	gfx TeamMagmasMightyenaLv38CardGfx ; gfx
+	tx TeamMagmasMightyenaName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_MAGMAS_MIGHTYENA_LV38
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx TeamMagmasPoochyenaName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx CallforHelpName ; name
+	tx CallForHelpDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw MagmaMightyenaCallForHelpEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy FIGHTING, 1, COLORLESS, 1 ; energies
+	tx LungeName ; name
+	tx IfTailsNothingDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw CombuskenLungeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_PSYCHIC ; resistance
+	tx BiteName ; category
+	db 11 ; Pokedex number (Hoenn)
+	db 0
+	db 38 ; level
+	db 3, 3 ; length
+	dw 82 * 10 ; weight
+	tx MightyenaDescription ; description
+	db 0 ; AI info
