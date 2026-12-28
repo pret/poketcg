@@ -46,6 +46,12 @@ LAYOUTS = {
     "dp-trainer":   ("trainer", (0.070, 0.137, 0.930, 0.500)),
     "bw-trainer":   ("trainer", (0.100, 0.162, 0.905, 0.498)),
     "swsh-trainer": ("trainer", (0.075, 0.142, 0.925, 0.523)),
+    # Only used when asked for by name, never picked automatically. The e-Card boxes
+    # start further right than the picture, to leave out its rounded corners.
+    "ex-trainer":    ("named", (0.097, 0.146, 0.897, 0.483)),   # 2003-2007
+    "ex-energy":     ("named", (0.030, 0.098, 0.968, 0.688)),
+    "ecard":         ("named", (0.200, 0.127, 0.963, 0.482)),   # 2002-2003
+    "ecard-trainer": ("named", (0.200, 0.166, 0.895, 0.502)),
 }
 # On evolved Pokemon an "Evolves from" strip and a round badge cover part of the
 # window. Window top (or bottom) that clears: (the strip, the whole badge).
@@ -81,6 +87,7 @@ class Card:
     rarity: str = ""
     evolved: bool = False
     old: bool | None = None         # True: before 2011, False: later, None: unknown
+    large: str = ""                 # the picture the page shares, often a bigger one
 
 
 # --------------------------------------------------------------------------
@@ -242,7 +249,8 @@ def parse_card_page(html: str, url: str) -> Card | None:
     era = re.search(r"Card format (Unlimited|Standard|Expanded)", text)
     return Card(name, image, url, m[1] if m else "", types,
                 squash(rare.get_text(" ")) if rare else "", evolved,
-                era[1] == "Unlimited" if era else None)
+                era[1] == "Unlimited" if era else None,
+                urljoin(url, meta("og:image")) if meta("og:image") else "")
 
 
 def card_links(html: str, url: str, pattern: re.Pattern) -> list:

@@ -29,6 +29,11 @@ ENDM
 	const EXTRA_ATTACKS_MILOTIC
 	const EXTRA_ATTACKS_TEAM_AQUAS_KYOGRE
 	const EXTRA_ATTACKS_SALAMENCE_LV60
+	const EXTRA_ATTACKS_NINETALES
+	const EXTRA_ATTACKS_CRADILY_EX
+	const EXTRA_ATTACKS_DRAGONITE_EX
+	const EXTRA_ATTACKS_GROUDON_EX
+	const EXTRA_ATTACKS_KYOGRE_EX
 
 ExtraAttackPointers::
 	dw NULL
@@ -53,6 +58,11 @@ ExtraAttackPointers::
 	dw MiloticExtraAttacks
 	dw TeamAquasKyogreExtraAttacks
 	dw SalamenceLv60ExtraAttacks
+	dw NinetalesExtraAttacks
+	dw CradilyExExtraAttacks
+	dw DragoniteExExtraAttacks
+	dw GroudonExExtraAttacks
+	dw KyogreExExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -439,6 +449,96 @@ SalamenceLv60ExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_SLASH ; animation
+
+	; attack 4
+	no_attack
+
+NinetalesExtraAttacks:
+	; attack 3
+	energy FIRE, 1, COLORLESS, 2 ; energies
+	tx WillothewispName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_FLAME ; animation
+
+	; attack 4
+	no_attack
+
+CradilyExExtraAttacks:
+	; attack 3
+	energy GRASS, 2, COLORLESS, 2 ; energies
+	tx AcidicPoisonName ; name
+	tx AcidicPoisonDescription ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw CradilyExAcidicPoisonEffectCommands ; effect commands
+	db INFLICT_POISON ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_POISON_POWDER ; animation
+
+	; attack 4
+	no_attack
+
+DragoniteExExtraAttacks:
+	; attack 3
+	energy COLORLESS, 4 ; energies
+	tx GiantTailName ; name
+	tx GiantTailDescription ; description
+	dw NONE ; description (cont)
+	db 120 ; damage
+	db DAMAGE_NORMAL ; category
+	dw DragoniteExGiantTailEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	; attack 4
+	no_attack
+
+GroudonExExtraAttacks:
+	; attack 3
+	energy FIGHTING, 2, COLORLESS, 1 ; energies
+	tx CrushingMantleName ; name
+	tx CrushingMantleDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_PLUS ; category
+	dw GroudonExCrushingMantleEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	; attack 4
+	no_attack
+
+KyogreExExtraAttacks:
+	; attack 3
+	energy WATER, 2, COLORLESS, 1 ; energies
+	tx SuperTidalWaveName ; name
+	tx SuperTidalWaveDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_PLUS ; category
+	dw KyogreExSuperTidalWaveEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WHIRLPOOL ; animation
 
 	; attack 4
 	no_attack

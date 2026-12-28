@@ -526,6 +526,20 @@ HandleAIPkmnPowers:
 	jp .next_slot
 
 .not_metagross
+	cp16 DRAGONITE_EX
+	jr nz, .not_dragonite
+; as often as it helps
+.loop_call_for_power
+	push bc
+	farcall CallForPower_AICheck
+	pop bc
+	jp nc, .next_slot
+	push bc
+	call HandleAIEnergyPowers.use_power
+	pop bc
+	jr .loop_call_for_power
+
+.not_dragonite
 	cp16 SALAMENCE_LV60
 	jr nz, .not_salamence
 	push bc

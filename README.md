@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**321 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**359 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -131,9 +131,9 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 
 | Fossil | HP | Poké-Body | Set |
 |---|---|---|---|
-| Mysterious Fossil | 10 | None | Mystery |
+| Mysterious Fossil | 10 | None | Desert Ruins |
 | Claw Fossil | 40 | Jagged Stone: when an attack damages it while Active, puts 1 damage counter on the attacker | Evolution (replaces Clefairy Doll) |
-| Root Fossil | 40 | Spongy Stone: between turns, removes 1 damage counter from it | Laboratory |
+| Root Fossil | 40 | Spongy Stone: between turns, removes 1 damage counter from it | Desert Ruins |
 
 - **Newer versions of older Pokémon:** 17 cards now match EX Ruby & Sapphire or EX Sandstorm: Ekans, Arbok, Koffing,
   Weezing, Growlithe, Arcanine Lv45, Psyduck, Golduck, Goldeen, Seaking, Eevee, Flareon Lv28, Jolteon Lv29,
@@ -277,6 +277,27 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Sand Guard (Flygon): when an attack would damage it, a coin flip may take 20 off.
   - Dragon Dance (Altaria): its attack does 40 more damage on your next turn.
   - Intimidating Fang (Salamence), Energy Guard (Shelgon) and Levitate (Vibrava) are always on.
+- **Wave 2 (part 2):** Magikarp and Gyarados, two versions each of Horsea, Seadra, Geodude and Graveler, with Golem, Mareep,
+  Flaaffy, Slugma, two Jigglypuff, Vulpix, Ninetales and Groudon.
+  - Big Explosion (Graveler): 80 damage to both Active Pokémon.
+  - Luring Flame (Slugma): bring out a Benched Pokémon that you choose and Burn it.
+  - Safeguard (Ninetales): nothing that a Pokémon-ex's attack does affects it.
+  - Dragon Crush (Gyarados): the coin only decides the damage. The Energy is discarded either way, as the card is worded.
+- **Wave 2 (part 3):** 19 Pokémon-ex: Golem, Latias, Latios, Magcargo, Cradily, Entei, Raikou, Metagross, Ninetales,
+  Registeel, Wigglytuff, Ampharos, Dragonite, Kingdra, Groudon, Kyogre, Regice, Regirock and Vileplume ex. Ampharos ex's
+  Conductivity counts only the normal Energy attachment for the turn, not Energy attached by an attack or a Poké-Power.
+  - Primal Vibes (Cradily ex): your opponent can't evolve their Active Pokémon from the hand. Evolving with a Trainer card or
+    an attack still works.
+  - Mist Ball (Latias ex) discards basic Energy first if there's a choice.
+
+- **Two new booster packs:** cards moved out of the four older sets, so each pack now has fewer to chase. Opponents in several
+  clubs give one of them along with their usual pack.
+  - Sky Pillar (49 cards): dragons and other Pokémon that fly, with the weather Stadiums. Try the Water, Lightning, Psychic
+    and Grass Clubs.
+  - Desert Ruins (45 cards): fossils, Regirock, Regice and Registeel ex, and Pokémon of the desert and of caves. Try the
+    Rock, Fighting and Science Clubs.
+- **All Cards, on any PC:** tops up your collection to 4 of every card and 40 of each basic Energy, counting the ones in your
+  decks. Get Packs has the two new packs too. The album now lists both Sceptile Lv64 and Sneasel ex if you own both.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.
@@ -311,8 +332,8 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 | Lum Berry | Tool | Between turns, removes all Special Conditions, then is discarded | Defender |
 | Crystal Shard | Tool | Makes the Pokémon Colorless; discarded at the end of a turn it attacked | Revive |
 | Magnetic Storm | Stadium | Resistance doesn't reduce attacks from Psychic and Fighting Pokémon | Imakuni? |
-| High Pressure System | Stadium | Fire and Water Pokémon pay 1 less Energy to retreat | new (Laboratory) |
-| Low Pressure System | Stadium | Grass and Lightning Pokémon get 10 more HP | new (Evolution) |
+| High Pressure System | Stadium | Fire and Water Pokémon pay 1 less Energy to retreat | new (Sky Pillar) |
+| Low Pressure System | Stadium | Grass and Lightning Pokémon get 10 more HP | new (Sky Pillar) |
 
   When Low Pressure System leaves play, a Pokémon that only had the extra 10 HP left is Knocked Out.
 
@@ -385,9 +406,12 @@ pip install requests beautifulsoup4 pillow numpy
 python tools/card_art/swap_card_art.py
 ```
 
-It downloads each card listed in `tools/card_art/card_art.csv`, clips the art and converts it. The art isn't
+It downloads each card listed in `tools/card_art/card_art.csv` (every card except basic Energy), clips the art and converts it. The art isn't
 ours to share, so keep it on your computer: **don't commit or push it**, because this repo is
 public. `git checkout -- src/gfx/cards` puts the placeholders back.
+
+Add `--full` to get the same art in full color and at the largest size the site has instead. It goes in
+`tools/card_art/full-art/`, with the same file names as `src/gfx/cards/`. The game isn't changed, and git ignores that folder.
 
 Differences from the printed cards:
 

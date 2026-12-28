@@ -331,6 +331,44 @@ CardPointers::
 	card_pointer SalamenceLv54Card
 	card_pointer DratiniLv15Card
 	card_pointer DragonairCard
+	card_pointer MagikarpCard
+	card_pointer GyaradosCard
+	card_pointer HorseaLv14Card
+	card_pointer HorseaLv17Card
+	card_pointer SeadraLv35Card
+	card_pointer SeadraLv32Card
+	card_pointer GeodudeLv15Card
+	card_pointer GeodudeLv12Card
+	card_pointer GravelerLv33Card
+	card_pointer GravelerLv29Card
+	card_pointer GolemCard
+	card_pointer MareepCard
+	card_pointer FlaaffyCard
+	card_pointer SlugmaCard
+	card_pointer JigglypuffLv13Card
+	card_pointer JigglypuffLv16Card
+	card_pointer VulpixCard
+	card_pointer NinetalesCard
+	card_pointer GroudonCard
+	card_pointer GolemExCard
+	card_pointer LatiasExCard
+	card_pointer LatiosExCard
+	card_pointer MagcargoExCard
+	card_pointer CradilyExCard
+	card_pointer EnteiExCard
+	card_pointer RaikouExCard
+	card_pointer MetagrossExCard
+	card_pointer NinetalesExCard
+	card_pointer RegisteelExCard
+	card_pointer WigglytuffExCard
+	card_pointer AmpharosExCard
+	card_pointer DragoniteExCard
+	card_pointer KingdraExCard
+	card_pointer GroudonExCard
+	card_pointer KyogreExCard
+	card_pointer RegiceExCard
+	card_pointer RegirockExCard
+	card_pointer VileplumeExCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 
@@ -543,7 +581,7 @@ WurmpleCard:
 	gfx WurmpleCardGfx ; gfx
 	tx WurmpleName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw WURMPLE
 	db 50 ; hp
 	db BASIC ; stage
@@ -594,7 +632,7 @@ SilcoonCard:
 	gfx SilcoonCardGfx ; gfx
 	tx SilcoonName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SILCOON
 	db 60 ; hp
 	db STAGE1 ; stage
@@ -645,7 +683,7 @@ BeautiflyCard:
 	gfx BeautiflyCardGfx ; gfx
 	tx BeautiflyName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | JUNGLE ; sets
+	db SKY_PILLAR | JUNGLE ; sets
 	dw BEAUTIFLY
 	db 80 ; hp
 	db STAGE2 ; stage
@@ -1206,7 +1244,7 @@ VolbeatCard:
 	gfx VolbeatCardGfx ; gfx
 	tx VolbeatName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw VOLBEAT
 	db 60 ; hp
 	db BASIC ; stage
@@ -1257,7 +1295,7 @@ IllumiseCard:
 	gfx IllumiseCardGfx ; gfx
 	tx IllumiseName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | GB ; sets
+	db SKY_PILLAR | GB ; sets
 	dw ILLUMISE
 	db 60 ; hp
 	db BASIC ; stage
@@ -1614,7 +1652,7 @@ NumelCard:
 	gfx NumelCardGfx ; gfx
 	tx NumelName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db RUINS | NONE ; sets
 	dw NUMEL
 	db 50 ; hp
 	db BASIC ; stage
@@ -1665,7 +1703,7 @@ CameruptCard:
 	gfx CameruptCardGfx ; gfx
 	tx CameruptName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | JUNGLE ; sets
+	db RUINS | JUNGLE ; sets
 	dw CAMERUPT
 	db 90 ; hp
 	db STAGE1 ; stage
@@ -2175,7 +2213,7 @@ WingullCard:
 	gfx WingullCardGfx ; gfx
 	tx WingullName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw WINGULL
 	db 40 ; hp
 	db BASIC ; stage
@@ -2226,7 +2264,7 @@ PelipperCard:
 	gfx PelipperCardGfx ; gfx
 	tx PelipperName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw PELIPPER
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -2532,7 +2570,7 @@ OmanyteCard:
 	gfx OmanyteCardGfx ; gfx
 	tx OmanyteName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw OMANYTE
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -2583,7 +2621,7 @@ OmastarCard:
 	gfx OmastarCardGfx ; gfx
 	tx OmastarName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw OMASTAR
 	db 110 ; hp
 	db STAGE2 ; stage
@@ -2991,7 +3029,7 @@ PhanpyCard:
 	gfx PhanpyCardGfx ; gfx
 	tx PhanpyName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw PHANPY
 	db 50 ; hp
 	db BASIC ; stage
@@ -3042,7 +3080,7 @@ DonphanCard:
 	gfx DonphanCardGfx ; gfx
 	tx DonphanName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | FOSSIL ; sets
+	db RUINS | FOSSIL ; sets
 	dw DONPHAN
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -3348,7 +3386,7 @@ OnixCard:
 	gfx OnixCardGfx ; gfx
 	tx OnixName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw ONIX
 	db 80 ; hp
 	db BASIC ; stage
@@ -3399,7 +3437,7 @@ KabutoCard:
 	gfx KabutoCardGfx ; gfx
 	tx KabutoName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw KABUTO
 	db 60 ; hp
 	db STAGE1 ; stage
@@ -3450,7 +3488,7 @@ KabutopsExCard:
 	gfx KabutopsExCardGfx ; gfx
 	tx KabutopsExName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw KABUTOPS_EX
 	db 150 ; hp
 	db STAGE2 ; stage
@@ -3501,7 +3539,7 @@ AerodactylExCard:
 	gfx AerodactylExCardGfx ; gfx
 	tx AerodactylExName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw AERODACTYL_EX
 	db 100 ; hp
 	db STAGE1 ; stage
@@ -3960,7 +3998,7 @@ NosepassCard:
 	gfx NosepassCardGfx ; gfx
 	tx NosepassName ; name
 	db STAR ; rarity
-	db LABORATORY | GB ; sets
+	db RUINS | GB ; sets
 	dw NOSEPASS
 	db 60 ; hp
 	db BASIC ; stage
@@ -4419,7 +4457,7 @@ TaillowCard:
 	gfx TaillowCardGfx ; gfx
 	tx TaillowName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw TAILLOW
 	db 40 ; hp
 	db BASIC ; stage
@@ -4470,7 +4508,7 @@ SwellowCard:
 	gfx SwellowCardGfx ; gfx
 	tx SwellowName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | JUNGLE ; sets
+	db SKY_PILLAR | JUNGLE ; sets
 	dw SWELLOW
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -4623,7 +4661,7 @@ DratiniCard:
 	gfx DratiniCardGfx ; gfx
 	tx DratiniName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw DRATINI
 	db 40 ; hp
 	db BASIC ; stage
@@ -4788,7 +4826,7 @@ DesertShamanCard:
 	gfx DesertShamanCardGfx ; gfx
 	tx DesertShamanName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw DESERT_SHAMAN
 	dw DesertShamanEffectCommands ; effect commands
 	tx DesertShamanDescription ; description
@@ -4800,7 +4838,7 @@ MagneticStormCard:
 	gfx MagneticStormCardGfx ; gfx
 	tx MagneticStormName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw MAGNETIC_STORM
 	dw MagneticStormEffectCommands ; effect commands
 	tx MagneticStormDescription ; description
@@ -4836,7 +4874,7 @@ ClawFossilCard:
 	gfx ClawFossilCardGfx ; gfx
 	tx ClawFossilName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw CLAW_FOSSIL
 	dw FossilEffectCommands ; effect commands
 	tx ClawFossilDescription ; description
@@ -4848,7 +4886,7 @@ MysteriousFossilCard:
 	gfx MysteriousFossilCardGfx ; gfx
 	tx MysteriousFossilName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | FOSSIL ; sets
+	db RUINS | FOSSIL ; sets
 	dw MYSTERIOUS_FOSSIL
 	dw FossilEffectCommands ; effect commands
 	tx MysteriousFossilDescription ; description
@@ -4980,7 +5018,7 @@ PokenavCard:
 	gfx PokenavCardGfx ; gfx
 	tx PokenavName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw POKENAV
 	dw PokenavEffectCommands ; effect commands
 	tx PokenavDescription ; description
@@ -5100,7 +5138,7 @@ UndergroundExpeditionCard:
 	gfx UndergroundExpeditionCardGfx ; gfx
 	tx UndergroundExpeditionName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw UNDERGROUND_EXPEDITION
 	dw UndergroundExpeditionEffectCommands ; effect commands
 	tx UndergroundExpeditionDescription ; description
@@ -5175,7 +5213,7 @@ DesertRuinsCard:
 	gfx DesertRuinsCardGfx ; gfx
 	tx DesertRuinsName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw DESERT_RUINS
 	dw DesertRuinsEffectCommands ; effect commands
 	tx DesertRuinsDescription ; description
@@ -5826,7 +5864,7 @@ HighPressureSystemCard:
 	gfx HighPressureSystemCardGfx ; gfx
 	tx HighPressureSystemName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw HIGH_PRESSURE_SYSTEM
 	dw DesertRuinsEffectCommands ; effect commands
 	tx HighPressureSystemDescription ; description
@@ -5838,7 +5876,7 @@ LowPressureSystemCard:
 	gfx LowPressureSystemCardGfx ; gfx
 	tx LowPressureSystemName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw LOW_PRESSURE_SYSTEM
 	dw DesertRuinsEffectCommands ; effect commands
 	tx LowPressureSystemDescription ; description
@@ -5850,7 +5888,7 @@ RootFossilCard:
 	gfx RootFossilCardGfx ; gfx
 	tx RootFossilName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw ROOT_FOSSIL
 	dw FossilEffectCommands ; effect commands
 	tx RootFossilDescription ; description
@@ -5862,7 +5900,7 @@ AnorithLv24Card:
 	gfx AnorithLv24CardGfx ; gfx
 	tx AnorithName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw ANORITH_LV24
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -5913,7 +5951,7 @@ AnorithLv26Card:
 	gfx AnorithLv26CardGfx ; gfx
 	tx AnorithName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw ANORITH_LV26
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -5964,7 +6002,7 @@ ArmaldoCard:
 	gfx ArmaldoCardGfx ; gfx
 	tx ArmaldoName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw ARMALDO
 	db 120 ; hp
 	db STAGE2 ; stage
@@ -6015,7 +6053,7 @@ LileepLv22Card:
 	gfx LileepLv22CardGfx ; gfx
 	tx LileepName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw LILEEP_LV22
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -6066,7 +6104,7 @@ LileepLv24Card:
 	gfx LileepLv24CardGfx ; gfx
 	tx LileepName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw LILEEP_LV24
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -6117,7 +6155,7 @@ CradilyCard:
 	gfx CradilyCardGfx ; gfx
 	tx CradilyName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw CRADILY
 	db 100 ; hp
 	db STAGE2 ; stage

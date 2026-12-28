@@ -105,5 +105,9 @@
 	const TILEMAP_COPYRIGHT_CGB                    ; $67
 	const TILEMAP_NINTENDO                         ; $68
 	const TILEMAP_COMPANIES                        ; $69
+	const TILEMAP_SKY_PILLAR                       ; $6a
+	const TILEMAP_SKY_PILLAR_CGB                   ; $6b
+	const TILEMAP_DESERT_RUINS                     ; $6c
+	const TILEMAP_DESERT_RUINS_CGB                 ; $6d
 
 DEF NUM_TILEMAPS EQU const_value

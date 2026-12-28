@@ -897,3 +897,81 @@ AaronPicPal::
 	rgb 31, 12, 16
 	rgb 22,  0, 10
 	rgb  3,  0,  2
+
+SkyPillarBoosterPal::
+	db 0
+	db 7
+
+	rgb 29, 29, 29
+	rgb 17, 25, 31
+	rgb  4, 11, 26
+	rgb  0,  1,  9
+
+	rgb 31, 31, 31
+	rgb 12, 20, 31
+	rgb 20,  3,  8
+	rgb  4,  0,  3
+
+	rgb 29, 29, 29
+	rgb 17, 25, 31
+	rgb 13, 14, 19
+	rgb  0,  1,  9
+
+	rgb 29, 29, 29
+	rgb 17, 25, 31
+	rgb  4, 11, 26
+	rgb  0,  1,  9
+
+	rgb 29, 29, 29
+	rgb  3, 14, 26
+	rgb  4, 11, 26
+	rgb  0,  1,  9
+
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+
+DesertRuinsBoosterPal::
+	db 0
+	db 7
+
+	rgb 31, 31, 28
+	rgb 31, 25,  6
+	rgb 28, 12,  0
+	rgb  8,  1,  0
+
+	rgb 31, 31, 31
+	rgb 31, 18,  2
+	rgb  0, 11,  9
+	rgb  0,  3,  4
+
+	rgb 31, 31, 28
+	rgb 31, 25,  6
+	rgb 23, 12,  4
+	rgb  8,  1,  0
+
+	rgb 31, 31, 28
+	rgb 31, 25,  6
+	rgb 28, 12,  0
+	rgb  8,  1,  0
+
+	rgb 31, 31, 28
+	rgb 24,  6,  0
+	rgb 28, 12,  0
+	rgb  8,  1,  0
+
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0
+	rgb  0,  0,  0

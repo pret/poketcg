@@ -23,7 +23,7 @@ PCMenuParams:
 
 	db 11, 2 ; cursor x, cursor y
 	db 1 ; y displacement between items (single spaced, to fit "Get Packs")
-	db 6 ; number of items
+	db 7 ; number of items
 	db SYM_CURSOR_R ; cursor tile number
 	db SYM_SPACE ; tile behind cursor
 	dw NULL ; function pointer if non-0
@@ -39,7 +39,7 @@ PCPackMenuParams:
 
 	db 11, 2 ; cursor x, cursor y
 	db 1 ; y displacement between items
-	db 5 ; number of items
+	db 7 ; number of items
 	db SYM_CURSOR_R ; cursor tile number
 	db SYM_SPACE ; tile behind cursor
 	dw NULL ; function pointer if non-0

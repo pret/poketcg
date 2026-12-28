@@ -137,7 +137,7 @@ AIDecideEvolution:
 	ld e, b
 	ld a, [wTempAIPokemonCard]
 	ld d, a
-	call CheckIfCanEvolveInto
+	farcall CheckIfCanEvolveFromHand
 	pop bc
 	push bc
 	jp c, .done_bench_pokemon

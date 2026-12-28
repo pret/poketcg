@@ -710,6 +710,8 @@ AITryToRetreat:
 	jr nz, .check_id
 	call CreateEnergyCardListFromHand
 	jr c, .check_id
+	farcall IsFreezeLocked
+	jr c, .check_id
 	ld hl, wDuelTempList
 .loop_energy
 	ld a, [hli]

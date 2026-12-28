@@ -72,6 +72,14 @@ HandleSpecialAIAttacks:
 	jr z, .EnergyShower
 	cp16 DRATINI_LV15
 	jr z, .DragonDew
+	cp16 MAGIKARP
+	jp z, .PutPokemonOnBench
+	cp16 FLAAFFY
+	jp z, .EnergyRetrieval
+	cp16 SLUGMA
+	jr z, .LuringFlame
+	cp16 NINETALES_EX
+	jr z, .LuringFlame
 
 ; return zero score.
 .zero_score
@@ -84,6 +92,14 @@ HandleSpecialAIAttacks:
 	cp 2
 	jr c, .zero_score
 	ld a, $83
+	ret
+
+.LuringFlame
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	cp 2
+	jr c, .zero_score
+	ld a, $82
 	ret
 
 .QuickCharge

@@ -1217,8 +1217,14 @@ PCMenu:
 	ldh a, [hCurMenuItem]
 	cp e
 	jr nz, .exit
-	cp $5
+	cp $6
 	jr z, .exit
+	cp $5
+	jr nz, .not_all_cards
+	call PCMenu_AllCards
+	call DisplayPCMenu
+	jr .loop
+.not_all_cards
 	cp $4
 	jr nz, .not_packs
 	call PCMenu_GetPacks
@@ -1277,7 +1283,7 @@ PCMenu_GetPacks:
 	ldh a, [hCurMenuItem]
 	cp e
 	ret nz ; B pressed
-	cp 4
+	cp 6
 	ret z ; Back
 	ld c, a
 	ld b, 0
@@ -1299,6 +1305,17 @@ PCMenu_GetPacks:
 	db BOOSTER_EVOLUTION_NEUTRAL
 	db BOOSTER_MYSTERY_NEUTRAL
 	db BOOSTER_LABORATORY_NEUTRAL
+	db BOOSTER_SKY_PILLAR_NEUTRAL
+	db BOOSTER_DESERT_RUINS_NEUTRAL
+
+; test helper: asks first, then gives the player enough of every card to build any deck
+PCMenu_AllCards:
+	ldtx hl, AddAllCardsText
+	call Func_c8ed
+	ret c ; no
+	farcall AddAllCardsToCollection
+	ldtx hl, AddedAllCardsText
+	jp PrintScrollableText_NoTextBoxLabel
 
 DisplayPCPackMenu:
 	ld a, SINGLE_SPACED

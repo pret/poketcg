@@ -41,7 +41,7 @@ Script_BeatJennifer:
 	start_script
 	max_out_event_value EVENT_BEAT_JENNIFER
 	print_npc_text Text061f
-	give_booster_packs BOOSTER_MYSTERY_LIGHTNING_COLORLESS, BOOSTER_MYSTERY_LIGHTNING_COLORLESS, NO_BOOSTER
+	give_booster_packs BOOSTER_MYSTERY_LIGHTNING_COLORLESS, BOOSTER_SKY_PILLAR_NEUTRAL, NO_BOOSTER
 	print_npc_text Text0620
 	quit_script_fully
 
@@ -154,7 +154,7 @@ Script_BeatIsaac:
 	show_medal_received_screen EVENT_BEAT_ISAAC
 	record_master_win $04
 	print_npc_text Text0639
-	give_booster_packs BOOSTER_MYSTERY_LIGHTNING_COLORLESS, BOOSTER_MYSTERY_LIGHTNING_COLORLESS, NO_BOOSTER
+	give_booster_packs BOOSTER_MYSTERY_LIGHTNING_COLORLESS, BOOSTER_SKY_PILLAR_NEUTRAL, NO_BOOSTER
 	print_npc_text Text063a
 	quit_script_fully
 

@@ -1474,6 +1474,8 @@ PCPackMenuOptionsText:
 	line "Evolution"
 	line "Mystery"
 	line "Laboratory"
+	line "Sky Pillar"
+	line "Desert Ruins"
 	line "Back"
 	done
 

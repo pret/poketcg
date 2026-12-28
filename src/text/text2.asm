@@ -973,8 +973,8 @@ Item4LaboratoryText:
 	text "4. Laboratory"
 	done
 
-Item5PromotionalCardText:
-	text "5. Promotional Card"
+Item7PromotionalCardText:
+	text "7. Promotional Card"
 	done
 
 ViewWhichCardFileText:

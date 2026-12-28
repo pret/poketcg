@@ -150,6 +150,7 @@ ROMX $2d
 	"Palettes1"
 ROMX $2e
 	"Palettes2"
+	"Gfx 13"
 ROMX $31
 	"Card Gfx 1"
 ROMX $32
@@ -209,6 +210,10 @@ ROMX $4c
 	"Card Gfx 20"
 ROMX $4d
 	"Card Gfx 21"
+ROMX $4e
+	"Card Gfx 22"
+ROMX $4f
+	"Card Gfx 23"
 ROMX $51
 	"Text 16"
 ROMX $52

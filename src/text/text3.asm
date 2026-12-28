@@ -1143,6 +1143,7 @@ PCMenuOptionsText:
 	line "Glossary"
 	line "Print"
 	line "Get Packs"
+	line "All Cards"
 	line "Shut Down"
 	done
 

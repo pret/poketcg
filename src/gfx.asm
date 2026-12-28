@@ -1417,6 +1417,48 @@ SECTION "Palettes1", ROMX
 SECTION "Palettes2", ROMX
 	INCLUDE "data/palettes2.asm"
 
+SECTION "Gfx 13", ROMX
+
+SkyPillarTilemap::
+	INCBIN "data/maps/tiles/dimensions/sky_pillar.dimensions"
+	dw NULL
+	db FALSE ; cgb mode
+	INCBIN "data/maps/tiles/gb/sky_pillar.bin.lz"
+
+SkyPillarCGBTilemap::
+	INCBIN "data/maps/tiles/dimensions/sky_pillar.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/sky_pillar.bgmap.lz"
+
+SkyPillar1Gfx::
+	dw 96
+	INCBIN "gfx/booster_packs/sky_pillar1.2bpp"
+
+SkyPillar2Gfx::
+	dw 80
+	INCBIN "gfx/booster_packs/sky_pillar2.2bpp", 0, 80 * TILE_SIZE
+
+DesertRuinsTilemap::
+	INCBIN "data/maps/tiles/dimensions/desert_ruins.dimensions"
+	dw NULL
+	db FALSE ; cgb mode
+	INCBIN "data/maps/tiles/gb/desert_ruins.bin.lz"
+
+DesertRuinsCGBTilemap::
+	INCBIN "data/maps/tiles/dimensions/desert_ruins.dimensions"
+	dw NULL
+	db TRUE ; cgb mode
+	INCBIN "data/maps/tiles/cgb/desert_ruins.bgmap.lz"
+
+DesertRuins1Gfx::
+	dw 96
+	INCBIN "gfx/booster_packs/desert_ruins1.2bpp"
+
+DesertRuins2Gfx::
+	dw 86
+	INCBIN "gfx/booster_packs/desert_ruins2.2bpp", 0, 86 * TILE_SIZE
+
 SECTION "Card Gfx 1", ROMX
 
 CardGraphics::
@@ -2777,3 +2819,159 @@ DratiniLv15CardGfx::
 DragonairCardGfx::
 	INCBIN "gfx/cards/dragonair.2bpp"
 	INCBIN "gfx/cards/dragonair.pal"
+
+MagikarpCardGfx::
+	INCBIN "gfx/cards/magikarp.2bpp"
+	INCBIN "gfx/cards/magikarp.pal"
+
+GyaradosCardGfx::
+	INCBIN "gfx/cards/gyarados.2bpp"
+	INCBIN "gfx/cards/gyarados.pal"
+
+HorseaLv14CardGfx::
+	INCBIN "gfx/cards/horsealv14.2bpp"
+	INCBIN "gfx/cards/horsealv14.pal"
+
+HorseaLv17CardGfx::
+	INCBIN "gfx/cards/horsealv17.2bpp"
+	INCBIN "gfx/cards/horsealv17.pal"
+
+SeadraLv35CardGfx::
+	INCBIN "gfx/cards/seadralv35.2bpp"
+	INCBIN "gfx/cards/seadralv35.pal"
+
+SeadraLv32CardGfx::
+	INCBIN "gfx/cards/seadralv32.2bpp"
+	INCBIN "gfx/cards/seadralv32.pal"
+
+GeodudeLv15CardGfx::
+	INCBIN "gfx/cards/geodudelv15.2bpp"
+	INCBIN "gfx/cards/geodudelv15.pal"
+
+GeodudeLv12CardGfx::
+	INCBIN "gfx/cards/geodudelv12.2bpp"
+	INCBIN "gfx/cards/geodudelv12.pal"
+
+GravelerLv33CardGfx::
+	INCBIN "gfx/cards/gravelerlv33.2bpp"
+	INCBIN "gfx/cards/gravelerlv33.pal"
+
+GravelerLv29CardGfx::
+	INCBIN "gfx/cards/gravelerlv29.2bpp"
+	INCBIN "gfx/cards/gravelerlv29.pal"
+
+GolemCardGfx::
+	INCBIN "gfx/cards/golem.2bpp"
+	INCBIN "gfx/cards/golem.pal"
+
+SECTION "Card Gfx 22", ROMX
+
+MareepCardGfx::
+	INCBIN "gfx/cards/mareep.2bpp"
+	INCBIN "gfx/cards/mareep.pal"
+
+FlaaffyCardGfx::
+	INCBIN "gfx/cards/flaaffy.2bpp"
+	INCBIN "gfx/cards/flaaffy.pal"
+
+SlugmaCardGfx::
+	INCBIN "gfx/cards/slugma.2bpp"
+	INCBIN "gfx/cards/slugma.pal"
+
+JigglypuffLv13CardGfx::
+	INCBIN "gfx/cards/jigglypufflv13.2bpp"
+	INCBIN "gfx/cards/jigglypufflv13.pal"
+
+JigglypuffLv16CardGfx::
+	INCBIN "gfx/cards/jigglypufflv16.2bpp"
+	INCBIN "gfx/cards/jigglypufflv16.pal"
+
+VulpixCardGfx::
+	INCBIN "gfx/cards/vulpix.2bpp"
+	INCBIN "gfx/cards/vulpix.pal"
+
+NinetalesCardGfx::
+	INCBIN "gfx/cards/ninetales.2bpp"
+	INCBIN "gfx/cards/ninetales.pal"
+
+GroudonCardGfx::
+	INCBIN "gfx/cards/groudon.2bpp"
+	INCBIN "gfx/cards/groudon.pal"
+
+GolemExCardGfx::
+	INCBIN "gfx/cards/golemex.2bpp"
+	INCBIN "gfx/cards/golemex.pal"
+
+LatiasExCardGfx::
+	INCBIN "gfx/cards/latiasex.2bpp"
+	INCBIN "gfx/cards/latiasex.pal"
+
+LatiosExCardGfx::
+	INCBIN "gfx/cards/latiosex.2bpp"
+	INCBIN "gfx/cards/latiosex.pal"
+
+MagcargoExCardGfx::
+	INCBIN "gfx/cards/magcargoex.2bpp"
+	INCBIN "gfx/cards/magcargoex.pal"
+
+CradilyExCardGfx::
+	INCBIN "gfx/cards/cradilyex.2bpp"
+	INCBIN "gfx/cards/cradilyex.pal"
+
+EnteiExCardGfx::
+	INCBIN "gfx/cards/enteiex.2bpp"
+	INCBIN "gfx/cards/enteiex.pal"
+
+RaikouExCardGfx::
+	INCBIN "gfx/cards/raikouex.2bpp"
+	INCBIN "gfx/cards/raikouex.pal"
+
+MetagrossExCardGfx::
+	INCBIN "gfx/cards/metagrossex.2bpp"
+	INCBIN "gfx/cards/metagrossex.pal"
+
+NinetalesExCardGfx::
+	INCBIN "gfx/cards/ninetalesex.2bpp"
+	INCBIN "gfx/cards/ninetalesex.pal"
+
+RegisteelExCardGfx::
+	INCBIN "gfx/cards/registeelex.2bpp"
+	INCBIN "gfx/cards/registeelex.pal"
+
+WigglytuffExCardGfx::
+	INCBIN "gfx/cards/wigglytuffex.2bpp"
+	INCBIN "gfx/cards/wigglytuffex.pal"
+
+AmpharosExCardGfx::
+	INCBIN "gfx/cards/ampharosex.2bpp"
+	INCBIN "gfx/cards/ampharosex.pal"
+
+DragoniteExCardGfx::
+	INCBIN "gfx/cards/dragoniteex.2bpp"
+	INCBIN "gfx/cards/dragoniteex.pal"
+
+SECTION "Card Gfx 23", ROMX
+
+KingdraExCardGfx::
+	INCBIN "gfx/cards/kingdraex.2bpp"
+	INCBIN "gfx/cards/kingdraex.pal"
+
+GroudonExCardGfx::
+	INCBIN "gfx/cards/groudonex.2bpp"
+	INCBIN "gfx/cards/groudonex.pal"
+
+KyogreExCardGfx::
+	INCBIN "gfx/cards/kyogreex.2bpp"
+	INCBIN "gfx/cards/kyogreex.pal"
+
+RegiceExCardGfx::
+	INCBIN "gfx/cards/regiceex.2bpp"
+	INCBIN "gfx/cards/regiceex.pal"
+
+RegirockExCardGfx::
+	INCBIN "gfx/cards/regirockex.2bpp"
+	INCBIN "gfx/cards/regirockex.pal"
+
+VileplumeExCardGfx::
+	INCBIN "gfx/cards/vileplumeex.2bpp"
+	INCBIN "gfx/cards/vileplumeex.pal"

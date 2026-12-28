@@ -35,3 +35,4 @@
 
 # downloaded card art (never commit)
 /tools/card_art/art-cache/
+/tools/card_art/full-art/

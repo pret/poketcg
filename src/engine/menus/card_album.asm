@@ -72,6 +72,7 @@ CreateCardSetList:
 	ld a, 1
 	call .AddCardToListWithCount
 .check_sneasel
+	ld a, [wOwnedPhantomCardFlags]
 	bit SNEASEL_OWNED_PHANTOM_F, a
 	jr z, .find_first_owned
 	ld de, SNEASEL_EX
@@ -194,8 +195,18 @@ CreateCardSetListAndInitListCoords:
 .GetEntryPrefix
 	push af
 	cp CARD_SET_PROMOTIONAL
-	jr nz, .laboratory
+	jr nz, .desert_ruins
 	ldfw de, "P"
+	jr .got_prefix
+.desert_ruins
+	cp CARD_SET_DESERT_RUINS
+	jr nz, .sky_pillar
+	ldfw de, "R"
+	jr .got_prefix
+.sky_pillar
+	cp CARD_SET_SKY_PILLAR
+	jr nz, .laboratory
+	ldfw de, "S"
 	jr .got_prefix
 .laboratory
 	cp CARD_SET_LABORATORY
@@ -242,7 +253,13 @@ PrintCardSetTitle:
 	ldtx hl, Item4LaboratoryText
 	cp CARD_SET_LABORATORY
 	jr z, .print
-	ldtx hl, Item5PromotionalCardText
+	ldtx hl, Item5SkyPillarText
+	cp CARD_SET_SKY_PILLAR
+	jr z, .print
+	ldtx hl, Item6DesertRuinsText
+	cp CARD_SET_DESERT_RUINS
+	jr z, .print
+	ldtx hl, Item7PromotionalCardText
 .print
 	jp ProcessTextFromID
 
@@ -781,8 +798,8 @@ CardAlbum:
 
 .BoosterPackMenuParams:
 	db 3, 3 ; cursor x, cursor y
-	db 2 ; y displacement between items
-	db 5 ; number of items
+	db 1 ; y displacement between items
+	db NUM_CARD_SETS ; number of items
 	db SYM_CURSOR_R ; cursor tile number
 	db SYM_SPACE ; tile behind cursor
 	dw NULL ; function pointer if non-0
@@ -846,6 +863,12 @@ CardAlbum:
 	inc e
 	jr .has_card_set_count
 .check_laboratory
+	ld e, NUM_CARDS_SKY_PILLAR
+	cp CARD_SET_SKY_PILLAR
+	jr z, .has_card_set_count
+	ld e, NUM_CARDS_DESERT_RUINS
+	cp CARD_SET_DESERT_RUINS
+	jr z, .has_card_set_count
 	cp CARD_SET_LABORATORY
 	jr nz, .check_mystery
 	ld e, NUM_CARDS_LABORATORY
@@ -1003,7 +1026,7 @@ CardAlbum:
 	; still has no promotional, print empty Card Set name
 	ld a, TRUE
 	ld [wUnavailableAlbumCardSets + CARD_SET_PROMOTIONAL], a
-	ld e, 11
+	ld e, 3 + CARD_SET_PROMOTIONAL
 	ld d, 5
 	call InitTextPrinting
 	ldtx hl, EmptyPromotionalCardText
@@ -1024,8 +1047,10 @@ CardAlbum:
 .BoosterPacksMenuData
 	textitem 7,  1, BoosterPackTitleText
 	textitem 5,  3, Item1ColosseumText
-	textitem 5,  5, Item2EvolutionText
-	textitem 5,  7, Item3MysteryText
-	textitem 5,  9, Item4LaboratoryText
-	textitem 5, 11, Item5PromotionalCardText
+	textitem 5,  4, Item2EvolutionText
+	textitem 5,  5, Item3MysteryText
+	textitem 5,  6, Item4LaboratoryText
+	textitem 5,  7, Item5SkyPillarText
+	textitem 5,  8, Item6DesertRuinsText
+	textitem 5,  9, Item7PromotionalCardText
 	db $ff

@@ -160,5 +160,7 @@
 	const PALETTE_JESSICA_PIC               ; $9e
 	const PALETTE_STEPHANIE_PIC             ; $9f
 	const PALETTE_AARON_PIC                 ; $a0
+	const PALETTE_SKY_PILLAR_BOOSTER_CGB    ; $a1
+	const PALETTE_DESERT_RUINS_BOOSTER_CGB  ; $a2
 
 DEF NUM_PALETTES EQU const_value

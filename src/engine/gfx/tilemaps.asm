@@ -113,4 +113,8 @@ Tilemaps:
 	tilemap CopyrightCGBTilemap,               TILESET_COPYRIGHT                   ; TILEMAP_COPYRIGHT_CGB
 	tilemap NintendoTilemap,                   TILESET_NINTENDO                    ; TILEMAP_NINTENDO
 	tilemap CompaniesTilemap,                  TILESET_COMPANIES                   ; TILEMAP_COMPANIES
+	tilemap SkyPillarTilemap,                  TILESET_SKY_PILLAR_1                ; TILEMAP_SKY_PILLAR
+	tilemap SkyPillarCGBTilemap,               TILESET_SKY_PILLAR_2                ; TILEMAP_SKY_PILLAR_CGB
+	tilemap DesertRuinsTilemap,                TILESET_DESERT_RUINS_1              ; TILEMAP_DESERT_RUINS
+	tilemap DesertRuinsCGBTilemap,             TILESET_DESERT_RUINS_2              ; TILEMAP_DESERT_RUINS_CGB
 	assert_table_length NUM_TILEMAPS

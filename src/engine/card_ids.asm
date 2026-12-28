@@ -432,6 +432,42 @@ _AddCardToCollection::
 	pop hl
 	ret
 
+; how many of each card AddAllCardsToCollection makes sure that the player has, decks included
+DEF ALL_CARDS_AMOUNT        EQU 4
+DEF ALL_CARDS_BASIC_ENERGY  EQU 40 ; GRASS_ENERGY to PSYCHIC_ENERGY
+
+AddAllCardsToCollection::
+	call _CreateTempCardCollection
+	call EnableSRAM
+	ld de, 1
+.loop_cards
+	ld c, ALL_CARDS_BASIC_ENERGY
+	cp16 PSYCHIC_ENERGY + 1
+	jr c, .got_amount
+	ld c, ALL_CARDS_AMOUNT
+.got_amount
+	ld hl, wTempCardCollection
+	add hl, de
+	ld a, [hl]
+	and CARD_COUNT_MASK
+	ld b, a
+	ld a, c
+	sub b
+	jr z, .next_card
+	jr c, .next_card
+	ld b, a ; how many are missing
+	ld hl, sCardCollection
+	add hl, de
+	ld a, [hl]
+	and CARD_COUNT_MASK
+	add b
+	ld [hl], a
+.next_card
+	inc de
+	cp16 NUM_CARDS + 1
+	jr c, .loop_cards
+	jp DisableSRAM
+
 _RemoveCardFromCollection::
 	push hl
 	call EnableSRAM

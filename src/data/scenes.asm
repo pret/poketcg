@@ -28,6 +28,8 @@ ScenePointers:
 	dw Scene_Copyright
 	dw Scene_JapaneseTitleScreen2
 	dw Scene_ColorPalette
+	dw Scene_SkyPillarBooster
+	dw Scene_DesertRuinsBooster
 	assert_table_length NUM_SCENES
 
 ; format:
@@ -91,6 +93,26 @@ Scene_LaboratoryBooster:
 	dw NULL
 	db PALETTE_DEFAULT_DMG, PALETTE_LABORATORY_BOOSTER_CGB, $01
 	db TILEMAP_LABORATORY, TILEMAP_LABORATORY_CGB, $80, $00
+	db SPRITE_BOOSTER_PACK_OAM
+	db PALETTE_BOOSTER_OAM, PALETTE_BOOSTER_OAM, $00
+	db $ff, SPRITE_ANIM_189, $00, $00
+	dw $00
+
+Scene_SkyPillarBooster:
+	dw SGBData_MysteryBooster
+	dw NULL
+	db PALETTE_DEFAULT_DMG, PALETTE_SKY_PILLAR_BOOSTER_CGB, $01
+	db TILEMAP_SKY_PILLAR, TILEMAP_SKY_PILLAR_CGB, $80, $00
+	db SPRITE_BOOSTER_PACK_OAM
+	db PALETTE_BOOSTER_OAM, PALETTE_BOOSTER_OAM, $00
+	db $ff, SPRITE_ANIM_189, $00, $00
+	dw $00
+
+Scene_DesertRuinsBooster:
+	dw SGBData_EvolutionBooster
+	dw NULL
+	db PALETTE_DEFAULT_DMG, PALETTE_DESERT_RUINS_BOOSTER_CGB, $01
+	db TILEMAP_DESERT_RUINS, TILEMAP_DESERT_RUINS_CGB, $80, $00
 	db SPRITE_BOOSTER_PACK_OAM
 	db PALETTE_BOOSTER_OAM, PALETTE_BOOSTER_OAM, $00
 	db $ff, SPRITE_ANIM_189, $00, $00

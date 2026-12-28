@@ -94,4 +94,8 @@ Tilesets:
 	tileset JessicaGfx,                     36 ; TILESET_JESSICA
 	tileset StephanieGfx,                   36 ; TILESET_STEPHANIE
 	tileset AaronGfx,                       36 ; TILESET_AARON
+	tileset SkyPillar1Gfx,                  96 ; TILESET_SKY_PILLAR_1
+	tileset SkyPillar2Gfx,                  80 ; TILESET_SKY_PILLAR_2
+	tileset DesertRuins1Gfx,                96 ; TILESET_DESERT_RUINS_1
+	tileset DesertRuins2Gfx,                86 ; TILESET_DESERT_RUINS_2
 	assert_table_length NUM_TILESETS

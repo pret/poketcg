@@ -86,5 +86,9 @@
 	const TILESET_JESSICA                     ; $54
 	const TILESET_STEPHANIE                   ; $55
 	const TILESET_AARON                       ; $56
+	const TILESET_SKY_PILLAR_1                ; $57
+	const TILESET_SKY_PILLAR_2                ; $58
+	const TILESET_DESERT_RUINS_1              ; $59
+	const TILESET_DESERT_RUINS_2              ; $5a
 
 DEF NUM_TILESETS EQU const_value

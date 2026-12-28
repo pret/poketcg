@@ -5,7 +5,7 @@ DustoxCard:
 	gfx DustoxCardGfx ; gfx
 	tx DustoxName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw DUSTOX
 	db 90 ; hp
 	db STAGE2 ; stage
@@ -209,7 +209,7 @@ PelipperLv30Card:
 	gfx PelipperLv30CardGfx ; gfx
 	tx PelipperName ; name
 	db STAR ; rarity
-	db COLOSSEUM | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw PELIPPER_LV30
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -260,7 +260,7 @@ SharpedoCard:
 	gfx SharpedoCardGfx ; gfx
 	tx SharpedoName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw SHARPEDO
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -362,7 +362,7 @@ CascoonCard:
 	gfx CascoonCardGfx ; gfx
 	tx CascoonName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw CASCOON
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -566,7 +566,7 @@ KirliaLv26Card:
 	gfx KirliaLv26CardGfx ; gfx
 	tx KirliaName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw KIRLIA_LV26
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -821,7 +821,7 @@ CarvanhaCard:
 	gfx CarvanhaCardGfx ; gfx
 	tx CarvanhaName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw CARVANHA
 	db 40 ; hp
 	db BASIC ; stage
@@ -974,7 +974,7 @@ MakuhitaLv16Card:
 	gfx MakuhitaLv16CardGfx ; gfx
 	tx MakuhitaName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw MAKUHITA_LV16
 	db 50 ; hp
 	db BASIC ; stage
@@ -1178,7 +1178,7 @@ RaltsLv11Card:
 	gfx RaltsLv11CardGfx ; gfx
 	tx RaltsName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw RALTS_LV11
 	db 50 ; hp
 	db BASIC ; stage
@@ -1433,7 +1433,7 @@ CacneaLv12Card:
 	gfx CacneaLv12CardGfx ; gfx
 	tx CacneaName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw CACNEA_LV12
 	db 50 ; hp
 	db BASIC ; stage
@@ -1484,7 +1484,7 @@ CacneaLv14Card:
 	gfx CacneaLv14CardGfx ; gfx
 	tx CacneaName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw CACNEA_LV14
 	db 50 ; hp
 	db BASIC ; stage
@@ -1535,7 +1535,7 @@ CacturneCard:
 	gfx CacturneCardGfx ; gfx
 	tx CacturneName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw CACTURNE
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -1586,7 +1586,7 @@ CyndaquilCard:
 	gfx CyndaquilCardGfx ; gfx
 	tx CyndaquilName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw CYNDAQUIL
 	db 50 ; hp
 	db BASIC ; stage
@@ -1637,7 +1637,7 @@ QuilavaCard:
 	gfx QuilavaCardGfx ; gfx
 	tx QuilavaName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw QUILAVA
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -1688,7 +1688,7 @@ TyphlosionExCard:
 	gfx TyphlosionExCardGfx ; gfx
 	tx TyphlosionexName ; name
 	db STAR ; rarity
-	db COLOSSEUM | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw TYPHLOSION_EX
 	db 160 ; hp
 	db STAGE2 ; stage
@@ -1739,7 +1739,7 @@ BaltoyCard:
 	gfx BaltoyCardGfx ; gfx
 	tx BaltoyName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw BALTOY
 	db 50 ; hp
 	db BASIC ; stage
@@ -2147,7 +2147,7 @@ NatuCard:
 	gfx NatuCardGfx ; gfx
 	tx NatuName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw NATU
 	db 50 ; hp
 	db BASIC ; stage
@@ -2198,7 +2198,7 @@ XatuCard:
 	gfx XatuCardGfx ; gfx
 	tx XatuName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw XATU
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -2249,7 +2249,7 @@ SandshrewCard:
 	gfx SandshrewCardGfx ; gfx
 	tx SandshrewName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw SANDSHREW
 	db 50 ; hp
 	db BASIC ; stage
@@ -2300,7 +2300,7 @@ SandslashCard:
 	gfx SandslashCardGfx ; gfx
 	tx SandslashName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw SANDSLASH
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -2351,7 +2351,7 @@ SpearowCard:
 	gfx SpearowCardGfx ; gfx
 	tx SpearowName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SPEAROW
 	db 40 ; hp
 	db BASIC ; stage
@@ -2402,7 +2402,7 @@ FearowCard:
 	gfx FearowCardGfx ; gfx
 	tx FearowName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw FEAROW
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -2453,7 +2453,7 @@ TrapinchCard:
 	gfx TrapinchCardGfx ; gfx
 	tx TrapinchName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw TRAPINCH
 	db 40 ; hp
 	db BASIC ; stage
@@ -2504,7 +2504,7 @@ WingullLv10Card:
 	gfx WingullLv10CardGfx ; gfx
 	tx WingullName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw WINGULL_LV10
 	db 40 ; hp
 	db BASIC ; stage
@@ -2657,7 +2657,7 @@ SteelixCard:
 	gfx SteelixCardGfx ; gfx
 	tx SteelixName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw STEELIX
 	db 100 ; hp
 	db STAGE1 ; stage
@@ -2912,7 +2912,7 @@ MurkrowCard:
 	gfx MurkrowCardGfx ; gfx
 	tx MurkrowName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw MURKROW
 	db 60 ; hp
 	db BASIC ; stage
@@ -3065,7 +3065,7 @@ DunsparceCard:
 	gfx DunsparceCardGfx ; gfx
 	tx DunsparceName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db MYSTERY | NONE ; sets
 	dw DUNSPARCE
 	db 50 ; hp
 	db BASIC ; stage
@@ -3116,7 +3116,7 @@ MarillCard:
 	gfx MarillCardGfx ; gfx
 	tx MarillName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw MARILL
 	db 50 ; hp
 	db BASIC ; stage
@@ -3167,7 +3167,7 @@ AzumarillCard:
 	gfx AzumarillCardGfx ; gfx
 	tx AzumarillName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw AZUMARILL
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -3524,7 +3524,7 @@ LunatoneCard:
 	gfx LunatoneCardGfx ; gfx
 	tx LunatoneName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw LUNATONE
 	db 60 ; hp
 	db BASIC ; stage
@@ -3575,7 +3575,7 @@ SolrockCard:
 	gfx SolrockCardGfx ; gfx
 	tx SolrockName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SOLROCK
 	db 70 ; hp
 	db BASIC ; stage
@@ -3881,7 +3881,7 @@ AzurillCard:
 	gfx AzurillCardGfx ; gfx
 	tx AzurillName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw AZURILL
 	db 40 ; hp
 	db BASIC ; stage
@@ -5254,7 +5254,7 @@ ZubatCard:
 	gfx ZubatCardGfx ; gfx
 	tx ZubatName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw ZUBAT
 	db 50 ; hp
 	db BASIC ; stage
@@ -5305,7 +5305,7 @@ GolbatCard:
 	gfx GolbatCardGfx ; gfx
 	tx GolbatName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw GOLBAT
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -5356,7 +5356,7 @@ CrobatCard:
 	gfx CrobatCardGfx ; gfx
 	tx CrobatName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw CROBAT
 	db 90 ; hp
 	db STAGE2 ; stage
@@ -5611,7 +5611,7 @@ MedititeLv13Card:
 	gfx MedititeLv13CardGfx ; gfx
 	tx MedititeName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw MEDITITE_LV13
 	db 50 ; hp
 	db BASIC ; stage
@@ -5662,7 +5662,7 @@ MedichamLv32Card:
 	gfx MedichamLv32CardGfx ; gfx
 	tx MedichamName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw MEDICHAM_LV32
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -6618,7 +6618,7 @@ TeamAquasKyogreCard:
 	db WR_GRASS ; weakness
 	db NONE ; resistance
 	tx SeaBasinName ; category
-	db 203 ; Pokedex number (Hoenn)
+	db 198 ; Pokedex number (Hoenn)
 	db EXTRA_ATTACKS_TEAM_AQUAS_KYOGRE ; extra attacks
 	db 50 ; level
 	db 14, 9 ; length
@@ -6784,7 +6784,7 @@ SentretCard:
 	gfx SentretCardGfx ; gfx
 	tx SentretName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db MYSTERY | NONE ; sets
 	dw SENTRET
 	db 50 ; hp
 	db BASIC ; stage
@@ -6835,7 +6835,7 @@ FurretCard:
 	gfx FurretCardGfx ; gfx
 	tx FurretName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db MYSTERY | NONE ; sets
 	dw FURRET
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -6960,7 +6960,7 @@ IslandCaveCard:
 	gfx IslandCaveCardGfx ; gfx
 	tx IslandCaveName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw ISLAND_CAVE
 	dw IslandCaveEffectCommands ; effect commands
 	tx IslandCaveDescription ; description
@@ -6996,7 +6996,7 @@ FastBallCard:
 	gfx FastBallCardGfx ; gfx
 	tx FastBallName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw FAST_BALL
 	dw FastBallEffectCommands ; effect commands
 	tx FastBallDescription ; description
@@ -7008,7 +7008,7 @@ RelicHunterCard:
 	gfx RelicHunterCardGfx ; gfx
 	tx RelicHunterName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw RELIC_HUNTER
 	dw RelicHunterEffectCommands ; effect commands
 	tx RelicHunterDescription ; description
@@ -7044,7 +7044,7 @@ MysteryZoneCard:
 	gfx MysteryZoneCardGfx ; gfx
 	tx MysteryZoneName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw MYSTERY_ZONE
 	dw MysteryZoneEffectCommands ; effect commands
 	tx MysteryZoneDescription ; description
@@ -7056,7 +7056,7 @@ AncientRuinsCard:
 	gfx AncientRuinsCardGfx ; gfx
 	tx AncientRuinsName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw ANCIENT_RUINS
 	dw AncientRuinsEffectCommands ; effect commands
 	tx AncientRuinsDescription ; description
@@ -7068,7 +7068,7 @@ AncientTechnicalMachineRockCard:
 	gfx AncientTechnicalMachineRockCardGfx ; gfx
 	tx AncientTechnicalMachineRockName ; name
 	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
+	db RUINS | NONE ; sets
 	dw ANCIENT_TECHNICAL_MACHINE_ROCK
 	dw AncientTechnicalMachineRockEffectCommands ; effect commands
 	tx AncientTechnicalMachineRockDescription ; description
@@ -7080,7 +7080,7 @@ SwabluCard:
 	gfx SwabluCardGfx ; gfx
 	tx SwabluName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SWABLU
 	db 40 ; hp
 	db BASIC ; stage
@@ -7131,7 +7131,7 @@ AltariaCard:
 	gfx AltariaCardGfx ; gfx
 	tx AltariaName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw ALTARIA
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -7182,7 +7182,7 @@ TrapinchLv14Card:
 	gfx TrapinchLv14CardGfx ; gfx
 	tx TrapinchName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw TRAPINCH_LV14
 	db 50 ; hp
 	db BASIC ; stage
@@ -7233,7 +7233,7 @@ VibravaLv38Card:
 	gfx VibravaLv38CardGfx ; gfx
 	tx VibravaName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw VIBRAVA_LV38
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -7284,7 +7284,7 @@ VibravaLv35Card:
 	gfx VibravaLv35CardGfx ; gfx
 	tx VibravaName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw VIBRAVA_LV35
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -7335,7 +7335,7 @@ FlygonLv57Card:
 	gfx FlygonLv57CardGfx ; gfx
 	tx FlygonName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw FLYGON_LV57
 	db 120 ; hp
 	db STAGE2 ; stage
@@ -7386,7 +7386,7 @@ FlygonLv52Card:
 	gfx FlygonLv52CardGfx ; gfx
 	tx FlygonName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db RUINS | NONE ; sets
 	dw FLYGON_LV52
 	db 100 ; hp
 	db STAGE2 ; stage
@@ -7437,7 +7437,7 @@ BagonLv17Card:
 	gfx BagonLv17CardGfx ; gfx
 	tx BagonName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw BAGON_LV17
 	db 50 ; hp
 	db BASIC ; stage
@@ -7449,7 +7449,7 @@ BagonLv17Card:
 	tx MayInflictParalysisDescription ; description
 	dw NONE ; description (cont)
 	db 0 ; damage
-	db RESIDUAL ; category
+	db DAMAGE_NORMAL ; category
 	dw MewPsyshockEffectCommands ; effect commands
 	db INFLICT_PARALYSIS ; flags 1
 	db NONE ; flags 2
@@ -7488,7 +7488,7 @@ BagonLv12Card:
 	gfx BagonLv12CardGfx ; gfx
 	tx BagonName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw BAGON_LV12
 	db 40 ; hp
 	db BASIC ; stage
@@ -7539,7 +7539,7 @@ ShelgonLv38Card:
 	gfx ShelgonLv38CardGfx ; gfx
 	tx ShelgonName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SHELGON_LV38
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -7590,7 +7590,7 @@ ShelgonLv34Card:
 	gfx ShelgonLv34CardGfx ; gfx
 	tx ShelgonName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SHELGON_LV34
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -7641,7 +7641,7 @@ SalamenceLv60Card:
 	gfx SalamenceLv60CardGfx ; gfx
 	tx SalamenceName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SALAMENCE_LV60
 	db 120 ; hp
 	db STAGE2 ; stage
@@ -7692,7 +7692,7 @@ SalamenceLv54Card:
 	gfx SalamenceLv54CardGfx ; gfx
 	tx SalamenceName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw SALAMENCE_LV54
 	db 100 ; hp
 	db STAGE2 ; stage
@@ -7743,7 +7743,7 @@ DratiniLv15Card:
 	gfx DratiniLv15CardGfx ; gfx
 	tx DratiniName ; name
 	db DIAMOND ; rarity
-	db COLOSSEUM | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw DRATINI_LV15
 	db 50 ; hp
 	db BASIC ; stage
@@ -7794,7 +7794,7 @@ DragonairCard:
 	gfx DragonairCardGfx ; gfx
 	tx DragonairName ; name
 	db STAR ; rarity
-	db COLOSSEUM | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw DRAGONAIR
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -7839,3 +7839,1941 @@ DragonairCard:
 	dw 36 * 10 ; weight
 	tx DragonairDescription ; description
 	db HAS_EVOLUTION ; AI info
+
+MagikarpCard:
+	db TYPE_PKMN_WATER ; type
+	gfx MagikarpCardGfx ; gfx
+	tx MagikarpName ; name
+	db CIRCLE ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw MAGIKARP
+	db 30 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx CallforFamilyName ; name
+	tx MagikarpCallForFamilyDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw MagikarpCallForFamilyEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy WATER, 1, COLORLESS, 1 ; energies
+	tx TackleName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx FishName ; category
+	db 52 ; Pokedex number (Hoenn)
+	db 0
+	db 8 ; level
+	db 2, 11 ; length
+	dw 22 * 10 ; weight
+	tx MagikarpDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+GyaradosCard:
+	db TYPE_PKMN_WATER ; type
+	gfx GyaradosCardGfx ; gfx
+	tx GyaradosName ; name
+	db DIAMOND ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw GYARADOS
+	db 100 ; hp
+	db STAGE1 ; stage
+	tx MagikarpName ; pre-evo name
+
+	; attack 1
+	energy WATER, 1 ; energies
+	tx DragonCrushName ; name
+	tx DragonCrushDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_PLUS ; category
+	dw GyaradosDragonCrushEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HYDRO_PUMP ; animation
+
+	; attack 2
+	energy WATER, 1, COLORLESS, 4 ; energies
+	tx AquaSonicName ; name
+	tx AquaSonicDescription ; description
+	dw NONE ; description (cont)
+	db 80 ; damage
+	db DAMAGE_NORMAL ; category
+	dw HitmonchanExSkyUppercutEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HYDRO_PUMP ; animation
+
+	db 2 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx AtrociousName ; category
+	db 53 ; Pokedex number (Hoenn)
+	db 0
+	db 43 ; level
+	db 21, 4 ; length
+	dw 518 * 10 ; weight
+	tx GyaradosDescription ; description
+	db 0 ; AI info
+
+HorseaLv14Card:
+	db TYPE_PKMN_WATER ; type
+	gfx HorseaLv14CardGfx ; gfx
+	tx HorseaName ; name
+	db DIAMOND ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw HORSEA_LV14
+	db 40 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx RetaliateName ; name
+	tx HorseaRetaliateDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw AggronRetaliateEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy WATER, 1 ; energies
+	tx SmokescreenName ; name
+	tx MagmarExSmokescreenDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MagmarSmokescreenEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_DARK_GAS ; animation
+
+	db 1 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx DragonName ; category
+	db 184 ; Pokedex number (Hoenn)
+	db 0
+	db 14 ; level
+	db 1, 4 ; length
+	dw 18 * 10 ; weight
+	tx HorseaDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+HorseaLv17Card:
+	db TYPE_PKMN_WATER ; type
+	gfx HorseaLv17CardGfx ; gfx
+	tx HorseaName ; name
+	db CIRCLE ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw HORSEA_LV17
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx ParalyzingGazeName ; name
+	tx MayInflictParalysisDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MewPsyshockEffectCommands ; effect commands
+	db INFLICT_PARALYSIS ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx WaveSplashName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WATER_JETS ; animation
+
+	db 1 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx DragonName ; category
+	db 184 ; Pokedex number (Hoenn)
+	db 0
+	db 17 ; level
+	db 1, 4 ; length
+	dw 18 * 10 ; weight
+	tx HorseaDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+SeadraLv35Card:
+	db TYPE_PKMN_WATER ; type
+	gfx SeadraLv35CardGfx ; gfx
+	tx SeadraName ; name
+	db DIAMOND ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw SEADRA_LV35
+	db 70 ; hp
+	db STAGE1 ; stage
+	tx HorseaName ; pre-evo name
+
+	; attack 1
+	energy WATER, 1 ; energies
+	tx EnergyCannonName ; name
+	tx EnergyCannonDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw LaprasExEnergyBallEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WATER_GUN ; animation
+
+	; attack 2
+	energy WATER, 1, COLORLESS, 2 ; energies
+	tx WaterArrowName ; name
+	tx ChooseTarget30Description ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SeadraWaterArrowEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 30
+	db ATK_ANIM_WATER_JETS ; animation
+
+	db 1 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx DragonName ; category
+	db 185 ; Pokedex number (Hoenn)
+	db 0
+	db 35 ; level
+	db 3, 11 ; length
+	dw 55 * 10 ; weight
+	tx SeadraDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+SeadraLv32Card:
+	db TYPE_PKMN_WATER ; type
+	gfx SeadraLv32CardGfx ; gfx
+	tx SeadraName ; name
+	db DIAMOND ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw SEADRA_LV32
+	db 70 ; hp
+	db STAGE1 ; stage
+	tx HorseaName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 2 ; energies
+	tx AgilityName ; name
+	tx SeadraAgilityDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw RaichuAgilityEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_QUICK_ATTACK ; animation
+
+	; attack 2
+	energy WATER, 1, COLORLESS, 2 ; energies
+	tx WaterfallName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WHIRLPOOL ; animation
+
+	db 1 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx DragonName ; category
+	db 185 ; Pokedex number (Hoenn)
+	db 0
+	db 32 ; level
+	db 3, 11 ; length
+	dw 55 * 10 ; weight
+	tx SeadraDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+GeodudeLv15Card:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx GeodudeLv15CardGfx ; gfx
+	tx GeodudeName ; name
+	db CIRCLE ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw GEODUDE_LV15
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx LightPunchName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy FIGHTING, 1 ; energies
+	tx PebbleThrowName ; name
+	tx ChooseBenched10Description ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw GeodudePebbleThrowEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 10
+	db ATK_ANIM_STONE_BARRAGE ; animation
+
+	db 1 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx RockName ; category
+	db 57 ; Pokedex number (Hoenn)
+	db 0
+	db 15 ; level
+	db 1, 4 ; length
+	dw 44 * 10 ; weight
+	tx GeodudeDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+GeodudeLv12Card:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx GeodudeLv12CardGfx ; gfx
+	tx GeodudeName ; name
+	db CIRCLE ; rarity
+	db EVOLUTION | NONE ; sets
+	dw GEODUDE_LV12
+	db 40 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy FIGHTING, 1 ; energies
+	tx SteadyPunchName ; name
+	tx EeveesQuickAttackDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_PLUS ; category
+	dw EeveeQuickAttackEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy 0 ; energies
+	dw NONE ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
+
+	db 1 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx RockName ; category
+	db 57 ; Pokedex number (Hoenn)
+	db 0
+	db 12 ; level
+	db 1, 4 ; length
+	dw 44 * 10 ; weight
+	tx GeodudeDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+GravelerLv33Card:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx GravelerLv33CardGfx ; gfx
+	tx GravelerName ; name
+	db DIAMOND ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw GRAVELER_LV33
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx GeodudeName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx GrindName ; name
+	tx GrindDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw GravelerGrindEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy FIGHTING, 2, COLORLESS, 2 ; energies
+	tx BigExplosionName ; name
+	tx BigExplosionDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw GravelerBigExplosionEffectCommands ; effect commands
+	db HIGH_RECOIL ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 80
+	db ATK_ANIM_BIG_SELFDESTRUCTION ; animation
+
+	db 3 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx RockName ; category
+	db 58 ; Pokedex number (Hoenn)
+	db 0
+	db 33 ; level
+	db 3, 3 ; length
+	dw 232 * 10 ; weight
+	tx GravelerDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+GravelerLv29Card:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx GravelerLv29CardGfx ; gfx
+	tx GravelerName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw GRAVELER_LV29
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx GeodudeName ; pre-evo name
+
+	; attack 1
+	energy FIGHTING, 1, COLORLESS, 1 ; energies
+	tx MagnitudeName ; name
+	tx LaironsMagnitudeDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LaironMagnitudeEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 1
+	db ATK_ANIM_SELFDESTRUCT ; animation
+
+	; attack 2
+	energy FIGHTING, 1, COLORLESS, 2 ; energies
+	tx RolloutName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	db 3 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx RockName ; category
+	db 58 ; Pokedex number (Hoenn)
+	db 0
+	db 29 ; level
+	db 3, 3 ; length
+	dw 232 * 10 ; weight
+	tx GravelerDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+GolemCard:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx GolemCardGfx ; gfx
+	tx GolemName ; name
+	db STAR ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw GOLEM
+	db 120 ; hp
+	db STAGE2 ; stage
+	tx GravelerName ; pre-evo name
+
+	; attack 1
+	energy FIGHTING, 1, COLORLESS, 2 ; energies
+	tx RockVengeanceName ; name
+	tx RockVengeanceDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw VigorothRageEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_STONE_BARRAGE ; animation
+
+	; attack 2
+	energy FIGHTING, 2, COLORLESS, 3 ; energies
+	tx RockSlideName ; name
+	tx RockSlideDescription ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw GolemRockSlideEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 20
+	db ATK_ANIM_STONE_BARRAGE ; animation
+
+	db 4 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx MegatonName ; category
+	db 59 ; Pokedex number (Hoenn)
+	db 0
+	db 54 ; level
+	db 4, 7 ; length
+	dw 662 * 10 ; weight
+	tx GolemDescription ; description
+	db 0 ; AI info
+
+MareepCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx MareepCardGfx ; gfx
+	tx MareepName ; name
+	db CIRCLE ; rarity
+	db MYSTERY | NONE ; sets
+	dw MAREEP
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx JoltName ; name
+	tx MayInflictParalysisDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MewPsyshockEffectCommands ; effect commands
+	db INFLICT_PARALYSIS ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	; attack 2
+	energy 0 ; energies
+	dw NONE ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_METAL ; resistance
+	tx WoolName ; category
+	db 179 ; Pokedex number (National)
+	db 0
+	db 12 ; level
+	db 2, 0 ; length
+	dw 17 * 10 ; weight
+	tx MareepDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+FlaaffyCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx FlaaffyCardGfx ; gfx
+	tx FlaaffyName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw FLAAFFY
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx MareepName ; pre-evo name
+
+	; attack 1
+	energy LIGHTNING, 1 ; energies
+	tx EnergyRecallName ; name
+	tx EnergyRecallDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw FlaaffyEnergyRecallEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy LIGHTNING, 1, COLORLESS, 1 ; energies
+	tx LightningBallName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_METAL ; resistance
+	tx WoolName ; category
+	db 180 ; Pokedex number (National)
+	db 0
+	db 28 ; level
+	db 2, 7 ; length
+	dw 29 * 10 ; weight
+	tx FlaaffyDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+SlugmaCard:
+	db TYPE_PKMN_FIRE ; type
+	gfx SlugmaCardGfx ; gfx
+	tx SlugmaName ; name
+	db CIRCLE ; rarity
+	db LABORATORY | NONE ; sets
+	dw SLUGMA
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx RamName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy FIRE, 1, COLORLESS, 1 ; energies
+	tx LuringFlameName ; name
+	tx LuringFlameDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SlugmaLuringFlameEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_SMALL_FLAME ; animation
+
+	db 2 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx LavaName ; category
+	db 103 ; Pokedex number (Hoenn)
+	db 0
+	db 14 ; level
+	db 2, 4 ; length
+	dw 77 * 10 ; weight
+	tx SlugmaDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+JigglypuffLv13Card:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx JigglypuffLv13CardGfx ; gfx
+	tx JigglypuffName ; name
+	db CIRCLE ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw JIGGLYPUFF_LV13
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx DoubleslapName ; name
+	tx Flip2CoinsX10Description ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw SneaselExDoubleScratchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_CAT_PUNCH ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx RestName ; name
+	tx JigglypuffRestDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw JigglypuffRestEffectCommands ; effect commands
+	db NONE ; flags 1
+	db HEAL_USER ; flags 2
+	db NONE ; flags 3
+	db 3
+	db ATK_ANIM_RECOVER ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx BalloonName ; category
+	db 138 ; Pokedex number (Hoenn)
+	db 0
+	db 13 ; level
+	db 1, 8 ; length
+	dw 12 * 10 ; weight
+	tx JigglypuffDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+JigglypuffLv16Card:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx JigglypuffLv16CardGfx ; gfx
+	tx JigglypuffName ; name
+	db CIRCLE ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw JIGGLYPUFF_LV16
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx RolloutName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx SleepySongName ; name
+	tx InflictSleepDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SkittyLullabyEffectCommands ; effect commands
+	db INFLICT_SLEEP ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_LULLABY ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx BalloonName ; category
+	db 138 ; Pokedex number (Hoenn)
+	db 0
+	db 16 ; level
+	db 1, 8 ; length
+	dw 12 * 10 ; weight
+	tx JigglypuffDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+VulpixCard:
+	db TYPE_PKMN_FIRE ; type
+	gfx VulpixCardGfx ; gfx
+	tx VulpixName ; name
+	db CIRCLE ; rarity
+	db LABORATORY | NONE ; sets
+	dw VULPIX
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx ScratchName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_CAT_PUNCH ; animation
+
+	; attack 2
+	energy FIRE, 1 ; energies
+	tx AscensionName ; name
+	tx VulpixAscensionDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw FeebasAscensionEffectCommands ; effect commands
+	db DRAW_CARD ; flags 1
+	db ENCOURAGE_THIS_ATTACK ; flags 2
+	db NONE ; flags 3
+	db 2
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx FoxName ; category
+	db 153 ; Pokedex number (Hoenn)
+	db 0
+	db 12 ; level
+	db 2, 0 ; length
+	dw 22 * 10 ; weight
+	tx VulpixDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+NinetalesCard:
+	db TYPE_PKMN_FIRE ; type
+	gfx NinetalesCardGfx ; gfx
+	tx NinetalesName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw NINETALES
+	db 70 ; hp
+	db STAGE1 ; stage
+	tx VulpixName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx SafeguardName ; name
+	tx NinetalesSafeguardDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx QuickAttackName ; name
+	tx Coin20Plus20Description ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw NinetalesQuickAttackEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_QUICK_ATTACK ; animation
+
+	db 1 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx FoxName ; category
+	db 154 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_NINETALES ; extra attacks
+	db 35 ; level
+	db 3, 7 ; length
+	dw 44 * 10 ; weight
+	tx NinetalesDescription ; description
+	db 0 ; AI info
+
+GroudonCard:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx GroudonCardGfx ; gfx
+	tx GroudonName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw GROUDON
+	db 80 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy FIGHTING, 1, COLORLESS, 1 ; energies
+	tx MudShotName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy FIGHTING, 3, COLORLESS, 1 ; energies
+	tx EarthquakeName ; name
+	tx EarthquakeDescription ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw DugtrioEarthquakeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	db 3 ; retreat cost
+	db WR_GRASS ; weakness
+	db NONE ; resistance
+	tx ContinentName ; category
+	db 199 ; Pokedex number (Hoenn)
+	db 0
+	db 50 ; level
+	db 11, 6 ; length
+	dw 2094 * 10 ; weight
+	tx TeamMagmasGroudonDescription ; description
+	db 0 ; AI info
+
+GolemExCard:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx GolemExCardGfx ; gfx
+	tx GolemexName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw GOLEM_EX
+	db 160 ; hp
+	db STAGE2 ; stage
+	tx GravelerName ; pre-evo name
+
+	; attack 1
+	energy FIGHTING, 1, COLORLESS, 2 ; energies
+	tx MagnitudeName ; name
+	tx LaironsMagnitudeDescription ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LaironMagnitudeEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 1
+	db ATK_ANIM_SELFDESTRUCT ; animation
+
+	; attack 2
+	energy FIGHTING, 2, COLORLESS, 3 ; energies
+	tx DoubleEdgeName ; name
+	tx GolemExDoubleEdgeDescription ; description
+	dw NONE ; description (cont)
+	db 120 ; damage
+	db DAMAGE_NORMAL ; category
+	dw GolemExDoubleEdgeEffectCommands ; effect commands
+	db HIGH_RECOIL ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 50
+	db ATK_ANIM_HIT_RECOIL ; animation
+
+	db 5 ; retreat cost
+	db WR_GRASS | WR_WATER ; weakness
+	db NONE ; resistance
+	tx MegatonName ; category
+	db 59 ; Pokedex number (Hoenn)
+	db 0
+	db 62 ; level
+	db 4, 7 ; length
+	dw 662 * 10 ; weight
+	tx GolemDescription ; description
+	db 0 ; AI info
+
+LatiasExCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx LatiasExCardGfx ; gfx
+	tx LatiasexName ; name
+	db STAR ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw LATIAS_EX
+	db 90 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx HypnoblastName ; name
+	tx MayInflictSleepDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LatiasExHypnoblastEffectCommands ; effect commands
+	db INFLICT_SLEEP ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PSYCHIC_HIT ; animation
+
+	; attack 2
+	energy FIRE, 1, WATER, 1, COLORLESS, 1 ; energies
+	tx MistBallName ; name
+	tx MistBallDescription ; description
+	dw NONE ; description (cont)
+	db 100 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LatiasExMistBallEffectCommands ; effect commands
+	db NONE ; flags 1
+	db DISCARD_ENERGY ; flags 2
+	db NONE ; flags 3
+	db 2
+	db ATK_ANIM_HYDRO_PUMP ; animation
+
+	db 2 ; retreat cost
+	db WR_COLORLESS ; weakness
+	db WR_FIGHTING | WR_PSYCHIC ; resistance
+	tx EonName ; category
+	db 196 ; Pokedex number (Hoenn)
+	db 0
+	db 45 ; level
+	db 4, 7 ; length
+	dw 88 * 10 ; weight
+	tx LatiasexDescription ; description
+	db 0 ; AI info
+
+LatiosExCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx LatiosExCardGfx ; gfx
+	tx LatiosexName ; name
+	db STAR ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw LATIOS_EX
+	db 100 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx EnergyStreamName ; name
+	tx EnergyStreamDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LatiosExEnergyStreamEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy GRASS, 1, LIGHTNING, 1, COLORLESS, 1 ; energies
+	tx LusterPurgeName ; name
+	tx LatiosexDiscard3Description ; description
+	dw NONE ; description (cont)
+	db 100 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LatiosExLusterPurgeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db DISCARD_ENERGY ; flags 2
+	db NONE ; flags 3
+	db 3
+	db ATK_ANIM_THUNDERSTORM ; animation
+
+	db 2 ; retreat cost
+	db WR_COLORLESS ; weakness
+	db WR_GRASS | WR_FIGHTING ; resistance
+	tx EonName ; category
+	db 197 ; Pokedex number (Hoenn)
+	db 0
+	db 48 ; level
+	db 6, 7 ; length
+	dw 132 * 10 ; weight
+	tx LatiosexDescription ; description
+	db 0 ; AI info
+
+MagcargoExCard:
+	db TYPE_PKMN_FIRE ; type
+	gfx MagcargoExCardGfx ; gfx
+	tx MagcargoexName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw MAGCARGO_EX
+	db 100 ; hp
+	db STAGE1 ; stage
+	tx SlugmaName ; pre-evo name
+
+	; attack 1
+	energy FIRE, 1 ; energies
+	tx MeltingMountainName ; name
+	tx MeltingMountainDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MagcargoExMeltingMountainEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SMALL_FLAME ; animation
+
+	; attack 2
+	energy FIRE, 2, COLORLESS, 1 ; energies
+	tx LavaFlowName ; name
+	tx LavaFlowDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_PLUS ; category
+	dw MagcargoExLavaFlowEffectCommands ; effect commands
+	db NONE ; flags 1
+	db DISCARD_ENERGY ; flags 2
+	db NONE ; flags 3
+	db 1
+	db ATK_ANIM_BIG_FLAME ; animation
+
+	db 3 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx LavaName ; category
+	db 104 ; Pokedex number (Hoenn)
+	db 0
+	db 50 ; level
+	db 2, 7 ; length
+	dw 121 * 10 ; weight
+	tx MagcargoexDescription ; description
+	db 0 ; AI info
+
+CradilyExCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx CradilyExCardGfx ; gfx
+	tx CradilyexName ; name
+	db STAR ; rarity
+	db RUINS | NONE ; sets
+	dw CRADILY_EX
+	db 150 ; hp
+	db STAGE2 ; stage
+	tx LileepName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx PrimalVibesName ; name
+	tx PrimalVibesDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx EerieLightName ; name
+	tx InflictConfusionExDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LaprasExConfuseRayEffectCommands ; effect commands
+	db INFLICT_CONFUSION ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_CONFUSE_RAY ; animation
+
+	db 2 ; retreat cost
+	db WR_WATER | WR_FIRE ; weakness
+	db NONE ; resistance
+	tx BarnacleName ; category
+	db 126 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_CRADILY_EX ; extra attacks
+	db 60 ; level
+	db 4, 11 ; length
+	dw 133 * 10 ; weight
+	tx CradilyDescription ; description
+	db 0 ; AI info
+
+EnteiExCard:
+	db TYPE_PKMN_FIRE ; type
+	gfx EnteiExCardGfx ; gfx
+	tx EnteiexName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw ENTEI_EX
+	db 100 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy FIRE, 1 ; energies
+	tx SearingFlameName ; name
+	tx MayInflictBurnDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw EnteiExSearingFlameEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SMALL_FLAME ; animation
+
+	; attack 2
+	energy FIRE, 2, COLORLESS, 1 ; energies
+	tx BrightFlameName ; name
+	tx EnteiexDiscard2Description ; description
+	dw NONE ; description (cont)
+	db 90 ; damage
+	db DAMAGE_NORMAL ; category
+	dw EnteiExBrightFlameEffectCommands ; effect commands
+	db NONE ; flags 1
+	db DISCARD_ENERGY ; flags 2
+	db NONE ; flags 3
+	db 2
+	db ATK_ANIM_BIG_FLAME ; animation
+
+	db 2 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx VolcanoName ; category
+	db 244 ; Pokedex number (National)
+	db 0
+	db 50 ; level
+	db 6, 11 ; length
+	dw 437 * 10 ; weight
+	tx EnteiexDescription ; description
+	db 0 ; AI info
+
+RaikouExCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx RaikouExCardGfx ; gfx
+	tx RaikouexName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw RAIKOU_EX
+	db 100 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy LIGHTNING, 1 ; energies
+	tx DazzleBlastName ; name
+	tx MayInflictConfusionDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw RaichuExDazzleBlastEffectCommands ; effect commands
+	db INFLICT_CONFUSION ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	; attack 2
+	energy LIGHTNING, 2, COLORLESS, 1 ; energies
+	tx LightningTackleName ; name
+	tx LightningTackleDescription ; description
+	dw NONE ; description (cont)
+	db 70 ; damage
+	db DAMAGE_NORMAL ; category
+	dw RaikouExLightningTackleEffectCommands ; effect commands
+	db LOW_RECOIL ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 20
+	db ATK_ANIM_THUNDERBOLT ; animation
+
+	db 2 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx ThunderName ; category
+	db 243 ; Pokedex number (National)
+	db 0
+	db 50 ; level
+	db 6, 3 ; length
+	dw 392 * 10 ; weight
+	tx RaikouexDescription ; description
+	db 0 ; AI info
+
+MetagrossExCard:
+	db TYPE_PKMN_METAL ; type
+	gfx MetagrossExCardGfx ; gfx
+	tx MetagrossexName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw METAGROSS_EX
+	db 150 ; hp
+	db STAGE2 ; stage
+	tx MetangName ; pre-evo name
+
+	; attack 1
+	energy METAL, 1, COLORLESS, 1 ; energies
+	tx MetalReversalName ; name
+	tx MetalReversalDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MetagrossExMetalReversalEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	; attack 2
+	energy METAL, 2, COLORLESS, 2 ; energies
+	tx ExtraCometPunchName ; name
+	tx ExtraCometPunchDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_PLUS ; category
+	dw MetagrossExExtraCometPunchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PUNCH ; animation
+
+	db 4 ; retreat cost
+	db WR_FIGHTING | WR_FIRE ; weakness
+	db WR_GRASS ; resistance
+	tx IronLegName ; category
+	db 192 ; Pokedex number (Hoenn)
+	db 0
+	db 68 ; level
+	db 5, 3 ; length
+	dw 1213 * 10 ; weight
+	tx MetagrossDescription ; description
+	db 0 ; AI info
+
+NinetalesExCard:
+	db TYPE_PKMN_FIRE ; type
+	gfx NinetalesExCardGfx ; gfx
+	tx NinetalesexName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw NINETALES_EX
+	db 90 ; hp
+	db STAGE1 ; stage
+	tx VulpixName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx IntenseGlareName ; name
+	tx IntenseGlareDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NinetalesExIntenseGlareEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy FIRE, 1, COLORLESS, 3 ; energies
+	tx FireBlastName ; name
+	tx NinetalesExFireBlastDescription ; description
+	dw NONE ; description (cont)
+	db 100 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NinetalesExFireBlastEffectCommands ; effect commands
+	db NONE ; flags 1
+	db DISCARD_ENERGY ; flags 2
+	db NONE ; flags 3
+	db 1
+	db ATK_ANIM_BIG_FLAME ; animation
+
+	db 1 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx FoxName ; category
+	db 154 ; Pokedex number (Hoenn)
+	db 0
+	db 48 ; level
+	db 3, 7 ; length
+	dw 44 * 10 ; weight
+	tx NinetalesDescription ; description
+	db 0 ; AI info
+
+RegisteelExCard:
+	db TYPE_PKMN_METAL ; type
+	gfx RegisteelExCardGfx ; gfx
+	tx RegisteelexName ; name
+	db STAR ; rarity
+	db RUINS | NONE ; sets
+	dw REGISTEEL_EX
+	db 90 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx ExoskeletonName ; name
+	tx RegisteelExExoskeletonDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy METAL, 2, COLORLESS, 1 ; energies
+	tx SteelWaveName ; name
+	tx SteelWaveDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw RegisteelExSteelWaveEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 20
+	db ATK_ANIM_BIG_HIT ; animation
+
+	db 2 ; retreat cost
+	db WR_FIRE ; weakness
+	db WR_GRASS ; resistance
+	tx IronName ; category
+	db 195 ; Pokedex number (Hoenn)
+	db 0
+	db 45 ; level
+	db 6, 3 ; length
+	dw 452 * 10 ; weight
+	tx RegisteelexDescription ; description
+	db 0 ; AI info
+
+WigglytuffExCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx WigglytuffExCardGfx ; gfx
+	tx WigglytuffexName ; name
+	db STAR ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw WIGGLYTUFF_EX
+	db 100 ; hp
+	db STAGE1 ; stage
+	tx JigglypuffName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 2 ; energies
+	tx SleepySongName ; name
+	tx InflictSleepDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SkittyLullabyEffectCommands ; effect commands
+	db INFLICT_SLEEP ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_LULLABY ; animation
+
+	; attack 2
+	energy COLORLESS, 3 ; energies
+	tx DotheWaveName ; name
+	tx DoTheWaveDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_PLUS ; category
+	dw WigglytuffExDoTheWaveEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx BalloonName ; category
+	db 139 ; Pokedex number (Hoenn)
+	db 0
+	db 46 ; level
+	db 3, 3 ; length
+	dw 26 * 10 ; weight
+	tx WigglytuffexDescription ; description
+	db 0 ; AI info
+
+AmpharosExCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx AmpharosExCardGfx ; gfx
+	tx AmpharosexName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw AMPHAROS_EX
+	db 150 ; hp
+	db STAGE2 ; stage
+	tx FlaaffyName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx ConductivityName ; name
+	tx ConductivityDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy LIGHTNING, 1, COLORLESS, 2 ; energies
+	tx GigavoltName ; name
+	tx GigavoltDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_PLUS ; category
+	dw AmpharosExGigavoltEffectCommands ; effect commands
+	db INFLICT_PARALYSIS ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERBOLT ; animation
+
+	db 3 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_METAL ; resistance
+	tx LightName ; category
+	db 181 ; Pokedex number (National)
+	db 0
+	db 62 ; level
+	db 4, 7 ; length
+	dw 136 * 10 ; weight
+	tx AmpharosexDescription ; description
+	db 0 ; AI info
+
+DragoniteExCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx DragoniteExCardGfx ; gfx
+	tx DragoniteexName ; name
+	db STAR ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw DRAGONITE_EX
+	db 150 ; hp
+	db STAGE2 ; stage
+	tx DragonairName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx CallforPowerName ; name
+	tx CallForPowerDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw DragoniteExCallForPowerEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy WATER, 1, LIGHTNING, 1 ; energies
+	tx DragonWaveName ; name
+	tx DragonWaveDescription ; description
+	dw NONE ; description (cont)
+	db 70 ; damage
+	db DAMAGE_NORMAL ; category
+	dw DragoniteExDragonWaveEffectCommands ; effect commands
+	db NONE ; flags 1
+	db DISCARD_ENERGY ; flags 2
+	db NONE ; flags 3
+	db 2
+	db ATK_ANIM_THUNDERSTORM ; animation
+
+	db 2 ; retreat cost
+	db WR_COLORLESS ; weakness
+	db WR_GRASS | WR_FIGHTING ; resistance
+	tx DragonName ; category
+	db 149 ; Pokedex number (National)
+	db EXTRA_ATTACKS_DRAGONITE_EX ; extra attacks
+	db 64 ; level
+	db 7, 3 ; length
+	dw 463 * 10 ; weight
+	tx DragoniteexDescription ; description
+	db 0 ; AI info
+
+KingdraExCard:
+	db TYPE_PKMN_WATER ; type
+	gfx KingdraExCardGfx ; gfx
+	tx KingdraexName ; name
+	db STAR ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw KINGDRA_EX
+	db 150 ; hp
+	db STAGE2 ; stage
+	tx SeadraName ; pre-evo name
+
+	; attack 1
+	energy WATER, 1 ; energies
+	tx GeneticMemoryName ; name
+	tx GeneticMemoryDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw KingdraExGeneticMemoryEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy COLORLESS, 3 ; energies
+	tx HydrocannonName ; name
+	tx KingdraExHydrocannonDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_PLUS ; category
+	dw KingdraExHydrocannonEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HYDRO_PUMP ; animation
+
+	db 3 ; retreat cost
+	db WR_GRASS | WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx DragonName ; category
+	db 186 ; Pokedex number (Hoenn)
+	db 0
+	db 62 ; level
+	db 5, 11 ; length
+	dw 335 * 10 ; weight
+	tx KingdraexDescription ; description
+	db 0 ; AI info
+
+GroudonExCard:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx GroudonExCardGfx ; gfx
+	tx GroudonexName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw GROUDON_EX
+	db 100 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx MarkofAntiquityName ; name
+	tx GroudonExMarkOfAntiquityDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx RockTumbleName ; name
+	tx AquaSonicDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw HitmonchanExSkyUppercutEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_STONE_BARRAGE ; animation
+
+	db 3 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx ContinentName ; category
+	db 199 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_GROUDON_EX ; extra attacks
+	db 55 ; level
+	db 11, 6 ; length
+	dw 2094 * 10 ; weight
+	tx TeamMagmasGroudonDescription ; description
+	db 0 ; AI info
+
+KyogreExCard:
+	db TYPE_PKMN_WATER ; type
+	gfx KyogreExCardGfx ; gfx
+	tx KyogreexName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw KYOGRE_EX
+	db 100 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx MarkofAntiquityName ; name
+	tx KyogreExMarkOfAntiquityDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx WaterArrowName ; name
+	tx ChooseTarget20Description ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw KyogreExWaterArrowEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 20
+	db ATK_ANIM_WATER_JETS ; animation
+
+	db 3 ; retreat cost
+	db WR_GRASS ; weakness
+	db NONE ; resistance
+	tx SeaBasinName ; category
+	db 198 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_KYOGRE_EX ; extra attacks
+	db 55 ; level
+	db 14, 9 ; length
+	dw 776 * 10 ; weight
+	tx TeamAquasKyogreDescription ; description
+	db 0 ; AI info
+
+RegiceExCard:
+	db TYPE_PKMN_WATER ; type
+	gfx RegiceExCardGfx ; gfx
+	tx RegiceexName ; name
+	db STAR ; rarity
+	db RUINS | NONE ; sets
+	dw REGICE_EX
+	db 90 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx CrystalBodyName ; name
+	tx CrystalBodyDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy WATER, 2, COLORLESS, 1 ; energies
+	tx FreezeLockName ; name
+	tx FreezeLockDescription ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw RegiceExFreezeLockEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BLIZZARD ; animation
+
+	db 2 ; retreat cost
+	db WR_METAL ; weakness
+	db NONE ; resistance
+	tx IcebergName ; category
+	db 194 ; Pokedex number (Hoenn)
+	db 0
+	db 45 ; level
+	db 5, 11 ; length
+	dw 386 * 10 ; weight
+	tx RegiceexDescription ; description
+	db 0 ; AI info
+
+RegirockExCard:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx RegirockExCardGfx ; gfx
+	tx RegirockexName ; name
+	db STAR ; rarity
+	db RUINS | NONE ; sets
+	dw REGIROCK_EX
+	db 100 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx HealingStoneName ; name
+	tx HealingStoneDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy FIGHTING, 2, COLORLESS, 1 ; energies
+	tx TonnageName ; name
+	tx TonnageDescription ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_PLUS ; category
+	dw RegirockExTonnageEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	db 3 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx RockPeakName ; category
+	db 193 ; Pokedex number (Hoenn)
+	db 0
+	db 45 ; level
+	db 5, 7 ; length
+	dw 507 * 10 ; weight
+	tx RegirockexDescription ; description
+	db 0 ; AI info
+
+VileplumeExCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx VileplumeExCardGfx ; gfx
+	tx VileplumeexName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw VILEPLUME_EX
+	db 140 ; hp
+	db STAGE2 ; stage
+	tx GloomName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx BlockDustName ; name
+	tx BlockDustDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy GRASS, 1, COLORLESS, 2 ; energies
+	tx SpecialFormulaName ; name
+	tx SpecialFormulaDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw VileplumeExSpecialFormulaEffectCommands ; effect commands
+	db INFLICT_CONFUSION ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_FOUL_ODOR ; animation
+
+	db 2 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx FlowerName ; category
+	db 90 ; Pokedex number (Hoenn)
+	db 0
+	db 56 ; level
+	db 3, 11 ; length
+	dw 41 * 10 ; weight
+	tx VileplumeDescription ; description
+	db 0 ; AI info

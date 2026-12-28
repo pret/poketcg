@@ -6,6 +6,8 @@ BoosterSetRarityAmountsTable:
 	db 1, 5, 3, 1 ; EVOLUTION
 	db 0, 6, 3, 1 ; MYSTERY
 	db 0, 6, 3, 1 ; LABORATORY
+	db 1, 5, 3, 1 ; SKY_PILLAR
+	db 1, 5, 3, 1 ; DESERT_RUINS
 
 MACRO booster_set
 	db \1 >> 4
@@ -453,4 +455,36 @@ BoosterPack_RandomEnergies::
 	db  0 ; Psychic Type Chance
 	db  0 ; Colorless Type Chance
 	db  0 ; Trainer Card Chance
+	db  0 ; Energy Card Chance
+
+; dragons, and other Pokemon that fly. mostly Colorless
+BoosterPack_SkyPillar::
+	booster_set SKY_PILLAR ; booster pack set
+	dw GenerateRandomEnergy ; energy or energy generation function
+
+; Card Type Chances
+	db 24 ; Grass Type Chance
+	db  0 ; Fire Type Chance
+	db 30 ; Water Type Chance
+	db  0 ; Lightning Type Chance
+	db 10 ; Fighting Type Chance
+	db 16 ; Psychic Type Chance
+	db 58 ; Colorless Type Chance
+	db 14 ; Trainer Card Chance
+	db  0 ; Energy Card Chance
+
+; fossils, and Pokemon of the desert and of caves. mostly Fighting
+BoosterPack_DesertRuins::
+	booster_set RUINS ; booster pack set
+	dw GenerateRandomEnergy ; energy or energy generation function
+
+; Card Type Chances
+	db 30 ; Grass Type Chance
+	db 14 ; Fire Type Chance
+	db 26 ; Water Type Chance
+	db  0 ; Lightning Type Chance
+	db 44 ; Fighting Type Chance
+	db  0 ; Psychic Type Chance
+	db 20 ; Colorless Type Chance
+	db 24 ; Trainer Card Chance
 	db  0 ; Energy Card Chance

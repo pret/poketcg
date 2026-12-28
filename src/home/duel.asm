@@ -830,7 +830,7 @@ EvolvePokemonCardIfPossible::
 	ld d, a
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	ld e, a
-	call CheckIfCanEvolveInto
+	farcall CheckIfCanEvolveFromHand
 	ret c ; return if it's not capable of evolving into the selected Pokemon
 ;	fallthrough
 
