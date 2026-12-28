@@ -369,6 +369,34 @@ CardPointers::
 	card_pointer RegiceExCard
 	card_pointer RegirockExCard
 	card_pointer VileplumeExCard
+	card_pointer TeamAquasCrawdauntLv34Card
+	card_pointer TeamAquasMightyenaLv32Card
+	card_pointer TeamAquasSealeoLv32Card
+	card_pointer TeamAquasSharpedoLv36Card
+	card_pointer TeamAquasCarvanhaLv19Card
+	card_pointer TeamAquasCorphishLv18Card
+	card_pointer TeamAquasMightyenaLv38Card
+	card_pointer TeamAquasSealeoLv36Card
+	card_pointer TeamAquasCarvanhaLv12Card
+	card_pointer TeamAquasChinchouCard
+	card_pointer TeamAquasCorphishLv12Card
+	card_pointer TeamAquasPoochyenaLv11Card
+	card_pointer TeamAquasPoochyenaLv15Card
+	card_pointer TeamAquasSphealLv10Card
+	card_pointer TeamAquasSphealLv16Card
+	card_pointer TeamMagmasLaironLv36Card
+	card_pointer TeamMagmasMightyenaLv32Card
+	card_pointer TeamMagmasRhydonLv36Card
+	card_pointer TeamMagmasHoundoomLv34Card
+	card_pointer TeamMagmasHoundourLv17Card
+	card_pointer TeamMagmasLaironLv30Card
+	card_pointer TeamMagmasRhyhornLv19Card
+	card_pointer TeamMagmasAronLv13Card
+	card_pointer TeamMagmasAronLv15Card
+	card_pointer TeamMagmasHoundourLv13Card
+	card_pointer TeamMagmasPoochyenaLv11Card
+	card_pointer TeamMagmasPoochyenaLv15Card
+	card_pointer TeamMagmasRhyhornLv14Card
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

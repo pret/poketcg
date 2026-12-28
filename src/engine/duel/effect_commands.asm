@@ -2156,3 +2156,87 @@ RegirockExTonnageEffectCommands:
 VileplumeExSpecialFormulaEffectCommands:
 	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SpecialFormulaEffect
 	db  $00
+
+AquaCrawdauntPoisonReactionEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonReaction_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, PoisonReaction_AIEffect
+	db  $00
+
+AquaCrawdauntDoubleClawEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, DoubleClaw_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, DoubleClaw_AIEffect
+	db  $00
+
+AquaMightyenaMysticFangEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MysticFang_ConfusionEffect
+	db  $00
+
+AquaTranceEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, AquaTranceEffect
+	db  $00
+
+SlowActingPoisonEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SlowActingPoisonEffect
+	db  $00
+
+AquaSealeoSuperHypnoblastEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SuperHypnoblast_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, SuperHypnoblast_AIEffect
+	db  $00
+
+AquaCorphishDarkPoisonEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, DiscardBasicEnergy_Check1
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, DiscardBasicEnergy_PlayerSelect1
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonEffect
+	dbw EFFECTCMDTYPE_DISCARD_ENERGY, DiscardBasicEnergy_Discard1
+	dbw EFFECTCMDTYPE_AI_SELECTION, DiscardBasicEnergy_AISelect
+	db  $00
+
+AquaMightyenaAquaCallEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, AquaCall_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, AquaCall_AISelection
+	db  $00
+
+AquaSealeoKnockOverEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, KnockOver_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, KnockOver_DiscardEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, KnockOver_AISelection
+	db  $00
+
+MagmaMightyenaBiteOffEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, BiteOff_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, BiteOff_AIEffect
+	db  $00
+
+MagmaRhydonLandCrushEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, LandCrush_CoinEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, LandCrush_DiscardEffect
+	db  $00
+
+MagmaHoundoomTargetScorchEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, TargetScorch_BurnEffect
+	db  $00
+
+ConfusedIfDamagedEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, ConfusedIfDamagedEffect
+	db  $00
+
+MagmaRhyhornHornRushEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HornHazard_NoDamage50PercentEffect
+	far_effect3 EFFECTCMDTYPE_AI, HornRush_AIEffect
+	db  $00
+
+MagmaAronDigUnderEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, DigUnder_ArenaDamage
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, DigUnder_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, DigUnder_AISelection
+	far_effect3 EFFECTCMDTYPE_AI, DigUnder_AI
+	db  $00
+
+MagmaPoochyenaSnarlEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SnarlEffect
+	far_effect3 EFFECTCMDTYPE_AI, Snarl_AIEffect
+	db  $00

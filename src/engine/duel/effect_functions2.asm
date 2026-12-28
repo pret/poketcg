@@ -3433,6 +3433,21 @@ TeamAquaIDs:
 	dw TEAM_AQUAS_SEVIPER
 	dw TEAM_AQUAS_ELECTRIKE_LV12
 	dw TEAM_AQUAS_MANECTRIC_LV32
+	dw TEAM_AQUAS_CRAWDAUNT_LV34
+	dw TEAM_AQUAS_MIGHTYENA_LV32
+	dw TEAM_AQUAS_SEALEO_LV32
+	dw TEAM_AQUAS_SHARPEDO_LV36
+	dw TEAM_AQUAS_CARVANHA_LV19
+	dw TEAM_AQUAS_CORPHISH_LV18
+	dw TEAM_AQUAS_MIGHTYENA_LV38
+	dw TEAM_AQUAS_SEALEO_LV36
+	dw TEAM_AQUAS_CARVANHA_LV12
+	dw TEAM_AQUAS_CHINCHOU
+	dw TEAM_AQUAS_CORPHISH_LV12
+	dw TEAM_AQUAS_POOCHYENA_LV11
+	dw TEAM_AQUAS_POOCHYENA_LV15
+	dw TEAM_AQUAS_SPHEAL_LV10
+	dw TEAM_AQUAS_SPHEAL_LV16
 	dw 0 ; end
 
 ; carry if the Pokemon at b is Team Aqua's and has a basic Energy card. preserves bc
@@ -3468,6 +3483,19 @@ TeamMagmaIDs:
 	dw TEAM_MAGMAS_CLAYDOL
 	dw TEAM_MAGMAS_NUMEL
 	dw TEAM_MAGMAS_CAMERUPT
+	dw TEAM_MAGMAS_LAIRON_LV36
+	dw TEAM_MAGMAS_MIGHTYENA_LV32
+	dw TEAM_MAGMAS_RHYDON_LV36
+	dw TEAM_MAGMAS_HOUNDOOM_LV34
+	dw TEAM_MAGMAS_HOUNDOUR_LV17
+	dw TEAM_MAGMAS_LAIRON_LV30
+	dw TEAM_MAGMAS_RHYHORN_LV19
+	dw TEAM_MAGMAS_ARON_LV13
+	dw TEAM_MAGMAS_ARON_LV15
+	dw TEAM_MAGMAS_HOUNDOUR_LV13
+	dw TEAM_MAGMAS_POOCHYENA_LV11
+	dw TEAM_MAGMAS_POOCHYENA_LV15
+	dw TEAM_MAGMAS_RHYHORN_LV14
 	dw 0 ; end
 
 ; return carry if the turn holder's Pokemon at a (PLAY_AREA_*) has Team Magma in its name.
@@ -6004,4 +6032,82 @@ WaterArrow20_AIEffect:
 
 WaterArrow20_AISelection:
 	ld c, 20
+	jp AIChooseTarget
+
+; ---- wave 3, part 1: Team Aqua and Team Magma
+
+TeamAquaFilter:
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld hl, TeamAquaIDs
+	jp LoadedCard2IDFilter
+
+AquaCall_SetUp:
+	call CreateDeckCardList
+	card_choice TeamAquaFilter, ChooseUpTo3AquaText, DuelistDeckText, TRUE
+	ld c, 3
+	ret
+
+AquaCall_PlayerSelection:
+	call AquaCall_SetUp
+	jp ChooseCards
+
+AquaCall_AISelection:
+	call AquaCall_SetUp
+	jp AIChooseCards
+
+TargetScorch_BurnEffect:
+	call SwapTurn
+	xor a ; PLAY_AREA_ARENA
+	call IsTeamAquaPokemon
+	call SwapTurn
+	ret nc
+	farcall BurnEffect
+	ret
+
+LandCrush_DiscardEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret nz ; heads
+	xor a ; PLAY_AREA_ARENA
+	call CreateArenaOrBenchEnergyCardList
+	ret c ; no Energy
+	ld de, .Player
+	ld hl, .Computer
+	call ChooseForPower
+	farcall DiscardChosenEnergyEffect
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	ret
+.Player
+	call .SetUp
+	jp ChooseCards
+.Computer
+	call .SetUp
+	jp AIChooseCards
+.SetUp
+	card_choice AnyCardFilter, ChooseEnergyToDiscardShortText, EnergyCardsText, FALSE
+	xor a ; PLAY_AREA_ARENA
+	call CreateArenaOrBenchEnergyCardList
+	ld c, 1
+	ret
+
+DigUnder_ArenaDamageEffect:
+	ld a, 10
+	farcall DamageIfArenaPokemonChosen
+	ret
+
+DigUnder_BenchDamageEffect:
+	ld de, 10
+	farcall DamageIfBenchedPokemonChosen
+	ret
+
+DigUnder_AIEffect:
+	ld a, 10
+	farcall SetDefiniteDamage
+	farcall SetDefiniteAIDamage
+	ret
+
+DigUnder_AISelection:
+	ld c, 10
 	jp AIChooseTarget

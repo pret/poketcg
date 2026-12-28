@@ -358,6 +358,34 @@
 	const REGICE_EX                     ; $165
 	const REGIROCK_EX                   ; $166
 	const VILEPLUME_EX                  ; $167
+	const TEAM_AQUAS_CRAWDAUNT_LV34     ; $168
+	const TEAM_AQUAS_MIGHTYENA_LV32     ; $169
+	const TEAM_AQUAS_SEALEO_LV32        ; $16a
+	const TEAM_AQUAS_SHARPEDO_LV36      ; $16b
+	const TEAM_AQUAS_CARVANHA_LV19      ; $16c
+	const TEAM_AQUAS_CORPHISH_LV18      ; $16d
+	const TEAM_AQUAS_MIGHTYENA_LV38     ; $16e
+	const TEAM_AQUAS_SEALEO_LV36        ; $16f
+	const TEAM_AQUAS_CARVANHA_LV12      ; $170
+	const TEAM_AQUAS_CHINCHOU           ; $171
+	const TEAM_AQUAS_CORPHISH_LV12      ; $172
+	const TEAM_AQUAS_POOCHYENA_LV11     ; $173
+	const TEAM_AQUAS_POOCHYENA_LV15     ; $174
+	const TEAM_AQUAS_SPHEAL_LV10        ; $175
+	const TEAM_AQUAS_SPHEAL_LV16        ; $176
+	const TEAM_MAGMAS_LAIRON_LV36       ; $177
+	const TEAM_MAGMAS_MIGHTYENA_LV32    ; $178
+	const TEAM_MAGMAS_RHYDON_LV36       ; $179
+	const TEAM_MAGMAS_HOUNDOOM_LV34     ; $17a
+	const TEAM_MAGMAS_HOUNDOUR_LV17     ; $17b
+	const TEAM_MAGMAS_LAIRON_LV30       ; $17c
+	const TEAM_MAGMAS_RHYHORN_LV19      ; $17d
+	const TEAM_MAGMAS_ARON_LV13         ; $17e
+	const TEAM_MAGMAS_ARON_LV15         ; $17f
+	const TEAM_MAGMAS_HOUNDOUR_LV13     ; $180
+	const TEAM_MAGMAS_POOCHYENA_LV11    ; $181
+	const TEAM_MAGMAS_POOCHYENA_LV15    ; $182
+	const TEAM_MAGMAS_RHYHORN_LV14      ; $183
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery

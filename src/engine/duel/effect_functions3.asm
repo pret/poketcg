@@ -778,6 +778,8 @@ ApplyHighPressureSystem::
 ; Beldum's Levitate: carry if the Pokemon in wLoadedCard1 is that Beldum, with any Energy attached
 .IsLevitating
 	ld c, TYPE_ENERGY_FIRST_SPECIAL ; basic Energy
+	cp16_var wLoadedCard1ID, TEAM_AQUAS_CARVANHA_LV19
+	jr z, .dark_lift
 	cp16_var wLoadedCard1ID, VIBRAVA_LV35
 	jr z, .levitate
 	ld c, TYPE_TRAINER ; any Energy
@@ -810,6 +812,32 @@ ApplyHighPressureSystem::
 	cp DECK_SIZE
 	jr c, .loop_cards
 .not_levitating
+	or a
+	ret
+
+; Team Aqua's Carvanha's Dark Lift: the same with any Darkness Energy
+.dark_lift
+	call IsToxicGasActive
+	ccf
+	ret nc
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or CARD_LOCATION_PLAY_AREA
+	ld c, a
+	ld b, TYPE_ENERGY_DARKNESS
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop_darkness
+	ld a, [hl]
+	cp c
+	jr nz, .next_darkness
+	ld a, l
+	bank1call IsCardEnergyOfType
+	ret c
+.next_darkness
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop_darkness
 	or a
 	ret
 
@@ -4506,3 +4534,248 @@ GeneticMemory_AILoadAttack:
 	call GeneticMemory_LoadBestAttack
 	pop de
 	jp Copy_RestoreAttacker
+
+; ---- wave 3, part 1: Team Aqua and Team Magma
+
+; the turn holder's turn ends
+HandleEndOfTurn::
+	call .SlowConditions
+	jp ClearEclipses
+
+; Aqua Trance and Slow-Acting Poison take effect now
+.SlowConditions
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	cp -1
+	ret z
+	ld l, DUELVARS_ARENA_CARD_SUBSTATUS2
+	ld a, [hl]
+	cp SUBSTATUS2_AQUA_TRANCE
+	jr z, .aqua_trance
+	cp SUBSTATUS2_SLOW_POISON
+	ret nz
+	lb bc, CNF_SLP_PRZ | BURNED, POISONED
+	ld l, DUELVARS_ARENA_CARD_STATUS
+	ld a, [hl]
+	and POISONED
+	ret nz ; already Poisoned
+	ldtx de, SlowPoisonTriggerText
+	jr .got_condition
+.aqua_trance
+	lb bc, PSN_DBLPSN, ASLEEP
+	ldtx de, AquaTranceTriggerText
+.got_condition
+	push de
+	push bc
+	ld l, DUELVARS_ARENA_CARD
+	ld a, [hl]
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld a, [wLoadedCard2ID + 0]
+	ld e, a
+	ld a, [wLoadedCard2ID + 1]
+	ld d, a
+	call IsFossilCardID
+	jr z, .cant_affect
+	pop bc
+	push bc
+	cp16 ZANGOOSE
+	jr nz, .can_affect
+	bit POISONED_F, c
+	jr z, .can_affect
+	call IsToxicGasActive
+	jr nc, .cant_affect ; Poison Resistance
+.can_affect
+	pop bc
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	and b
+	or c
+	ld [hl], a
+	ld hl, wLoadedCard2Name
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call LoadTxRam2
+	bank1call RedrawTurnDuelistsMainSceneOrDuelHUD
+	pop hl
+	jp DrawWideTextBox_WaitForInput
+.cant_affect
+	pop bc
+	pop de
+	ret
+
+AquaTranceEffect:
+	ld a, SUBSTATUS2_AQUA_TRANCE
+	jr SlowConditionEffect
+SlowActingPoisonEffect:
+	ld a, SUBSTATUS2_SLOW_POISON
+SlowConditionEffect:
+	farcall ApplySubstatus2ToDefendingCard
+	ret
+
+PoisonReaction_AIEffect:
+	call PoisonReaction_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+PoisonReaction_DamageBoostEffect:
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	and POISONED
+	ret z
+Plus20Damage:
+	ld a, 20
+	farcall AddToDamage
+	ret
+
+SuperHypnoblast_AIEffect:
+	call SuperHypnoblast_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+SuperHypnoblast_DamageBoostEffect:
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	and CNF_SLP_PRZ
+	cp ASLEEP
+	ret nz
+	jr Plus20Damage
+
+DoubleClaw_AIEffect:
+	ld a, 50
+	lb de, 30, 70
+	farcall SetExpectedAIDamage
+	ret
+
+DoubleClaw_DamageBoostEffect:
+	ld hl, 20
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsPlusDamageText
+	ld a, 2
+	call TossCoinATimes
+	call ATimes10
+	add a
+	farcall AddToDamage
+	ret
+
+; carry if the Defending Pokemon is a Pokemon-ex
+IsDefendingPokemonEx:
+	call SwapTurn
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	farcall CheckPokemonExCardID
+	jp SwapTurn
+
+MysticFang_ConfusionEffect:
+	call IsDefendingPokemonEx
+	ret nc
+	farcall ConfusionEffect
+	ret
+
+BiteOff_AIEffect:
+	call BiteOff_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+BiteOff_DamageBoostEffect:
+	call IsDefendingPokemonEx
+	ret nc
+	ld a, 40
+	farcall AddToDamage
+	ret
+
+ConfusedIfDamagedEffect:
+	call SwapTurn
+	ld e, PLAY_AREA_ARENA
+	call GetCardDamageAndMaxHP
+	call SwapTurn
+	or a
+	ret z
+	farcall ConfusionEffect
+	ret
+
+; output: [hTemp_ffa0] = TRUE to discard the Stadium
+KnockOver_PlayerSelection:
+	xor a ; FALSE
+	ldh [hTemp_ffa0], a
+	ld a, [wStadium]
+	or a
+	ret z
+	ldtx hl, KnockOverText
+	call YesOrNoMenuWithText
+	ld a, FALSE
+	jr c, .got_choice ; No
+	inc a ; TRUE
+.got_choice
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+; the computer discards the other player's
+KnockOver_AISelection:
+	xor a ; FALSE
+	ldh [hTemp_ffa0], a
+	ld a, [wStadium]
+	or a
+	ret z
+	ldh a, [hWhoseTurn]
+	ld hl, wStadiumOwner
+	cp [hl]
+	ret z
+	ld a, TRUE
+	ldh [hTemp_ffa0], a
+	ret
+
+KnockOver_DiscardEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z
+	bank1call DiscardStadium
+	farcall UpdateHPBonuses
+	bank1call DrawDuelMainScene
+	ldtx hl, StadiumDiscardedText
+	jp DrawWideTextBox_WaitForInput
+
+LandCrush_CoinEffect:
+	ldtx de, IfTailsDiscardEnergyText
+	call TossCoin
+	ldh [hTemp_ffa0], a
+	ret
+
+HornRush_AIEffect:
+	ld a, 60 / 2
+	lb de, 0, 60
+	farcall SetExpectedAIDamage
+	ret
+
+DigUnder_AI:
+	farcall DigUnder_AIEffect
+	jr DigUnder_NoWeaknessResistance
+
+DigUnder_ArenaDamage:
+	farcall DigUnder_ArenaDamageEffect
+	ldh a, [hTemp_ffa0]
+	or a ; cp PLAY_AREA_ARENA
+	ret nz
+DigUnder_NoWeaknessResistance:
+	ld hl, wDamage + 1
+	set UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, [hl]
+	ret
+
+SnarlEffect:
+	ldtx de, SnarlCoinText
+	call TossCoin
+	jr c, .heads
+	farcall ParalysisEffect
+	ret
+.heads
+	ld a, 10
+	farcall SetDefiniteDamage
+	ret
+
+Snarl_AIEffect:
+	ld a, 5
+	lb de, 0, 10
+	farcall SetExpectedAIDamage
+	ret

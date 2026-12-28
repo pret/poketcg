@@ -2975,3 +2975,117 @@ RegirockExCardGfx::
 VileplumeExCardGfx::
 	INCBIN "gfx/cards/vileplumeex.2bpp"
 	INCBIN "gfx/cards/vileplumeex.pal"
+
+TeamAquasCrawdauntLv34CardGfx::
+	INCBIN "gfx/cards/teamaquascrawdauntlv34.2bpp"
+	INCBIN "gfx/cards/teamaquascrawdauntlv34.pal"
+
+TeamAquasMightyenaLv32CardGfx::
+	INCBIN "gfx/cards/teamaquasmightyenalv32.2bpp"
+	INCBIN "gfx/cards/teamaquasmightyenalv32.pal"
+
+TeamAquasSealeoLv32CardGfx::
+	INCBIN "gfx/cards/teamaquassealeolv32.2bpp"
+	INCBIN "gfx/cards/teamaquassealeolv32.pal"
+
+TeamAquasSharpedoLv36CardGfx::
+	INCBIN "gfx/cards/teamaquassharpedolv36.2bpp"
+	INCBIN "gfx/cards/teamaquassharpedolv36.pal"
+
+TeamAquasCarvanhaLv19CardGfx::
+	INCBIN "gfx/cards/teamaquascarvanhalv19.2bpp"
+	INCBIN "gfx/cards/teamaquascarvanhalv19.pal"
+
+TeamAquasCorphishLv18CardGfx::
+	INCBIN "gfx/cards/teamaquascorphishlv18.2bpp"
+	INCBIN "gfx/cards/teamaquascorphishlv18.pal"
+
+TeamAquasMightyenaLv38CardGfx::
+	INCBIN "gfx/cards/teamaquasmightyenalv38.2bpp"
+	INCBIN "gfx/cards/teamaquasmightyenalv38.pal"
+
+TeamAquasSealeoLv36CardGfx::
+	INCBIN "gfx/cards/teamaquassealeolv36.2bpp"
+	INCBIN "gfx/cards/teamaquassealeolv36.pal"
+
+TeamAquasCarvanhaLv12CardGfx::
+	INCBIN "gfx/cards/teamaquascarvanhalv12.2bpp"
+	INCBIN "gfx/cards/teamaquascarvanhalv12.pal"
+
+TeamAquasChinchouCardGfx::
+	INCBIN "gfx/cards/teamaquaschinchou.2bpp"
+	INCBIN "gfx/cards/teamaquaschinchou.pal"
+
+TeamAquasCorphishLv12CardGfx::
+	INCBIN "gfx/cards/teamaquascorphishlv12.2bpp"
+	INCBIN "gfx/cards/teamaquascorphishlv12.pal"
+
+TeamAquasPoochyenaLv11CardGfx::
+	INCBIN "gfx/cards/teamaquaspoochyenalv11.2bpp"
+	INCBIN "gfx/cards/teamaquaspoochyenalv11.pal"
+
+TeamAquasPoochyenaLv15CardGfx::
+	INCBIN "gfx/cards/teamaquaspoochyenalv15.2bpp"
+	INCBIN "gfx/cards/teamaquaspoochyenalv15.pal"
+
+TeamAquasSphealLv10CardGfx::
+	INCBIN "gfx/cards/teamaquasspheallv10.2bpp"
+	INCBIN "gfx/cards/teamaquasspheallv10.pal"
+
+TeamAquasSphealLv16CardGfx::
+	INCBIN "gfx/cards/teamaquasspheallv16.2bpp"
+	INCBIN "gfx/cards/teamaquasspheallv16.pal"
+
+SECTION "Card Gfx 24", ROMX
+
+TeamMagmasLaironLv36CardGfx::
+	INCBIN "gfx/cards/teammagmaslaironlv36.2bpp"
+	INCBIN "gfx/cards/teammagmaslaironlv36.pal"
+
+TeamMagmasMightyenaLv32CardGfx::
+	INCBIN "gfx/cards/teammagmasmightyenalv32.2bpp"
+	INCBIN "gfx/cards/teammagmasmightyenalv32.pal"
+
+TeamMagmasRhydonLv36CardGfx::
+	INCBIN "gfx/cards/teammagmasrhydonlv36.2bpp"
+	INCBIN "gfx/cards/teammagmasrhydonlv36.pal"
+
+TeamMagmasHoundoomLv34CardGfx::
+	INCBIN "gfx/cards/teammagmashoundoomlv34.2bpp"
+	INCBIN "gfx/cards/teammagmashoundoomlv34.pal"
+
+TeamMagmasHoundourLv17CardGfx::
+	INCBIN "gfx/cards/teammagmashoundourlv17.2bpp"
+	INCBIN "gfx/cards/teammagmashoundourlv17.pal"
+
+TeamMagmasLaironLv30CardGfx::
+	INCBIN "gfx/cards/teammagmaslaironlv30.2bpp"
+	INCBIN "gfx/cards/teammagmaslaironlv30.pal"
+
+TeamMagmasRhyhornLv19CardGfx::
+	INCBIN "gfx/cards/teammagmasrhyhornlv19.2bpp"
+	INCBIN "gfx/cards/teammagmasrhyhornlv19.pal"
+
+TeamMagmasAronLv13CardGfx::
+	INCBIN "gfx/cards/teammagmasaronlv13.2bpp"
+	INCBIN "gfx/cards/teammagmasaronlv13.pal"
+
+TeamMagmasAronLv15CardGfx::
+	INCBIN "gfx/cards/teammagmasaronlv15.2bpp"
+	INCBIN "gfx/cards/teammagmasaronlv15.pal"
+
+TeamMagmasHoundourLv13CardGfx::
+	INCBIN "gfx/cards/teammagmashoundourlv13.2bpp"
+	INCBIN "gfx/cards/teammagmashoundourlv13.pal"
+
+TeamMagmasPoochyenaLv11CardGfx::
+	INCBIN "gfx/cards/teammagmaspoochyenalv11.2bpp"
+	INCBIN "gfx/cards/teammagmaspoochyenalv11.pal"
+
+TeamMagmasPoochyenaLv15CardGfx::
+	INCBIN "gfx/cards/teammagmaspoochyenalv15.2bpp"
+	INCBIN "gfx/cards/teammagmaspoochyenalv15.pal"
+
+TeamMagmasRhyhornLv14CardGfx::
+	INCBIN "gfx/cards/teammagmasrhyhornlv14.2bpp"
+	INCBIN "gfx/cards/teammagmasrhyhornlv14.pal"

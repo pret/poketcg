@@ -67,17 +67,23 @@ HandleSpecialAIAttacks:
 	cp16 ALTARIA
 	jp z, .Stockpile
 	cp16 VIBRAVA_LV38
-	jr z, .QuickCharge
+	jp z, .QuickCharge
 	cp16 FLYGON_LV57
-	jr z, .EnergyShower
+	jp z, .EnergyShower
 	cp16 DRATINI_LV15
-	jr z, .DragonDew
+	jp z, .DragonDew
 	cp16 MAGIKARP
 	jp z, .PutPokemonOnBench
 	cp16 FLAAFFY
 	jp z, .EnergyRetrieval
 	cp16 SLUGMA
-	jr z, .LuringFlame
+	jp z, .LuringFlame
+	cp16 TEAM_AQUAS_MIGHTYENA_LV38
+	jp z, .AquaCall
+	cp16 TEAM_AQUAS_POOCHYENA_LV15
+	jp z, .Roar
+	cp16 TEAM_MAGMAS_POOCHYENA_LV15
+	jp z, .Roar
 	cp16 NINETALES_EX
 	jr z, .LuringFlame
 
@@ -93,6 +99,22 @@ HandleSpecialAIAttacks:
 	jr c, .zero_score
 	ld a, $83
 	ret
+
+.Roar ; not as good as Luring Flame, because the opponent chooses
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	cp 2
+	jr c, .zero_score
+	ld a, $81
+	ret
+
+; not with many cards in the hand
+.AquaCall
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	cp 7
+	jr nc, .zero_score
+	jp .DeckSearch
 
 .LuringFlame
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA

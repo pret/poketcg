@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**359 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**387 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -286,6 +286,12 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 - **Wave 2 (part 3):** 19 Pokémon-ex: Golem, Latias, Latios, Magcargo, Cradily, Entei, Raikou, Metagross, Ninetales,
   Registeel, Wigglytuff, Ampharos, Dragonite, Kingdra, Groudon, Kyogre, Regice, Regirock and Vileplume ex. Ampharos ex's
   Conductivity counts only the normal Energy attachment for the turn, not Energy attached by an attack or a Poké-Power.
+- **Wave 3 (part 1):** 28 single-type Pokémon from EX Team Magma vs Team Aqua. Team Aqua's Crawdaunt, Mightyena, Sealeo,
+  Sharpedo and Chinchou lines, and Team Magma's Lairon, Mightyena, Rhydon and Houndoom lines. For now they come in Laboratory
+  packs, until Team Magma and Team Aqua get their own.
+  - Aqua Trance and Slow-Acting Poison take effect at the end of the opponent's next turn, unless the Pokémon has left the
+    Active spot or evolved. A message says when they do.
+  - Dark Lift (Team Aqua's Carvanha): any Energy that provides Darkness counts, so Rainbow Energy does too.
   - Primal Vibes (Cradily ex): your opponent can't evolve their Active Pokémon from the hand. Evolving with a Trainer card or
     an attack still works.
   - Mist Ball (Latias ex) discards basic Energy first if there's a choice.

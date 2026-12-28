@@ -185,6 +185,8 @@ DEF SUBSTATUS2_LOAFING        EQU $0a ; will be unable to attack next turn
 DEF SUBSTATUS2_BONE_ATTACK    EQU $0b
 DEF SUBSTATUS2_LOAFING_NOW    EQU $0c ; unable to attack this turn
 DEF SUBSTATUS2_FREEZE_LOCK    EQU $0d ; no Energy can be attached to it from the hand
+DEF SUBSTATUS2_AQUA_TRANCE    EQU $0e ; will be Asleep at the end of the turn
+DEF SUBSTATUS2_SLOW_POISON    EQU $0f ; will be Poisoned at the end of the turn
 DEF SUBSTATUS2_GROWL          EQU $12
 
 DEF SUBSTATUS3_THIS_TURN_DOUBLE_DAMAGE_F EQU 0

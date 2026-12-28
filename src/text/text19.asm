@@ -1,0 +1,436 @@
+AquaTranceDescription:
+	text "At the end of your opponent's next"
+	line "turn, the Defending Pokémon is now"
+	line "Asleep."
+	done
+
+SlowActingPoisonDescription:
+	text "At the end of your opponent's next"
+	line "turn, the Defending Pokémon is now"
+	line "Poisoned."
+	done
+
+OpponentSwitchesDescription:
+	text "Your opponent switches the"
+	line "Defending Pokémon with 1 of his or"
+	line "her Benched Pokémon, if any."
+	done
+
+IfTailsNothingDescription:
+	text "Flip a coin. If tails, this attack"
+	line "does nothing."
+	done
+
+PoisonReactionDescription:
+	text "If the Defending Pokémon is"
+	line "Poisoned, this attack does 20"
+	line "damage plus 20 more damage."
+	done
+
+PoisonReactionName:
+	text "Poison Reaction"
+	done
+
+DoubleClawDescription:
+	text "Flip 2 coins. This attack does 30"
+	line "damage plus 20 more damage for each"
+	line "heads."
+	done
+
+DoubleClawName:
+	text "Double Claw"
+	done
+
+RogueName:
+	text "Rogue"
+	done
+
+TeamAquasCrawdauntDescription:
+	text "It swings its big claws at anything"
+	line "that comes into its pond, and"
+	line "throws it out."
+	done
+
+TeamAquasCorphishName:
+	text "Team Aqua's Corphish"
+	done
+
+TeamAquasCrawdauntName:
+	text "Team Aqua's Crawdaunt"
+	done
+
+MysticFangDescription:
+	text "If the Defending Pokémon is"
+	line "Pokémon-ex, the Defending Pokémon"
+	line "is now Confused."
+	done
+
+MysticFangName:
+	text "Mystic Fang"
+	done
+
+TeamAquasPoochyenaName:
+	text "Team Aqua's Poochyena"
+	done
+
+TeamAquasMightyenaName:
+	text "Team Aqua's Mightyena"
+	done
+
+AquaTranceName:
+	text "Aqua Trance"
+	done
+
+SuperHypnoblastDescription:
+	text "If the Defending Pokémon is Asleep,"
+	line "this attack does 30 damage plus 20"
+	line "more damage."
+	done
+
+SuperHypnoblastName:
+	text "Super Hypnoblast"
+	done
+
+TeamAquasSphealName:
+	text "Team Aqua's Spheal"
+	done
+
+TeamAquasSealeoName:
+	text "Team Aqua's Sealeo"
+	done
+
+SlowActingPoisonName:
+	text "Slow-Acting Poison"
+	done
+
+SharpedosAquaSmashDescription:
+	text "If the Defending Pokémon is"
+	line "affected by a Special Condition,"
+	line "this attack does 50 damage plus 20"
+	line "more damage."
+	done
+
+TeamAquasCarvanhaName:
+	text "Team Aqua's Carvanha"
+	done
+
+TeamAquasSharpedoName:
+	text "Team Aqua's Sharpedo"
+	done
+
+DarkLiftDescription:
+	text "If Team Aqua's Carvanha has any"
+	line "Darkness Energy attached to it, the"
+	line "Retreat Cost for Team Aqua's"
+	line "Carvanha is 0."
+	done
+
+DarkLiftName:
+	text "Dark Lift"
+	done
+
+DoublePinchersName:
+	text "Double Pinchers"
+	done
+
+DarkPoisonDescription:
+	text "Discard a basic Energy card"
+	line "attached to Team Aqua's Corphish or"
+	line "this attack does nothing. The"
+	line "Defending Pokémon is now Poisoned."
+	done
+
+DarkPoisonName:
+	text "Dark Poison"
+	done
+
+RuffianName:
+	text "Ruffian"
+	done
+
+TeamAquasCorphishDescription:
+	text "It eats anything it finds. Even"
+	line "dirty rivers don't bother it, so"
+	line "its numbers never go down."
+	done
+
+AquaCallDescription:
+	text "Search your deck for Pokémon that"
+	line "has Team Aqua in its name, show up"
+	line "to 3 of them to your opponent, and"
+	line "put them into your hand. Shuffle"
+	line "your deck afterward."
+	done
+
+AquaCallName:
+	text "Aqua Call"
+	done
+
+KnockOverDescription:
+	text "You may discard any Stadium card in"
+	line "play."
+	done
+
+KnockOverName:
+	text "Knock Over"
+	done
+
+PoisonFangName:
+	text "Poison Fang"
+	done
+
+TeamAquasChinchouName:
+	text "Team Aqua's Chinchou"
+	done
+
+ToxicGripName:
+	text "Toxic Grip"
+	done
+
+RoarName:
+	text "Roar"
+	done
+
+AquaCrushDescription:
+	text "Flip a coin. If heads, discard an"
+	line "Energy card attached to the"
+	line "Defending Pokémon."
+	done
+
+AquaCrushName:
+	text "Aqua Crush"
+	done
+
+PowderSnowName:
+	text "Powder Snow"
+	done
+
+BodySlamName:
+	text "Body Slam"
+	done
+
+TeamMagmasAronName:
+	text "Team Magma's Aron"
+	done
+
+TeamMagmasLaironName:
+	text "Team Magma's Lairon"
+	done
+
+OverrunName:
+	text "Overrun"
+	done
+
+BiteOffDescription:
+	text "If the Defending Pokémon is"
+	line "Pokémon-ex, this attack does 40"
+	line "damage plus 40 more damage."
+	done
+
+BiteOffName:
+	text "Bite Off"
+	done
+
+TeamMagmasPoochyenaName:
+	text "Team Magma's Poochyena"
+	done
+
+TeamMagmasMightyenaName:
+	text "Team Magma's Mightyena"
+	done
+
+SecondStrike20Description:
+	text "If the Defending Pokémon already"
+	line "has at least 2 damage counters on"
+	line "it, this attack does 20 damage plus"
+	line "20 more damage."
+	done
+
+SecondStrikeName:
+	text "Second Strike"
+	done
+
+LandCrushDescription:
+	text "Flip a coin. If tails, discard an"
+	line "Energy card attached to Team"
+	line "Magma's Rhydon."
+	done
+
+LandCrushName:
+	text "Land Crush"
+	done
+
+DrillName:
+	text "Drill"
+	done
+
+TeamMagmasRhydonDescription:
+	text "It walks on its hind legs. Its hide"
+	line "is so tough that it can live next"
+	line "to lava."
+	done
+
+TeamMagmasRhyhornName:
+	text "Team Magma's Rhyhorn"
+	done
+
+TeamMagmasRhydonName:
+	text "Team Magma's Rhydon"
+	done
+
+TargetScorchDescription:
+	text "If the Defending Pokémon has Team"
+	line "Aqua in its name, the Defending"
+	line "Pokémon is now Burned."
+	done
+
+TargetScorchName:
+	text "Target Scorch"
+	done
+
+DamageBurnDescription:
+	text "If the Defending Pokémon already"
+	line "has any damage counters on it, this"
+	line "attack does 40 damage plus 20 more"
+	line "damage."
+	done
+
+DamageBurnName:
+	text "Damage Burn"
+	done
+
+DarkName:
+	text "Dark"
+	done
+
+TeamMagmasHoundoomDescription:
+	text "The one with the horns that curl"
+	line "back the most leads the pack. Its"
+	line "howl gives people chills."
+	done
+
+TeamMagmasHoundourName:
+	text "Team Magma's Houndour"
+	done
+
+TeamMagmasHoundoomName:
+	text "Team Magma's Houndoom"
+	done
+
+DarkShockName:
+	text "Dark Shock"
+	done
+
+TeamMagmasHoundourDescription:
+	text "It hunts in a pack. They call to"
+	line "each other with strange cries to"
+	line "corner their prey."
+	done
+
+LandSonicDescription:
+	text "If the Defending Pokémon already"
+	line "has any damage counters on it, the"
+	line "Defending Pokémon is now Confused."
+	done
+
+LandSonicName:
+	text "Land Sonic"
+	done
+
+DoubleDamageDescription:
+	text "Does 10 damage to each Defending"
+	line "Pokémon."
+	done
+
+DoubleDamageName:
+	text "Double Damage"
+	done
+
+HornRushName:
+	text "Horn Rush"
+	done
+
+SpikesName:
+	text "Spikes"
+	done
+
+TeamMagmasRhyhornDescription:
+	text "Once it starts to run, it can't"
+	line "turn. It just runs through whatever"
+	line "is in its way."
+	done
+
+MudSlapName:
+	text "Mud Slap"
+	done
+
+DigUnderDescription:
+	text "Choose 1 of your opponent's"
+	line "Pokémon. This attack does 10 damage"
+	line "to that Pokémon. This attack's"
+	line "damage isn't affected by Weakness"
+	line "or Resistance."
+	done
+
+DigUnderName:
+	text "Dig Under"
+	done
+
+SnarlDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does 10 damage to the Defending"
+	line "Pokémon. If tails, the Defending"
+	line "Pokémon is now Paralyzed."
+	done
+
+SnarlName:
+	text "Snarl"
+	done
+
+DarknessCallName:
+	text "Darkness Call"
+	done
+
+SecondStrike10Description:
+	text "If the Defending Pokémon already"
+	line "has at least 2 damage counters on"
+	line "it, this attack does 10 damage plus"
+	line "20 more damage."
+	done
+
+AquaTranceTriggerText:
+	text "<RAMTEXT> is now Asleep"
+	line "due to Aqua Trance."
+	done
+
+SlowPoisonTriggerText:
+	text "<RAMTEXT> is now Poisoned"
+	line "due to Slow-Acting Poison."
+	done
+
+IfTailsDiscardEnergyText:
+	text "If tails, discard an Energy card."
+	done
+
+KnockOverText:
+	text "Discard the Stadium in play?"
+	done
+
+StadiumDiscardedText:
+	text "The Stadium was discarded."
+	done
+
+SnarlCoinText:
+	text "If heads, 10 damage."
+	line "If tails, Paralyzed."
+	done
+
+ChooseUpTo3AquaText:
+	text "Choose up to 3"
+	line "Team Aqua Pokémon."
+	done
+
+ChooseEnergyToDiscardShortText:
+	text "Choose an Energy"
+	line "to discard."
+	done
