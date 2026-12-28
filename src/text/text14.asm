@@ -1476,8 +1476,7 @@ PCPackMenuOptionsText:
 	line "Laboratory"
 	line "Sky Pillar"
 	line "Desert Ruins"
-	line "Team Magma"
-	line "Team Aqua"
+	line "Magma & Aqua"
 	line "Back"
 	done
 

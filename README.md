@@ -309,10 +309,11 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Aqua Energy counts for attacks that need Water or Darkness, like Magma Energy does for Fighting or Darkness.
   - Technical Machines: opponents attached Ancient Technical Machine [Rock] too late in their turn and then attacked for
     nothing. They use it properly now, and the two new ones as well.
-- **Team Magma and Team Aqua booster packs:** all the cards of the two teams come in them now, instead of Laboratory and
-  Mystery packs. The album has a page for each. Team Magma's Groudon is still a prize card. Some opponents in the Fire,
-  Fighting and Rock Clubs give Team Magma packs, and some in the Water, Lightning, Science, Grass and Psychic Clubs give Team
-  Aqua packs. Get Packs on a PC has both.
+- **Magma & Aqua booster pack:** all the cards of the two teams come in this one pack now, instead of Laboratory and Mystery
+  packs, and they share a page in the album. Team Magma's Groudon is still a prize card. Some opponents in the Fire, Fighting,
+  Rock, Water, Lightning, Science, Grass and Psychic Clubs give it, and it's in Get Packs on a PC.
+- **Clearer card text:** every Supporter starts with "SUPPORTER (one per turn)", and Technical Machines say what their attack
+  does.
 
 - **Two new booster packs:** cards moved out of the four older sets, so each pack now has fewer to chase. Opponents in several
   clubs give one of them along with their usual pack.

@@ -67,7 +67,7 @@ Script_BeatMitch:
 	show_medal_received_screen EVENT_BEAT_MITCH
 	record_master_win $01
 	print_npc_text MitchPlayerWonInitial2Text
-	give_booster_packs BOOSTER_LABORATORY_NEUTRAL, BOOSTER_TEAM_MAGMA_NEUTRAL, NO_BOOSTER
+	give_booster_packs BOOSTER_LABORATORY_NEUTRAL, BOOSTER_MAGMA_AQUA_NEUTRAL, NO_BOOSTER
 	print_npc_text MitchPlayerWonInitial3Text
 	quit_script_fully
 
@@ -146,7 +146,7 @@ Script_MichaelRematch:
 Script_BeatMichaelInFightingClub:
 	start_script
 	print_npc_text MichaelFightingClubPlayerWon1Text
-	give_booster_packs BOOSTER_COLOSSEUM_FIGHTING, BOOSTER_TEAM_MAGMA_NEUTRAL, NO_BOOSTER
+	give_booster_packs BOOSTER_COLOSSEUM_FIGHTING, BOOSTER_MAGMA_AQUA_NEUTRAL, NO_BOOSTER
 	print_npc_text MichaelFightingClubPlayerWon2Text
 	quit_script_fully
 

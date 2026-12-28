@@ -1221,7 +1221,8 @@ TeamAquaConspiratorName:
 	done
 
 TeamAquaConspiratorDescription:
-	text "Search your deck for up to 2 cards,"
+	text "SUPPORTER (one per turn)"
+	line "Search your deck for up to 2 cards,"
 	line "which can be Basic Pokémon with"
 	line "Team Aqua in their names or basic"
 	line "Energy. Show them to your opponent"
@@ -1260,7 +1261,8 @@ JugglerName:
 	done
 
 JugglerDescription:
-	text "Discard up to 2 basic Energy cards"
+	text "SUPPORTER (one per turn)"
+	line "Discard up to 2 basic Energy cards"
 	line "from your hand. If you discarded 1"
 	line "basic Energy card, draw 3 cards. If"
 	line "you discarded 2 basic Energy cards,"
@@ -1298,7 +1300,8 @@ RelicHunterName:
 	done
 
 RelicHunterDescription:
-	text "Search your deck for up to 2"
+	text "SUPPORTER (one per turn)"
+	line "Search your deck for up to 2"
 	line "Supporter and/or Stadium cards,"
 	line "show them to your opponent, and put"
 	line "them into your hand. Shuffle your"
@@ -1310,7 +1313,8 @@ ApricornMakerName:
 	done
 
 ApricornMakerDescription:
-	text "Search your deck for up to 2"
+	text "SUPPORTER (one per turn)"
+	line "Search your deck for up to 2"
 	line "Trainer cards with Ball in their"
 	line "names, show them to your opponent,"
 	line "and put them into your hand."
@@ -1322,7 +1326,8 @@ TravelingSalesmanName:
 	done
 
 TravelingSalesmanDescription:
-	text "Search your deck for up to 2"
+	text "SUPPORTER (one per turn)"
+	line "Search your deck for up to 2"
 	line "Technical Machine and/or Pokémon"
 	line "Tool cards, show them to your"
 	line "opponent, and put them into your"
@@ -1414,13 +1419,13 @@ AncientTechnicalMachineRockName:
 	done
 
 AncientTechnicalMachineRockDescription:
-	text "Attach it to 1 of your Evolved"
-	line "Pokémon, but not to an ex or one"
-	line "with an owner in its name. That"
-	line "Pokémon may use this card's attack,"
-	line "Stone Generator, instead of its"
-	line "own. Discard it at the end of your"
-	line "turn."
+	text "Attach to an Evolved Pokémon, but"
+	line "not an ex or one with an owner."
+	line "This turn it can use Stone"
+	line "Generator for 1 Colorless: return"
+	line "the top card of each opposing"
+	line "Evolved Pokémon to the hand."
+	line "Discard this when your turn ends."
 	done
 
 StoneGeneratorDescription:

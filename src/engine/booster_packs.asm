@@ -638,8 +638,7 @@ BoosterDataJumptable:
 	dw BoosterPack_RandomEnergies
 	dw BoosterPack_SkyPillar
 	dw BoosterPack_DesertRuins
-	dw BoosterPack_TeamMagma
-	dw BoosterPack_TeamAqua
+	dw BoosterPack_MagmaAqua
 	assert_table_length NUM_BOOSTERS
 
 ; load rarity amounts of the booster pack set at [wBoosterData_Set] to wBoosterData*Amount

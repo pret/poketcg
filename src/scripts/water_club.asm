@@ -77,7 +77,7 @@ Script_BeatAmanda:
 	start_script
 	max_out_event_value EVENT_BEAT_AMANDA
 	print_npc_text AmandaPlayerWon1Text
-	give_booster_packs BOOSTER_MYSTERY_LIGHTNING_COLORLESS, BOOSTER_TEAM_AQUA_NEUTRAL, NO_BOOSTER
+	give_booster_packs BOOSTER_MYSTERY_LIGHTNING_COLORLESS, BOOSTER_MAGMA_AQUA_NEUTRAL, NO_BOOSTER
 	print_npc_text AmandaPlayerWon2Text
 	quit_script_fully
 
@@ -294,7 +294,7 @@ Script_BeatAmy:
 	record_master_win $03
 	print_npc_text AmyGivesMedal2Text
 .give_booster_packs
-	give_booster_packs BOOSTER_LABORATORY_WATER, BOOSTER_TEAM_AQUA_NEUTRAL, NO_BOOSTER
+	give_booster_packs BOOSTER_LABORATORY_WATER, BOOSTER_MAGMA_AQUA_NEUTRAL, NO_BOOSTER
 	print_npc_text AmyPlayerWon2Text
 	jump_if_active_npc_coords_match 20, 4, Script_LostToAmy.ows_e34e
 	quit_script_fully

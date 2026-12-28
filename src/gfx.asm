@@ -1459,45 +1459,25 @@ DesertRuins2Gfx::
 	dw 86
 	INCBIN "gfx/booster_packs/desert_ruins2.2bpp", 0, 86 * TILE_SIZE
 
-TeamMagmaTilemap::
-	INCBIN "data/maps/tiles/dimensions/team_magma.dimensions"
+MagmaAquaTilemap::
+	INCBIN "data/maps/tiles/dimensions/magma_aqua.dimensions"
 	dw NULL
 	db FALSE ; cgb mode
-	INCBIN "data/maps/tiles/gb/team_magma.bin.lz"
+	INCBIN "data/maps/tiles/gb/magma_aqua.bin.lz"
 
-TeamMagmaCGBTilemap::
-	INCBIN "data/maps/tiles/dimensions/team_magma.dimensions"
+MagmaAquaCGBTilemap::
+	INCBIN "data/maps/tiles/dimensions/magma_aqua.dimensions"
 	dw NULL
 	db TRUE ; cgb mode
-	INCBIN "data/maps/tiles/cgb/team_magma.bgmap.lz"
+	INCBIN "data/maps/tiles/cgb/magma_aqua.bgmap.lz"
 
-TeamMagma1Gfx::
+MagmaAqua1Gfx::
 	dw 96
-	INCBIN "gfx/booster_packs/team_magma1.2bpp"
+	INCBIN "gfx/booster_packs/magma_aqua1.2bpp"
 
-TeamMagma2Gfx::
-	dw 80
-	INCBIN "gfx/booster_packs/team_magma2.2bpp", 0, 80 * TILE_SIZE
-
-TeamAquaTilemap::
-	INCBIN "data/maps/tiles/dimensions/team_aqua.dimensions"
-	dw NULL
-	db FALSE ; cgb mode
-	INCBIN "data/maps/tiles/gb/team_aqua.bin.lz"
-
-TeamAquaCGBTilemap::
-	INCBIN "data/maps/tiles/dimensions/team_aqua.dimensions"
-	dw NULL
-	db TRUE ; cgb mode
-	INCBIN "data/maps/tiles/cgb/team_aqua.bgmap.lz"
-
-TeamAqua1Gfx::
-	dw 96
-	INCBIN "gfx/booster_packs/team_aqua1.2bpp"
-
-TeamAqua2Gfx::
-	dw 86
-	INCBIN "gfx/booster_packs/team_aqua2.2bpp", 0, 86 * TILE_SIZE
+MagmaAqua2Gfx::
+	dw 91
+	INCBIN "gfx/booster_packs/magma_aqua2.2bpp", 0, 91 * TILE_SIZE
 
 SECTION "Card Gfx 1", ROMX
 

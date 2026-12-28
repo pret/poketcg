@@ -416,7 +416,7 @@ TextOffsets::
 	textpointer Item2EvolutionText                                 ; 0x019c
 	textpointer Item3MysteryText                                   ; 0x019d
 	textpointer Item4LaboratoryText                                ; 0x019e
-	textpointer Item9PromotionalCardText                           ; 0x019f
+	textpointer Item8PromotionalCardText                           ; 0x019f
 	textpointer ViewWhichCardFileText                              ; 0x01a0
 	textpointer EmptyPromotionalCardText                           ; 0x01a1
 	textpointer SCardsText                                         ; 0x01a2
@@ -3747,7 +3747,5 @@ TextOffsets::
 	textpointer TeamBeltText                                       ; 0x0e9d
 	textpointer ChooseEnergyForDeckText                            ; 0x0e9e
 	textpointer MagmaHideoutText                                   ; 0x0e9f
-	textpointer Item7TeamMagmaText                                 ; 0x0ea0
-	textpointer Item8TeamAquaText                                  ; 0x0ea1
-	textpointer TeamMagmaBoosterText                               ; 0x0ea2
-	textpointer TeamAquaBoosterText                                ; 0x0ea3
+	textpointer Item7MagmaAquaText                                 ; 0x0ea0
+	textpointer MagmaAquaBoosterText                               ; 0x0ea2

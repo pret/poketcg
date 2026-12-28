@@ -230,7 +230,8 @@ StevensAdviceName:
 	done
 
 StevensAdviceDescription:
-	text "Draw a card for each Pokémon your"
+	text "SUPPORTER (one per turn)"
+	line "Draw a card for each Pokémon your"
 	line "opponent has in play. If you have"
 	line "more than 7 cards (including this"
 	line "one) in your hand, you can't play"
@@ -242,7 +243,8 @@ CopycatName:
 	done
 
 CopycatDescription:
-	text "Shuffle your hand into your deck."
+	text "SUPPORTER (one per turn)"
+	line "Shuffle your hand into your deck."
 	line "Then count the cards in your"
 	line "opponent's hand and draw that many"
 	line "cards."
@@ -253,7 +255,8 @@ TvReporterName:
 	done
 
 TvReporterDescription:
-	text "Draw 3 cards. Then discard any 1"
+	text "SUPPORTER (one per turn)"
+	line "Draw 3 cards. Then discard any 1"
 	line "card from your hand."
 	done
 
@@ -262,7 +265,8 @@ MrBrineysCompassionName:
 	done
 
 MrBrineysCompassionDescription:
-	text "Choose 1 of your Pokémon in play"
+	text "SUPPORTER (one per turn)"
+	line "Choose 1 of your Pokémon in play"
 	line "(excluding Pokémon-ex). Return that"
 	line "Pokémon and all cards attached to"
 	line "it to your hand."
@@ -273,7 +277,8 @@ DesertShamanName:
 	done
 
 DesertShamanDescription:
-	text "Shuffle your hand into your deck"
+	text "SUPPORTER (one per turn)"
+	line "Shuffle your hand into your deck"
 	line "and draw up to 4 cards. Your"
 	line "opponent does the same."
 	done
@@ -294,7 +299,8 @@ ElmsTrainingMethodName:
 	done
 
 ElmsTrainingMethodDescription:
-	text "Search your deck for an Evolution"
+	text "SUPPORTER (one per turn)"
+	line "Search your deck for an Evolution"
 	line "card, show it to your opponent, and"
 	line "put it into your hand. Shuffle your"
 	line "deck afterward."
@@ -371,7 +377,8 @@ LadyOutingName:
 	done
 
 LadyOutingDescription:
-	text "Search your deck for up to 3"
+	text "SUPPORTER (one per turn)"
+	line "Search your deck for up to 3"
 	line "different types of basic Energy"
 	line "cards, show them to your opponent,"
 	line "and put them into your hand."
@@ -424,7 +431,8 @@ PokemonNurseName:
 	done
 
 PokemonNurseDescription:
-	text "Remove all damage counters from 1"
+	text "SUPPORTER (one per turn)"
+	line "Remove all damage counters from 1"
 	line "of your Pokémon. Then discard all"
 	line "Energy cards attached to it."
 	done

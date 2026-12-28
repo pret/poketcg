@@ -98,8 +98,6 @@ Tilesets:
 	tileset SkyPillar2Gfx,                  80 ; TILESET_SKY_PILLAR_2
 	tileset DesertRuins1Gfx,                96 ; TILESET_DESERT_RUINS_1
 	tileset DesertRuins2Gfx,                86 ; TILESET_DESERT_RUINS_2
-	tileset TeamMagma1Gfx,                  96 ; TILESET_TEAM_MAGMA_1
-	tileset TeamMagma2Gfx,                  80 ; TILESET_TEAM_MAGMA_2
-	tileset TeamAqua1Gfx,                   96 ; TILESET_TEAM_AQUA_1
-	tileset TeamAqua2Gfx,                   86 ; TILESET_TEAM_AQUA_2
+	tileset MagmaAqua1Gfx,                  96 ; TILESET_MAGMA_AQUA_1
+	tileset MagmaAqua2Gfx,                  91 ; TILESET_MAGMA_AQUA_2
 	assert_table_length NUM_TILESETS
