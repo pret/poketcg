@@ -9,7 +9,7 @@ OracleName:
 	done
 
 OracleDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Choose 2 cards from your deck and"
 	line "shuffle the rest of your deck. Put"
 	line "the chosen cards on top of your"
@@ -84,7 +84,7 @@ WallysTrainingName:
 	done
 
 WallysTrainingDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Search your deck for a card that"
 	line "evolves from your Active Pokémon"
 	line "and put it on your Active Pokémon."
@@ -149,7 +149,7 @@ UndergroundExpeditionName:
 	done
 
 UndergroundExpeditionDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Look at the bottom 4 cards of your"
 	line "deck. Put 2 of those cards into"
 	line "your hand, and return the others to"
@@ -175,7 +175,7 @@ LanettesNetSearchName:
 	done
 
 LanettesNetSearchDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Search your deck for up to 3"
 	line "different types of Basic Pokémon,"
 	line "show them to your opponent, and put"
@@ -188,7 +188,7 @@ TownVolunteersName:
 	done
 
 TownVolunteersDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Take 5 Pokémon and/or basic Energy"
 	line "cards from your discard pile, show"
 	line "them to your opponent, and shuffle"

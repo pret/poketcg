@@ -696,7 +696,7 @@ TeamAquaSchemerName:
 	done
 
 TeamAquaSchemerDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Discard any 1 Pokémon from your"
 	line "hand. Then draw 3 cards. If you"
 	line "discarded a Pokémon with Team Aqua"
@@ -708,7 +708,7 @@ TeamMagmaSchemerName:
 	done
 
 TeamMagmaSchemerDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Discard any 1 Pokémon from your"
 	line "hand. Then draw 3 cards. If you"
 	line "discarded a Pokémon with Team Magma"
@@ -720,7 +720,7 @@ ArchieName:
 	done
 
 ArchieDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Search your deck for a Pokémon with"
 	line "Team Aqua in its name and put it"
 	line "onto your Bench, as if it were a"

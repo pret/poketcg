@@ -47,7 +47,7 @@ ProfessorBirchName:
 	done
 
 ProfessorBirchDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Draw cards until you have 6 cards"
 	line "in your hand."
 	done
@@ -70,7 +70,7 @@ ProfessorOaksResearchName:
 	done
 
 ProfessorOaksResearchDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Shuffle your hand into your deck,"
 	line "then draw 5 cards."
 	done

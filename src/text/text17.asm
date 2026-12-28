@@ -1221,7 +1221,7 @@ TeamAquaConspiratorName:
 	done
 
 TeamAquaConspiratorDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Search your deck for up to 2 cards,"
 	line "which can be Basic Pokémon with"
 	line "Team Aqua in their names or basic"
@@ -1261,7 +1261,7 @@ JugglerName:
 	done
 
 JugglerDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Discard up to 2 basic Energy cards"
 	line "from your hand. If you discarded 1"
 	line "basic Energy card, draw 3 cards. If"
@@ -1300,7 +1300,7 @@ RelicHunterName:
 	done
 
 RelicHunterDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Search your deck for up to 2"
 	line "Supporter and/or Stadium cards,"
 	line "show them to your opponent, and put"
@@ -1313,7 +1313,7 @@ ApricornMakerName:
 	done
 
 ApricornMakerDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Search your deck for up to 2"
 	line "Trainer cards with Ball in their"
 	line "names, show them to your opponent,"
@@ -1326,7 +1326,7 @@ TravelingSalesmanName:
 	done
 
 TravelingSalesmanDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Search your deck for up to 2"
 	line "Technical Machine and/or Pokémon"
 	line "Tool cards, show them to your"

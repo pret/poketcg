@@ -1292,7 +1292,7 @@ MaxieName:
 	done
 
 MaxieDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Put a Pokémon with Team Magma in"
 	line "its name from your hand or discard"
 	line "pile onto your Bench, as if it were"
@@ -1319,7 +1319,7 @@ TeamMagmaConspiratorName:
 	done
 
 TeamMagmaConspiratorDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Search your deck for up to 2 cards,"
 	line "which can be Basic Pokémon with"
 	line "Team Magma in their names or basic"

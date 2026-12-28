@@ -312,7 +312,7 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 - **Magma & Aqua booster pack:** all the cards of the two teams come in this one pack now, instead of Laboratory and Mystery
   packs, and they share a page in the album. Team Magma's Groudon is still a prize card. Some opponents in the Fire, Fighting,
   Rock, Water, Lightning, Science, Grass and Psychic Clubs give it, and it's in Get Packs on a PC.
-- **Clearer card text:** every Supporter starts with "SUPPORTER (one per turn)", and Technical Machines say what their attack
+- **Clearer card text:** every Supporter starts with "SUPPORTER", and Technical Machines say what their attack
   does.
 
 - **Two new booster packs:** cards moved out of the four older sets, so each pack now has fewer to chase. Opponents in several

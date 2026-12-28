@@ -230,7 +230,7 @@ StevensAdviceName:
 	done
 
 StevensAdviceDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Draw a card for each Pokémon your"
 	line "opponent has in play. If you have"
 	line "more than 7 cards (including this"
@@ -243,7 +243,7 @@ CopycatName:
 	done
 
 CopycatDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Shuffle your hand into your deck."
 	line "Then count the cards in your"
 	line "opponent's hand and draw that many"
@@ -255,7 +255,7 @@ TvReporterName:
 	done
 
 TvReporterDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Draw 3 cards. Then discard any 1"
 	line "card from your hand."
 	done
@@ -265,7 +265,7 @@ MrBrineysCompassionName:
 	done
 
 MrBrineysCompassionDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Choose 1 of your Pokémon in play"
 	line "(excluding Pokémon-ex). Return that"
 	line "Pokémon and all cards attached to"
@@ -277,7 +277,7 @@ DesertShamanName:
 	done
 
 DesertShamanDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Shuffle your hand into your deck"
 	line "and draw up to 4 cards. Your"
 	line "opponent does the same."
@@ -299,7 +299,7 @@ ElmsTrainingMethodName:
 	done
 
 ElmsTrainingMethodDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Search your deck for an Evolution"
 	line "card, show it to your opponent, and"
 	line "put it into your hand. Shuffle your"
@@ -377,7 +377,7 @@ LadyOutingName:
 	done
 
 LadyOutingDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Search your deck for up to 3"
 	line "different types of basic Energy"
 	line "cards, show them to your opponent,"
@@ -431,7 +431,7 @@ PokemonNurseName:
 	done
 
 PokemonNurseDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Remove all damage counters from 1"
 	line "of your Pokémon. Then discard all"
 	line "Energy cards attached to it."
