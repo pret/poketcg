@@ -98,6 +98,32 @@ HandleSpecialAIAttacks:
 	jp z, .AquaCall
 	cp16 PLUSLE_LV14
 	jp z, .LightningPlusEnergy
+	cp16 ABSOL_LV35
+	jp z, .OpponentsBigHand
+	cp16 SKARMORY
+	jp z, .OpponentsBigHand
+	cp16 ROSELIA
+	jp z, .GrowthSpurt
+	cp16 TORKOAL
+	jp z, .EnergyCatch
+	cp16 GIRAFARIG
+	jp z, .DeckSearch
+	cp16 DARK_CELEBI
+	jp z, .DarkProvide
+	cp16 HERACROSS
+	jp z, .DeckSearch
+	cp16 JIRACHI_LV28
+	jp z, .MakeAWish
+	cp16 CHIMECHO
+	jp z, .Chime
+	cp16 TROPIUS
+	jp z, .Fruition
+	cp16 IGGLYBUFF
+	jp z, .DeckSearch
+	cp16 LUVDISC
+	jp z, .Luvdisc
+	cp16 VOLTORB
+	jp z, .DeckSearch
 	cp16 NINETALES_EX
 	jr z, .LuringFlame
 
@@ -387,6 +413,38 @@ HandleSpecialAIAttacks:
 	jp c, .zero_score
 	ld a, $84
 	ret
+
+; (the attacks' own checks already make sure that they do something)
+.OpponentsBigHand:
+.Chime:
+	ld a, $82
+	ret
+
+.DarkProvide:
+	farcall DarkProvide_CheckHand
+	jp c, .zero_score
+	ld a, $83
+	ret
+
+.MakeAWish:
+	farcall MakeAWish_AIFindCard
+	jp nc, .zero_score
+	ld a, $84
+	ret
+
+.Fruition:
+	farcall Fruition_AIFindPokemon
+	jp nc, .zero_score
+	ld a, $83
+	ret
+
+; Loving Draw is the first attack, and Sweet Temptation the second
+.Luvdisc:
+	ld a, [wSelectedAttack]
+	or a
+	ld a, $82
+	ret z
+	jp .LuringFlame
 
 .LightningPlusEnergy:
 	farcall LightningPlusEnergy_CheckHand

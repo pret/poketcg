@@ -796,6 +796,10 @@ wEvolvedFromDeck::
 wAddictivePollen::
 	ds $1
 
+; TRUE if that Supporter is in the opponent's discard pile (Chimecho's Chime)
+wSupporterFromDiscardPile::
+	ds $1
+
 ; deck index of that Supporter in the opponent's deck
 wSupernaturalCard::
 	ds $1

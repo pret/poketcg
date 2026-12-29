@@ -129,6 +129,7 @@ CalculateDamage_VersusDefendingPokemon:
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	or a
 	call z, HandleDoubleDamageSubstatus
+	farcall ApplyAttackPokeBodies
 	; skips the weak/res checks if unaffected.
 	bit UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, d
 	res UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, d
@@ -345,6 +346,7 @@ CalculateDamage_FromDefendingPokemon:
 
 	call SwapTurn
 	call HandleDoubleDamageSubstatus
+	farcall ApplyAttackPokeBodies_DefendingPokemon
 	bit UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, d
 	res UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, d
 	jr nz, .not_resistant

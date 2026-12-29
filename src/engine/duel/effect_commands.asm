@@ -2493,3 +2493,176 @@ SurskitSplashAboutEffectCommands:
 	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SplashAbout_DamageBoostEffect
 	far_effect3 EFFECTCMDTYPE_AI, SplashAbout_AIEffect
 	db  $00
+
+AbsolBadNewsEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, OpponentHasBigHand_Check
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, BadNews_DiscardEffect
+	db  $00
+
+AbsolPrizeCountEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, PrizeCount_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, PrizeCount_AIEffect
+	db  $00
+
+RoseliaSpeedGrowthEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, GrowthSpurt_CheckHand
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, SpeedGrowth_AttachEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, SpeedGrowth_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, SpeedGrowth_AISelection
+	db  $00
+
+TorkoalPowerGenerationEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRestore_DiscardPileCheck
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, EnergyRestore_AddToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, PowerGeneration_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, PowerGeneration_AISelection
+	db  $00
+
+TorkoalScorchingSmokeEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, ScorchingSmoke_BurnEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Fireworks_DiscardEffect
+	db  $00
+
+GirafarigSynchronizedSearchEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, SynchronizedSearch_Check
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, SearchDeck_AddToHandEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, SearchDeck_PlayerSelect1
+	dbw EFFECTCMDTYPE_AI_SELECTION, SearchDeck_AISelect1
+	db  $00
+
+GirafarigBreakingImpactEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, BreakingImpact_ArenaDamageEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, BreakingImpact_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, BreakingImpact_AISelection
+	far_effect3 EFFECTCMDTYPE_AI, BreakingImpact_AIEffect
+	db  $00
+
+SkarmoryPickOnEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, OpponentHasBigHand_Check
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, PickOn_ShuffleEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, PickOn_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, PickOn_AISelection
+	db  $00
+
+SkarmoryPowerCountEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, PowerCount_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, PowerCount_AIEffect
+	db  $00
+
+ForretressDoubleMetalBallEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, DoubleMetalBall_DamageCountersEffect
+	far_effect3 EFFECTCMDTYPE_AI, DoubleMetalBall_AIEffect
+	db  $00
+
+ForretressBackspinEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, BackspinEffect
+	db  $00
+
+SpoinkBounceEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, MaySwitchActiveEffect
+	db  $00
+
+CharizardCollectFireEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, CollectFire_AttachEffect
+	db  $00
+
+CharizardFlamePillarEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, FlamePillar_BenchDamageEffect
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, FlamePillar_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, FlamePillar_AISelection
+	db  $00
+
+RaichuKerzapEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, Kerzap_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, LightningStrike_DiscardEffect
+	far_effect3 EFFECTCMDTYPE_AI, Kerzap_AIEffect
+	db  $00
+
+MeowthPlunderEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, Plunder_DiscardEffect
+	db  $00
+
+DarkCelebiDarkProvideEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, DarkProvide_CheckHand
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PlusEnergy_AttachEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, DarkProvide_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, DarkProvide_AISelection
+	db  $00
+
+ElectrodeMassDestructionEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, MassDestruction_Check
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MassDestruction_KnockOutEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, MassDestruction_RecoilEffect
+	far_effect3 EFFECTCMDTYPE_AI, MassDestruction_AIEffect
+	db  $00
+
+HeracrossExtraDrawEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, ExtraDraw_Check
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, AttachChosenDeckCardsEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, ExtraDraw_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, ExtraDraw_AISelection
+	db  $00
+
+IgnoreWeaknessResistanceEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, DigUnder_NoWeaknessResistance
+	far_effect3 EFFECTCMDTYPE_AI, DigUnder_NoWeaknessResistance
+	db  $00
+
+JirachiMakeAWishEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, MakeAWish_EvolveEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, MakeAWish_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, MakeAWish_AISelection
+	db  $00
+
+MachampCrossChopEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, CrossChop_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, CrossChop_AIEffect
+	db  $00
+
+ChimechoChimeEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, Chime_Check
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, ChimeEffect
+	db  $00
+
+MasquerainSilverWindEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SilverWindEffect
+	db  $00
+
+TropiusFruitionEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Teleport_CheckBench
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, FruitionEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Fruition_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Fruition_AISelection
+	db  $00
+
+GlalieHeavyBlizzardEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, HeavyBlizzardEffect
+	db  $00
+
+IgglybuffSetSongEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, SetSong_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, SetSong_AISelection
+	db  $00
+
+LuvdiscLovingDrawEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, LovingDraw_Check
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, LovingDraw_DrawEffect
+	db  $00
+
+LuvdiscSweetTemptationEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, GustOfWind_BenchCheck
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SweetTemptation_SwitchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, LuringFlame_PlayerSelection
+	dbw EFFECTCMDTYPE_AI_SELECTION, GengarDarkMind_AISelectEffect
+	db  $00
+
+VoltorbRechargeEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, AttachChosenDeckCardsEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Recharge_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Recharge_AISelection
+	db  $00

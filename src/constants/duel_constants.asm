@@ -192,6 +192,8 @@ DEF SUBSTATUS2_GROWL          EQU $12
 DEF SUBSTATUS3_THIS_TURN_DOUBLE_DAMAGE_F EQU 0
 DEF SUBSTATUS3_HEADACHE_F                EQU 1
 DEF SUBSTATUS3_STOCKPILE_F               EQU 2 ; used Stockpile in the last turn
+DEF SUBSTATUS3_SILVER_WIND_F             EQU 3 ; will take 30 more damage in the opponent's next turn
+DEF SUBSTATUS3_SILVER_WIND_NOW_F         EQU 4 ; takes 30 more damage
 
 ; DUELVARS_ARENA_CARD_FLAGS constants
 DEF HP_BONUS_F                  EQU 3 ; has 10 more HP from Low Pressure System

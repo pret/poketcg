@@ -1,5 +1,6 @@
 file,name,set,number,focus,layout
 absollv31,Absol,EX Team Magma vs Team Aqua,96,50,ex
+absollv35,Absol,EX Dragon,1,50,ex
 aerodactylex,Aerodactyl ex,EX Sandstorm,94,50,ex
 aggron,Aggron,EX Ruby & Sapphire,1,50,ex
 aggronex,Aggron ex,EX Sandstorm,95,50,ex
@@ -47,9 +48,11 @@ carepackage,Professor Birch,EX Ruby & Sapphire,89,50,ex-trainer
 carvanha,Carvanha,EX Ruby & Sapphire,51,50,ex
 cascoon,Cascoon,EX Ruby & Sapphire,26,50,ex
 chanseyex,Chansey ex,EX Ruby & Sapphire,96,50,ex
+charizard,Charizard,EX Dragon,100,50,ex
 charmander,Charmander,EX Dragon,98,50,ex
 charmeleon,Charmeleon,EX Dragon,99,50,ex
 chikorita,Chikorita,EX Hidden Legends,55,50,ex
+chimecho,Chimecho,EX Hidden Legends,17,50,ex
 chinchoulv12,Chinchou,EX Hidden Legends,56,50,ex
 chinchoulv14,Chinchou,EX Hidden Legends,57,50,ex
 clamperl,Clamperl,EX Hidden Legends,58,50,ex
@@ -64,11 +67,13 @@ corsola,Corsola,EX Hidden Legends,32,50,ex
 cradily,Cradily,EX Sandstorm,3,50,ex
 cradilyex,Cradily ex,EX Team Magma vs Team Aqua,90,50,ex
 crawdauntlv35,Crawdaunt,EX Dragon,13,50,ex
+crawdauntlv42,Crawdaunt,EX Dragon,3,50,ex
 crobat,Crobat,EX Hidden Legends,3,50,ex
 crystalshard,Crystal Shard,EX Deoxys,85,50,ex-trainer
 cubone,Cubone,EX Team Magma vs Team Aqua,40,50,ex
 cyndaquil,Cyndaquil,EX Sandstorm,59,50,ex
 cyndaquillv14,Cyndaquil,EX Hidden Legends,59,50,ex
+darkcelebi,Dark Celebi,EX Hidden Legends,4,50,ex
 darknessenergy,Darkness Energy,EX Ruby & Sapphire,93,50,ex-energy
 delcatty,Delcatty,EX Ruby & Sapphire,5,50,ex
 delcattylv31,Delcatty,EX Ruby & Sapphire,29,50,ex
@@ -96,6 +101,7 @@ electabuzzex,Electabuzz ex,EX Ruby & Sapphire,97,50,ex
 electrike1,Electrike,EX Ruby & Sapphire,53,50,ex
 electrike2,Electrike,EX Ruby & Sapphire,30,50,ex
 electrikelv12,Electrike,EX Ruby & Sapphire,52,50,ex
+electrode,Electrode,EX Hidden Legends,5,50,ex
 elekid,Elekid,EX Sandstorm,36,50,ex
 elmstraining,Professor Elm's Training Method,Expedition Base Set,148,50,ecard-trainer
 energyremoval2,Energy Removal 2,EX Ruby & Sapphire,80,50,ex-trainer
@@ -113,6 +119,7 @@ flaaffy,Flaaffy,EX Dragon,27,50,ex
 flareon2,Flareon,EX Sandstorm,5,50,ex
 flygonlv52,Flygon,EX Dragon,15,50,ex
 flygonlv57,Flygon,EX Dragon,4,50,ex
+forretress,Forretress,EX Dragon,28,50,ex
 freshstart,Prof. Oak's Research,EX FireRed & LeafGreen,98,50,ex-trainer
 friendball,Friend Ball,Skyridge,126,50,ecard-trainer
 furret,Furret,Aquapolis,48,50,ecard
@@ -120,6 +127,8 @@ gardevoir,Gardevoir,EX Ruby & Sapphire,7,50,ex
 gardevoirex,Gardevoir ex,EX Sandstorm,96,50,ex
 geodudelv12,Geodude,EX Dragon,56,50,ex
 geodudelv15,Geodude,EX Dragon,55,50,ex
+girafarig,Girafarig,EX Dragon,16,50,ex
+glalie,Glalie,EX Hidden Legends,34,50,ex
 gloom,Gloom,EX Hidden Legends,35,50,ex
 golbat,Golbat,EX Hidden Legends,36,50,ex
 goldeen,Goldeen,EX Ruby & Sapphire,55,50,ex
@@ -140,6 +149,7 @@ gulpin,Gulpin,EX Hidden Legends,62,50,ex
 gyarados,Gyarados,EX Dragon,32,50,ex
 hariyama,Hariyama,EX Ruby & Sapphire,33,50,ex
 hariyamalv36,Hariyama,EX Ruby & Sapphire,8,50,ex
+heracross,Heracross,EX Hidden Legends,7,50,ex
 highpressure,High Pressure System,EX Dragon,85,50,ex-trainer
 hitmonchanex,Hitmonchan ex,EX Ruby & Sapphire,98,50,ex
 horsealv14,Horsea,EX Dragon,33,50,ex
@@ -147,11 +157,13 @@ horsealv17,Horsea,EX Dragon,58,50,ex
 houndoom,Houndoom,EX Dragon,34,50,ex
 houndour,Houndour,EX Dragon,59,50,ex
 huntail,Huntail,EX Hidden Legends,19,50,ex
+igglybuff,Igglybuff,EX Hidden Legends,37,50,ex
 illumise,Illumise,EX Sandstorm,38,50,ex
 islandcave,Island Cave,EX Hidden Legends,89,50,ex-trainer
 jigglypufflv13,Jigglypuff,EX Team Magma vs Team Aqua,41,50,ex
 jigglypufflv16,Jigglypuff,EX Hidden Legends,63,50,ex
 jirachilv22,Jirachi,EX Team Magma vs Team Aqua,97,50,ex
+jirachilv28,Jirachi,EX Hidden Legends,8,50,ex
 jolteon2,Jolteon,EX Sandstorm,6,50,ex
 juggler,Juggler,Aquapolis,126,50,ecard-trainer
 kabuto,Kabuto,EX Sandstorm,39,50,ex
@@ -186,6 +198,9 @@ luckycoins,Desert Ruins,EX Hidden Legends,88,50,ex-trainer
 ludicolo,Ludicolo,EX Sandstorm,7,50,ex
 lumberry,Lum Berry,EX Ruby & Sapphire,84,50,ex-trainer
 lunatone,Lunatone,EX Sandstorm,8,50,ex
+luvdisc,Luvdisc,EX Hidden Legends,40,50,ex
+machamp,Machamp,EX Hidden Legends,9,50,ex
+machoke,Machoke,EX Hidden Legends,41,50,ex
 machop,Machop,EX Hidden Legends,64,50,ex
 magcargoex,Magcargo ex,EX Dragon,95,50,ex
 magikarp,Magikarp,EX Dragon,60,50,ex
@@ -205,6 +220,7 @@ mareep,Mareep,EX Dragon,64,50,ex
 marill,Marill,EX Sandstorm,68,50,ex
 marshtomp,Marshtomp,EX Ruby & Sapphire,40,50,ex
 marshtomplv28,Marshtomp,EX Ruby & Sapphire,41,50,ex
+masquerain,Masquerain,EX Hidden Legends,20,50,ex
 masterball,Master Ball,Expedition Base Set,143,50,ecard-trainer
 mawile,Mawile,EX Sandstorm,9,50,ex
 maxie,Maxie,EX Team Magma vs Team Aqua,73,50,ex-trainer
@@ -212,6 +228,7 @@ medichamlv32,Medicham,EX Hidden Legends,42,50,ex
 medichamlv38,Medicham,EX Hidden Legends,10,50,ex
 medititelv11,Meditite,EX Hidden Legends,65,50,ex
 medititelv13,Meditite,EX Hidden Legends,66,50,ex
+meowth,Meowth,EX Team Magma vs Team Aqua,42,50,ex
 metagross,Metagross,EX Hidden Legends,11,50,ex
 metagrossex,Metagross ex,EX Hidden Legends,95,50,ex
 metalenergy,Metal Energy,EX Ruby & Sapphire,94,50,ex-energy
@@ -252,6 +269,8 @@ phanpy,Phanpy,EX Ruby & Sapphire,62,50,ex
 pichu,Pichu,EX Sandstorm,20,50,ex
 pikachu1,Pikachu,EX Sandstorm,72,50,ex
 pikachulv14,Pikachu,EX Team Magma vs Team Aqua,43,50,ex
+pineco,Pineco,EX Dragon,71,50,ex
+pinsir,Pinsir,EX Hidden Legends,13,50,ex
 pluslelv14,Plusle,EX Hidden Legends,69,50,ex
 pokeball,Poké Ball,EX Ruby & Sapphire,86,50,ex-trainer
 pokemonnurse,Pokémon Nurse,Expedition Base Set,145,50,ecard-trainer
@@ -264,6 +283,7 @@ potion,Potion,EX Ruby & Sapphire,91,50,ex-trainer
 psyduck,Psyduck,EX Sandstorm,73,50,ex
 psyducklv11,Psyduck,EX Team Magma vs Team Aqua,44,50,ex
 quilava,Quilava,EX Sandstorm,51,50,ex
+raichu,Raichu,EX Team Magma vs Team Aqua,13,50,ex
 raichuex,Raichu ex,EX Sandstorm,98,50,ex
 raikouex,Raikou ex,EX Team Magma vs Team Aqua,92,50,ex
 rainbowenergy,Rainbow Energy,EX Ruby & Sapphire,95,50,ex-energy
@@ -279,6 +299,7 @@ registeelex,Registeel ex,EX Hidden Legends,99,50,ex
 relichunter,Relic Hunter,Skyridge,120,50,ecard-trainer
 rhyhorn,Rhyhorn,EX Hidden Legends,70,50,ex
 rootfossil,Root Fossil,EX Sandstorm,92,50,ex-trainer
+roselia,Roselia,EX Dragon,9,50,ex
 sableye,Sableye,EX Sandstorm,10,50,ex
 salamencelv54,Salamence,EX Dragon,19,50,ex
 salamencelv60,Salamence,EX Dragon,10,50,ex
@@ -306,6 +327,7 @@ shroomishlv12,Shroomish,EX Sandstorm,78,50,ex
 shuppetlv12,Shuppet,EX Hidden Legends,72,50,ex
 shuppetlv15,Shuppet,EX Dragon,43,50,ex
 silcoon,Silcoon,EX Ruby & Sapphire,43,50,ex
+skarmory,Skarmory,EX Dragon,21,50,ex
 skitty1,Skitty,EX Ruby & Sapphire,44,50,ex
 skitty2,Skitty,EX Ruby & Sapphire,71,50,ex
 skittylv12,Skitty,EX Ruby & Sapphire,70,50,ex
@@ -322,8 +344,11 @@ solrock,Solrock,EX Sandstorm,13,50,ex
 spearow,Spearow,EX Sandstorm,81,50,ex
 spheal,Spheal,EX Hidden Legends,74,50,ex
 spinda,Spinda,EX Hidden Legends,48,50,ex
+spoinklv12,Spoink,EX Dragon,73,50,ex
 spoinklv14,Spoink,EX Dragon,74,50,ex
+squirtle,Squirtle,EX Team Magma vs Team Aqua,46,50,ex
 starmie,Starmie,EX Hidden Legends,49,50,ex
+staryu,Staryu,EX Hidden Legends,75,50,ex
 steelix,Steelix,EX Sandstorm,23,50,ex
 stevensadvice,Steven's Advice,EX Hidden Legends,92,50,ex-trainer
 strengthcharm,Strength Charm,EX Team Magma vs Team Aqua,74,50,ex-trainer
@@ -404,10 +429,12 @@ teammagmasrhyhornlv19,Team Magma's Rhyhorn,EX Team Magma vs Team Aqua,38,50,ex
 teammagmastorkoal,Team Magma's Torkoal,EX Team Magma vs Team Aqua,12,50,ex
 teammagmaszangoose,Team Magma's Zangoose,EX Team Magma vs Team Aqua,23,50,ex
 teammagmatechnicalmachine01,Team Magma Technical Machine 01,EX Team Magma vs Team Aqua,84,50,ex-trainer
+tentacool,Tentacool,EX Hidden Legends,77,50,ex
 tentacruel,Tentacruel,EX Hidden Legends,51,50,ex
 togepi,Togepi,EX Hidden Legends,78,50,ex
 torchic,Torchic,EX Ruby & Sapphire,73,50,ex
 torchiclv12,Torchic,EX Ruby & Sapphire,74,50,ex
+torkoal,Torkoal,EX Dragon,12,50,ex
 totodile,Totodile,EX Hidden Legends,79,50,ex
 townvolunteers,Town Volunteers,Aquapolis,136,50,ecard-trainer
 trapinch,Trapinch,EX Sandstorm,82,50,ex
@@ -415,6 +442,7 @@ trapinchlv14,Trapinch,EX Dragon,78,50,ex
 travelingsalesman,Traveling Salesman,Aquapolis,137,50,ecard-trainer
 treecko,Treecko,EX Ruby & Sapphire,76,50,ex
 treeckolv11,Treecko,EX Ruby & Sapphire,75,50,ex
+tropius,Tropius,EX Hidden Legends,27,50,ex
 tvreporter,TV Reporter,EX Dragon,88,50,ex-trainer
 typhlosionex,Typhlosion ex,EX Sandstorm,99,50,ex
 umbreon,Umbreon,EX Sandstorm,24,50,ex
@@ -427,6 +455,7 @@ vigorothlv30,Vigoroth,EX Sandstorm,52,50,ex
 vileplume,Vileplume,Aquapolis,43,50,ecard
 vileplumeex,Vileplume ex,EX Hidden Legends,100,50,ex
 volbeat,Volbeat,EX Sandstorm,53,50,ex
+voltorb,Voltorb,EX Hidden Legends,80,50,ex
 vulpix,Vulpix,EX Hidden Legends,81,50,ex
 wailmer,Wailmer,EX Ruby & Sapphire,48,50,ex
 wailmerlv22,Wailmer,EX Sandstorm,83,50,ex

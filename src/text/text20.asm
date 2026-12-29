@@ -741,3 +741,851 @@ NoLightningEnergyInHandText:
 	text "There's no Lightning Energy in your"
 	line "hand."
 	done
+
+NoWeaknessResistanceDescription:
+	text "This attack's damage isn't affected"
+	line "by Weakness or Resistance."
+	done
+
+BadNewsDescription:
+	text "If your opponent has at least 6"
+	line "cards in hand, choose cards there,"
+	line "without looking, until your"
+	line "opponent has 5 cards left. Your"
+	line "opponent discards the cards you"
+	line "chose."
+	done
+
+BadNewsName:
+	text "Bad News"
+	done
+
+PrizeCountDescription:
+	text "If you have more Prize cards left"
+	line "than your opponent, this attack"
+	line "does 20 damage plus 20 more damage."
+	done
+
+PrizeCountName:
+	text "Prize Count"
+	done
+
+PowerPinchersDescription:
+	text "As long as Crawdaunt is your Active"
+	line "Pokémon, its attacks do 10 more"
+	line "damage to the Defending Pokémon"
+	line "(before applying Weakness and"
+	line "Resistance)."
+	done
+
+PowerPinchersName:
+	text "Power Pinchers"
+	done
+
+GuillotineName:
+	text "Guillotine"
+	done
+
+RoseliaThickSkinDescription:
+	text "Roselia can't be affected by any"
+	line "Special Conditions."
+	done
+
+ThickSkinName:
+	text "Thick Skin"
+	done
+
+SpeedGrowthDescription:
+	text "Attach up to 2 Grass Energy cards"
+	line "from your hand to your Pokémon in"
+	line "any way you like."
+	done
+
+SpeedGrowthName:
+	text "Speed Growth"
+	done
+
+ThornName:
+	text "Thorn"
+	done
+
+RoseliaDescription:
+	text "It grows sweet flowers when it"
+	line "drinks clean water. Its thorns are"
+	line "full of poison."
+	done
+
+RoseliaName:
+	text "Roselia"
+	done
+
+PowerGenerationDescription:
+	text "Search your discard pile for up to"
+	line "2 basic Energy cards, show them to"
+	line "your opponent, and put them into"
+	line "your hand."
+	done
+
+PowerGenerationName:
+	text "Power Generation"
+	done
+
+ScorchingSmokeDescription:
+	text "The Defending Pokémon is now"
+	line "Burned. Flip a coin. If tails,"
+	line "discard a Fire Energy card attached"
+	line "to Torkoal."
+	done
+
+ScorchingSmokeName:
+	text "Scorching Smoke"
+	done
+
+TorkoalName:
+	text "Torkoal"
+	done
+
+SynchronizedSearchDescription:
+	text "If Girafarig and the Defending"
+	line "Pokémon have the same amount of"
+	line "Energy attached to them, put any 1"
+	line "card from your deck into your hand."
+	line "Shuffle your deck afterward."
+	done
+
+SynchronizedSearchName:
+	text "Synchronized Search"
+	done
+
+BreakingImpactDescription:
+	text "Choose 1 of your opponent's"
+	line "Pokémon. This attack does 10 damage"
+	line "for each Colorless Energy in its"
+	line "Retreat Cost to it. (Don't apply"
+	line "Weakness and Resistance for Benched"
+	line "Pokémon.)"
+	done
+
+BreakingImpactName:
+	text "Breaking Impact"
+	done
+
+LongNeckName:
+	text "Long Neck"
+	done
+
+GirafarigDescription:
+	text "The head on its tail has a brain"
+	line "too. It never sleeps and bites"
+	line "anything that comes too close."
+	done
+
+GirafarigName:
+	text "Girafarig"
+	done
+
+PickOnDescription:
+	text "If your opponent has at least 6"
+	line "cards in hand, look at them and"
+	line "choose cards there until 5 are"
+	line "left. Your opponent shuffles the"
+	line "cards you chose into his or her"
+	line "deck."
+	done
+
+PickOnName:
+	text "Pick On"
+	done
+
+PowerCountDescription:
+	text "If all of your Pokémon together"
+	line "have less Energy than all of your"
+	line "opponent's, this attack does 20"
+	line "damage plus 30 more damage."
+	done
+
+PowerCountName:
+	text "Power Count"
+	done
+
+ArmorBirdName:
+	text "Armor Bird"
+	done
+
+SkarmoryDescription:
+	text "Its whole body is covered in steel"
+	line "feathers. It flies at over 180"
+	line "miles per hour."
+	done
+
+SkarmoryName:
+	text "Skarmory"
+	done
+
+DoubleMetalBallDescription:
+	text "Put 2 damage counters on the"
+	line "Defending Pokémon."
+	done
+
+DoubleMetalBallName:
+	text "Double Metal Ball"
+	done
+
+BackspinDescription:
+	text "You may discard 1 Energy card"
+	line "attached to Forretress. If you do,"
+	line "switch Forretress with 1 of your"
+	line "Benched Pokémon."
+	done
+
+BackspinName:
+	text "Backspin"
+	done
+
+BagwormName:
+	text "Bagworm"
+	done
+
+ForretressDescription:
+	text "It stays inside its steel shell. It"
+	line "opens the shell for a moment to"
+	line "catch its prey."
+	done
+
+PinecoName:
+	text "Pineco"
+	done
+
+ForretressName:
+	text "Forretress"
+	done
+
+PinecoExoskeletonDescription:
+	text "Any damage done to Pineco by"
+	line "attacks is reduced by 10 (after"
+	line "applying Weakness and Resistance)."
+	done
+
+PinecoDescription:
+	text "It hangs from a branch and waits"
+	line "for prey. It adds bark to its shell"
+	line "to make it thicker."
+	done
+
+BounceDescription:
+	text "After your attack, you may switch"
+	line "Spoink with 1 of your Benched"
+	line "Pokémon."
+	done
+
+CollectFireDescription:
+	text "Flip a coin. If heads, attach 2"
+	line "Fire Energy cards from your discard"
+	line "pile to Charizard (1 if there is"
+	line "only 1)."
+	done
+
+CollectFireName:
+	text "Collect Fire"
+	done
+
+FlamePillarDescription:
+	text "You may discard a Fire Energy card"
+	line "attached to Charizard. If you do,"
+	line "this attack does 30 damage to 1 of"
+	line "your opponent's Benched Pokémon."
+	line "(Don't apply Weakness and"
+	line "Resistance for Benched Pokémon.)"
+	done
+
+FlamePillarName:
+	text "Flame Pillar"
+	done
+
+CharizardDescription:
+	text "It looks for strong enemies as it"
+	line "flies. Its fire can melt anything,"
+	line "but it never uses it on the weak."
+	done
+
+CharizardName:
+	text "Charizard"
+	done
+
+KerzapDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does 40 damage plus 40 more damage,"
+	line "and discard all Lightning Energy"
+	line "cards attached to Raichu."
+	done
+
+KerzapName:
+	text "Kerzap"
+	done
+
+RaichuDescription:
+	text "When it holds too much electricity,"
+	line "it lets it out into the ground"
+	line "through its tail."
+	done
+
+RaichuName:
+	text "Raichu"
+	done
+
+PlunderDescription:
+	text "Before doing damage, discard all"
+	line "Trainer cards attached to the"
+	line "Defending Pokémon."
+	done
+
+PlunderName:
+	text "Plunder"
+	done
+
+ScratchCatName:
+	text "Scratch Cat"
+	done
+
+MeowthDescription:
+	text "It loves round, shiny things. It"
+	line "goes out at night to look for coins"
+	line "on the street."
+	done
+
+MeowthName:
+	text "Meowth"
+	done
+
+ShellRetreatDescription:
+	text "As long as Squirtle has any Energy"
+	line "cards attached to it, damage done"
+	line "to Squirtle by an opponent's attack"
+	line "is reduced by 10 (after applying"
+	line "Weakness and Resistance)."
+	done
+
+ShellRetreatName:
+	text "Shell Retreat"
+	done
+
+TinyTurtleName:
+	text "Tiny Turtle"
+	done
+
+SquirtleDescription:
+	text "It hides in its shell when it's in"
+	line "danger, then sprays water at its"
+	line "enemy from inside."
+	done
+
+SquirtleName:
+	text "Squirtle"
+	done
+
+DarkProvideDescription:
+	text "Attach a Grass or Darkness Energy"
+	line "card from your hand to 1 of your"
+	line "Pokémon."
+	done
+
+DarkProvideName:
+	text "Dark Provide"
+	done
+
+LeafPoisonName:
+	text "Leaf Poison"
+	done
+
+TimeTravelName:
+	text "Time Travel"
+	done
+
+DarkCelebiDescription:
+	text "It can travel through time. This"
+	line "one was made to do evil things, but"
+	line "it still loves the forest."
+	done
+
+DarkCelebiName:
+	text "Dark Celebi"
+	done
+
+MassDestructionDescription:
+	text "Both Electrode and the Defending"
+	line "Pokémon are now Knocked Out. If"
+	line "Electrode has any Special Energy"
+	line "cards attached to it, this attack"
+	line "does nothing."
+	done
+
+MassDestructionName:
+	text "Mass Destruction"
+	done
+
+BallName:
+	text "Ball"
+	done
+
+ElectrodeDescription:
+	text "It explodes at the smallest shock."
+	line "It's known as the bomb ball."
+	done
+
+VoltorbName:
+	text "Voltorb"
+	done
+
+ElectrodeName:
+	text "Electrode"
+	done
+
+ExtraDrawDescription:
+	text "If your opponent has any Pokémon-ex"
+	line "in play, search your deck for up to"
+	line "2 Grass Energy cards and attach"
+	line "them to Heracross. Shuffle your"
+	line "deck afterward."
+	done
+
+ExtraDrawName:
+	text "Extra Draw"
+	done
+
+SonicboomName:
+	text "Sonicboom"
+	done
+
+SingleHornName:
+	text "Single Horn"
+	done
+
+HeracrossDescription:
+	text "It gets under its enemy with its"
+	line "horn, then throws it. It loves"
+	line "sweet tree sap."
+	done
+
+HeracrossName:
+	text "Heracross"
+	done
+
+MakeAWishDescription:
+	text "Search your deck for a card that"
+	line "evolves from 1 of your Pokémon and"
+	line "put it on that Pokémon. If you do,"
+	line "put 1 damage counter on Jirachi."
+	line "Shuffle your deck afterward."
+	done
+
+MakeaWishName:
+	text "Make a Wish"
+	done
+
+MindBendName:
+	text "Mind Bend"
+	done
+
+OverzealousDescription:
+	text "If your opponent has any Pokémon-ex"
+	line "in play, each of Machamp's attacks"
+	line "does 30 more damage to the"
+	line "Defending Pokémon."
+	done
+
+OverzealousName:
+	text "Overzealous"
+	done
+
+BrickSmashName:
+	text "Brick Smash"
+	done
+
+CrossChopDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does 60 damage plus 30 more damage."
+	done
+
+CrossChopName:
+	text "Cross Chop"
+	done
+
+MachampDescription:
+	text "Its four arms can throw 500 punches"
+	line "in one second. It can move a"
+	line "mountain with one hand."
+	done
+
+MachokeName:
+	text "Machoke"
+	done
+
+MachampName:
+	text "Machamp"
+	done
+
+CrustDescription:
+	text "Any damage done to Pinsir by"
+	line "attacks from your opponent's Basic"
+	line "Pokémon is reduced by 30 (after"
+	line "applying Weakness and Resistance)."
+	done
+
+CrustName:
+	text "Crust"
+	done
+
+StagBeetleName:
+	text "Stag Beetle"
+	done
+
+PinsirDescription:
+	text "It holds its prey between its horns"
+	line "and doesn't let go until it breaks."
+	done
+
+PinsirName:
+	text "Pinsir"
+	done
+
+ChimeDescription:
+	text "Search your opponent's discard pile"
+	line "for a Supporter card and use its"
+	line "effect as the effect of this"
+	line "attack. (The Supporter card remains"
+	line "in your opponent's discard pile.)"
+	done
+
+ChimeName:
+	text "Chime"
+	done
+
+WindChimeName:
+	text "Wind Chime"
+	done
+
+ChimechoDescription:
+	text "Its cries echo inside its hollow"
+	line "body. When it's angry, they can"
+	line "blow its enemies away."
+	done
+
+ChimechoName:
+	text "Chimecho"
+	done
+
+SilverWindDescription:
+	text "During your next turn, if an attack"
+	line "does damage to the Defending"
+	line "Pokémon (after applying Weakness"
+	line "and Resistance), that attack does"
+	line "30 more damage."
+	done
+
+SilverWindName:
+	text "Silver Wind"
+	done
+
+EyeballName:
+	text "Eyeball"
+	done
+
+MasquerainDescription:
+	text "The patterns on its antennae look"
+	line "like angry eyes. It can hover and"
+	line "fly in any direction."
+	done
+
+MasquerainName:
+	text "Masquerain"
+	done
+
+FruitionDescription:
+	text "Move 1 Energy card attached to"
+	line "Tropius to another of your Pokémon"
+	line "and remove 4 damage counters from"
+	line "that Pokémon (all if there are less"
+	line "than 4)."
+	done
+
+FruitionName:
+	text "Fruition"
+	done
+
+FruitName:
+	text "Fruit"
+	done
+
+TropiusDescription:
+	text "Sweet fruit grows around its neck."
+	line "It flies with the big leaves on its"
+	line "back."
+	done
+
+TropiusName:
+	text "Tropius"
+	done
+
+IceWallDescription:
+	text "Any damage done to Glalie by"
+	line "attacks from your opponent's"
+	line "Pokémon that has any Special Energy"
+	line "cards attached to it is reduced by"
+	line "40 (after applying Weakness and"
+	line "Resistance)."
+	done
+
+IceWallName:
+	text "Ice Wall"
+	done
+
+HeavyBlizzardDescription:
+	text "Flip a coin. If heads, put 1 damage"
+	line "counter on each of your opponent's"
+	line "Benched Pokémon."
+	done
+
+HeavyBlizzardName:
+	text "Heavy Blizzard"
+	done
+
+FaceName:
+	text "Face"
+	done
+
+GlalieDescription:
+	text "It freezes the water in the air to"
+	line "cover itself in ice. It can freeze"
+	line "its prey in a moment."
+	done
+
+GlalieName:
+	text "Glalie"
+	done
+
+IgglybuffBabyEvolutionDescription:
+	text "Once during your turn (before your"
+	line "attack), you may put Jigglypuff"
+	line "from your hand onto Igglybuff (this"
+	line "counts as evolving Igglybuff) and"
+	line "remove all damage counters from"
+	line "Igglybuff."
+	done
+
+SetSongDescription:
+	text "Search your deck for a Basic"
+	line "Pokémon and a basic Energy card,"
+	line "show them to your opponent, and put"
+	line "them into your hand. Shuffle your"
+	line "deck afterward."
+	done
+
+SetSongName:
+	text "Set Song"
+	done
+
+IgglybuffDescription:
+	text "Its body is soft and bouncy. Once"
+	line "it starts to bounce, it can't stop."
+	done
+
+IgglybuffName:
+	text "Igglybuff"
+	done
+
+LovingDrawDescription:
+	text "Draw cards until you have the same"
+	line "number of cards in your hand as"
+	line "your opponent has in his or her"
+	line "hand."
+	done
+
+LovingDrawName:
+	text "Loving Draw"
+	done
+
+SweetTemptationDescription:
+	text "Switch 1 of your opponent's Benched"
+	line "Pokémon with the Defending Pokémon."
+	line "This attack does 10 damage to the"
+	line "new Defending Pokémon."
+	done
+
+SweetTemptationName:
+	text "Sweet Temptation"
+	done
+
+RendezvousName:
+	text "Rendezvous"
+	done
+
+LuvdiscDescription:
+	text "It swims after loving couples. It"
+	line "lives in warm seas around coral."
+	done
+
+LuvdiscName:
+	text "Luvdisc"
+	done
+
+MachokeStrikesBackDescription:
+	text "If Machoke is your Active Pokémon"
+	line "and is damaged by an opponent's"
+	line "attack (even if Machoke is Knocked"
+	line "Out), put 1 damage counter on the"
+	line "Attacking Pokémon."
+	done
+
+StrikesBackName:
+	text "Strikes Back"
+	done
+
+MachokeDescription:
+	text "Its muscles are so strong that it"
+	line "has to wear a special belt to hold"
+	line "back its power."
+	done
+
+CoreGuardDescription:
+	text "If Staryu has any Psychic Energy"
+	line "attached to it, damage done to"
+	line "Staryu by any attack is reduced by"
+	line "10 (after applying Weakness and"
+	line "Resistance)."
+	done
+
+CoreGuardName:
+	text "Core Guard"
+	done
+
+StarShapeName:
+	text "Star Shape"
+	done
+
+StaryuDescription:
+	text "It comes to the shore in summer."
+	line "The red core in its center blinks"
+	line "at night like a star."
+	done
+
+FreefloatingDescription:
+	text "If Tentacool has no Energy attached"
+	line "to it, Tentacool's Retreat Cost is"
+	line "0."
+	done
+
+FreefloatingName:
+	text "Freefloating"
+	done
+
+WrapName:
+	text "Wrap"
+	done
+
+TentacoolDescription:
+	text "It floats where the sea takes it."
+	line "If it dries out, it gets thin, but"
+	line "water makes it whole again."
+	done
+
+RechargeDescription:
+	text "Search your deck for a Lightning"
+	line "Energy card and attach it to"
+	line "Voltorb. Shuffle your deck"
+	line "afterward."
+	done
+
+RechargeName:
+	text "Recharge"
+	done
+
+VoltorbDescription:
+	text "It looks just like a Poké Ball. It"
+	line "shocks anyone who touches it by"
+	line "mistake."
+	done
+
+BackspinText:
+	text "Discard an Energy card and switch?"
+	done
+
+FlamePillarText:
+	text "Discard Fire to damage a Benched"
+	line "Pokémon?"
+	done
+
+CollectFireCoinText:
+	text "If heads, attach 2 Fire Energy."
+	done
+
+OpponentHasSmallHandText:
+	text "Your opponent doesn't have more than"
+	line "5 cards."
+	done
+
+EnergyIsNotTheSameText:
+	text "The Active Pokémon don't have the"
+	line "same amount of Energy."
+	done
+
+ChooseCardsForDeckText:
+	text "Choose cards to"
+	line "shuffle away."
+	done
+
+HasSpecialEnergyText:
+	text "It has Special Energy attached."
+	done
+
+NoOpponentExText:
+	text "Your opponent has no Pokémon-ex in"
+	line "play."
+	done
+
+ChooseGrassEnergyText:
+	text "Choose Grass"
+	line "Energy."
+	done
+
+ChooseGrassDarknessText:
+	text "Choose Grass or"
+	line "Darkness Energy."
+	done
+
+NoGrassDarknessText:
+	text "There's no Grass or Darkness Energy"
+	line "in your hand."
+	done
+
+ChooseCardToEvolveText:
+	text "Choose an"
+	line "Evolution card."
+	done
+
+ChoosePokemonToEvolveText:
+	text "Choose the Pokémon to evolve."
+	done
+
+NoSupporterInDiscardText:
+	text "There's no Supporter in your"
+	line "opponent's discard pile."
+	done
+
+HeavyBlizzardCoinText:
+	text "If heads, 1 damage counter on each"
+	line "of the opponent's Benched Pokémon."
+	done
+
+ChooseBasicPokemonShortText:
+	text "Choose a Basic"
+	line "Pokémon."
+	done
+
+HandIsBigEnoughText:
+	text "Your opponent doesn't have more"
+	line "cards in hand than you."
+	done
+
+KerzapCoinText:
+	text "If heads, 40 more damage."
+	done

@@ -34,6 +34,8 @@ ENDM
 	const EXTRA_ATTACKS_DRAGONITE_EX
 	const EXTRA_ATTACKS_GROUDON_EX
 	const EXTRA_ATTACKS_KYOGRE_EX
+	const EXTRA_ATTACKS_ROSELIA
+	const EXTRA_ATTACKS_MACHAMP
 
 ExtraAttackPointers::
 	dw NULL
@@ -63,6 +65,8 @@ ExtraAttackPointers::
 	dw DragoniteExExtraAttacks
 	dw GroudonExExtraAttacks
 	dw KyogreExExtraAttacks
+	dw RoseliaExtraAttacks
+	dw MachampExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -539,6 +543,42 @@ KyogreExExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_WHIRLPOOL ; animation
+
+	; attack 4
+	no_attack
+
+RoseliaExtraAttacks:
+	; attack 3
+	energy GRASS, 1 ; energies
+	tx SleepPowderName ; name
+	tx InflictSleepDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ExeggcuteHypnosisEffectCommands ; effect commands
+	db INFLICT_SLEEP ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_POISON_POWDER ; animation
+
+	; attack 4
+	no_attack
+
+MachampExtraAttacks:
+	; attack 3
+	energy FIGHTING, 1, COLORLESS, 3 ; energies
+	tx CrossChopName ; name
+	tx CrossChopDescription ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_PLUS ; category
+	dw MachampCrossChopEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
 
 	; attack 4
 	no_attack

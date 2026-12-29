@@ -2120,6 +2120,46 @@ TotodileCardGfx::
 	INCBIN "gfx/cards/totodile.2bpp"
 	INCBIN "gfx/cards/totodile.pal"
 
+AbsolLv35CardGfx::
+	INCBIN "gfx/cards/absollv35.2bpp"
+	INCBIN "gfx/cards/absollv35.pal"
+
+CrawdauntLv42CardGfx::
+	INCBIN "gfx/cards/crawdauntlv42.2bpp"
+	INCBIN "gfx/cards/crawdauntlv42.pal"
+
+RoseliaCardGfx::
+	INCBIN "gfx/cards/roselia.2bpp"
+	INCBIN "gfx/cards/roselia.pal"
+
+TorkoalCardGfx::
+	INCBIN "gfx/cards/torkoal.2bpp"
+	INCBIN "gfx/cards/torkoal.pal"
+
+GirafarigCardGfx::
+	INCBIN "gfx/cards/girafarig.2bpp"
+	INCBIN "gfx/cards/girafarig.pal"
+
+SkarmoryCardGfx::
+	INCBIN "gfx/cards/skarmory.2bpp"
+	INCBIN "gfx/cards/skarmory.pal"
+
+ForretressCardGfx::
+	INCBIN "gfx/cards/forretress.2bpp"
+	INCBIN "gfx/cards/forretress.pal"
+
+PinecoCardGfx::
+	INCBIN "gfx/cards/pineco.2bpp"
+	INCBIN "gfx/cards/pineco.pal"
+
+SpoinkLv12CardGfx::
+	INCBIN "gfx/cards/spoinklv12.2bpp"
+	INCBIN "gfx/cards/spoinklv12.pal"
+
+CharizardCardGfx::
+	INCBIN "gfx/cards/charizard.2bpp"
+	INCBIN "gfx/cards/charizard.pal"
+
 SECTION "Card Gfx 9", ROMX
 
 PoochyenaCardGfx::
@@ -2167,6 +2207,42 @@ EeveeCardGfx::
 	INCBIN "gfx/cards/eevee.pal"
 
 	ds $58
+
+RaichuCardGfx::
+	INCBIN "gfx/cards/raichu.2bpp"
+	INCBIN "gfx/cards/raichu.pal"
+
+MeowthCardGfx::
+	INCBIN "gfx/cards/meowth.2bpp"
+	INCBIN "gfx/cards/meowth.pal"
+
+SquirtleCardGfx::
+	INCBIN "gfx/cards/squirtle.2bpp"
+	INCBIN "gfx/cards/squirtle.pal"
+
+DarkCelebiCardGfx::
+	INCBIN "gfx/cards/darkcelebi.2bpp"
+	INCBIN "gfx/cards/darkcelebi.pal"
+
+ElectrodeCardGfx::
+	INCBIN "gfx/cards/electrode.2bpp"
+	INCBIN "gfx/cards/electrode.pal"
+
+HeracrossCardGfx::
+	INCBIN "gfx/cards/heracross.2bpp"
+	INCBIN "gfx/cards/heracross.pal"
+
+JirachiLv28CardGfx::
+	INCBIN "gfx/cards/jirachilv28.2bpp"
+	INCBIN "gfx/cards/jirachilv28.pal"
+
+MachampCardGfx::
+	INCBIN "gfx/cards/machamp.2bpp"
+	INCBIN "gfx/cards/machamp.pal"
+
+PinsirCardGfx::
+	INCBIN "gfx/cards/pinsir.2bpp"
+	INCBIN "gfx/cards/pinsir.pal"
 
 SECTION "Card Gfx 10", ROMX
 
@@ -2239,6 +2315,18 @@ SwitchCardGfx::
 	INCBIN "gfx/cards/switch.pal"
 
 	ds $58
+
+ChimechoCardGfx::
+	INCBIN "gfx/cards/chimecho.2bpp"
+	INCBIN "gfx/cards/chimecho.pal"
+
+MasquerainCardGfx::
+	INCBIN "gfx/cards/masquerain.2bpp"
+	INCBIN "gfx/cards/masquerain.pal"
+
+TropiusCardGfx::
+	INCBIN "gfx/cards/tropius.2bpp"
+	INCBIN "gfx/cards/tropius.pal"
 
 SECTION "Card Gfx 11", ROMX
 
@@ -2315,6 +2403,15 @@ TownVolunteersCardGfx::
 	INCBIN "gfx/cards/townvolunteers.pal"
 
 ; cards added by this hack
+
+GlalieCardGfx::
+	INCBIN "gfx/cards/glalie.2bpp"
+	INCBIN "gfx/cards/glalie.pal"
+
+IgglybuffCardGfx::
+	INCBIN "gfx/cards/igglybuff.2bpp"
+	INCBIN "gfx/cards/igglybuff.pal"
+
 SECTION "Card Gfx 12", ROMX
 
 OranBerryCardGfx::
@@ -2390,6 +2487,15 @@ RainbowEnergyCardGfx::
 	INCBIN "gfx/cards/rainbowenergy.pal"
 
 ; pictures can go in banks $31 to $50
+
+LuvdiscCardGfx::
+	INCBIN "gfx/cards/luvdisc.2bpp"
+	INCBIN "gfx/cards/luvdisc.pal"
+
+MachokeCardGfx::
+	INCBIN "gfx/cards/machoke.2bpp"
+	INCBIN "gfx/cards/machoke.pal"
+
 SECTION "Card Gfx 13", ROMX
 
 HighPressureSystemCardGfx::
@@ -3389,3 +3495,16 @@ TeamMagmasPoochyenaLv15CardGfx::
 TeamMagmasRhyhornLv14CardGfx::
 	INCBIN "gfx/cards/teammagmasrhyhornlv14.2bpp"
 	INCBIN "gfx/cards/teammagmasrhyhornlv14.pal"
+
+StaryuCardGfx::
+	INCBIN "gfx/cards/staryu.2bpp"
+	INCBIN "gfx/cards/staryu.pal"
+
+TentacoolCardGfx::
+	INCBIN "gfx/cards/tentacool.2bpp"
+	INCBIN "gfx/cards/tentacool.pal"
+
+VoltorbCardGfx::
+	INCBIN "gfx/cards/voltorb.2bpp"
+	INCBIN "gfx/cards/voltorb.pal"
+

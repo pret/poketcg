@@ -456,6 +456,35 @@
 	const SURSKIT                       ; $1c7
 	const TOGEPI                        ; $1c8
 	const TOTODILE                      ; $1c9
+	const ABSOL_LV35                    ; $1ca
+	const CRAWDAUNT_LV42                ; $1cb
+	const ROSELIA                       ; $1cc
+	const TORKOAL                       ; $1cd
+	const GIRAFARIG                     ; $1ce
+	const SKARMORY                      ; $1cf
+	const FORRETRESS                    ; $1d0
+	const PINECO                        ; $1d1
+	const SPOINK_LV12                   ; $1d2
+	const CHARIZARD                     ; $1d3
+	const RAICHU                        ; $1d4
+	const MEOWTH                        ; $1d5
+	const SQUIRTLE                      ; $1d6
+	const DARK_CELEBI                   ; $1d7
+	const ELECTRODE                     ; $1d8
+	const HERACROSS                     ; $1d9
+	const JIRACHI_LV28                  ; $1da
+	const MACHAMP                       ; $1db
+	const PINSIR                        ; $1dc
+	const CHIMECHO                      ; $1dd
+	const MASQUERAIN                    ; $1de
+	const TROPIUS                       ; $1df
+	const GLALIE                        ; $1e0
+	const IGGLYBUFF                     ; $1e1
+	const LUVDISC                       ; $1e2
+	const MACHOKE                       ; $1e3
+	const STARYU                        ; $1e4
+	const TENTACOOL                     ; $1e5
+	const VOLTORB                       ; $1e6
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery

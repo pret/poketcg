@@ -451,6 +451,8 @@ HandleAIPkmnPowers:
 	jr z, .baby_evolution
 	cp16 WYNAUT
 	jr z, .baby_evolution
+	cp16 IGGLYBUFF
+	jr z, .baby_evolution
 	cp16 LUNATONE
 	jr z, .lunar_eclipse
 	cp16 SOLROCK

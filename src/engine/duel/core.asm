@@ -7284,6 +7284,7 @@ ApplyStrengthCharm::
 	or d
 	ret z
 	farcall ApplyDoubleRainbowPenalty
+	farcall ApplySilverWind
 	call GetStrengthCharm
 	ret nc
 	ld hl, 10

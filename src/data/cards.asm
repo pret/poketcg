@@ -467,6 +467,35 @@ CardPointers::
 	card_pointer SurskitCard
 	card_pointer TogepiCard
 	card_pointer TotodileCard
+	card_pointer AbsolLv35Card
+	card_pointer CrawdauntLv42Card
+	card_pointer RoseliaCard
+	card_pointer TorkoalCard
+	card_pointer GirafarigCard
+	card_pointer SkarmoryCard
+	card_pointer ForretressCard
+	card_pointer PinecoCard
+	card_pointer SpoinkLv12Card
+	card_pointer CharizardCard
+	card_pointer RaichuCard
+	card_pointer MeowthCard
+	card_pointer SquirtleCard
+	card_pointer DarkCelebiCard
+	card_pointer ElectrodeCard
+	card_pointer HeracrossCard
+	card_pointer JirachiLv28Card
+	card_pointer MachampCard
+	card_pointer PinsirCard
+	card_pointer ChimechoCard
+	card_pointer MasquerainCard
+	card_pointer TropiusCard
+	card_pointer GlalieCard
+	card_pointer IgglybuffCard
+	card_pointer LuvdiscCard
+	card_pointer MachokeCard
+	card_pointer StaryuCard
+	card_pointer TentacoolCard
+	card_pointer VoltorbCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

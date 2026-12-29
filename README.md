@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**457 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**486 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -318,6 +318,12 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   Legends, such as Charmander, Bulbasaur, Pikachu, Swellow, Houndoom, Camerupt, Tentacruel and Starmie.
   - Coral Glow (Corsola): it always draws as many cards as it can.
   - Desert Ruins and Sky Pillar packs hold every type now, so all their cards turn up.
+- **Wave 4 (part 2):** 29 more Pokémon with special attacks and Poké-Bodies, such as Charizard, Machamp, Raichu, Electrode,
+  Heracross, Skarmory, Jirachi and Dark Celebi.
+  - Bad News (Absol): the cards are picked at random, since you can't look at them.
+  - Pick On (Skarmory): shuffles away up to 7 cards at once.
+  - Chime (Chimecho): uses a Supporter from your opponent's discard pile, like Sableye's Supernatural does from the hand.
+  - Silver Wind (Masquerain): the extra 30 damage is gone if the Pokémon leaves the Active spot.
 
 - **Two new booster packs:** cards moved out of the four older sets, so each pack now has fewer to chase. Opponents in several
   clubs give one of them along with their usual pack.

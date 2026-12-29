@@ -101,6 +101,7 @@ HandleDamageReductionExceptSubstatus2::
 	cp16 REGISTEEL_EX ; Exoskeleton
 	jr z, .got_power
 	pop de
+	farcall HandleMoreDamageReduction
 	ret
 .got_power
 	pop de
