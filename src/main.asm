@@ -171,6 +171,9 @@ INCLUDE "data/cards.asm"
 SECTION "Cards 2", ROMX
 INCLUDE "data/cards2.asm"
 
+SECTION "Cards 3", ROMX
+INCLUDE "data/cards3.asm"
+
 SECTION "SGB", ROMX
 INCLUDE "engine/sgb.asm"
 

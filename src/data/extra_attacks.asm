@@ -34,6 +34,17 @@ ENDM
 	const EXTRA_ATTACKS_DRAGONITE_EX
 	const EXTRA_ATTACKS_GROUDON_EX
 	const EXTRA_ATTACKS_KYOGRE_EX
+	const EXTRA_ATTACKS_ROSELIA
+	const EXTRA_ATTACKS_MACHAMP
+	const EXTRA_ATTACKS_MINUN_LV24
+	const EXTRA_ATTACKS_PLUSLE_LV24
+	const EXTRA_ATTACKS_WHISCASH
+	const EXTRA_ATTACKS_CASTFORM
+	const EXTRA_ATTACKS_RAIN_CASTFORM
+	const EXTRA_ATTACKS_SNOW_CLOUD_CASTFORM
+	const EXTRA_ATTACKS_SUNNY_CASTFORM
+	const EXTRA_ATTACKS_DODRIO
+	const EXTRA_ATTACKS_RHYDON
 
 ExtraAttackPointers::
 	dw NULL
@@ -63,6 +74,17 @@ ExtraAttackPointers::
 	dw DragoniteExExtraAttacks
 	dw GroudonExExtraAttacks
 	dw KyogreExExtraAttacks
+	dw RoseliaExtraAttacks
+	dw MachampExtraAttacks
+	dw MinunLv24ExtraAttacks
+	dw PlusleLv24ExtraAttacks
+	dw WhiscashExtraAttacks
+	dw CastformExtraAttacks
+	dw RainCastformExtraAttacks
+	dw SnowCloudCastformExtraAttacks
+	dw SunnyCastformExtraAttacks
+	dw DodrioExtraAttacks
+	dw RhydonExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -539,6 +561,204 @@ KyogreExExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_WHIRLPOOL ; animation
+
+	; attack 4
+	no_attack
+
+RoseliaExtraAttacks:
+	; attack 3
+	energy GRASS, 1 ; energies
+	tx SleepPowderName ; name
+	tx InflictSleepDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ExeggcuteHypnosisEffectCommands ; effect commands
+	db INFLICT_SLEEP ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_POISON_POWDER ; animation
+
+	; attack 4
+	no_attack
+
+MachampExtraAttacks:
+	; attack 3
+	energy FIGHTING, 1, COLORLESS, 3 ; energies
+	tx CrossChopName ; name
+	tx CrossChopDescription ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_PLUS ; category
+	dw MachampCrossChopEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	; attack 4
+	no_attack
+
+MinunLv24ExtraAttacks:
+	; attack 3
+	energy LIGHTNING, 1, COLORLESS, 1 ; energies
+	tx SpecialCircuitName ; name
+	tx SpecialCircuitDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MinunSpecialCircuitEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 20
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	; attack 4
+	no_attack
+
+PlusleLv24ExtraAttacks:
+	; attack 3
+	energy LIGHTNING, 1, COLORLESS, 1 ; energies
+	tx ExtraCircuitName ; name
+	tx ExtraCircuitDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw PlusleExtraCircuitEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 20
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	; attack 4
+	no_attack
+
+WhiscashExtraAttacks:
+	; attack 3
+	energy FIGHTING, 1, COLORLESS, 3 ; energies
+	tx MagnitudeName ; name
+	tx LaironsMagnitudeDescription ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LaironMagnitudeEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 1
+	db ATK_ANIM_SELFDESTRUCT ; animation
+
+	; attack 4
+	no_attack
+
+CastformExtraAttacks:
+	; attack 3
+	energy COLORLESS, 2 ; energies
+	tx ExtraBallName ; name
+	tx ExtraBallDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw CastformExtraBallEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 4
+	no_attack
+
+RainCastformExtraAttacks:
+	; attack 3
+	energy COLORLESS, 2 ; energies
+	tx RainyDayBluesName ; name
+	tx RainyDayBluesDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw CastformRainyDayBluesEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WATER_GUN ; animation
+
+	; attack 4
+	no_attack
+
+SnowCloudCastformExtraAttacks:
+	; attack 3
+	energy WATER, 2, COLORLESS, 2 ; energies
+	tx WhiteSnowName ; name
+	tx WhiteSnowDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_PLUS ; category
+	dw CastformWhiteSnowEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BLIZZARD ; animation
+
+	; attack 4
+	no_attack
+
+SunnyCastformExtraAttacks:
+	; attack 3
+	energy FIRE, 1, COLORLESS, 2 ; energies
+	tx SunburnName ; name
+	tx SunburnDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw CastformSunburnEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_FLAME ; animation
+
+	; attack 4
+	no_attack
+
+DodrioExtraAttacks:
+	; attack 3
+	energy COLORLESS, 2 ; energies
+	tx SlashingStrikeName ; name
+	tx DodriosSlashingStrikeDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw DodrioSlashingStrikeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	; attack 4
+	no_attack
+
+RhydonExtraAttacks:
+	; attack 3
+	energy FIGHTING, 1, COLORLESS, 2 ; energies
+	tx HyperTailName ; name
+	tx HyperTailDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_PLUS ; category
+	dw RhydonHyperTailEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
 
 	; attack 4
 	no_attack
