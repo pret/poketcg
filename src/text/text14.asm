@@ -57,12 +57,12 @@ DesertRuinsName:
 	done
 
 DesertRuinsDescription:
-	text "STADIUM (one per turn)"
+	text "STADIUM"
 	line "Stays in play until another Stadium"
-	line "comes into play. Between turns, each"
-	line "player puts 1 damage counter on his"
-	line "or her Pokémon-ex that have a"
-	line "maximum HP of at least 100."
+	line "comes into play. Between turns,"
+	line "each player puts 1 damage counter"
+	line "on his or her Pokémon-ex that have"
+	line "a maximum HP of at least 100."
 	done
 
 ProfessorOaksResearchName:

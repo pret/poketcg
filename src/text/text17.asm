@@ -1249,7 +1249,8 @@ IslandCaveName:
 	done
 
 IslandCaveDescription:
-	text "Whenever any player attaches an"
+	text "STADIUM"
+	line "Whenever any player attaches an"
 	line "Energy card from his or her hand to"
 	line "a Water, Fighting or Metal Pokémon,"
 	line "remove any Special Conditions from"
@@ -1391,13 +1392,13 @@ MysteryZoneName:
 	done
 
 MysteryZoneDescription:
-	text "Once during each player's turn, if"
+	text "STADIUM"
+	line "Once during each player's turn, if"
 	line "that player has an Evolution card"
-	line "in hand, he or she may put a basic"
-	line "Energy from the deck into the hand,"
-	line "then an Evolution card from the"
-	line "hand into the deck. Hold B and"
-	line "press Select to use it."
+	line "in hand, he or she may move a basic"
+	line "Energy from deck to hand, then an"
+	line "Evolution card from hand to deck."
+	line "Hold B and press Select to use it."
 	done
 
 AncientRuinsName:
@@ -1405,13 +1406,13 @@ AncientRuinsName:
 	done
 
 AncientRuinsDescription:
-	text "Once during each player's turn, if"
+	text "STADIUM"
+	line "Once during each player's turn, if"
 	line "that player hasn't played a"
 	line "Supporter, he or she may show his"
-	line "or her hand. If there's no"
-	line "Supporter there, that player draws"
-	line "a card. Hold B and press Select to"
-	line "use it."
+	line "or her hand. If it has no"
+	line "Supporter, draw a card. Hold B and"
+	line "press Select to use it."
 	done
 
 AncientTechnicalMachineRockName:

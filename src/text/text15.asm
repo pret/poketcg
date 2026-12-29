@@ -41,7 +41,8 @@ HighPressureSystemName:
 	done
 
 HighPressureSystemDescription:
-	text "Each player pays 1 Energy less to"
+	text "STADIUM"
+	line "Each player pays 1 Energy less to"
 	line "retreat his or her <FIRE> and <WATER>"
 	line "Pokémon."
 	done
@@ -51,7 +52,8 @@ LowPressureSystemName:
 	done
 
 LowPressureSystemDescription:
-	text "Each <GRASS> and <LIGHTNING> Pokémon in play"
+	text "STADIUM"
+	line "Each <GRASS> and <LIGHTNING> Pokémon in play"
 	line "(both yours and your opponent's)"
 	line "gets 10 more HP."
 	done

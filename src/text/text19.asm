@@ -761,7 +761,8 @@ TeamAquaHideoutName:
 	done
 
 TeamAquaHideoutDescription:
-	text "Each Pokémon that doesn't have Team"
+	text "STADIUM"
+	line "Each Pokémon that doesn't have Team"
 	line "Aqua in its name pays Colorless"
 	line "more to retreat."
 	done
@@ -799,7 +800,8 @@ TeamMagmaHideoutName:
 	done
 
 TeamMagmaHideoutDescription:
-	text "Whenever any player plays a Basic"
+	text "STADIUM"
+	line "Whenever any player plays a Basic"
 	line "Pokémon that doesn't have Team"
 	line "Magma in its name from his or her"
 	line "hand, that player puts 1 damage"

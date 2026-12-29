@@ -288,10 +288,11 @@ MagneticStormName:
 	done
 
 MagneticStormDescription:
-	text "Damage done by attacks from <PSYCHIC> and"
-	line "<FIGHTING> Pokémon (both yours and your"
-	line "opponent's) is not affected by"
-	line "Resistance."
+	text "STADIUM"
+	line "Damage done by attacks from <PSYCHIC>"
+	line "and <FIGHTING> Pokémon (both yours and"
+	line "your opponent's) is not affected"
+	line "by Resistance."
 	done
 
 ElmsTrainingMethodName:
