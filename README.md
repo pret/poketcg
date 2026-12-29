@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**410 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**457 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -314,6 +314,10 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   Rock, Water, Lightning, Science, Grass and Psychic Clubs give it, and it's in Get Packs on a PC.
 - **Clearer card text:** Supporters start with "SUPPORTER" and Stadiums with "STADIUM", and Technical Machines say what their attack
   does.
+- **Wave 4 (part 1):** 47 more Pokémon with ordinary attacks, from EX Dragon, EX Team Magma vs Team Aqua and EX Hidden
+  Legends, such as Charmander, Bulbasaur, Pikachu, Swellow, Houndoom, Camerupt, Tentacruel and Starmie.
+  - Coral Glow (Corsola): it always draws as many cards as it can.
+  - Desert Ruins and Sky Pillar packs hold every type now, so all their cards turn up.
 
 - **Two new booster packs:** cards moved out of the four older sets, so each pack now has fewer to chase. Opponents in several
   clubs give one of them along with their usual pack.

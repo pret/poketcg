@@ -6543,3 +6543,96 @@ TeamAquaBall_AISelection:
 	call TossCoinATimes
 	call TeamAquaBall_SetUp
 	jp TeamMagmaBall_AISelection.choose
+
+; ---- wave 4, part 1
+
+GrassBasicFilter:
+	call BasicPokemonFilter
+	ret nc
+	ld a, [wLoadedCard2Type]
+	cp TYPE_PKMN_GRASS
+	jr z, .yes
+	or a
+	ret
+.yes
+	scf
+	ret
+
+CallForFriends_SetUp:
+	call CreateDeckCardList
+	card_choice GrassBasicFilter, ChooseGrassBasicText, DuelistDeckText, TRUE
+	jp GetBenchSpace
+
+CallForFriends_PlayerSelection:
+	call CallForFriends_SetUp
+	jp ChooseCards
+
+; the computer keeps one space free
+CallForFriends_AISelection:
+	call CallForFriends_SetUp
+	dec c
+	jp nz, AIChooseCards
+	inc c
+	jp AIChooseCards
+
+LightningCardFilter:
+	push bc
+	call GetCardIDFromDeckIndex
+	pop bc
+	cp16 LIGHTNING_ENERGY
+	scf
+	ret z
+	ccf
+	ret
+
+LightningPlusEnergy_SetUp:
+	call CreateHandCardList
+	card_choice LightningCardFilter, ChooseLightningEnergyText, DuelistHandText, FALSE
+	ld c, 1
+	ret
+
+LightningPlusEnergy_CheckHand::
+	call CreateHandCardList
+	ldtx hl, NoLightningEnergyInHandText
+	ret c
+	call LightningPlusEnergy_SetUp
+	call AnyCardPassesFilter
+	ldtx hl, NoLightningEnergyInHandText
+	ccf
+	ret
+
+; output: carry if heads. [hTemp_ffa0] = $ff
+LightningPlusEnergy_TossCoin:
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ldtx de, IfHeadsAttachEnergyText
+	ld a, 1
+	farcall Serial_TossCoinATimes
+	cp 1
+	ccf
+	ret
+
+LightningPlusEnergy_PlayerSelection:
+	call LightningPlusEnergy_TossCoin
+	ret nc
+	call LightningPlusEnergy_SetUp
+	call ChooseCards
+	ldtx hl, ChoosePokemonToAttachEnergyCardText
+	call DrawWideTextBox_WaitForInput
+	bank1call HasAlivePokemonInPlayArea
+.loop_input
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .loop_input ; must choose
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempPlayAreaLocation_ffa1], a
+	or a
+	ret
+
+LightningPlusEnergy_AISelection:
+	call LightningPlusEnergy_TossCoin
+	ret nc
+	call LightningPlusEnergy_SetUp
+	call AIChooseCards
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ret

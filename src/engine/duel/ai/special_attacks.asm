@@ -86,6 +86,18 @@ HandleSpecialAIAttacks:
 	jp z, .Roar
 	cp16 TEAM_MAGMAS_POOCHYENA_LV15
 	jp z, .Roar
+	cp16 HOUNDOUR
+	jp z, .Roar
+	cp16 TAILLOW_LV14
+	jp z, .Roar
+	cp16 WURMPLE_LV13
+	jp z, .PutPokemonOnBench
+	cp16 BULBASAUR
+	jp z, .GrowthSpurt
+	cp16 CORSOLA
+	jp z, .AquaCall
+	cp16 PLUSLE_LV14
+	jp z, .LightningPlusEnergy
 	cp16 NINETALES_EX
 	jr z, .LuringFlame
 
@@ -374,6 +386,12 @@ HandleSpecialAIAttacks:
 	farcall GrowthSpurt_CheckHand
 	jp c, .zero_score
 	ld a, $84
+	ret
+
+.LightningPlusEnergy:
+	farcall LightningPlusEnergy_CheckHand
+	jp c, .zero_score
+	ld a, $82
 	ret
 
 .PlusEnergy:

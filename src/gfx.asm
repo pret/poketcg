@@ -1721,6 +1721,18 @@ AquaEnergyCardGfx::
 	INCBIN "gfx/cards/aquaenergy.2bpp"
 	INCBIN "gfx/cards/aquaenergy.pal"
 
+GrumpigCardGfx::
+	INCBIN "gfx/cards/grumpig.2bpp"
+	INCBIN "gfx/cards/grumpig.pal"
+
+CrawdauntLv35CardGfx::
+	INCBIN "gfx/cards/crawdauntlv35.2bpp"
+	INCBIN "gfx/cards/crawdauntlv35.pal"
+
+CameruptLv31CardGfx::
+	INCBIN "gfx/cards/cameruptlv31.2bpp"
+	INCBIN "gfx/cards/cameruptlv31.pal"
+
 SECTION "Card Gfx 4", ROMX
 
 MudkipCardGfx::
@@ -1781,6 +1793,30 @@ SeakingCardGfx::
 
 	ds $58
 
+HoundoomCardGfx::
+	INCBIN "gfx/cards/houndoom.2bpp"
+	INCBIN "gfx/cards/houndoom.pal"
+
+NinjaskLv30CardGfx::
+	INCBIN "gfx/cards/ninjasklv30.2bpp"
+	INCBIN "gfx/cards/ninjasklv30.pal"
+
+SnoruntLv12CardGfx::
+	INCBIN "gfx/cards/snoruntlv12.2bpp"
+	INCBIN "gfx/cards/snoruntlv12.pal"
+
+SwellowLv32CardGfx::
+	INCBIN "gfx/cards/swellowlv32.2bpp"
+	INCBIN "gfx/cards/swellowlv32.pal"
+
+BarboachCardGfx::
+	INCBIN "gfx/cards/barboach.2bpp"
+	INCBIN "gfx/cards/barboach.pal"
+
+CorphishLv11CardGfx::
+	INCBIN "gfx/cards/corphishlv11.2bpp"
+	INCBIN "gfx/cards/corphishlv11.pal"
+
 SECTION "Card Gfx 5", ROMX
 
 VaporeonLv42CardGfx::
@@ -1804,6 +1840,66 @@ ElectrikeLv13CardGfx::
 	INCBIN "gfx/cards/electrike1.pal"
 
 	ds $58
+
+CorphishLv14CardGfx::
+	INCBIN "gfx/cards/corphishlv14.2bpp"
+	INCBIN "gfx/cards/corphishlv14.pal"
+
+HoundourCardGfx::
+	INCBIN "gfx/cards/houndour.2bpp"
+	INCBIN "gfx/cards/houndour.pal"
+
+MagnemiteLv11CardGfx::
+	INCBIN "gfx/cards/magnemitelv11.2bpp"
+	INCBIN "gfx/cards/magnemitelv11.pal"
+
+NincadaLv11CardGfx::
+	INCBIN "gfx/cards/nincadalv11.2bpp"
+	INCBIN "gfx/cards/nincadalv11.pal"
+
+NincadaLv14CardGfx::
+	INCBIN "gfx/cards/nincadalv14.2bpp"
+	INCBIN "gfx/cards/nincadalv14.pal"
+
+NumelLv13CardGfx::
+	INCBIN "gfx/cards/numellv13.2bpp"
+	INCBIN "gfx/cards/numellv13.pal"
+
+SpoinkLv14CardGfx::
+	INCBIN "gfx/cards/spoinklv14.2bpp"
+	INCBIN "gfx/cards/spoinklv14.pal"
+
+TaillowLv14CardGfx::
+	INCBIN "gfx/cards/taillowlv14.2bpp"
+	INCBIN "gfx/cards/taillowlv14.pal"
+
+WurmpleLv13CardGfx::
+	INCBIN "gfx/cards/wurmplelv13.2bpp"
+	INCBIN "gfx/cards/wurmplelv13.pal"
+
+CharmanderCardGfx::
+	INCBIN "gfx/cards/charmander.2bpp"
+	INCBIN "gfx/cards/charmander.pal"
+
+CharmeleonCardGfx::
+	INCBIN "gfx/cards/charmeleon.2bpp"
+	INCBIN "gfx/cards/charmeleon.pal"
+
+BulbasaurCardGfx::
+	INCBIN "gfx/cards/bulbasaur.2bpp"
+	INCBIN "gfx/cards/bulbasaur.pal"
+
+CuboneCardGfx::
+	INCBIN "gfx/cards/cubone.2bpp"
+	INCBIN "gfx/cards/cubone.pal"
+
+PikachuLv14CardGfx::
+	INCBIN "gfx/cards/pikachulv14.2bpp"
+	INCBIN "gfx/cards/pikachulv14.pal"
+
+PsyduckLv11CardGfx::
+	INCBIN "gfx/cards/psyducklv11.2bpp"
+	INCBIN "gfx/cards/psyducklv11.pal"
 
 SECTION "Card Gfx 6", ROMX
 
@@ -1844,6 +1940,50 @@ HariyamaCardGfx::
 	INCBIN "gfx/cards/hariyama.pal"
 
 	ds $58
+
+SlowpokeCardGfx::
+	INCBIN "gfx/cards/slowpoke.2bpp"
+	INCBIN "gfx/cards/slowpoke.pal"
+
+AbsolLv31CardGfx::
+	INCBIN "gfx/cards/absollv31.2bpp"
+	INCBIN "gfx/cards/absollv31.pal"
+
+JirachiLv22CardGfx::
+	INCBIN "gfx/cards/jirachilv22.2bpp"
+	INCBIN "gfx/cards/jirachilv22.pal"
+
+HuntailCardGfx::
+	INCBIN "gfx/cards/huntail.2bpp"
+	INCBIN "gfx/cards/huntail.pal"
+
+ClaydolLv33CardGfx::
+	INCBIN "gfx/cards/claydollv33.2bpp"
+	INCBIN "gfx/cards/claydollv33.pal"
+
+CorsolaCardGfx::
+	INCBIN "gfx/cards/corsola.2bpp"
+	INCBIN "gfx/cards/corsola.pal"
+
+SpindaCardGfx::
+	INCBIN "gfx/cards/spinda.2bpp"
+	INCBIN "gfx/cards/spinda.pal"
+
+StarmieCardGfx::
+	INCBIN "gfx/cards/starmie.2bpp"
+	INCBIN "gfx/cards/starmie.pal"
+
+SwalotCardGfx::
+	INCBIN "gfx/cards/swalot.2bpp"
+	INCBIN "gfx/cards/swalot.pal"
+
+TentacruelCardGfx::
+	INCBIN "gfx/cards/tentacruel.2bpp"
+	INCBIN "gfx/cards/tentacruel.pal"
+
+BaltoyLv11CardGfx::
+	INCBIN "gfx/cards/baltoylv11.2bpp"
+	INCBIN "gfx/cards/baltoylv11.pal"
 
 SECTION "Card Gfx 7", ROMX
 
@@ -1901,6 +2041,34 @@ DusclopsCardGfx::
 
 	ds $58
 
+ChikoritaCardGfx::
+	INCBIN "gfx/cards/chikorita.2bpp"
+	INCBIN "gfx/cards/chikorita.pal"
+
+CyndaquilLv14CardGfx::
+	INCBIN "gfx/cards/cyndaquillv14.2bpp"
+	INCBIN "gfx/cards/cyndaquillv14.pal"
+
+DoduoCardGfx::
+	INCBIN "gfx/cards/doduo.2bpp"
+	INCBIN "gfx/cards/doduo.pal"
+
+GulpinCardGfx::
+	INCBIN "gfx/cards/gulpin.2bpp"
+	INCBIN "gfx/cards/gulpin.pal"
+
+MachopCardGfx::
+	INCBIN "gfx/cards/machop.2bpp"
+	INCBIN "gfx/cards/machop.pal"
+
+MinunLv14CardGfx::
+	INCBIN "gfx/cards/minunlv14.2bpp"
+	INCBIN "gfx/cards/minunlv14.pal"
+
+PlusleLv14CardGfx::
+	INCBIN "gfx/cards/pluslelv14.2bpp"
+	INCBIN "gfx/cards/pluslelv14.pal"
+
 SECTION "Card Gfx 8", ROMX
 
 JynxCardGfx::
@@ -1931,6 +2099,26 @@ SlakingCardGfx::
 	INCBIN "gfx/cards/slaking.pal"
 
 	ds $58
+
+RhyhornCardGfx::
+	INCBIN "gfx/cards/rhyhorn.2bpp"
+	INCBIN "gfx/cards/rhyhorn.pal"
+
+SnoruntLv16CardGfx::
+	INCBIN "gfx/cards/snoruntlv16.2bpp"
+	INCBIN "gfx/cards/snoruntlv16.pal"
+
+SurskitCardGfx::
+	INCBIN "gfx/cards/surskit.2bpp"
+	INCBIN "gfx/cards/surskit.pal"
+
+TogepiCardGfx::
+	INCBIN "gfx/cards/togepi.2bpp"
+	INCBIN "gfx/cards/togepi.pal"
+
+TotodileCardGfx::
+	INCBIN "gfx/cards/totodile.2bpp"
+	INCBIN "gfx/cards/totodile.pal"
 
 SECTION "Card Gfx 9", ROMX
 

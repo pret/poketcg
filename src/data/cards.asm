@@ -420,6 +420,53 @@ CardPointers::
 	card_pointer TeamMagmaHideoutCard
 	card_pointer TeamMagmaTechnicalMachine01Card
 	card_pointer AquaEnergyCard
+	card_pointer GrumpigCard
+	card_pointer CrawdauntLv35Card
+	card_pointer CameruptLv31Card
+	card_pointer HoundoomCard
+	card_pointer NinjaskLv30Card
+	card_pointer SnoruntLv12Card
+	card_pointer SwellowLv32Card
+	card_pointer BarboachCard
+	card_pointer CorphishLv11Card
+	card_pointer CorphishLv14Card
+	card_pointer HoundourCard
+	card_pointer MagnemiteLv11Card
+	card_pointer NincadaLv11Card
+	card_pointer NincadaLv14Card
+	card_pointer NumelLv13Card
+	card_pointer SpoinkLv14Card
+	card_pointer TaillowLv14Card
+	card_pointer WurmpleLv13Card
+	card_pointer CharmanderCard
+	card_pointer CharmeleonCard
+	card_pointer BulbasaurCard
+	card_pointer CuboneCard
+	card_pointer PikachuLv14Card
+	card_pointer PsyduckLv11Card
+	card_pointer SlowpokeCard
+	card_pointer AbsolLv31Card
+	card_pointer JirachiLv22Card
+	card_pointer HuntailCard
+	card_pointer ClaydolLv33Card
+	card_pointer CorsolaCard
+	card_pointer SpindaCard
+	card_pointer StarmieCard
+	card_pointer SwalotCard
+	card_pointer TentacruelCard
+	card_pointer BaltoyLv11Card
+	card_pointer ChikoritaCard
+	card_pointer CyndaquilLv14Card
+	card_pointer DoduoCard
+	card_pointer GulpinCard
+	card_pointer MachopCard
+	card_pointer MinunLv14Card
+	card_pointer PlusleLv14Card
+	card_pointer RhyhornCard
+	card_pointer SnoruntLv16Card
+	card_pointer SurskitCard
+	card_pointer TogepiCard
+	card_pointer TotodileCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

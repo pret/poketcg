@@ -2398,3 +2398,98 @@ CrushingMagmaEffectCommands:
 	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, CrushingMagma_PlayerSelection
 	dbw EFFECTCMDTYPE_AI_SELECTION, GolduckHyperBeam_AISelectEffect
 	db  $00
+
+GrumpigPsychicBoomEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, GrumpigPsychicBoom_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, GrumpigPsychicBoom_AIEffect
+	db  $00
+
+GrumpigMindTripEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MindTrip_ConfusionEffect
+	db  $00
+
+HoundoomFeintAttackEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, FeintAttack20_DamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, FeintAttack20_AISelection
+	db  $00
+
+AbsolFeintAttackEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, FeintAttack30_DamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, FeintAttack30_AISelection
+	db  $00
+
+SwellowQuickDiveEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, QuickDive_ArenaDamageEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, QuickDive_BenchDamageEffect
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, QuickDive_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, QuickDive_AISelection
+	far_effect3 EFFECTCMDTYPE_AI, QuickDive_AIEffect
+	db  $00
+
+WurmpleCallForFriendsEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckDeckAndBenchSpace
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, CallForFriends_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, CallForFriends_AISelection
+	db  $00
+
+CuboneBoneAttackEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HornHazard_NoDamage50PercentEffect
+	dbw EFFECTCMDTYPE_AI, Expect0To20_AIEffect
+	db  $00
+
+HuntailDarkSplashEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, DarkSplash_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, DarkSplash_AIEffect
+	db  $00
+
+CorsolaCoralGlowEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, CoralGlow_DrawEffect
+	db  $00
+
+SpindaHulalaEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, HulalaEffect
+	db  $00
+
+StarmieRainbowStarEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, RainbowStar_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, RainbowStar_AIEffect
+	db  $00
+
+SwalotSwallowUpEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SwallowUp_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, SwallowUp_AIEffect
+	db  $00
+
+TentacruelLongTentacleEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, LongTentacle_ConfusionEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, GolduckHyperBeam_DiscardEffect
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, LongTentacle_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, LongTentacle_AISelection
+	db  $00
+
+MachopKarateChopEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, KarateChop_DamageEffect
+	far_effect3 EFFECTCMDTYPE_AI, KarateChop_AIEffect
+	db  $00
+
+MinunMinusEnergyEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, MinusEnergy_ReturnEffect
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, MinusEnergy_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, MinusEnergy_AISelection
+	db  $00
+
+PluslePlusEnergyEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, LightningPlusEnergy_CheckHand
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PlusEnergy_AttachEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, LightningPlusEnergy_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, LightningPlusEnergy_AISelection
+	db  $00
+
+SurskitSplashAboutEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SplashAbout_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, SplashAbout_AIEffect
+	db  $00

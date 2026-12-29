@@ -5245,13 +5245,19 @@ PutCardAtBottomOfDeck:
 
 ; output: [hTemp_ffa0] = Energy card attached to the Defending Pokemon, or $ff if it has none
 CrushingMagma_PlayerSelection:
+	ldtx hl, ChooseEnergyForDeckText
+;	fallthrough
+
+; same, with the text at hl
+ChooseDefendingPokemonEnergy:
 	ld a, $ff
 	ldh [hTemp_ffa0], a
+	push hl
 	call SwapTurn
 	xor a ; PLAY_AREA_ARENA
 	call CreateArenaOrBenchEnergyCardList
+	pop hl
 	jr c, .done
-	ldtx hl, ChooseEnergyForDeckText
 	call DrawWideTextBox_WaitForInput
 	xor a ; PLAY_AREA_ARENA
 	bank1call DisplayEnergyDiscardScreen
@@ -5388,4 +5394,333 @@ AIShouldPlayHideout:
 	ld a, c
 	cp 2
 	ccf
+	ret
+
+; ---- wave 4, part 1
+
+; a = Energy attached to the Defending Pokemon
+GetDefendingPokemonEnergy:
+	call SwapTurn
+	call GetActivePokemonEnergy
+	jp SwapTurn
+
+; a = Energy attached to the turn holder's Active Pokemon
+GetActivePokemonEnergy:
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	ret
+
+GrumpigPsychicBoom_AIEffect:
+	call GrumpigPsychicBoom_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+GrumpigPsychicBoom_DamageBoostEffect:
+	call GetDefendingPokemonEnergy
+	call ATimes10
+	farcall AddToDamage
+	ret
+
+MindTrip_ConfusionEffect:
+	call GetDefendingPokemonEnergy
+	push af
+	call GetActivePokemonEnergy
+	ld b, a
+	pop af
+	cp b
+	ret nz
+	farcall ConfusionEffect
+	ret
+
+FeintAttack20_DamageEffect:
+	ldh a, [hTemp_ffa0]
+	ld b, a
+	ld de, 20
+	call SwapTurn
+	farcall DealDamageToPlayAreaPokemon_RegularAnim
+	jp SwapTurn
+
+FeintAttack20_AISelection:
+	ld c, 20
+	farcall AIChooseTarget
+	ret
+
+FeintAttack30_DamageEffect:
+	ldh a, [hTemp_ffa0]
+	ld b, a
+	ld de, 30
+	call SwapTurn
+	farcall DealDamageToPlayAreaPokemon_RegularAnim
+	jp SwapTurn
+
+FeintAttack30_AISelection:
+	ld c, 30
+	farcall AIChooseTarget
+	ret
+
+; output: [hTemp_ffa0] = PLAY_AREA_* of the target, or $ff if tails
+QuickDive_TossCoin:
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ldtx de, QuickDiveCoinText
+	ld a, 1
+	farcall Serial_TossCoinATimes
+	cp 1
+	ccf
+	ret
+
+QuickDive_PlayerSelection:
+	call QuickDive_TossCoin
+	ret nc
+	farcall FeintAttack_PlayerSelectEffect
+	ret
+
+QuickDive_AISelection:
+	call QuickDive_TossCoin
+	ret nc
+	ld c, 50
+	farcall AIChooseTarget
+	ret
+
+QuickDive_AIEffect:
+	ld a, 50 / 2
+	lb de, 0, 50
+	farcall SetExpectedAIDamage
+	ret
+
+QuickDive_ArenaDamageEffect:
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	jr z, .tails
+	ld a, 50
+	farcall DamageIfArenaPokemonChosen
+	ldh a, [hTemp_ffa0]
+	or a ; cp PLAY_AREA_ARENA
+	ret nz
+	jp DigUnder_NoWeaknessResistance
+.tails
+	farcall SetWasUnsuccessful
+	ret
+
+QuickDive_BenchDamageEffect:
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	ld de, 50
+	farcall DamageIfBenchedPokemonChosen
+	ret
+
+DarkSplash_AIEffect:
+	call DarkSplash_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; +10 for each Darkness Pokemon in play, including those with two types
+DarkSplash_DamageBoostEffect:
+	ld c, 0
+	call .Count
+	call SwapTurn
+	call .Count
+	call SwapTurn
+	ld a, c
+	call ATimes10
+	farcall AddToDamage
+	ret
+
+.Count
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+.loop
+	dec b
+	push bc
+	ld a, b
+	call GetPlayAreaCardColor
+	call TranslateColorToWR
+	ld hl, wMultiTypeWR
+	or [hl]
+	and WR_DARKNESS
+	pop bc
+	jr z, .next
+	inc c
+.next
+	ld a, b
+	or a
+	jr nz, .loop
+	ret
+
+; draw a card for each of the opponent's Basic Pokemon, up to 10 in the hand
+CoralGlow_DrawEffect:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	ld b, a
+	ld c, 0
+.loop
+	dec b
+	ld a, DUELVARS_ARENA_CARD_STAGE
+	add b
+	call GetNonTurnDuelistVariable
+	or a ; cp BASIC
+	jr nz, .next
+	inc c
+.next
+	ld a, b
+	or a
+	jr nz, .loop
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	ld b, a
+	ld a, 10
+	sub b
+	ret z
+	ret c
+	cp c
+	jr c, .got_number ; the hand is almost full
+	ld a, c
+.got_number
+	or a
+	ret z
+	farcall DrawNCardsEffect
+	ret
+
+HulalaEffect:
+	ldtx de, HulalaCoinText
+	call TossCoin
+	jr c, .heads
+	farcall FoulOdorEffect
+	ret
+.heads
+	farcall ConfusionEffect
+	ret
+
+RainbowStar_AIEffect:
+	call RainbowStar_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; +10 for each type of basic Energy
+RainbowStar_DamageBoostEffect:
+	call SwapTurn
+	call RainbowBurn_DamageEffect
+	jp SwapTurn
+
+SwallowUp_AIEffect:
+	call SwallowUp_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+SwallowUp_DamageBoostEffect:
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	ld b, a
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp b
+	ret nc
+	ld a, 30
+	farcall AddToDamage
+	ret
+
+; output: carry and [hTempList + 1] = TRUE if heads. [hTemp_ffa0] = $ff
+LongTentacle_TossCoin:
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ldtx de, LongTentacleCoinText
+	ld a, 1
+	farcall Serial_TossCoinATimes
+	ldh [hTempList + 1], a
+	cp 1
+	ccf
+	ret
+
+LongTentacle_PlayerSelection:
+	call LongTentacle_TossCoin
+	ret c
+	farcall GolduckHyperBeam_PlayerSelectEffect
+	ret
+
+LongTentacle_AISelection:
+	call LongTentacle_TossCoin
+	ret c
+	farcall GolduckHyperBeam_AISelectEffect
+	ret
+
+LongTentacle_ConfusionEffect:
+	ldh a, [hTempList + 1]
+	or a
+	ret z
+	farcall ConfusionEffect
+	ret
+
+KarateChop_AIEffect:
+	call KarateChop_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+KarateChop_DamageEffect:
+	ld e, PLAY_AREA_ARENA
+	call GetCardDamageAndMaxHP
+	ld b, a
+	ld a, 30
+	sub b
+	jr nc, .got_damage
+	xor a
+.got_damage
+	farcall SetDefiniteDamage
+	ret
+
+; output: [hTemp_ffa0] = Energy card attached to the Defending Pokemon, or $ff
+MinusEnergy_TossCoin:
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ldtx de, IfHeadsReturnEnergyText
+	ld a, 1
+	farcall Serial_TossCoinATimes
+	cp 1
+	ccf
+	ret
+
+MinusEnergy_PlayerSelection:
+	call MinusEnergy_TossCoin
+	ret nc
+	ldtx hl, ChooseEnergyToReturnText
+	jp ChooseDefendingPokemonEnergy
+
+MinusEnergy_AISelection:
+	call MinusEnergy_TossCoin
+	ret nc
+	farcall GolduckHyperBeam_AISelectEffect
+	ret
+
+MinusEnergy_ReturnEffect:
+	farcall HandleNoDamageOrEffect
+	ret c
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	call SwapTurn
+	call GetTurnDuelistVariable
+	cp CARD_LOCATION_ARENA
+	ld a, l
+	call z, AddCardToHand
+	call SwapTurn
+	ret
+
+SplashAbout_AIEffect:
+	call SplashAbout_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+SplashAbout_DamageBoostEffect:
+	call GetDefendingPokemonEnergy
+	push af
+	call GetActivePokemonEnergy
+	ld b, a
+	pop af
+	cp b
+	ret c
+	ret z
+	ld a, 10
+	farcall AddToDamage
 	ret

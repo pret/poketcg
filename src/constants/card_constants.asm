@@ -409,6 +409,53 @@
 	const TEAM_MAGMA_HIDEOUT            ; $198
 	const TEAM_MAGMA_TECHNICAL_MACHINE_01; $199
 	const AQUA_ENERGY                   ; $19a
+	const GRUMPIG                       ; $19b
+	const CRAWDAUNT_LV35                ; $19c
+	const CAMERUPT_LV31                 ; $19d
+	const HOUNDOOM                      ; $19e
+	const NINJASK_LV30                  ; $19f
+	const SNORUNT_LV12                  ; $1a0
+	const SWELLOW_LV32                  ; $1a1
+	const BARBOACH                      ; $1a2
+	const CORPHISH_LV11                 ; $1a3
+	const CORPHISH_LV14                 ; $1a4
+	const HOUNDOUR                      ; $1a5
+	const MAGNEMITE_LV11                ; $1a6
+	const NINCADA_LV11                  ; $1a7
+	const NINCADA_LV14                  ; $1a8
+	const NUMEL_LV13                    ; $1a9
+	const SPOINK_LV14                   ; $1aa
+	const TAILLOW_LV14                  ; $1ab
+	const WURMPLE_LV13                  ; $1ac
+	const CHARMANDER                    ; $1ad
+	const CHARMELEON                    ; $1ae
+	const BULBASAUR                     ; $1af
+	const CUBONE                        ; $1b0
+	const PIKACHU_LV14                  ; $1b1
+	const PSYDUCK_LV11                  ; $1b2
+	const SLOWPOKE                      ; $1b3
+	const ABSOL_LV31                    ; $1b4
+	const JIRACHI_LV22                  ; $1b5
+	const HUNTAIL                       ; $1b6
+	const CLAYDOL_LV33                  ; $1b7
+	const CORSOLA                       ; $1b8
+	const SPINDA                        ; $1b9
+	const STARMIE                       ; $1ba
+	const SWALOT                        ; $1bb
+	const TENTACRUEL                    ; $1bc
+	const BALTOY_LV11                   ; $1bd
+	const CHIKORITA                     ; $1be
+	const CYNDAQUIL_LV14                ; $1bf
+	const DODUO                         ; $1c0
+	const GULPIN                        ; $1c1
+	const MACHOP                        ; $1c2
+	const MINUN_LV14                    ; $1c3
+	const PLUSLE_LV14                   ; $1c4
+	const RHYHORN                       ; $1c5
+	const SNORUNT_LV16                  ; $1c6
+	const SURSKIT                       ; $1c7
+	const TOGEPI                        ; $1c8
+	const TOTODILE                      ; $1c9
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery
