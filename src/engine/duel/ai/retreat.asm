@@ -30,9 +30,15 @@ AIDecideWhetherToRetreat:
 .check_cnf
 	ld a, [hl]
 	and CNF_SLP_PRZ
+	jr z, .skip_status_check
 	cp CONFUSED
-	jr nz, .skip_status_check
 	ld a, 1
+	jr z, .encourage_for_status
+	; Asleep or Paralyzed: Dodrio can still retreat
+	farcall HasFastFeet
+	jr nc, .skip_status_check
+	ld a, 10
+.encourage_for_status
 	call AIEncourage
 
 .skip_status_check
@@ -758,11 +764,14 @@ AITryToRetreat:
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
 	ld b, a
+	farcall HasFastFeet
+	jr c, .not_stuck
 	and CNF_SLP_PRZ
 	cp ASLEEP
 	jp z, .set_carry
 	cp PARALYZED
 	jp z, .set_carry
+.not_stuck
 	ld a, b
 	ldh [hTemp_ffa0], a
 	ld a, $ff

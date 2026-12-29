@@ -247,6 +247,7 @@ DEF NO_DAMAGE_OR_EFFECT_NSHIELD      EQU $05
 DEF NO_EFFECT_PROTECTIVE_DUST        EQU $06 ; damage is still done
 DEF NO_DAMAGE_OR_EFFECT_SAFEGUARD    EQU $07
 DEF NO_EFFECT_CRYSTAL_BODY           EQU $08 ; damage is still done
+DEF NO_DAMAGE_OR_EFFECT_WONDER_GUARD EQU $09
 DEF METRONOME_OWN_CARD_F EQU 7 ; in the cost sent in link duels: the attack is from one of the attacker's own cards
 
 ; OppAction_* constants (OppActionTable)

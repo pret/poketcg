@@ -63,3 +63,6 @@ INCLUDE "text/text19.asm"
 
 SECTION "Text 20", ROMX
 INCLUDE "text/text20.asm"
+
+SECTION "Text 21", ROMX
+INCLUDE "text/text21.asm"

@@ -485,6 +485,26 @@
 	const STARYU                        ; $1e4
 	const TENTACOOL                     ; $1e5
 	const VOLTORB                       ; $1e6
+	const MINUN_LV24                    ; $1e7
+	const PLUSLE_LV24                   ; $1e8
+	const SHEDINJA                      ; $1e9
+	const NINJASK_LV33                  ; $1ea
+	const WHISCASH                      ; $1eb
+	const CLAYDOL_LV36                  ; $1ec
+	const CASTFORM                      ; $1ed
+	const RAIN_CASTFORM                 ; $1ee
+	const SNOW_CLOUD_CASTFORM           ; $1ef
+	const SUNNY_CASTFORM                ; $1f0
+	const RELICANTH                     ; $1f1
+	const DODRIO                        ; $1f2
+	const RHYDON                        ; $1f3
+	const BALLOON_BERRY                 ; $1f4
+	const BUFFER_PIECE                  ; $1f5
+	const ENERGY_RECYCLE_SYSTEM         ; $1f6
+	const ANCIENT_TECHNICAL_MACHINE_ICE ; $1f7
+	const ANCIENT_TECHNICAL_MACHINE_STEEL; $1f8
+	const ANCIENT_TOMB                  ; $1f9
+	const LIFE_HERB                     ; $1fa
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery

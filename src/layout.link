@@ -184,6 +184,8 @@ ROMX $3f
 	"Audio 3"
 ROMX $40
 	"Extra Attacks"
+	ALIGN 3
+	"Card Gfx 25"
 ROMX $41
 	"Card IDs"
 ROMX $42
@@ -229,6 +231,8 @@ ROMX $61
 	"Text 19"
 ROMX $62
 	"Text 20"
+ROMX $63
+	"Text 21"
 WRAM0
 	"WRAM"
 	"WRAM Duels 1"

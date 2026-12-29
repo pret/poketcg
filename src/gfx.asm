@@ -3508,3 +3508,85 @@ VoltorbCardGfx::
 	INCBIN "gfx/cards/voltorb.2bpp"
 	INCBIN "gfx/cards/voltorb.pal"
 
+MinunLv24CardGfx::
+	INCBIN "gfx/cards/minunlv24.2bpp"
+	INCBIN "gfx/cards/minunlv24.pal"
+
+PlusleLv24CardGfx::
+	INCBIN "gfx/cards/pluslelv24.2bpp"
+	INCBIN "gfx/cards/pluslelv24.pal"
+
+ShedinjaCardGfx::
+	INCBIN "gfx/cards/shedinja.2bpp"
+	INCBIN "gfx/cards/shedinja.pal"
+
+NinjaskLv33CardGfx::
+	INCBIN "gfx/cards/ninjasklv33.2bpp"
+	INCBIN "gfx/cards/ninjasklv33.pal"
+
+SECTION "Card Gfx 25", ROMX
+
+WhiscashCardGfx::
+	INCBIN "gfx/cards/whiscash.2bpp"
+	INCBIN "gfx/cards/whiscash.pal"
+
+ClaydolLv36CardGfx::
+	INCBIN "gfx/cards/claydollv36.2bpp"
+	INCBIN "gfx/cards/claydollv36.pal"
+
+CastformCardGfx::
+	INCBIN "gfx/cards/castform.2bpp"
+	INCBIN "gfx/cards/castform.pal"
+
+RainCastformCardGfx::
+	INCBIN "gfx/cards/raincastform.2bpp"
+	INCBIN "gfx/cards/raincastform.pal"
+
+SnowCloudCastformCardGfx::
+	INCBIN "gfx/cards/snowcloudcastform.2bpp"
+	INCBIN "gfx/cards/snowcloudcastform.pal"
+
+SunnyCastformCardGfx::
+	INCBIN "gfx/cards/sunnycastform.2bpp"
+	INCBIN "gfx/cards/sunnycastform.pal"
+
+RelicanthCardGfx::
+	INCBIN "gfx/cards/relicanth.2bpp"
+	INCBIN "gfx/cards/relicanth.pal"
+
+DodrioCardGfx::
+	INCBIN "gfx/cards/dodrio.2bpp"
+	INCBIN "gfx/cards/dodrio.pal"
+
+RhydonCardGfx::
+	INCBIN "gfx/cards/rhydon.2bpp"
+	INCBIN "gfx/cards/rhydon.pal"
+
+BalloonBerryCardGfx::
+	INCBIN "gfx/cards/balloonberry.2bpp"
+	INCBIN "gfx/cards/balloonberry.pal"
+
+BufferPieceCardGfx::
+	INCBIN "gfx/cards/bufferpiece.2bpp"
+	INCBIN "gfx/cards/bufferpiece.pal"
+
+EnergyRecycleSystemCardGfx::
+	INCBIN "gfx/cards/energyrecyclesystem.2bpp"
+	INCBIN "gfx/cards/energyrecyclesystem.pal"
+
+AncientTechnicalMachineIceCardGfx::
+	INCBIN "gfx/cards/ancienttechnicalmachineice.2bpp"
+	INCBIN "gfx/cards/ancienttechnicalmachineice.pal"
+
+AncientTechnicalMachineSteelCardGfx::
+	INCBIN "gfx/cards/ancienttechnicalmachinesteel.2bpp"
+	INCBIN "gfx/cards/ancienttechnicalmachinesteel.pal"
+
+AncientTombCardGfx::
+	INCBIN "gfx/cards/ancienttomb.2bpp"
+	INCBIN "gfx/cards/ancienttomb.pal"
+
+LifeHerbCardGfx::
+	INCBIN "gfx/cards/lifeherb.2bpp"
+	INCBIN "gfx/cards/lifeherb.pal"
+

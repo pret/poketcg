@@ -3875,3 +3875,750 @@ VoltorbCard:
 	dw 23 * 10 ; weight
 	tx VoltorbDescription ; description
 	db HAS_EVOLUTION ; AI info
+
+MinunLv24Card:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx MinunLv24CardGfx ; gfx
+	tx MinunName ; name
+	db STAR ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw MINUN_LV24
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx ChainofEventsName ; name
+	tx ChainOfEventsDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx CheerOnName ; name
+	tx CheerOnDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw CheerOnEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_METAL ; resistance
+	tx CheeringName ; category
+	db 81 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_MINUN_LV24 ; extra attacks
+	db 24 ; level
+	db 1, 4 ; length
+	dw 9 * 10 ; weight
+	tx MinunDescription ; description
+	db 0 ; AI info
+
+PlusleLv24Card:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx PlusleLv24CardGfx ; gfx
+	tx PlusleName ; name
+	db STAR ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw PLUSLE_LV24
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx ChainofEventsName ; name
+	tx ChainOfEventsDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx CheerOnName ; name
+	tx CheerOnDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw CheerOnEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_METAL ; resistance
+	tx CheeringName ; category
+	db 80 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_PLUSLE_LV24 ; extra attacks
+	db 24 ; level
+	db 1, 4 ; length
+	dw 9 * 10 ; weight
+	tx PlusleDescription ; description
+	db 0 ; AI info
+
+ShedinjaCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx ShedinjaCardGfx ; gfx
+	tx ShedinjaName ; name
+	db STAR ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw SHEDINJA
+	db 30 ; hp
+	db STAGE1 ; stage
+	tx NincadaName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx WonderGuardName ; name
+	tx WonderGuardDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx DamageCurseName ; name
+	tx DamageCurseDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ShedinjaDamageCurseEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PSYCHIC_HIT ; animation
+
+	db 1 ; retreat cost
+	db NONE ; weakness
+	db NONE ; resistance
+	tx ShedName ; category
+	db 44 ; Pokedex number (Hoenn)
+	db 0
+	db 20 ; level
+	db 2, 7 ; length
+	dw 3 * 10 ; weight
+	tx ShedinjaDescription ; description
+	db 0 ; AI info
+
+NinjaskLv33Card:
+	db TYPE_PKMN_GRASS ; type
+	gfx NinjaskLv33CardGfx ; gfx
+	tx NinjaskName ; name
+	db STAR ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw NINJASK_LV33
+	db 70 ; hp
+	db STAGE1 ; stage
+	tx NincadaName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx LooseShellName ; name
+	tx LooseShellDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw NinjaskLooseShellEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx QuickTouchName ; name
+	tx QuickTouchDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NinjaskQuickTouchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_QUICK_ATTACK ; animation
+
+	db 0 ; retreat cost
+	db WR_FIRE ; weakness
+	db NONE ; resistance
+	tx NinjaName ; category
+	db 43 ; Pokedex number (Hoenn)
+	db 0
+	db 33 ; level
+	db 2, 7 ; length
+	dw 26 * 10 ; weight
+	tx NinjaskDescription ; description
+	db 0 ; AI info
+
+WhiscashCard:
+	db TYPE_PKMN_WATER ; type
+	gfx WhiscashCardGfx ; gfx
+	tx WhiscashName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw WHISCASH
+	db 90 ; hp
+	db STAGE1 ; stage
+	tx BarboachName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx SubmergeName ; name
+	tx SubmergeDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy WATER, 1, COLORLESS, 1 ; energies
+	tx SurfName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WHIRLPOOL ; animation
+
+	db 2 ; retreat cost
+	db WR_GRASS ; weakness
+	db NONE ; resistance
+	tx WhiskersName ; category
+	db 128 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_WHISCASH ; extra attacks
+	db 38 ; level
+	db 2, 11 ; length
+	dw 52 * 10 ; weight
+	tx WhiscashDescription ; description
+	db 0 ; AI info
+
+ClaydolLv36Card:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx ClaydolLv36CardGfx ; gfx
+	tx ClaydolName ; name
+	db STAR ; rarity
+	db RUINS | NONE ; sets
+	dw CLAYDOL_LV36
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx BaltoyName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx PrimalPullName ; name
+	tx PrimalPullDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy PSYCHIC, 1 ; energies
+	tx MuddyEyeName ; name
+	tx MuddyEyeDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw ClaydolMuddyEyeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PSYCHIC_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx ClayDollName ; category
+	db 132 ; Pokedex number (Hoenn)
+	db 0
+	db 36 ; level
+	db 4, 11 ; length
+	dw 238 * 10 ; weight
+	tx ClaydolDescription ; description
+	db 0 ; AI info
+
+CastformCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx CastformCardGfx ; gfx
+	tx CastformName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw CASTFORM
+	db 60 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx TemperamentalWeatherName ; name
+	tx TemperamentalWeatherDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw TemperamentalWeatherEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx ForecastName ; name
+	tx ForecastDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw CastformForecastEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx WeatherName ; category
+	db 142 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_CASTFORM ; extra attacks
+	db 23 ; level
+	db 1, 0 ; length
+	dw 2 * 10 ; weight
+	tx CastformDescription ; description
+	db 0 ; AI info
+
+RainCastformCard:
+	db TYPE_PKMN_WATER ; type
+	gfx RainCastformCardGfx ; gfx
+	tx RainCastformName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw RAIN_CASTFORM
+	db 60 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx TemperamentalWeatherName ; name
+	tx TemperamentalWeatherDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw TemperamentalWeatherEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy WATER, 1 ; energies
+	tx ScatteredShowerName ; name
+	tx ScatteredShowerDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw CastformScatteredShowerEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx WeatherName ; category
+	db 142 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_RAIN_CASTFORM ; extra attacks
+	db 24 ; level
+	db 1, 0 ; length
+	dw 2 * 10 ; weight
+	tx RainCastformDescription ; description
+	db 0 ; AI info
+
+SnowCloudCastformCard:
+	db TYPE_PKMN_WATER ; type
+	gfx SnowCloudCastformCardGfx ; gfx
+	tx SnowcloudCastformName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw SNOW_CLOUD_CASTFORM
+	db 70 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx TemperamentalWeatherName ; name
+	tx TemperamentalWeatherDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw TemperamentalWeatherEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy WATER, 1 ; energies
+	tx FlurriesName ; name
+	tx FlurriesDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw CastformFlurriesEffectCommands ; effect commands
+	db INFLICT_SLEEP ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BLIZZARD ; animation
+
+	db 2 ; retreat cost
+	db WR_METAL ; weakness
+	db NONE ; resistance
+	tx WeatherName ; category
+	db 142 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_SNOW_CLOUD_CASTFORM ; extra attacks
+	db 28 ; level
+	db 1, 0 ; length
+	dw 2 * 10 ; weight
+	tx SnowcloudCastformDescription ; description
+	db 0 ; AI info
+
+SunnyCastformCard:
+	db TYPE_PKMN_FIRE ; type
+	gfx SunnyCastformCardGfx ; gfx
+	tx SunnyCastformName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw SUNNY_CASTFORM
+	db 70 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx TemperamentalWeatherName ; name
+	tx TemperamentalWeatherDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw TemperamentalWeatherEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy FIRE, 1 ; energies
+	tx SunshineName ; name
+	tx SunshineDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw CastformSunshineEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 2 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx WeatherName ; category
+	db 142 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_SUNNY_CASTFORM ; extra attacks
+	db 27 ; level
+	db 1, 0 ; length
+	dw 2 * 10 ; weight
+	tx SunnyCastformDescription ; description
+	db 0 ; AI info
+
+RelicanthCard:
+	db TYPE_PKMN_WATER ; type
+	gfx RelicanthCardGfx ; gfx
+	tx RelicanthName ; name
+	db STAR ; rarity
+	db RUINS | NONE ; sets
+	dw RELICANTH
+	db 60 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx DeepSleepName ; name
+	tx DeepSleepDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy WATER, 1 ; energies
+	tx YawnName ; name
+	tx MayInflictSleepDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LatiasExHypnoblastEffectCommands ; effect commands
+	db INFLICT_SLEEP ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WATER_GUN ; animation
+
+	db 1 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx LongevityName ; category
+	db 179 ; Pokedex number (Hoenn)
+	db 0
+	db 24 ; level
+	db 3, 3 ; length
+	dw 52 * 10 ; weight
+	tx RelicanthDescription ; description
+	db 0 ; AI info
+
+DodrioCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx DodrioCardGfx ; gfx
+	tx DodrioName ; name
+	db DIAMOND ; rarity
+	db RUINS | NONE ; sets
+	dw DODRIO
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx DoduoName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx FastFeetName ; name
+	tx FastFeetDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx RetaliateName ; name
+	tx DodriosRetaliateDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw KinglerFlailEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db BOOST_IF_TAKEN_DAMAGE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 0 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db WR_FIGHTING ; resistance
+	tx TripleBirdName ; category
+	db 93 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_DODRIO ; extra attacks
+	db 35 ; level
+	db 5, 11 ; length
+	dw 188 * 10 ; weight
+	tx DodrioDescription ; description
+	db 0 ; AI info
+
+RhydonCard:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx RhydonCardGfx ; gfx
+	tx RhydonName ; name
+	db DIAMOND ; rarity
+	db RUINS | NONE ; sets
+	dw RHYDON
+	db 90 ; hp
+	db STAGE1 ; stage
+	tx RhyhornName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx PowerDiffusionName ; name
+	tx PowerDiffusionDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx HornDrillName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 2 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx DrillName ; category
+	db 170 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_RHYDON ; extra attacks
+	db 37 ; level
+	db 6, 3 ; length
+	dw 265 * 10 ; weight
+	tx TeamMagmasRhydonDescription ; description
+	db 0 ; AI info
+
+BalloonBerryCard:
+	db TYPE_TRAINER ; type
+	gfx BalloonBerryCardGfx ; gfx
+	tx BalloonBerryName ; name
+	db DIAMOND ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw BALLOON_BERRY
+	dw BalloonBerryEffectCommands ; effect commands
+	tx BalloonBerryDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_TOOL ; Trainer kind
+
+BufferPieceCard:
+	db TYPE_TRAINER ; type
+	gfx BufferPieceCardGfx ; gfx
+	tx BufferPieceName ; name
+	db DIAMOND ; rarity
+	db SKY_PILLAR | NONE ; sets
+	dw BUFFER_PIECE
+	dw BufferPieceEffectCommands ; effect commands
+	tx BufferPieceDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_TOOL ; Trainer kind
+
+EnergyRecycleSystemCard:
+	db TYPE_TRAINER ; type
+	gfx EnergyRecycleSystemCardGfx ; gfx
+	tx EnergyRecycleSystemName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw ENERGY_RECYCLE_SYSTEM
+	dw EnergyRecycleSystemEffectCommands ; effect commands
+	tx EnergyRecycleSystemDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
+
+AncientTechnicalMachineIceCard:
+	db TYPE_TRAINER ; type
+	gfx AncientTechnicalMachineIceCardGfx ; gfx
+	tx AncientTechnicalMachineIceName ; name
+	db DIAMOND ; rarity
+	db RUINS | NONE ; sets
+	dw ANCIENT_TECHNICAL_MACHINE_ICE
+	dw AncientTechnicalMachineIceEffectCommands ; effect commands
+	tx AncientTechnicalMachineIceDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_TECHNICAL_MACHINE ; Trainer kind
+
+AncientTechnicalMachineSteelCard:
+	db TYPE_TRAINER ; type
+	gfx AncientTechnicalMachineSteelCardGfx ; gfx
+	tx AncientTechnicalMachineSteelName ; name
+	db DIAMOND ; rarity
+	db RUINS | NONE ; sets
+	dw ANCIENT_TECHNICAL_MACHINE_STEEL
+	dw AncientTechnicalMachineSteelEffectCommands ; effect commands
+	tx AncientTechnicalMachineSteelDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_TECHNICAL_MACHINE ; Trainer kind
+
+AncientTombCard:
+	db TYPE_TRAINER ; type
+	gfx AncientTombCardGfx ; gfx
+	tx AncientTombName ; name
+	db DIAMOND ; rarity
+	db RUINS | NONE ; sets
+	dw ANCIENT_TOMB
+	dw AncientTombEffectCommands ; effect commands
+	tx AncientTombDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_STADIUM ; Trainer kind
+
+LifeHerbCard:
+	db TYPE_TRAINER ; type
+	gfx LifeHerbCardGfx ; gfx
+	tx LifeHerbName ; name
+	db DIAMOND ; rarity
+	db RUINS | NONE ; sets
+	dw LIFE_HERB
+	dw LifeHerbEffectCommands ; effect commands
+	tx LifeHerbDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind

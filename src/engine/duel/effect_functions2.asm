@@ -6945,3 +6945,245 @@ SetSong_SetUp:
 	card_choice BasicPokemonFilter, ChooseBasicPokemonShortText, DuelistDeckText, TRUE
 	ld c, 1
 	ret
+
+; ---- wave 4, part 3
+
+LooseShell_ChooseCard:
+	ld de, .Player
+	ld hl, .Computer
+	jp ChooseForPower
+.Player
+	call .SetUp
+	jp ChooseCards
+.Computer
+	call .SetUp
+	jp AIChooseCards
+.SetUp
+	call CreateDeckCardList
+	card_choice .Filter, ChooseShedinjaText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+.Filter
+	call GetCardIDFromDeckIndex
+	cp16 SHEDINJA
+	scf
+	ret z
+	or a
+	ret
+
+GrassEnergyOnlyFilter:
+	call GetCardIDFromDeckIndex
+	cp16 GRASS_ENERGY
+	scf
+	ret z
+	or a
+	ret
+
+QuickTouch_SetUp:
+	xor a ; PLAY_AREA_ARENA
+	call CreateArenaOrBenchEnergyCardList
+	card_choice GrassEnergyOnlyFilter, ChooseGrassToMoveText, EnergyCardsText, TRUE
+	ld c, 6
+	ret
+
+QuickTouch_ChooseEnergy:
+	call QuickTouch_SetUp
+	push bc
+	call AnyCardPassesFilter
+	pop bc
+	ret nc
+	jp ChooseCards
+
+QuickTouch_AIChooseEnergy:
+	call QuickTouch_SetUp
+	jp AIChooseCards
+
+; carry if the card is a kind of Castform that isn't the same as the one at [wCastformLocation]
+CastformFilter:
+	push bc
+	call GetCardIDFromDeckIndex
+	cp16 CASTFORM
+	jr z, .castform
+	cp16 RAIN_CASTFORM
+	jr z, .castform
+	cp16 SNOW_CLOUD_CASTFORM
+	jr z, .castform
+	cp16 SUNNY_CASTFORM
+	jr nz, .no
+.castform
+	push de
+	ld a, [wCastformLocation]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	pop bc
+	call CompareDEtoBC
+	jr z, .no
+	; not if it would be Knocked Out
+	push bc
+	ld a, [wCastformLocation]
+	ld e, a
+	call GetCardDamageAndMaxHP
+	pop de
+	push af
+	call LoadCardDataToBuffer1_FromCardID
+	pop bc
+	ld a, [wLoadedCard1HP]
+	ld c, a
+	ld a, b
+	cp c
+	jr c, .done ; carry
+.no
+	or a
+.done
+	pop bc
+	ret
+
+TemperamentalWeather_ChooseCard:
+	ld de, .Player
+	ld hl, .Computer
+	jp ChooseForPower
+.Player
+	call CreateDeckCardList
+	card_choice CastformFilter, ChooseCastformText, DuelistDeckText, TRUE
+	ld c, 1
+	jp ChooseCards
+.Computer
+	ld a, [wCastformLocation]
+	ld c, a
+	farcall TemperamentalWeather_AIFindCard
+	jr c, .got_card
+	ld a, $ff
+.got_card
+	ldh [hTempList], a
+	ld a, $ff
+	ldh [hTempList + 1], a
+	ret
+
+; carry if the card is a Stadium
+StadiumFilter:
+	call LoadCardDataToBuffer1_FromDeckIndex
+	bank1call GetLoadedCard1TrainerKind
+	cp TRAINER_STADIUM
+	scf
+	ret z
+	or a
+	ret
+
+; a Stadium with another name than the one in play
+OtherStadiumFilter:
+	push af
+	call StadiumFilter
+	jr nc, .no
+	pop af
+	push bc
+	call GetCardIDFromDeckIndex
+	ld c, e
+	ld b, d
+	bank1call GetStadiumCardID
+	call CompareDEtoBC
+	pop bc
+	scf
+	ret nz
+	or a
+	ret
+.no
+	pop af
+	or a
+	ret
+
+Forecast_SetUp:
+	call CreateDeckCardList
+	card_choice OtherStadiumFilter, ChooseStadiumText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+
+Forecast_PlayerSelection:
+	call Forecast_SetUp
+	jp ChooseCards
+
+Forecast_AISelection:
+	call Forecast_SetUp
+	jp AIChooseCards
+
+; carry if the deck has a Stadium that it could play
+Forecast_AICheck::
+	call Forecast_SetUp
+	jp AnyCardPassesFilter
+
+Sunshine_SetUp:
+	call CreateDiscardPileCardList
+	card_choice StadiumFilter, ChooseStadiumText, DuelistDiscardPileText, FALSE
+	ld c, 1
+	ret
+
+Sunshine_CheckDiscardPile:
+	call Sunshine_SetUp
+	call AnyCardPassesFilter
+	ldtx hl, NoStadiumInDiscardText
+	ccf
+	ret
+
+Sunshine_PlayerSelection:
+	call Sunshine_SetUp
+	jp ChooseCards
+
+Sunshine_AISelection:
+	call Sunshine_SetUp
+	jp AIChooseCards
+
+; carry if the turn holder's Pokemon at a (PLAY_AREA_*) has any basic Energy
+HasBasicEnergyAttached:
+	call SteelGenerator_SetUp
+	jp AnyCardPassesFilter
+
+SteelGenerator_SetUp:
+	call CreateArenaOrBenchEnergyCardList
+	card_choice BasicEnergyFilter, ChooseBasicEnergyText, EnergyCardsText, TRUE
+	ld c, 2
+	ret
+
+SteelGenerator_PlayerSelection:
+	call SwapTurn
+	ldtx hl, ChooseEnergyOwnerText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a ; cp PLAY_AREA_ARENA
+	jr z, .select ; they would stay there
+	call HasBasicEnergyAttached
+	jr nc, .select
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	call SteelGenerator_SetUp
+	call ChooseCards
+	jp SwapTurn
+
+; the computer never plays it
+SteelGenerator_AISelection:
+	ld a, $ff
+	ldh [hTempList], a
+	ret
+
+PowerGenerationOne_AISelection:
+	call EnergyCatch_SetUp
+	jp AIChooseCards
+
+EnergyRecycleSystem_PlayerSelection:
+	call EnergyCatch_SetUp
+	ld a, [wDuelTempList + 1]
+	cp $ff
+	jp z, ChooseCards ; less than 3
+	ld a, [wDuelTempList + 2]
+	cp $ff
+	jp z, ChooseCards
+	ldtx hl, RecycleToHandText
+	call YesOrNoMenuWithText
+	push af
+	call EnergyCatch_SetUp
+	pop af
+	jp nc, ChooseCards ; Yes
+	ld c, 3
+	jp ChooseCards

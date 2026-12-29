@@ -758,8 +758,11 @@ CheckAbleToRetreat:
 	call HasBoostEnergy
 	ldtx hl, CantRetreatDueToBoostEnergyText
 	ret c
+	farcall HasFastFeet
+	jr c, .not_stuck
 	call CheckIfActiveCardParalyzedOrAsleep
 	ret c
+.not_stuck
 	call HasAlivePokemonInBench
 	jr c, .unable_to_retreat
 	ld a, DUELVARS_ARENA_CARD
@@ -1364,6 +1367,9 @@ CheckIfEnoughEnergiesForGivenAttack:
 	swap a
 	and $f
 	ld b, a
+	pop hl
+	push hl ; h = deck index of the Pokemon
+	farcall AddExtraAttackCost
 	ld a, [wAttachedEnergiesAccum]
 	ld c, a
 	ld a, [wTotalAttachedEnergies]
@@ -6033,6 +6039,7 @@ ReturnRetreatCostCardsToArena:
 ; with a bench Pokemon card. this can only be done once per turn.
 ; Confusion doesn't affect retreating (EX-era rule).
 AttemptRetreat:
+	farcall UseBalloonBerry
 	call DiscardRetreatCostCards
 	ldh a, [hTempPlayAreaLocation_ffa1]
 	ld e, a
@@ -7451,7 +7458,10 @@ HandleSleepCheck:
 	ld [hli], a
 	ld [hl], a
 	ldtx de, PokemonsSleepCheckText
+	farcall IsDeepSleepActive
+	jr c, .deep_sleep
 	call TossCoin
+.got_result
 	ld a, DUEL_ANIM_SLEEP
 	ldtx hl, IsStillAsleepText
 	jr nc, .tails
@@ -7476,6 +7486,14 @@ HandleSleepCheck:
 	pop hl
 	call WaitForWideTextBoxInput
 	ret
+
+; Relicanth's Deep Sleep: both coins have to be heads
+.deep_sleep
+	ld a, 2
+	call TossCoinATimes
+	cp 2
+	ccf
+	jr .got_result
 
 HandlePoisonDamage:
 	or a
@@ -8124,6 +8142,7 @@ InitVariablesToBeginTurn:
 	ld [wAlreadyPlayedEnergy], a
 	ld [wAlreadyRetreated], a
 	ld [wAlreadyPlayedStadium], a
+	ld [wUsedTemperamentalWeather], a
 	ld [wUsedStadium], a
 	ld [wGotHeadsFromSandAttackOrSmokescreenCheck], a
 	ldh a, [hWhoseTurn]
@@ -9629,6 +9648,7 @@ ApplyDarknessEnergy::
 ; in location b is reduced by 10 for each Metal Energy attached to it,
 ; if that Pokemon is Metal (after applying Weakness and Resistance).
 ApplyMetalEnergy::
+	farcall ApplyBufferPiece
 	push hl
 	push bc
 	ld a, b

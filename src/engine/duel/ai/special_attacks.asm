@@ -124,6 +124,16 @@ HandleSpecialAIAttacks:
 	jp z, .Luvdisc
 	cp16 VOLTORB
 	jp z, .DeckSearch
+	cp16 MINUN_LV24
+	jp z, .CheerOn
+	cp16 PLUSLE_LV24
+	jp z, .CheerOn
+	cp16 CASTFORM
+	jp z, .Forecast
+	cp16 SUNNY_CASTFORM
+	jp z, .Sunshine
+	cp16 RAIN_CASTFORM
+	jp z, .ScatteredShower
 	cp16 NINETALES_EX
 	jr z, .LuringFlame
 
@@ -412,6 +422,39 @@ HandleSpecialAIAttacks:
 	farcall GrowthSpurt_CheckHand
 	jp c, .zero_score
 	ld a, $84
+	ret
+
+; if it heals at least 2 Pokemon
+.CheerOn:
+	farcall CheerOn_Count
+	cp 2
+	jp c, .zero_score
+	ld a, $82
+	ret
+
+.Forecast:
+	; not if its own Stadium is in play
+	ld a, [wStadium]
+	or a
+	jr z, .check_forecast
+	ldh a, [hWhoseTurn]
+	ld hl, wStadiumOwner
+	cp [hl]
+	jp z, .zero_score
+.check_forecast
+	farcall Forecast_AICheck
+	jp nc, .zero_score
+.Sunshine:
+	ld a, $81
+	ret
+
+; with less than 4 cards in hand
+.ScatteredShower:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	cp 4
+	jp nc, .zero_score
+	ld a, $83
 	ret
 
 ; (the attacks' own checks already make sure that they do something)

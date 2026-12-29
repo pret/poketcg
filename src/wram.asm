@@ -752,6 +752,14 @@ wStadiumOwner::
 wAlreadyPlayedStadium::
 	ds $1
 
+; TRUE once the turn holder used Temperamental Weather. only one is allowed per turn
+wUsedTemperamentalWeather::
+	ds $1
+
+; PLAY_AREA_* of the Castform that's using it
+wCastformLocation::
+	ds $1
+
 ; TRUE once the turn holder used a Stadium like Mystery Zone this turn
 wUsedStadium::
 	ds $1

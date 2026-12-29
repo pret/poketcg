@@ -496,6 +496,26 @@ CardPointers::
 	card_pointer StaryuCard
 	card_pointer TentacoolCard
 	card_pointer VoltorbCard
+	card_pointer MinunLv24Card
+	card_pointer PlusleLv24Card
+	card_pointer ShedinjaCard
+	card_pointer NinjaskLv33Card
+	card_pointer WhiscashCard
+	card_pointer ClaydolLv36Card
+	card_pointer CastformCard
+	card_pointer RainCastformCard
+	card_pointer SnowCloudCastformCard
+	card_pointer SunnyCastformCard
+	card_pointer RelicanthCard
+	card_pointer DodrioCard
+	card_pointer RhydonCard
+	card_pointer BalloonBerryCard
+	card_pointer BufferPieceCard
+	card_pointer EnergyRecycleSystemCard
+	card_pointer AncientTechnicalMachineIceCard
+	card_pointer AncientTechnicalMachineSteelCard
+	card_pointer AncientTombCard
+	card_pointer LifeHerbCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

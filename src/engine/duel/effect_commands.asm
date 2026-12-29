@@ -2666,3 +2666,152 @@ VoltorbRechargeEffectCommands:
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Recharge_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, Recharge_AISelection
 	db  $00
+
+CheerOnEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, CheerOn_Check
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, CheerOnEffect
+	db  $00
+
+MinunSpecialCircuitEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SpecialCircuit_ArenaDamageEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, SpecialCircuit_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, SpecialCircuit_AISelection
+	far_effect3 EFFECTCMDTYPE_AI, SpecialCircuit_AIEffect
+	db  $00
+
+PlusleExtraCircuitEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, ExtraCircuit_ArenaDamageEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, ExtraCircuit_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, ExtraCircuit_AISelection
+	far_effect3 EFFECTCMDTYPE_AI, ExtraCircuit_AIEffect
+	db  $00
+
+ShedinjaDamageCurseEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, DamageCurse_DamageCountersEffect
+	far_effect3 EFFECTCMDTYPE_AI, DamageCurse_AIEffect
+	db  $00
+
+NinjaskLooseShellEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ThickSkinnedEffect
+	far_effect3 EFFECTCMDTYPE_PKMN_POWER_TRIGGER, LooseShellEffect
+	db  $00
+
+NinjaskQuickTouchEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, QuickTouchEffect
+	db  $00
+
+ClaydolMuddyEyeEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MuddyEye_DamageEffect
+	far_effect3 EFFECTCMDTYPE_AI, MuddyEye_AIEffect
+	db  $00
+
+TemperamentalWeatherEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, TemperamentalWeather_Check
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, TemperamentalWeatherEffect
+	db  $00
+
+CastformForecastEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, Forecast_PlayStadiumEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Forecast_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Forecast_AISelection
+	db  $00
+
+CastformExtraBallEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, ExtraBall_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, ExtraBall_AIEffect
+	db  $00
+
+CastformScatteredShowerEffectCommands:
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, ScatteredShowerEffect
+	db  $00
+
+CastformRainyDayBluesEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, RainyDayBluesEffect
+	db  $00
+
+CastformFlurriesEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, FlurriesEffect
+	db  $00
+
+CastformWhiteSnowEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, WhiteSnow_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, WhiteSnow_AIEffect
+	db  $00
+
+CastformSunshineEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, Sunshine_CheckDiscardPile
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, EnergyRestore_AddToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Sunshine_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Sunshine_AISelection
+	db  $00
+
+CastformSunburnEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SunburnEffect
+	db  $00
+
+DodrioSlashingStrikeEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, SlashingStrike_Check
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, DodrioSlashingStrike_CoinEffect
+	db  $00
+
+RhydonHyperTailEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, HyperTail_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_AI, HyperTail_AIEffect
+	db  $00
+
+BalloonBerryEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, Tool_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	db  $00
+
+BufferPieceEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, Tool_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	db  $00
+
+AncientTechnicalMachineIceEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, TechnicalMachine_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, TechnicalMachine_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, TechnicalMachine_AISelection
+	db  $00
+
+AncientTechnicalMachineSteelEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, TechnicalMachine_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, TechnicalMachine_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, TechnicalMachine_AISelection
+	db  $00
+
+AncientTombEffectCommands:
+	db  $00
+
+IceGeneratorEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, IceGenerator_Check
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, IceGeneratorEffect
+	db  $00
+
+SteelGeneratorEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, SteelGenerator_Check
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, SteelGeneratorEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, SteelGenerator_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, SteelGenerator_AISelection
+	db  $00
+
+EnergyRecycleSystemEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRestore_DiscardPileCheck
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyRecycleSystemEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyRecycleSystem_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, PowerGenerationOne_AISelection
+	db  $00
+
+LifeHerbEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, LifeHerb_Check
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, LifeHerbEffect
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, LifeHerb_PlayerSelection
+	db  $00

@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**486 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**506 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -84,7 +84,7 @@ Energy Search and so on).
   player's, and Metal Energy on both sides).
 
 **2-byte card IDs:** a card's number used to be a single byte, which left almost no room for more cards.
-It's now 2 bytes, with room for 511 cards.
+It's now 2 bytes, with room for 511 cards. The game has 506.
 - **A new save is needed.** The cards have new numbers on this branch, so a save from an older version is erased
   when the game starts. Keep a copy of it if you may want to go back.
 - Link duels, Card Pop! and the Gift Center only work between games that both have 2-byte card IDs.
@@ -324,6 +324,13 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Pick On (Skarmory): shuffles away up to 7 cards at once.
   - Chime (Chimecho): uses a Supporter from your opponent's discard pile, like Sableye's Supernatural does from the hand.
   - Silver Wind (Masquerain): the extra 30 damage is gone if the Pokémon leaves the Active spot.
+- **Wave 4 (part 3):** the last 20 cards: Castform and its Sunny, Rain and Snow-cloud forms, Shedinja, Ninjask, Whiscash,
+  Claydol, Relicanth, Dodrio, Rhydon, Plusle and Minun, plus Balloon Berry, Buffer Piece, Energy Recycle System, Ancient
+  Technical Machines [Ice] and [Steel], Ancient Tomb and Life Herb.
+  - Temperamental Weather (Castform): you can't switch to a form that would be Knocked Out by the damage on it.
+  - Chain of Events (Plusle and Minun): it does nothing here, since duels have one Active Pokémon on each side.
+  - Ice Generator: Fossils in play count as Pokémon, so they stay.
+  - Computer opponents know how to use all of these except Ancient Technical Machine [Steel].
 
 - **Two new booster packs:** cards moved out of the four older sets, so each pack now has fewer to chase. Opponents in several
   clubs give one of them along with their usual pack.
