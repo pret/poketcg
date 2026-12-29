@@ -1221,7 +1221,8 @@ TeamAquaConspiratorName:
 	done
 
 TeamAquaConspiratorDescription:
-	text "Search your deck for up to 2 cards,"
+	text "SUPPORTER"
+	line "Search your deck for up to 2 cards,"
 	line "which can be Basic Pokémon with"
 	line "Team Aqua in their names or basic"
 	line "Energy. Show them to your opponent"
@@ -1248,7 +1249,8 @@ IslandCaveName:
 	done
 
 IslandCaveDescription:
-	text "Whenever any player attaches an"
+	text "STADIUM"
+	line "Whenever any player attaches an"
 	line "Energy card from his or her hand to"
 	line "a Water, Fighting or Metal Pokémon,"
 	line "remove any Special Conditions from"
@@ -1260,7 +1262,8 @@ JugglerName:
 	done
 
 JugglerDescription:
-	text "Discard up to 2 basic Energy cards"
+	text "SUPPORTER"
+	line "Discard up to 2 basic Energy cards"
 	line "from your hand. If you discarded 1"
 	line "basic Energy card, draw 3 cards. If"
 	line "you discarded 2 basic Energy cards,"
@@ -1298,7 +1301,8 @@ RelicHunterName:
 	done
 
 RelicHunterDescription:
-	text "Search your deck for up to 2"
+	text "SUPPORTER"
+	line "Search your deck for up to 2"
 	line "Supporter and/or Stadium cards,"
 	line "show them to your opponent, and put"
 	line "them into your hand. Shuffle your"
@@ -1310,7 +1314,8 @@ ApricornMakerName:
 	done
 
 ApricornMakerDescription:
-	text "Search your deck for up to 2"
+	text "SUPPORTER"
+	line "Search your deck for up to 2"
 	line "Trainer cards with Ball in their"
 	line "names, show them to your opponent,"
 	line "and put them into your hand."
@@ -1322,7 +1327,8 @@ TravelingSalesmanName:
 	done
 
 TravelingSalesmanDescription:
-	text "Search your deck for up to 2"
+	text "SUPPORTER"
+	line "Search your deck for up to 2"
 	line "Technical Machine and/or Pokémon"
 	line "Tool cards, show them to your"
 	line "opponent, and put them into your"
@@ -1386,13 +1392,13 @@ MysteryZoneName:
 	done
 
 MysteryZoneDescription:
-	text "Once during each player's turn, if"
+	text "STADIUM"
+	line "Once during each player's turn, if"
 	line "that player has an Evolution card"
-	line "in hand, he or she may put a basic"
-	line "Energy from the deck into the hand,"
-	line "then an Evolution card from the"
-	line "hand into the deck. Hold B and"
-	line "press Select to use it."
+	line "in hand, he or she may move a basic"
+	line "Energy from deck to hand, then an"
+	line "Evolution card from hand to deck."
+	line "Hold B and press Select to use it."
 	done
 
 AncientRuinsName:
@@ -1400,13 +1406,13 @@ AncientRuinsName:
 	done
 
 AncientRuinsDescription:
-	text "Once during each player's turn, if"
+	text "STADIUM"
+	line "Once during each player's turn, if"
 	line "that player hasn't played a"
 	line "Supporter, he or she may show his"
-	line "or her hand. If there's no"
-	line "Supporter there, that player draws"
-	line "a card. Hold B and press Select to"
-	line "use it."
+	line "or her hand. If it has no"
+	line "Supporter, draw a card. Hold B and"
+	line "press Select to use it."
 	done
 
 AncientTechnicalMachineRockName:
@@ -1414,13 +1420,13 @@ AncientTechnicalMachineRockName:
 	done
 
 AncientTechnicalMachineRockDescription:
-	text "Attach it to 1 of your Evolved"
-	line "Pokémon, but not to an ex or one"
-	line "with an owner in its name. That"
-	line "Pokémon may use this card's attack,"
-	line "Stone Generator, instead of its"
-	line "own. Discard it at the end of your"
-	line "turn."
+	text "Attach to an Evolved Pokémon, but"
+	line "not an ex or one with an owner."
+	line "This turn it can use Stone"
+	line "Generator for 1 Colorless: return"
+	line "the top card of each opposing"
+	line "Evolved Pokémon to the hand."
+	line "Discard this when your turn ends."
 	done
 
 StoneGeneratorDescription:

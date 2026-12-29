@@ -1292,11 +1292,11 @@ MaxieName:
 	done
 
 MaxieDescription:
-	text "Search your hand or discard pile"
-	line "for a Pokémon with Team Magma in"
-	line "its name and put it onto your"
-	line "Bench, as if it were a Basic"
-	line "Pokémon. If it is a Stage 2"
+	text "SUPPORTER"
+	line "Put a Pokémon with Team Magma in"
+	line "its name from your hand or discard"
+	line "pile onto your Bench, as if it were"
+	line "a Basic Pokémon. If it is a Stage 2"
 	line "Pokémon, put 2 damage counters on"
 	line "it."
 	done
@@ -1319,7 +1319,8 @@ TeamMagmaConspiratorName:
 	done
 
 TeamMagmaConspiratorDescription:
-	text "Search your deck for up to 2 cards,"
+	text "SUPPORTER"
+	line "Search your deck for up to 2 cards,"
 	line "which can be Basic Pokémon with"
 	line "Team Magma in their names or basic"
 	line "Energy. Show them to your opponent"

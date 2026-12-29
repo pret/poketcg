@@ -195,16 +195,11 @@ CreateCardSetListAndInitListCoords:
 .GetEntryPrefix
 	push af
 	cp CARD_SET_PROMOTIONAL
-	jr nz, .team_aqua
+	jr nz, .magma_aqua
 	ldfw de, "P"
 	jr .got_prefix
-.team_aqua
-	cp CARD_SET_TEAM_AQUA
-	jr nz, .team_magma
-	ldfw de, "Q"
-	jr .got_prefix
-.team_magma
-	cp CARD_SET_TEAM_MAGMA
+.magma_aqua
+	cp CARD_SET_MAGMA_AQUA
 	jr nz, .desert_ruins
 	ldfw de, "M"
 	jr .got_prefix
@@ -269,13 +264,10 @@ PrintCardSetTitle:
 	ldtx hl, Item6DesertRuinsText
 	cp CARD_SET_DESERT_RUINS
 	jr z, .print
-	ldtx hl, Item7TeamMagmaText
-	cp CARD_SET_TEAM_MAGMA
+	ldtx hl, Item7MagmaAquaText
+	cp CARD_SET_MAGMA_AQUA
 	jr z, .print
-	ldtx hl, Item8TeamAquaText
-	cp CARD_SET_TEAM_AQUA
-	jr z, .print
-	ldtx hl, Item9PromotionalCardText
+	ldtx hl, Item8PromotionalCardText
 .print
 	jp ProcessTextFromID
 
@@ -879,11 +871,8 @@ CardAlbum:
 	inc e
 	jr .has_card_set_count
 .check_laboratory
-	ld e, NUM_CARDS_TEAM_MAGMA
-	cp CARD_SET_TEAM_MAGMA
-	jr z, .has_card_set_count
-	ld e, NUM_CARDS_TEAM_AQUA
-	cp CARD_SET_TEAM_AQUA
+	ld e, NUM_CARDS_MAGMA_AQUA
+	cp CARD_SET_MAGMA_AQUA
 	jr z, .has_card_set_count
 	ld e, NUM_CARDS_SKY_PILLAR
 	cp CARD_SET_SKY_PILLAR
@@ -1074,7 +1063,6 @@ CardAlbum:
 	textitem 5,  6, Item4LaboratoryText
 	textitem 5,  7, Item5SkyPillarText
 	textitem 5,  8, Item6DesertRuinsText
-	textitem 5,  9, Item7TeamMagmaText
-	textitem 5, 10, Item8TeamAquaText
-	textitem 5, 11, Item9PromotionalCardText
+	textitem 5,  9, Item7MagmaAquaText
+	textitem 5, 10, Item8PromotionalCardText
 	db $ff

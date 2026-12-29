@@ -696,7 +696,8 @@ TeamAquaSchemerName:
 	done
 
 TeamAquaSchemerDescription:
-	text "Discard any 1 Pokémon from your"
+	text "SUPPORTER"
+	line "Discard any 1 Pokémon from your"
 	line "hand. Then draw 3 cards. If you"
 	line "discarded a Pokémon with Team Aqua"
 	line "in its name, draw 4 cards instead."
@@ -707,7 +708,8 @@ TeamMagmaSchemerName:
 	done
 
 TeamMagmaSchemerDescription:
-	text "Discard any 1 Pokémon from your"
+	text "SUPPORTER"
+	line "Discard any 1 Pokémon from your"
 	line "hand. Then draw 3 cards. If you"
 	line "discarded a Pokémon with Team Magma"
 	line "in its name, draw 4 cards instead."
@@ -718,7 +720,8 @@ ArchieName:
 	done
 
 ArchieDescription:
-	text "Search your deck for a Pokémon with"
+	text "SUPPORTER"
+	line "Search your deck for a Pokémon with"
 	line "Team Aqua in its name and put it"
 	line "onto your Bench, as if it were a"
 	line "Basic Pokémon. If it is a Stage 2"
@@ -758,7 +761,8 @@ TeamAquaHideoutName:
 	done
 
 TeamAquaHideoutDescription:
-	text "Each Pokémon that doesn't have Team"
+	text "STADIUM"
+	line "Each Pokémon that doesn't have Team"
 	line "Aqua in its name pays Colorless"
 	line "more to retreat."
 	done
@@ -768,11 +772,13 @@ TeamAquaTechnicalMachine01Name:
 	done
 
 TeamAquaTechnicalMachine01Description:
-	text "Attach it to 1 of your Pokémon that"
-	line "has Team Aqua in its name. That"
-	line "Pokémon may use this card's attack,"
-	line "Miracle, instead of its own."
-	line "Discard it at the end of your turn."
+	text "Attach to 1 of your Team Aqua"
+	line "Pokémon. This turn, it can use"
+	line "Miracle for 1 Colorless: 10 damage,"
+	line "and choose 1 Special Condition. The"
+	line "Defending Pokémon is now affected"
+	line "by it. Discard this card at the end"
+	line "of your turn."
 	done
 
 TeamMagmaBeltName:
@@ -794,7 +800,8 @@ TeamMagmaHideoutName:
 	done
 
 TeamMagmaHideoutDescription:
-	text "Whenever any player plays a Basic"
+	text "STADIUM"
+	line "Whenever any player plays a Basic"
 	line "Pokémon that doesn't have Team"
 	line "Magma in its name from his or her"
 	line "hand, that player puts 1 damage"
@@ -806,11 +813,13 @@ TeamMagmaTechnicalMachine01Name:
 	done
 
 TeamMagmaTechnicalMachine01Description:
-	text "Attach it to 1 of your Pokémon that"
-	line "has Team Magma in its name. That"
-	line "Pokémon may use this card's attack,"
-	line "Crushing Magma, instead of its own."
-	line "Discard it at the end of your turn."
+	text "Attach to 1 of your Team Magma"
+	line "Pokémon. This turn, it can use"
+	line "Crushing Magma for 1 Colorless: 10"
+	line "damage, and put an Energy card from"
+	line "the Defending Pokémon at the bottom"
+	line "of your opponent's deck. Discard"
+	line "this card at the end of your turn."
 	done
 
 AquaEnergyName:
@@ -898,18 +907,10 @@ MagmaHideoutText:
 	line "1 damage counter on it."
 	done
 
-Item7TeamMagmaText:
-	text "7. Team Magma"
+Item7MagmaAquaText:
+	text "7. Magma & Aqua"
 	done
 
-Item8TeamAquaText:
-	text "8. Team Aqua"
-	done
-
-TeamMagmaBoosterText:
-	text "TEAM MAGMA"
-	done
-
-TeamAquaBoosterText:
-	text "TEAM AQUA"
+MagmaAquaBoosterText:
+	text "MAGMA & AQUA"
 	done

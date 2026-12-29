@@ -39,7 +39,7 @@ Script_BeatChrisInRockClubLobby:
 	start_script
 	set_event EVENT_PUPIL_CHRIS_STATE, PUPIL_DEFEATED
 	print_npc_text Text077e
-	give_booster_packs BOOSTER_EVOLUTION_FIGHTING, BOOSTER_TEAM_MAGMA_NEUTRAL, NO_BOOSTER
+	give_booster_packs BOOSTER_EVOLUTION_FIGHTING, BOOSTER_MAGMA_AQUA_NEUTRAL, NO_BOOSTER
 	print_npc_text Text077f
 	close_text_box
 	move_active_npc_by_direction NPCMovementTable_df24

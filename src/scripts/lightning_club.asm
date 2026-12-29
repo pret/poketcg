@@ -65,7 +65,7 @@ Script_BeatNicholas:
 	start_script
 	max_out_event_value EVENT_BEAT_NICHOLAS
 	print_npc_text Text0626
-	give_booster_packs BOOSTER_COLOSSEUM_LIGHTNING, BOOSTER_TEAM_AQUA_NEUTRAL, NO_BOOSTER
+	give_booster_packs BOOSTER_COLOSSEUM_LIGHTNING, BOOSTER_MAGMA_AQUA_NEUTRAL, NO_BOOSTER
 	print_npc_text Text0627
 	quit_script_fully
 

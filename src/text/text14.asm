@@ -47,7 +47,7 @@ ProfessorBirchName:
 	done
 
 ProfessorBirchDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Draw cards until you have 6 cards"
 	line "in your hand."
 	done
@@ -57,12 +57,12 @@ DesertRuinsName:
 	done
 
 DesertRuinsDescription:
-	text "STADIUM (one per turn)"
+	text "STADIUM"
 	line "Stays in play until another Stadium"
-	line "comes into play. Between turns, each"
-	line "player puts 1 damage counter on his"
-	line "or her Pokémon-ex that have a"
-	line "maximum HP of at least 100."
+	line "comes into play. Between turns,"
+	line "each player puts 1 damage counter"
+	line "on his or her Pokémon-ex that have"
+	line "a maximum HP of at least 100."
 	done
 
 ProfessorOaksResearchName:
@@ -70,7 +70,7 @@ ProfessorOaksResearchName:
 	done
 
 ProfessorOaksResearchDescription:
-	text "SUPPORTER (one per turn)"
+	text "SUPPORTER"
 	line "Shuffle your hand into your deck,"
 	line "then draw 5 cards."
 	done
@@ -1476,8 +1476,7 @@ PCPackMenuOptionsText:
 	line "Laboratory"
 	line "Sky Pillar"
 	line "Desert Ruins"
-	line "Team Magma"
-	line "Team Aqua"
+	line "Magma & Aqua"
 	line "Back"
 	done
 

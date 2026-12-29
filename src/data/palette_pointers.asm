@@ -171,6 +171,5 @@ Palettes:
 	palette_pointer AaronPicPal,               1, 0 ; PALETTE_AARON_PIC
 	palette_pointer SkyPillarBoosterPal,       7, 0 ; PALETTE_SKY_PILLAR_BOOSTER_CGB
 	palette_pointer DesertRuinsBoosterPal,     7, 0 ; PALETTE_DESERT_RUINS_BOOSTER_CGB
-	palette_pointer TeamMagmaBoosterPal,       7, 0 ; PALETTE_TEAM_MAGMA_BOOSTER_CGB
-	palette_pointer TeamAquaBoosterPal,        7, 0 ; PALETTE_TEAM_AQUA_BOOSTER_CGB
+	palette_pointer MagmaAquaBoosterPal,       7, 0 ; PALETTE_MAGMA_AQUA_BOOSTER_CGB
 	assert_table_length NUM_PALETTES
