@@ -15,8 +15,6 @@ With --full the game isn't touched: the clipped art is saved in full color and a
 site has, under the same file names as src/gfx/cards/, in tools/card_art/full-art/ (git ignores it too).
 Art that is already there is skipped, so you can stop and carry on later. Delete a file to get it again.
 
-The art belongs to The Pokemon Company and its partners: keep the result on your
-own computer, and don't commit or push it. Undo with:  git checkout -- src/gfx/cards
 """
 import argparse
 import csv
