@@ -101,6 +101,7 @@ HandleDamageReductionExceptSubstatus2::
 	cp16 REGISTEEL_EX ; Exoskeleton
 	jr z, .got_power
 	pop de
+	farcall HandleMoreDamageReduction
 	ret
 .got_power
 	pop de
@@ -405,6 +406,7 @@ NoDamageOrEffectTextIDTable::
 	tx NoEffectDueToProtectiveDustText       ; NO_EFFECT_PROTECTIVE_DUST
 	tx NoDamageOrEffectDueToSafeguardText    ; NO_DAMAGE_OR_EFFECT_SAFEGUARD
 	tx NoEffectDueToCrystalBodyText          ; NO_EFFECT_CRYSTAL_BODY
+	tx NoDamageOrEffectDueToWonderGuardText  ; NO_DAMAGE_OR_EFFECT_WONDER_GUARD
 
 ; return z if damage can be done to the defending Pokemon, going by wNoDamageOrEffect
 IsDamagePrevented::

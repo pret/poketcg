@@ -418,6 +418,7 @@ CheckEnergyNeededForAttack:
 	swap a
 	and $0f
 	ld b, a ; colorless energy still needed
+	farcall AddExtraAttackCost_PlayArea
 	ld a, [wTempLoadedAttackEnergyCost]
 	ld hl, wTempLoadedAttackEnergyNeededAmount
 	sub [hl]
@@ -877,6 +878,7 @@ CheckEnergyNeededForAttackAfterDiscard:
 	swap a
 	and $0f
 	ld b, a ; colorless energy still needed
+	farcall AddExtraAttackCost_PlayArea
 	ld a, [wTempLoadedAttackEnergyCost]
 	ld hl, wTempLoadedAttackEnergyNeededAmount
 	sub [hl]

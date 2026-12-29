@@ -994,6 +994,8 @@ ClearAllStatusConditions::
 	ld l, DUELVARS_ARENA_CARD_SUBSTATUS3
 	res SUBSTATUS3_THIS_TURN_DOUBLE_DAMAGE_F, [hl]
 	res SUBSTATUS3_STOCKPILE_F, [hl]
+	res SUBSTATUS3_SILVER_WIND_F, [hl]
+	res SUBSTATUS3_SILVER_WIND_NOW_F, [hl]
 	ld l, DUELVARS_ARENA_CARD_DISABLED_ATTACK_INDEX
 	ld [hli], a
 	ld [hli], a
@@ -1894,6 +1896,7 @@ ApplyDamageModifiers_DamageToTarget::
 	ld d, [hl]
 	dec hl
 	ld e, [hl]
+	farcall ApplyAttackPokeBodies
 	bit UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, d
 	jr z, .affected_by_wr
 	res UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, d

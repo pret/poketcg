@@ -52,6 +52,11 @@ GetPlayAreaCardWeakness::
 ; return in a the weakness of the turn holder's arena Pokemon
 ; if [DUELVARS_ARENA_CARD_CHANGED_WEAKNESS] != 0, return it instead
 GetArenaCardWeakness::
+	farcall IsWeaknessIgnored
+	jr nc, .not_ignored
+	xor a
+	ret
+.not_ignored
 	ld a, DUELVARS_ARENA_CARD_CHANGED_WEAKNESS
 	call GetTurnDuelistVariable
 	or a

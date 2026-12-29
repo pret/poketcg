@@ -2455,3 +2455,111 @@ AIDecideStadiumForTypes:
 	jr nz, .loop
 	ld a, d
 	ret
+
+AIDecide_IceMachine:
+	xor a ; PLAY_AREA_ARENA
+	farcall CheckCantAttachTechnicalMachine
+	ccf
+	ret nc
+	farcall IceGenerator_Check
+	ccf
+	ret nc
+	jp AIDecide_TechnicalMachineRock.check_attacks
+
+; the first Pokemon without a Tool that pays at least 2 to retreat
+AIDecide_BalloonBerry:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	ld e, PLAY_AREA_ARENA
+.loop
+	bank1call GetAttachedTool
+	jr c, .next
+	ld a, e
+	ldh [hTempPlayAreaLocation_ff9d], a
+	push de
+	call GetPlayAreaCardRetreatCost
+	pop de
+	cp 2
+	jr nc, .found
+.next
+	inc e
+	dec d
+	jr nz, .loop
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	ret
+.found
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	ld a, e
+	scf
+	ret
+
+AIDecide_BufferPiece:
+	call CheckArenaPokemonHasNoTool
+	ret nc
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	cp 30
+	ccf
+	ret nc
+	xor a ; PLAY_AREA_ARENA
+	scf
+	ret
+
+; if the computer has no Energy in hand
+AIDecide_EnergyRecycleSystem:
+	farcall CreateEnergyCardListFromDiscardPile_OnlyBasic
+	ccf
+	ret nc
+	farcall CreateEnergyCardListFromHand
+	ret
+
+AIPlay_EnergyRecycleSystem:
+	ld a, [wCurrentAIFlags]
+	or AI_FLAG_MODIFIED_HAND
+	ld [wCurrentAIFlags], a
+	farcall PowerGenerationOne_AISelection
+	ld a, [wAITrainerCardToPlay]
+	ldh [hTempCardIndex_ff9f], a
+	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
+	bank1call AIMakeDecision
+	ret
+
+; if the Defending Pokemon is the kind that its Active Pokemon is weak to
+AIDecide_AncientTomb:
+	call AIDecide_UsableStadium
+	ret nc
+	call SwapTurn
+	call GetArenaCardColor
+	call SwapTurn
+	call TranslateColorToWR
+	ld b, a
+	push bc
+	call GetArenaCardTypeWeakness
+	pop bc
+	and b
+	ret z
+	scf
+	ret
+
+AIDecide_LifeHerb:
+	farcall LifeHerb_AIFindPokemon
+	ret
+
+AIPlay_LifeHerb:
+	ld a, [wAITrainerCardToPlay]
+	ldh [hTempCardIndex_ff9f], a
+	ldtx de, LifeHerbCoinText
+	ld a, 1
+	bank1call TossCoinATimes
+	or a
+	ld a, $ff
+	jr z, .got_pokemon
+	ld a, [wAITrainerCardParameter]
+.got_pokemon
+	ldh [hTemp_ffa0], a
+	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
+	bank1call AIMakeDecision
+	ret

@@ -319,7 +319,7 @@ ChooseUpTo3BasicText:
 	done
 
 SwitchDunsparceText:
-	text "Switch Dunsparce with a Benched"
+	text "Switch your Active with a Benched"
 	line "Pokémon?"
 	done
 

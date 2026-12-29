@@ -54,6 +54,8 @@ QueueStatusCondition:
 	ld_de_var_hl wTempNonTurnDuelistCardID
 	call IsFossilCardID
 	jr z, .cant_induce_status
+	cp16 ROSELIA ; Thick Skin
+	jr z, .check_power
 	; Zangoose's Poison Resistance prevents it from being Poisoned...
 	cp16_small ZANGOOSE
 	jr nz, .not_zangoose

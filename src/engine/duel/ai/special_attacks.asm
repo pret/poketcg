@@ -86,6 +86,54 @@ HandleSpecialAIAttacks:
 	jp z, .Roar
 	cp16 TEAM_MAGMAS_POOCHYENA_LV15
 	jp z, .Roar
+	cp16 HOUNDOUR
+	jp z, .Roar
+	cp16 TAILLOW_LV14
+	jp z, .Roar
+	cp16 WURMPLE_LV13
+	jp z, .PutPokemonOnBench
+	cp16 BULBASAUR
+	jp z, .GrowthSpurt
+	cp16 CORSOLA
+	jp z, .AquaCall
+	cp16 PLUSLE_LV14
+	jp z, .LightningPlusEnergy
+	cp16 ABSOL_LV35
+	jp z, .OpponentsBigHand
+	cp16 SKARMORY
+	jp z, .OpponentsBigHand
+	cp16 ROSELIA
+	jp z, .GrowthSpurt
+	cp16 TORKOAL
+	jp z, .EnergyCatch
+	cp16 GIRAFARIG
+	jp z, .DeckSearch
+	cp16 DARK_CELEBI
+	jp z, .DarkProvide
+	cp16 HERACROSS
+	jp z, .DeckSearch
+	cp16 JIRACHI_LV28
+	jp z, .MakeAWish
+	cp16 CHIMECHO
+	jp z, .Chime
+	cp16 TROPIUS
+	jp z, .Fruition
+	cp16 IGGLYBUFF
+	jp z, .DeckSearch
+	cp16 LUVDISC
+	jp z, .Luvdisc
+	cp16 VOLTORB
+	jp z, .DeckSearch
+	cp16 MINUN_LV24
+	jp z, .CheerOn
+	cp16 PLUSLE_LV24
+	jp z, .CheerOn
+	cp16 CASTFORM
+	jp z, .Forecast
+	cp16 SUNNY_CASTFORM
+	jp z, .Sunshine
+	cp16 RAIN_CASTFORM
+	jp z, .ScatteredShower
 	cp16 NINETALES_EX
 	jr z, .LuringFlame
 
@@ -374,6 +422,77 @@ HandleSpecialAIAttacks:
 	farcall GrowthSpurt_CheckHand
 	jp c, .zero_score
 	ld a, $84
+	ret
+
+; if it heals at least 2 Pokemon
+.CheerOn:
+	farcall CheerOn_Count
+	cp 2
+	jp c, .zero_score
+	ld a, $82
+	ret
+
+.Forecast:
+	; not if its own Stadium is in play
+	ld a, [wStadium]
+	or a
+	jr z, .check_forecast
+	ldh a, [hWhoseTurn]
+	ld hl, wStadiumOwner
+	cp [hl]
+	jp z, .zero_score
+.check_forecast
+	farcall Forecast_AICheck
+	jp nc, .zero_score
+.Sunshine:
+	ld a, $81
+	ret
+
+; with less than 4 cards in hand
+.ScatteredShower:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	cp 4
+	jp nc, .zero_score
+	ld a, $83
+	ret
+
+; (the attacks' own checks already make sure that they do something)
+.OpponentsBigHand:
+.Chime:
+	ld a, $82
+	ret
+
+.DarkProvide:
+	farcall DarkProvide_CheckHand
+	jp c, .zero_score
+	ld a, $83
+	ret
+
+.MakeAWish:
+	farcall MakeAWish_AIFindCard
+	jp nc, .zero_score
+	ld a, $84
+	ret
+
+.Fruition:
+	farcall Fruition_AIFindPokemon
+	jp nc, .zero_score
+	ld a, $83
+	ret
+
+; Loving Draw is the first attack, and Sweet Temptation the second
+.Luvdisc:
+	ld a, [wSelectedAttack]
+	or a
+	ld a, $82
+	ret z
+	jp .LuringFlame
+
+.LightningPlusEnergy:
+	farcall LightningPlusEnergy_CheckHand
+	jp c, .zero_score
+	ld a, $82
 	ret
 
 .PlusEnergy:

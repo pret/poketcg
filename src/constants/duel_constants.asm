@@ -192,6 +192,8 @@ DEF SUBSTATUS2_GROWL          EQU $12
 DEF SUBSTATUS3_THIS_TURN_DOUBLE_DAMAGE_F EQU 0
 DEF SUBSTATUS3_HEADACHE_F                EQU 1
 DEF SUBSTATUS3_STOCKPILE_F               EQU 2 ; used Stockpile in the last turn
+DEF SUBSTATUS3_SILVER_WIND_F             EQU 3 ; will take 30 more damage in the opponent's next turn
+DEF SUBSTATUS3_SILVER_WIND_NOW_F         EQU 4 ; takes 30 more damage
 
 ; DUELVARS_ARENA_CARD_FLAGS constants
 DEF HP_BONUS_F                  EQU 3 ; has 10 more HP from Low Pressure System
@@ -245,6 +247,7 @@ DEF NO_DAMAGE_OR_EFFECT_NSHIELD      EQU $05
 DEF NO_EFFECT_PROTECTIVE_DUST        EQU $06 ; damage is still done
 DEF NO_DAMAGE_OR_EFFECT_SAFEGUARD    EQU $07
 DEF NO_EFFECT_CRYSTAL_BODY           EQU $08 ; damage is still done
+DEF NO_DAMAGE_OR_EFFECT_WONDER_GUARD EQU $09
 DEF METRONOME_OWN_CARD_F EQU 7 ; in the cost sent in link duels: the attack is from one of the attacker's own cards
 
 ; OppAction_* constants (OppActionTable)

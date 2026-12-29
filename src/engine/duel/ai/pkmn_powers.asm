@@ -451,6 +451,8 @@ HandleAIPkmnPowers:
 	jr z, .baby_evolution
 	cp16 WYNAUT
 	jr z, .baby_evolution
+	cp16 IGGLYBUFF
+	jr z, .baby_evolution
 	cp16 LUNATONE
 	jr z, .lunar_eclipse
 	cp16 SOLROCK
@@ -526,6 +528,14 @@ HandleAIPkmnPowers:
 	jp .next_slot
 
 .not_metagross
+	cp16 CASTFORM
+	jr z, .weather
+	cp16 RAIN_CASTFORM
+	jr z, .weather
+	cp16 SNOW_CLOUD_CASTFORM
+	jr z, .weather
+	cp16 SUNNY_CASTFORM
+	jr z, .weather
 	cp16 DRAGONITE_EX
 	jr nz, .not_dragonite
 ; as often as it helps
@@ -538,6 +548,13 @@ HandleAIPkmnPowers:
 	call HandleAIEnergyPowers.use_power
 	pop bc
 	jr .loop_call_for_power
+
+.weather
+	push bc
+	farcall TemperamentalWeather_AIFindCard
+	pop bc
+	call c, HandleAIEnergyPowers.use_power
+	jp .next_slot
 
 .not_dragonite
 	cp16 SALAMENCE_LV60

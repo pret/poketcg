@@ -74,4 +74,10 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, TEAM_MAGMA_HIDEOUT,     AIDecide_MagmaHideout,                   AIPlay_Bill
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, TEAM_MAGMA_TECHNICAL_MACHINE_01, AIDecide_MagmaTechnicalMachine,          AIPlay_WithSelection
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, TEAM_MAGMA_SCHEMER,     AIDecide_TeamSchemer,                    AIPlay_DrawWithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, BALLOON_BERRY,          AIDecide_BalloonBerry,                   AIPlay_Tool
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, BUFFER_PIECE,           AIDecide_BufferPiece,                    AIPlay_Tool
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_10, ENERGY_RECYCLE_SYSTEM,  AIDecide_EnergyRecycleSystem,            AIPlay_EnergyRecycleSystem
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, ANCIENT_TECHNICAL_MACHINE_ICE, AIDecide_IceMachine,                     AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, ANCIENT_TOMB,           AIDecide_AncientTomb,                    AIPlay_Bill
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_07, LIFE_HERB,              AIDecide_LifeHerb,                       AIPlay_LifeHerb
 	db $ff

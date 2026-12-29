@@ -752,6 +752,14 @@ wStadiumOwner::
 wAlreadyPlayedStadium::
 	ds $1
 
+; TRUE once the turn holder used Temperamental Weather. only one is allowed per turn
+wUsedTemperamentalWeather::
+	ds $1
+
+; PLAY_AREA_* of the Castform that's using it
+wCastformLocation::
+	ds $1
+
 ; TRUE once the turn holder used a Stadium like Mystery Zone this turn
 wUsedStadium::
 	ds $1
@@ -794,6 +802,10 @@ wEvolvedFromDeck::
 ; hWhoseTurn value of the player who can't play a Supporter in their next turn
 ; (Vileplume's Addictive Pollen), or 0
 wAddictivePollen::
+	ds $1
+
+; TRUE if that Supporter is in the opponent's discard pile (Chimecho's Chime)
+wSupporterFromDiscardPile::
 	ds $1
 
 ; deck index of that Supporter in the opponent's deck

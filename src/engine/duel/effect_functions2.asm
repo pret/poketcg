@@ -2431,6 +2431,15 @@ SupporterFilter:
 
 ; the turn holder is the one with the hand
 OpponentsSupporter_SetUp:
+	ld a, [wSupporterFromDiscardPile]
+	or a
+	jr z, .hand
+; for Chime
+	call CreateDiscardPileCardList
+	card_choice SupporterFilter, ChooseSupporterText, DuelistDiscardPileText, TRUE
+	ld c, 1
+	ret
+.hand
 	call CreateHandCardList
 	card_choice SupporterFilter, ChooseSupporterText, DuelistHandText, TRUE
 	ld c, 1
@@ -6543,3 +6552,638 @@ TeamAquaBall_AISelection:
 	call TossCoinATimes
 	call TeamAquaBall_SetUp
 	jp TeamMagmaBall_AISelection.choose
+
+; ---- wave 4, part 1
+
+GrassBasicFilter:
+	call BasicPokemonFilter
+	ret nc
+	ld a, [wLoadedCard2Type]
+	cp TYPE_PKMN_GRASS
+	jr z, .yes
+	or a
+	ret
+.yes
+	scf
+	ret
+
+CallForFriends_SetUp:
+	call CreateDeckCardList
+	card_choice GrassBasicFilter, ChooseGrassBasicText, DuelistDeckText, TRUE
+	jp GetBenchSpace
+
+CallForFriends_PlayerSelection:
+	call CallForFriends_SetUp
+	jp ChooseCards
+
+; the computer keeps one space free
+CallForFriends_AISelection:
+	call CallForFriends_SetUp
+	dec c
+	jp nz, AIChooseCards
+	inc c
+	jp AIChooseCards
+
+LightningCardFilter:
+	push bc
+	call GetCardIDFromDeckIndex
+	pop bc
+	cp16 LIGHTNING_ENERGY
+	scf
+	ret z
+	ccf
+	ret
+
+LightningPlusEnergy_SetUp:
+	call CreateHandCardList
+	card_choice LightningCardFilter, ChooseLightningEnergyText, DuelistHandText, FALSE
+	ld c, 1
+	ret
+
+LightningPlusEnergy_CheckHand::
+	call CreateHandCardList
+	ldtx hl, NoLightningEnergyInHandText
+	ret c
+	call LightningPlusEnergy_SetUp
+	call AnyCardPassesFilter
+	ldtx hl, NoLightningEnergyInHandText
+	ccf
+	ret
+
+; output: carry if heads. [hTemp_ffa0] = $ff
+LightningPlusEnergy_TossCoin:
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ldtx de, IfHeadsAttachEnergyText
+	ld a, 1
+	farcall Serial_TossCoinATimes
+	cp 1
+	ccf
+	ret
+
+LightningPlusEnergy_PlayerSelection:
+	call LightningPlusEnergy_TossCoin
+	ret nc
+	call LightningPlusEnergy_SetUp
+	call ChooseCards
+	ldtx hl, ChoosePokemonToAttachEnergyCardText
+	call DrawWideTextBox_WaitForInput
+	bank1call HasAlivePokemonInPlayArea
+.loop_input
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .loop_input ; must choose
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempPlayAreaLocation_ffa1], a
+	or a
+	ret
+
+LightningPlusEnergy_AISelection:
+	call LightningPlusEnergy_TossCoin
+	ret nc
+	call LightningPlusEnergy_SetUp
+	call AIChooseCards
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ret
+
+; ---- wave 4, part 2
+
+; ChooseForPower, with functions in Effect Functions 3
+ChooseForPower3:
+	push hl
+	push de
+	call CheckWhoChooses
+	pop de
+	pop hl
+	jp z, RecvTempList
+	jr c, .call_hl
+	ld l, e
+	ld h, d
+	call .call_hl
+	jp SendTempList
+.call_hl
+	farcall CallHLInEffects3
+	ret
+
+GrassCardFilter:
+	push bc
+	call GetCardIDFromDeckIndex
+	pop bc
+	cp16 GRASS_ENERGY
+	scf
+	ret z
+	ccf
+	ret
+
+GrassDarknessCardFilter:
+	call GrassCardFilter
+	ret c
+	cp16 DARKNESS_ENERGY
+	scf
+	ret z
+	ccf
+	ret
+
+; output: [hTempList] = up to 2 cards, [hTempList + 4] = their Pokemon
+SpeedGrowth_SetUp:
+	call CreateHandCardList
+	card_choice GrassCardFilter, ChooseGrassEnergyText, DuelistHandText, TRUE
+	ld c, 2
+	ret
+
+SpeedGrowth_PlayerSelection:
+	call SpeedGrowth_SetUp
+	call ChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	call ChoosePokemonForEnergy
+	ld a, b
+	ldh [hTempList + 4], a
+	ldh a, [hTempList + 1]
+	cp $ff
+	ret z
+	call ChoosePokemonForEnergy
+	ld a, b
+	ldh [hTempList + 5], a
+	ret
+
+SpeedGrowth_AISelection:
+	call SpeedGrowth_SetUp
+	call AIChooseCards
+	call AIChoosePokemonForEnergy
+	ld a, b
+	ldh [hTempList + 4], a
+	ldh [hTempList + 5], a
+	ret
+
+SpeedGrowth_AttachEffect:
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	ld b, a
+	ldh a, [hTempList + 4]
+	call .Attach
+	ldh a, [hTempList + 1]
+	cp $ff
+	ret z
+	ld b, a
+	ldh a, [hTempList + 5]
+.Attach
+	ld e, a
+	ld a, b
+	push af
+	call PutHandCardInPlayArea
+	pop af
+	ldtx hl, WasAttachedText
+	bank1call DisplayCardDetailScreen
+	ret
+
+PowerGeneration_PlayerSelection:
+	call EnergyCatch_SetUp
+	inc c
+	jp ChooseCards
+
+PowerGeneration_AISelection:
+	call EnergyCatch_SetUp
+	inc c
+	jp AIChooseCards
+
+PickOn_SetUp:
+	call CreateHandCardList
+	card_choice AnyCardFilter, ChooseCardsForDeckText, DuelistHandText, FALSE
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	sub 5
+	ld c, a
+	cp 7
+	ret c
+	ld c, 7 ; as many as fit in hTempList
+	ret
+
+PickOn_PlayerSelection:
+	call SwapTurn
+	call PickOn_SetUp
+	call ChooseCards
+	jp SwapTurn
+
+PickOn_AISelection:
+	call SwapTurn
+	call PickOn_SetUp
+	call AIChooseCards
+	jp SwapTurn
+
+DarkProvide_SetUp:
+	call CreateHandCardList
+	card_choice GrassDarknessCardFilter, ChooseGrassDarknessText, DuelistHandText, FALSE
+	ld c, 1
+	ret
+
+DarkProvide_CheckHand::
+	call CreateHandCardList
+	ldtx hl, NoGrassDarknessText
+	ret c
+	call DarkProvide_SetUp
+	call AnyCardPassesFilter
+	ldtx hl, NoGrassDarknessText
+	ccf
+	ret
+
+DarkProvide_PlayerSelection:
+	call DarkProvide_SetUp
+	call ChooseCards
+	call ChoosePokemonForEnergy
+	jr DarkProvide_SetPokemon
+
+DarkProvide_AISelection:
+	call DarkProvide_SetUp
+	call AIChooseCards
+	call AIChoosePokemonForEnergy
+DarkProvide_SetPokemon:
+	ld a, b
+	ldh [hTempPlayAreaLocation_ffa1], a
+	or a
+	ret
+
+ExtraDraw_SetUp:
+	call CreateDeckCardList
+	card_choice GrassCardFilter, ChooseGrassEnergyText, DuelistDeckText, TRUE
+	ld c, 2
+	ret
+
+ExtraDraw_PlayerSelection:
+	call ExtraDraw_SetUp
+	jp ChooseCards
+
+ExtraDraw_AISelection:
+	call ExtraDraw_SetUp
+	jp AIChooseCards
+
+Recharge_SetUp:
+	call CreateDeckCardList
+	card_choice LightningCardFilter, ChooseLightningEnergyText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+
+Recharge_PlayerSelection:
+	call Recharge_SetUp
+	jp ChooseCards
+
+Recharge_AISelection:
+	call Recharge_SetUp
+	jp AIChooseCards
+
+MakeAWish_SetUp:
+	call CreateDeckCardList
+	card_choice EvolvesFromAnyFilter, ChooseCardToEvolveText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+
+MakeAWish_PlayerSelection:
+	call MakeAWish_SetUp
+	call ChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	ldtx hl, ChoosePokemonToEvolveText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select
+	ldh a, [hTempList]
+	ld d, a
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempList + 1], a
+	ld e, a
+	call CheckEvolvesFrom
+	jr nc, .select ; not that one
+	or a
+	ret
+
+MakeAWish_AISelection:
+	call MakeAWish_SetUp
+	call AIChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	call EvolvesFromAnyFilter
+	ld a, e
+	ldh [hTempList + 1], a
+	ret
+
+; carry if the deck has a card that the computer could evolve a Pokemon with
+MakeAWish_AIFindCard::
+	call CreateDeckCardList
+	ccf
+	ret nc
+	call MakeAWish_SetUp
+	jp AnyCardPassesFilter
+
+Fruition_SetUp:
+	xor a ; PLAY_AREA_ARENA
+	call CreateArenaOrBenchEnergyCardList
+	card_choice AnyCardFilter, ChooseEnergyToMoveShortText, EnergyCardsText, FALSE
+	ld c, 1
+	ret
+
+Fruition_PlayerSelection:
+	call Fruition_SetUp
+	call ChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	ld b, PLAY_AREA_ARENA
+	call ChooseAnotherPokemonForEnergy
+	ld a, b
+	ldh [hTempList + 1], a
+	or a
+	ret
+
+Fruition_AISelection:
+	call Fruition_SetUp
+	call AIChooseCards
+	farcall Fruition_AIFindPokemon
+	ret c
+	ld a, $ff ; nobody to heal
+	ldh [hTempList], a
+	ret
+
+; a Basic Pokemon, then a basic Energy card
+SetSong_PlayerSelection:
+	call SetSong_SetUp
+	call ChooseCards
+	ldh a, [hTempList]
+	push af
+	call GatherEnergy_SetUp
+	call ChooseCards
+	jr SetSong_Combine
+
+SetSong_AISelection:
+	call SetSong_SetUp
+	call AIChooseCards
+	ldh a, [hTempList]
+	push af
+	call GatherEnergy_SetUp
+	call AIChooseCards
+SetSong_Combine:
+	pop af
+	cp $ff
+	ret z ; only the Energy, or nothing
+	ld b, a
+	ldh a, [hTempList]
+	ldh [hTempList + 1], a
+	ld a, $ff
+	ldh [hTempList + 2], a
+	ld a, b
+	ldh [hTempList], a
+	or a
+	ret
+
+SetSong_SetUp:
+	call CreateDeckCardList
+	card_choice BasicPokemonFilter, ChooseBasicPokemonShortText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+
+; ---- wave 4, part 3
+
+LooseShell_ChooseCard:
+	ld de, .Player
+	ld hl, .Computer
+	jp ChooseForPower
+.Player
+	call .SetUp
+	jp ChooseCards
+.Computer
+	call .SetUp
+	jp AIChooseCards
+.SetUp
+	call CreateDeckCardList
+	card_choice .Filter, ChooseShedinjaText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+.Filter
+	call GetCardIDFromDeckIndex
+	cp16 SHEDINJA
+	scf
+	ret z
+	or a
+	ret
+
+GrassEnergyOnlyFilter:
+	call GetCardIDFromDeckIndex
+	cp16 GRASS_ENERGY
+	scf
+	ret z
+	or a
+	ret
+
+QuickTouch_SetUp:
+	xor a ; PLAY_AREA_ARENA
+	call CreateArenaOrBenchEnergyCardList
+	card_choice GrassEnergyOnlyFilter, ChooseGrassToMoveText, EnergyCardsText, TRUE
+	ld c, 6
+	ret
+
+QuickTouch_ChooseEnergy:
+	call QuickTouch_SetUp
+	push bc
+	call AnyCardPassesFilter
+	pop bc
+	ret nc
+	jp ChooseCards
+
+QuickTouch_AIChooseEnergy:
+	call QuickTouch_SetUp
+	jp AIChooseCards
+
+; carry if the card is a kind of Castform that isn't the same as the one at [wCastformLocation]
+CastformFilter:
+	push bc
+	call GetCardIDFromDeckIndex
+	cp16 CASTFORM
+	jr z, .castform
+	cp16 RAIN_CASTFORM
+	jr z, .castform
+	cp16 SNOW_CLOUD_CASTFORM
+	jr z, .castform
+	cp16 SUNNY_CASTFORM
+	jr nz, .no
+.castform
+	push de
+	ld a, [wCastformLocation]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	pop bc
+	call CompareDEtoBC
+	jr z, .no
+	; not if it would be Knocked Out
+	push bc
+	ld a, [wCastformLocation]
+	ld e, a
+	call GetCardDamageAndMaxHP
+	pop de
+	push af
+	call LoadCardDataToBuffer1_FromCardID
+	pop bc
+	ld a, [wLoadedCard1HP]
+	ld c, a
+	ld a, b
+	cp c
+	jr c, .done ; carry
+.no
+	or a
+.done
+	pop bc
+	ret
+
+TemperamentalWeather_ChooseCard:
+	ld de, .Player
+	ld hl, .Computer
+	jp ChooseForPower
+.Player
+	call CreateDeckCardList
+	card_choice CastformFilter, ChooseCastformText, DuelistDeckText, TRUE
+	ld c, 1
+	jp ChooseCards
+.Computer
+	ld a, [wCastformLocation]
+	ld c, a
+	farcall TemperamentalWeather_AIFindCard
+	jr c, .got_card
+	ld a, $ff
+.got_card
+	ldh [hTempList], a
+	ld a, $ff
+	ldh [hTempList + 1], a
+	ret
+
+; carry if the card is a Stadium
+StadiumFilter:
+	call LoadCardDataToBuffer1_FromDeckIndex
+	bank1call GetLoadedCard1TrainerKind
+	cp TRAINER_STADIUM
+	scf
+	ret z
+	or a
+	ret
+
+; a Stadium with another name than the one in play
+OtherStadiumFilter:
+	push af
+	call StadiumFilter
+	jr nc, .no
+	pop af
+	push bc
+	call GetCardIDFromDeckIndex
+	ld c, e
+	ld b, d
+	bank1call GetStadiumCardID
+	call CompareDEtoBC
+	pop bc
+	scf
+	ret nz
+	or a
+	ret
+.no
+	pop af
+	or a
+	ret
+
+Forecast_SetUp:
+	call CreateDeckCardList
+	card_choice OtherStadiumFilter, ChooseStadiumText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+
+Forecast_PlayerSelection:
+	call Forecast_SetUp
+	jp ChooseCards
+
+Forecast_AISelection:
+	call Forecast_SetUp
+	jp AIChooseCards
+
+; carry if the deck has a Stadium that it could play
+Forecast_AICheck::
+	call Forecast_SetUp
+	jp AnyCardPassesFilter
+
+Sunshine_SetUp:
+	call CreateDiscardPileCardList
+	card_choice StadiumFilter, ChooseStadiumText, DuelistDiscardPileText, FALSE
+	ld c, 1
+	ret
+
+Sunshine_CheckDiscardPile:
+	call Sunshine_SetUp
+	call AnyCardPassesFilter
+	ldtx hl, NoStadiumInDiscardText
+	ccf
+	ret
+
+Sunshine_PlayerSelection:
+	call Sunshine_SetUp
+	jp ChooseCards
+
+Sunshine_AISelection:
+	call Sunshine_SetUp
+	jp AIChooseCards
+
+; carry if the turn holder's Pokemon at a (PLAY_AREA_*) has any basic Energy
+HasBasicEnergyAttached:
+	call SteelGenerator_SetUp
+	jp AnyCardPassesFilter
+
+SteelGenerator_SetUp:
+	call CreateArenaOrBenchEnergyCardList
+	card_choice BasicEnergyFilter, ChooseBasicEnergyText, EnergyCardsText, TRUE
+	ld c, 2
+	ret
+
+SteelGenerator_PlayerSelection:
+	call SwapTurn
+	ldtx hl, ChooseEnergyOwnerText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a ; cp PLAY_AREA_ARENA
+	jr z, .select ; they would stay there
+	call HasBasicEnergyAttached
+	jr nc, .select
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	call SteelGenerator_SetUp
+	call ChooseCards
+	jp SwapTurn
+
+; the computer never plays it
+SteelGenerator_AISelection:
+	ld a, $ff
+	ldh [hTempList], a
+	ret
+
+PowerGenerationOne_AISelection:
+	call EnergyCatch_SetUp
+	jp AIChooseCards
+
+EnergyRecycleSystem_PlayerSelection:
+	call EnergyCatch_SetUp
+	ld a, [wDuelTempList + 1]
+	cp $ff
+	jp z, ChooseCards ; less than 3
+	ld a, [wDuelTempList + 2]
+	cp $ff
+	jp z, ChooseCards
+	ldtx hl, RecycleToHandText
+	call YesOrNoMenuWithText
+	push af
+	call EnergyCatch_SetUp
+	pop af
+	jp nc, ChooseCards ; Yes
+	ld c, 3
+	jp ChooseCards
